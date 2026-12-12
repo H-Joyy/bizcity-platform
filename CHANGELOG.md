@@ -3,6 +3,11 @@
 ## [Chưa phát hành]
 
 ### Thêm (chuẩn)
+- 2026-12-13 — **APP-SKELETON 1.2.0 và CAPABILITY-LEARNING 1.1.0: khuôn repo nghiệp vụ, ranh giới kiến trúc, đo khai thác lõi** (K1 — cộng thêm; <!-- [2026-12-13 02:37 AM Johnny Chu - Chu Hoàng Anh] BAS-10 — PHASE-006 -->).
+  - §2b bảy ô khuôn và bảng ánh xạ `bizcity:khung@1` (R-STD-10); một runtime UAR (R-STD-11). SC-STD-6, SC-STD-7 trong `standard-check`: chỉ cảnh báo, không hạ mức S, chỉ áp cho app dùng gói `@bizcity/*`.
+  - `capability-check --utilization`: tử / mẫu + lý do loại + số chưa phân loại. `NOT_APPLICABLE` có lý do là quyết định hợp lệ ở SC-CLL-MAP.
+  - Mẫu Starter thêm `CONTRIBUTING.md`, `docs/architecture/{README,DOMAIN-MODEL}.md`, `bizcity.app.json`; `docs/00-CANON.md` trỏ canon chung và bản đồ chuẩn (trước đây thiếu ⇒ app mới KHÔNG ĐẠT SC-STD-1).
+  - Repo phải làm gì: không bắt buộc. Muốn hết cảnh báo thì chép bảng ánh xạ, trỏ vào tài liệu đang có.
 - 2026-12-12 — **`bizcity_core_first@1` 1.3.1: làm rõ phạm vi** (<!-- [2026-12-12 10:19 PM Johnny Chu - Chu Hoàng Anh] CORE-FIRST-PHAM-VI -->): §0b tách hai quyết định. Chọn giải pháp (Value First, skill AgentLess) đi trước; Core First chỉ áp khi đã chọn xây trên OpenSilk. Không đổi luật, không đổi SC-STD-4, repo không phải sửa gì.
 - 2026-12-11 — **SITE-PROVISIONING 1.1.0: một hợp đồng cho nhiều xưởng** (K1 — cộng thêm; <!-- [2026-12-11 08:09 PM Johnny Chu - Chu Hoàng Anh] W005-1 — nhiều xưởng một hợp đồng (open-setup PHASE-005 §3): capabilities, productInput, export; thêm, không đổi cái cũ -->; open-setup PHASE-005 W005-1). `/health` thêm `capabilities` (thiếu = đủ lệnh 1.0.0, Open Kế Toán không đổi gì); `POST /sites` thêm `productInput`; lệnh tuỳ chọn `GET /sites/{id}/export`. Xưởng thứ hai: OpenVibe (html-to-anything 0.3.0 `host`, 30 test). Vẫn `@1`.
 

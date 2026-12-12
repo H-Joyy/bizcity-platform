@@ -2,7 +2,7 @@
 
 <!-- [2026-12-11 09:35 PM Johnny Chu - Chu Hoàng Anh] BAS-02 — mẫu tài liệu Business App Starter cho repo nghiệp vụ -->
 
-Đọc theo thứ tự: `docs/BUSINESS-SPEC.md` → `docs/00-CANON.md` → `docs/CAPABILITY-MAP.md` → `docs/ACCEPTANCE.md`.
+Đọc phần liên quan tới việc đang làm: `docs/BUSINESS-SPEC.md` → `docs/00-CANON.md` → `docs/architecture/` (kiến trúc, mô hình nghiệp vụ) → `docs/CAPABILITY-MAP.md` → `docs/ACCEPTANCE.md`. Sửa nhỏ không cần đọc hết. Mức việc và người duyệt: `CONTRIBUTING.md`. <!-- [2026-12-13 02:34 AM Johnny Chu - Chu Hoàng Anh] BAS-09 -->
 
 ## Việc của app này
 

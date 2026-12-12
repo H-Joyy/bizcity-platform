@@ -8,10 +8,16 @@ Bộ này **là tài liệu, chưa phải app chạy được**. Dùng cùng app
 |---|---|---|
 | `docs/BUSINESS-SPEC.md` | **người làm nghiệp vụ** (không cần biết kỹ thuật) | mô tả bài toán bằng ví dụ đầu vào / đầu ra tính tay |
 | `docs/00-CANON.md` | agent, người làm nghiệp vụ duyệt | mục đích app, ai là chủ dữ liệu, năm câu trục / sổ (APP-SKELETON §1), chuẩn đang ghim |
+| `docs/architecture/README.md` | agent | ranh giới lớp, tin cậy, dữ liệu; **bảng ánh xạ** khuôn → tài liệu đang có <!-- [2026-12-13 02:34 AM Johnny Chu - Chu Hoàng Anh] BAS-09 --> |
+| `docs/architecture/DOMAIN-MODEL.md` | agent, người làm nghiệp vụ duyệt | thực thể, trạng thái, bất biến |
+| `CONTRIBUTING.md` | người giữ repo | mức việc, các bước, ai duyệt |
+| `bizcity.app.json` | agent | manifest `bizcity_app@1` |
 | `docs/CAPABILITY-MAP.md` | agent | từng năng lực: đã tra gì, ở bản lõi nào, dùng lại / tự viết, vì sao |
 | `docs/ACCEPTANCE.md` | agent, người làm nghiệp vụ duyệt ví dụ | khi nào coi là xong: ví dụ tính tay, ca phải bị từ chối, bằng chứng |
 | `AGENTS.md`, `CLAUDE.md`, `.github/pull_request_template.md` | công cụ | khối chung Lõi trước / Thư viện trước do `tools/agents-block.mjs --write` chèn; phần riêng của app viết ngoài khối |
 
-Cài tay (khi chưa có BAS-03): chép thư mục này vào gốc app, rồi `node <bizcity-platform>/tools/agents-block.mjs --repo <app> --write`. Không sửa tay bên trong khối `bizcity:loi-truoc@1`.
+**Repo đã có tài liệu tương đương:** đừng tạo bản thứ hai. Chép riêng bảng `bizcity:khung@1` vào `docs/architecture/README.md` của repo và trỏ từng ô vào tệp đang có. Kiểm: `node tools/standard-check.mjs --repo <app>` (SC-STD-6 khuôn, SC-STD-7 ranh giới; chỉ nhắc, không chặn).
+
+Cài tay (khi không dùng kit): chép thư mục này vào gốc app, rồi `node <bizcity-platform>/tools/agents-block.mjs --repo <app> --write`. Không sửa tay bên trong khối `bizcity:loi-truoc@1`.
 
 Chuẩn gốc (không chép, chỉ trỏ): `BIZCITY-APP-SKELETON-v1`, `BIZCITY-CORE-FIRST-v1`, `BIZCITY-CAPABILITY-LEARNING-v1`, `BIZCITY-CODE-QUALITY-v1` §10, `BIZCITY-VERIFICATION-RUN-v1`, skill `library-first`. Chuẩn khác mẫu thì theo chuẩn và sửa mẫu.
