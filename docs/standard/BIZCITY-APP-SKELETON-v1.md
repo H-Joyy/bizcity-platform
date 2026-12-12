@@ -2,7 +2,7 @@
 
 <!-- [2026-11-24 11:48 PM Johnny Chu - Chu Hoàng Anh] STD-1 — trụ cột T1: khuôn chung của một Open App, rút từ open-ketoan (bản đầy đủ) và open-cake (bản gọn dùng @bizcity/platform). -->
 
-> **Phiên bản:** 1.1.0 · 2026-11-25 · **Trạng thái:** **Chấp nhận** — chủ dự án duyệt 2026-11-25 <!-- [2026-11-25 10:30 AM Johnny Chu - Chu Hoàng Anh] STD-4 — chủ duyệt 2026-11-25 --> · **Bản mẫu:** open-ketoan, open-cake
+> **Phiên bản:** 1.2.0 · 2026-12-13 (1.1.0 · 2026-11-25) · **Trạng thái:** **Chấp nhận** — chủ dự án duyệt 2026-11-25 <!-- [2026-11-25 10:30 AM Johnny Chu - Chu Hoàng Anh] STD-4 — chủ duyệt 2026-11-25 --> · **Bản mẫu:** open-ketoan, open-cake
 > **Đứng dưới:** canon §7 (R-CANON-5), §12.
 
 ## 0. Một câu
@@ -54,6 +54,27 @@ Plugin WordPress (`runtime: wordpress-php`) giữ phần áp dụng được: `b
 | R-STD-5 | Một chức năng = một action (`<app>.<thực thể>.<việc>`, zod vào / ra, quyền, rủi ro, `expose`) ⇒ REST + MCP + hook React + bằng chứng | R-CANON-14 |
 | R-STD-6 | Định danh tiếng Anh; chú thích, thông báo, tài liệu tiếng Việt có dấu; tên tệp kebab-case | open-ketoan AGENTS, open-cake R-SIG |
 
+## 2b. Khuôn tài liệu của repo nghiệp vụ (1.2.0) <!-- [2026-12-13 02:37 AM Johnny Chu - Chu Hoàng Anh] BAS-10 — bảy ô khuôn, ánh xạ, ranh giới kiến trúc; advisory theo Q-BAS-5 -->
+
+Áp cho app dùng gói `@bizcity/*`. Mẫu: `templates/business-app-starter/`; lối cài: `opensilk.mjs starter` (skill `opensilk-init`).
+
+| Ô khuôn | Mặc định | Giữ gì |
+|---|---|---|
+| CANON | `docs/00-CANON.md` | mục đích, luật riêng có mã, bản đang ghim; đứng dưới canon chung |
+| ARCHITECTURE | `docs/architecture/README.md` | lớp, điều cấm, ranh giới tin cậy, bảng ánh xạ |
+| DOMAIN-MODEL | `docs/architecture/DOMAIN-MODEL.md` | thực thể, ID khác mã, trạng thái, bất biến |
+| BUSINESS-SPEC | `docs/BUSINESS-SPEC.md` | bài toán, ví dụ tính tay |
+| CAPABILITY-MAP | `docs/CAPABILITY-MAP.md` | đã tra gì, dùng lại gì, vì sao |
+| ACCEPTANCE | `docs/ACCEPTANCE.md` | khi nào xong, ca phải bị từ chối |
+| CONTRIBUTING | `CONTRIBUTING.md` | mức việc, các bước, ai duyệt |
+
+| Luật | Nội dung |
+|---|---|
+| R-STD-10 | Mỗi ô có **một** nguồn. Repo đã có tài liệu tương đương thì ánh xạ bằng bảng `<!-- bizcity:khung@1 -->` trong `docs/architecture/README.md` (hoặc `docs/ARCHITECTURE.md`), không tạo bản thứ hai. Ô không dùng: `NOT_APPLICABLE` kèm lý do |
+| R-STD-11 | Một app, một runtime: chạy trên `@bizcity/server`, không dựng máy chủ HTTP riêng. Không import ruột gói lõi hay thư mục nguồn lõi. Chỉ Open-Kế toán ghi bảng sổ kế toán |
+
+App không dùng gói lõi (Python, WordPress, repo công cụ) không bị áp mục này và không phải đổi runtime.
+
 ## 3. Lớp
 
 | Lớp | Biết gì | Không được |
@@ -101,6 +122,8 @@ Giữ nguyên ba luật đang chạy ở open-ketoan; repo khác dùng cùng khu
 | SC-STD-1 | HOUSE | tệp trỏ canon (`docs/canon/README.md`, `docs/00-CANON.md`, hoặc `CANON-SPINE.md` ở plugin WordPress) trỏ canon open-hub **và** bản đồ chuẩn này | `tools/standard-check.mjs --repo` |
 | SC-STD-2 | HOUSE | có `README`, `AGENTS.md` (hoặc `CLAUDE.md`) — thiếu là chặn với app Node, cảnh báo với plugin; `CHANGELOG.md`, `LICENSE`, và `docs/phases/CLAIMS.md` (app Node) — thiếu là cảnh báo | như trên |
 | SC-STD-2 (1.1.0) | HOUSE | có `docs/NO-CHUAN-NEN.md` (R-STD-9) — thiếu là cảnh báo | `tools/standard-check.mjs` |
+| SC-STD-6 (1.2.0) | HOUSE | bảy ô khuôn có tệp thật hoặc ánh xạ hợp lệ (R-STD-10); **advisory**, không hạ mức S | `tools/standard-check.mjs --repo` |
+| SC-STD-7 (1.2.0) | HOUSE | quét cú pháp: import ruột lõi, import thư mục nguồn lõi, runtime thứ hai, module đi vòng SDK, ghi thẳng bảng sổ (R-STD-1 / 4 / 11); **advisory**. Viết lại thứ lõi đã có thì máy không chắc bắt được, người duyệt đối chiếu CAPABILITY-MAP | như trên |
 | SC-STD-DEBT-1 | HOUSE | sổ nợ `no-chuan.json`: mã luật đúng khuôn, tệp chuẩn có thật | `tools/no-chuan.mjs --check` |
 | SC-STD-3 | HOUSE | repo khai được lệnh kiểm của mình (`tests/conformance/selfcheck.mjs` hoặc script `test`) | như trên (mức cảnh báo) |
 

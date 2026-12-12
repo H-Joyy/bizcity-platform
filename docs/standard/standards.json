@@ -109,7 +109,7 @@
     {
       "id": "bizcity_app_skeleton@1",
       "file": "BIZCITY-APP-SKELETON-v1.md",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "accepted",
       "pillar": "T1",
       "reference": [
@@ -120,6 +120,8 @@
         "SC-STD-1",
         "SC-STD-2",
         "SC-STD-3",
+        "SC-STD-6",
+        "SC-STD-7",
         "SC-STD-DEBT-1"
       ],
       "tool": "tools/standard-check.mjs"
@@ -776,7 +778,7 @@
     {
       "id": "bizcity_capability_learning@1",
       "file": "BIZCITY-CAPABILITY-LEARNING-v1.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "accepted",
       "pillar": "T1",
       "reference": [
@@ -786,7 +788,8 @@
         "SC-CLL-1",
         "SC-CLL-2",
         "SC-CLL-3",
-        "SC-CLL-4"
+        "SC-CLL-4",
+        "SC-CLL-MAP"
       ],
       "tool": "tools/capability-check.mjs"
     },

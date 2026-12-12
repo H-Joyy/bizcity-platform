@@ -5,6 +5,7 @@
 //
 //   node tools/standard-check.mjs                    # tự kiểm sổ chuẩn: standards.json ↔ tệp chuẩn ↔ bản đồ ↔ liên kết (SC-STD-0)
 //   node tools/standard-check.mjs --repo <thư mục…>  # kiểm khuôn một hay nhiều repo app, in mức S0–S2
+//   node tools/standard-check.mjs --self-test        # ca đúng / ca âm của SC-STD-6, SC-STD-7 (tools/lib/khung.mjs)
 //   node tools/standard-check.mjs --json             # kết quả theo bizcity_conformance_report@1
 //
 // Kết luận theo cổng: một phát hiện mức fail là KHÔNG ĐẠT (mã thoát 1). Chỉ đọc tệp; không chạy mã của repo được kiểm.
@@ -13,6 +14,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { ROOT } from './lib/json-schema.mjs';
+import { archFindings, archSummary, diskIo, khungFindings, readScope, selfTest as khungSelfTest } from './lib/khung.mjs';
 
 const STD_DIR = join(ROOT, 'docs/standard');
 const MAP_LINK = 'bizcity-platform/blob/main/docs/standard/README.md';
@@ -62,6 +64,15 @@ function checkRegistry() {
 }
 
 /* ── Kiểm khuôn một repo app ── */
+const notApplicable = new Set();
+/** Repo có dùng gói lõi @bizcity/* không, và có chạy @bizcity/server không (đọc package.json ở gốc, apps/, modules/, packages/). */
+function coreDeps(dir) {
+  const files = [join(dir, 'package.json')];
+  for (const s of ['apps', 'modules', 'packages']) if (has(join(dir, s))) for (const d of readdirSync(join(dir, s))) files.push(join(dir, s, d, 'package.json'));
+  const r = { any: false, server: false };
+  for (const f of files.filter(has)) { try { const p = JSON.parse(read(f)); if (String(p.name ?? '').startsWith('@bizcity/') && f !== files[0]) continue; const d = { ...p.dependencies, ...p.devDependencies }; if (Object.entries(d).some(([k, v]) => k.startsWith('@bizcity/') && /releases\/download/.test(v))) r.any = true; if (d['@bizcity/server']) r.server = true; } catch { /* bỏ qua tệp hỏng */ } }
+  return r;
+}
 function checkRepo(dir) {
   const out = [];
   const name = basename(resolve(dir));
@@ -118,6 +129,13 @@ function checkRepo(dir) {
   if (agentsText.includes('bizcity:loi-truoc@1') && !agentsText.includes('Thư viện trước')) add('SC-STD-4', 'warn', 'AGENTS.md#thu-vien-truoc', 'khối "Lõi trước" chưa có mục "Thư viện trước" (LCQ-03) — node ../bizcity-platform/tools/agents-block.mjs --repo . --write');
   if (prTpl && /Lõi hay app\?/.test(read(p(prTpl))) && !/Tra thư viện/.test(read(p(prTpl)))) add('SC-STD-4', 'warn', `${prTpl}#thu-vien`, 'mẫu PR chưa có các dòng thư viện (Tra thư viện, Tài sản đổi, Lý do & tương thích, Ghi công) — node ../bizcity-platform/tools/agents-block.mjs --repo . --write');
 
+  // [2026-12-13 02:31 AM Johnny Chu - Chu Hoàng Anh] BAS-10 — SC-STD-6 (khuôn tài liệu) và SC-STD-7 (ranh giới kiến trúc): chỉ áp cho app dùng gói @bizcity/*, advisory (Q-BAS-5), không hạ mức S
+  const deps = coreDeps(dir);
+  if (deps.any) {
+    for (const f of khungFindings(diskIo(dir))) add(f.id, f.level, f.where, f.msg);
+    for (const f of archSummary(archFindings(readScope(dir), { usesServer: deps.server, appId: manifest?.id }))) add(f.id, f.level, f.where, f.msg);
+  } else notApplicable.add(name);
+
   // SC-STD-REL-1 — changelog và phiên bản
   if (has(p('CHANGELOG.md')) && !/Chưa phát hành|Unreleased/i.test(read(p('CHANGELOG.md')))) add('SC-STD-REL-1', 'warn', 'CHANGELOG.md', 'thiếu mục "Chưa phát hành"');
   if (manifest?.version && pkg?.version && manifest.version !== pkg.version) add('SC-STD-REL-1', 'warn', 'bizcity.app.json', `version ${manifest.version} ≠ package.json ${pkg.version}`);
@@ -145,17 +163,22 @@ function checkRepo(dir) {
 
 /* ── chạy ── */
 const args = process.argv.slice(2);
+if (args.includes('--self-test')) {
+  const { bad, counts } = khungSelfTest(); for (const b of bad) console.log('  ✗ ' + b);
+  console.log('SC-STD-6/7 standard-check --self-test: ' + counts + ' — ' + (bad.length ? 'KHÔNG ĐẠT' : 'ĐẠT')); process.exit(bad.length ? 1 : 0);
+}
 const asJson = args.includes('--json');
 const ri = args.indexOf('--repo');
 const repos = ri >= 0 ? args.slice(ri + 1).filter((a) => !a.startsWith('--')) : [];
 let findings = [], checkIds, level, appId;
 const rows = [];
 if (repos.length) {
-  checkIds = ['SC-STD-1', 'SC-STD-2', 'SC-STD-3', 'SC-STD-4', 'SC-STD-REL-1', 'SC-SEC-P1'];
+  checkIds = ['SC-STD-1', 'SC-STD-2', 'SC-STD-3', 'SC-STD-4', 'SC-STD-6', 'SC-STD-7', 'SC-STD-REL-1', 'SC-SEC-P1'];
   for (const r of repos) { const x = checkRepo(resolve(r)); findings.push(...x.out); rows.push({ repo: basename(resolve(r)), level: x.level, fails: x.out.filter((f) => f.level === 'fail').length, warns: x.out.filter((f) => f.level === 'warn').length }); if (repos.length === 1) { level = x.level; appId = x.id; } }
 } else { checkIds = ['SC-STD-0']; findings = checkRegistry(); }
 const fails = findings.filter((f) => f.level === 'fail').length;
-const checks = checkIds.map((id) => ({ id, status: findings.some((f) => f.id === id && f.level === 'fail') ? 'fail' : (findings.some((f) => f.id === id && f.level === 'warn') ? 'warn' : 'pass') }));
+const khungId = (id) => id === 'SC-STD-6' || id === 'SC-STD-7';
+const checks = checkIds.map((id) => ({ id, status: khungId(id) && repos.length && notApplicable.size === repos.length ? 'skip' : findings.some((f) => f.id === id && f.level === 'fail') ? 'fail' : (findings.some((f) => f.id === id && f.level === 'warn') ? 'warn' : 'pass') }));
 const result = {
   schema: 'bizcity_conformance_report@1', tool: 'standard-check', tool_version: '1.0.0', standard: 'bizcity_standard_map@1',
   ran_at: new Date().toISOString(), lane: 'HOUSE',

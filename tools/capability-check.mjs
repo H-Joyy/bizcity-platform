@@ -8,12 +8,16 @@
 //   … --strict --base <sha> --head <sha>                                # thêm SC-CLL-4: diff chạm lõi phải có mảnh biên nhận; đổi lõi đường A phải có ca approved.
 //                                                                       #   thiếu base / head ⇒ KHÔNG ĐẠT (BLOCKED), không bao giờ PASS
 //   node tools/capability-check.mjs --collect --repos <a,b,…> [--report] [--out <tệp.md>]   # gom theo capability_key, độ phủ, chỉ số có mẫu số
+//   node tools/capability-check.mjs --utilization --repos <a,b,…> [--out <tệp.md>] [--json]   # Framework Utilization (§8b): tử / mẫu + lý do, ma trận nhiều repo; chỉ đọc, không chặn
 //   … --json                                                            # bizcity_conformance_report@1 (repo / strict) hoặc JSON báo cáo (collect)
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { ROOT, print, validate } from './lib/json-schema.mjs';
+import { diskIo, slotStatus } from './lib/khung.mjs';
+import { describe, matrixMarkdown, measureRepo, selfTest as utilizationSelfTest } from './lib/utilization.mjs';
+import { checkRun } from './verification-run-check.mjs';
 
 const DIR = join(ROOT, 'schema/capability-learning');
 const SCHEMA = JSON.parse(readFileSync(join(DIR, 'capability-learning.schema.json'), 'utf8'));
@@ -56,6 +60,8 @@ export function mapFindings(md, { where = 'docs/CAPABILITY-MAP.md', hasStarter =
     if (c[need.cap].startsWith('<vd:')) { w('còn hàng ví dụ của mẫu (<vd: …>)'); continue; }
     if (!c[need.cap]) w('thiếu tên năng lực');
     const dec = c[need.dec] ?? '';
+    // [2026-12-13 02:36 AM Johnny Chu - Chu Hoàng Anh] BAS-10 — NOT_APPLICABLE có lý do là quyết định hợp lệ (loại khỏi mẫu số, vẫn công bố)
+    if (/^NOT_APPLICABLE\b/.test(dec)) { if (!c[need.why]) w('NOT_APPLICABLE phải có lý do'); continue; }
     const domain = /^C\b/.test(dec);
     if (!dec) w('thiếu quyết định (REUSE / ADAPT / A / B / C)');
     else if (/^chưa quyết/i.test(dec)) w(`chưa quyết: ${dec}`);
@@ -438,10 +444,13 @@ function selfTest() {
   }
   if (!mapFindings(null, { hasStarter: true }).length) bad('SC-CLL-MAP', 'thiếu map khi đã cài Starter', 'lọt');
   if (mapFindings(null).length) bad('SC-CLL-MAP', 'repo không dùng Starter', 'không được báo');
+  if (mapFindings(H + '| a | | q | 1 | OK | | NOT_APPLICABLE | app không giữ kho | | |\n').length) bad('SC-CLL-MAP', 'NOT_APPLICABLE có lý do', 'là quyết định hợp lệ, không được báo');
+  if (!mapFindings(H + '| a | | q | 1 | OK | | NOT_APPLICABLE | | | |\n').length) bad('SC-CLL-MAP', 'NOT_APPLICABLE không lý do ở cột quyết định', 'lọt');
+  const util = utilizationSelfTest(); for (const m of util.bad) bad('SC-CLL-SELF', 'khai thác năng lực lõi', m);
   const tplMap = join(ROOT, 'templates/business-app-starter/docs/CAPABILITY-MAP.md');
   if (isFile(tplMap) && !mapFindings(readFileSync(tplMap, 'utf8')).some((x) => /hàng ví dụ/.test(x.msg))) bad('SC-CLL-MAP', 'mẫu Starter', 'mẫu chưa điền phải bị nhắc hàng ví dụ');
 
-  const counts = `${V.cases.reduce((n, c) => n + c.valid.length, 0)} vector đúng · ${V.cases.reduce((n, c) => n + c.invalid.length, 0)} vector sai · ${MUT.length} đột biến · ${G.length} ca cổng · ${MAP_MUT.length} đột biến SC-CLL-MAP`;
+  const counts = `${V.cases.reduce((n, c) => n + c.valid.length, 0)} vector đúng · ${V.cases.reduce((n, c) => n + c.invalid.length, 0)} vector sai · ${MUT.length} đột biến · ${G.length} ca cổng · ${MAP_MUT.length} đột biến SC-CLL-MAP · ${util.counts}`;
   return { out, counts };
 }
 
@@ -454,7 +463,13 @@ const platformCasesFrom = (dir) => loadRepo(dir).cases;
 
 {
   const result = { schema: 'bizcity_conformance_report@1', tool: 'capability-check', tool_version: '0.2.0', standard: 'bizcity_capability_learning@1', ran_at: new Date().toISOString() };
-  if (flag('collect')) {
+  if (flag('utilization')) {
+    const list = (arg('repos') ?? arg('repo') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (!list.length || list.some((d) => !isDir(d))) { console.error('--utilization cần --repos <thư mục,…> có thật'); process.exit(2); }
+    const all = list.map((d) => ({ repo: basename(git(d, ['remote', 'get-url', 'origin']) ?? resolve(d)).replace(/\.git$/, ''), ...measureRepo(d, checkRun) }));
+    if (arg('out')) writeFileSync(arg('out'), matrixMarkdown(all) + '\n');
+    console.log(asJson ? JSON.stringify({ schema: 'bizcity_framework_utilization@0', standard: 'bizcity_capability_learning@1', ran_at: new Date().toISOString(), repos: all }, null, 2) : [...all.map(describe), '', matrixMarkdown(all)].join('\n'));
+  } else if (flag('collect')) {
     const list = (arg('repos') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
     const repos = []; const missing = [];
     for (const d of list) { if (isDir(d)) repos.push(loadRepo(d)); else missing.push(basename(d)); }
@@ -485,7 +500,7 @@ const platformCasesFrom = (dir) => loadRepo(dir).cases;
     }
     // BAS-04 — SC-CLL-MAP (advisory): độ đủ docs/CAPABILITY-MAP.md của repo nghiệp vụ dùng Business App Starter. Chạy cả khi CLL coi repo
     //   "ngoài phạm vi" (Starter cài TRƯỚC khi thêm gói lõi); không áp cho repo chuẩn / lõi.
-    const mapFile = join(repo.dir, 'docs', 'CAPABILITY-MAP.md');
+    const mapFile = join(repo.dir, slotStatus(diskIo(repo.dir)).slots.find((s) => s.slot === 'CAPABILITY-MAP').paths[0] ?? 'docs/CAPABILITY-MAP.md');
     const usesStarter = isFile(mapFile) || isFile(join(repo.dir, 'docs', 'BUSINESS-SPEC.md'));
     const mapApplies = usesStarter && repo.kind !== 'platform' && repo.kind !== 'core';
     if (mapApplies) findings.push(...mapFindings(isFile(mapFile) ? readFileSync(mapFile, 'utf8') : null, { hasStarter: true }));

@@ -1,0 +1,14 @@
+{
+  "schema": "bizcity_app@1",
+  "id": "ten-app",
+  "name": "Tên app",
+  "repo": "chu-repo/ten-app",
+  "public": false,
+  "runtime": "node-ts",
+  "license": "GPL-2.0-or-later",
+  "paid": false,
+  "axes": { "owns": [], "uses": ["tenant", "user"] },
+  "contracts": ["bizcity_spine@1"],
+  "docs": { "canon": "docs/00-CANON.md" },
+  "notes": "Sửa id, name, repo, axes theo docs/00-CANON.md §2. Bản lõi ghim ở package.json, không chép vào đây."
+}

@@ -8,7 +8,7 @@
 <!-- [2026-12-06 09:40 PM Johnny Chu - Chu Hoàng Anh] CLL-04 — 0.4.0-draft: SC-CLL-1…4 chạy được trên repo thật (--repo / --strict / --collect / --report), nhận phạm vi theo ghim lõi open-silk, báo cáo tất định có mã băm; đang ở nấc 1 (chỉ báo cáo). -->
 <!-- [2026-12-06 10:05 PM Johnny Chu - Chu Hoàng Anh] CLL-01c — 1.0.0, chấp nhận: chủ duyệt văn bản 2026-12-06 ("duyệt còn lại"), cùng nhận lane CLL-05 ở open-silk và nhận LOCAL làm bằng chứng khi Actions khoá. Bỏ hậu tố -draft; tên trường schema từ nay đóng băng trong @1. -->
 
-> **Phiên bản:** 1.0.0 · 2026-12-06 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản 2026-12-06 · Chuẩn đã chấp nhận ≠ repo đã áp dụng: đang ở nấc 1 (§8), chưa repo nào có bản ghi · **Trụ cột:** T1 (cạnh [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md))
+> **Phiên bản:** 1.1.0 · 2026-12-06 · **Trạng thái:** **Chấp nhận** — chủ duyệt văn bản 2026-12-06 · Chuẩn đã chấp nhận ≠ repo đã áp dụng: đang ở nấc 1 (§8), chưa repo nào có bản ghi · **Trụ cột:** T1 (cạnh [CORE-FIRST](BIZCITY-CORE-FIRST-v1.md))
 > **Đứng dưới:** [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (LDT-01 Zero Core Duplication, §3.1 Core Admission, §6 orchestrator) · **Đứng cạnh:** [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md) · [chuẩn tái sử dụng năng lực](../canon/CHUAN-TAI-SU-DUNG-NANG-LUC.md)
 > **Phase:** [PHASE-004](../phases/PHASE-004-CAPABILITY-LEARNING/README.md) · **Máy đọc:** [`schema/capability-learning/capability-learning.schema.json`](../../schema/capability-learning/capability-learning.schema.json) + [vector](../../schema/capability-learning/vectors/capability-learning.vectors.json) · **Kiểm:** `node tools/capability-check.mjs` (SC-CLL-1…4, §8) · **Báo cáo:** [docs/learning/BAO-CAO.md](../learning/BAO-CAO.md) (tệp sinh). Chưa repo nào có bản ghi; "ĐẠT" trên repo không bản ghi **không** có nghĩa là đã áp dụng.
 
@@ -186,6 +186,24 @@ Báo cáo `--collect`: độ phủ từng repo (HEAD, có trùng `origin/main` k
 **Nấc hiện tại: (1) — chỉ báo cáo.** `--strict` chưa bật trong CI của repo nào: thử trên 5 commit gần nhất của open-silk `main`, SC-CLL-4 chặn ngay (12 tệp `packages/` đổi, chưa có biên nhận) — đúng luật nhưng repo chưa có biên nhận work item. Lên nấc (2) khi repo đó đã ghi biên nhận (CLL-06) và CI đọc được (Actions đang khoá billing).
 
 Triển khai theo nấc: (1) chỉ báo cáo với repo cũ, ghi nợ qua `no-chuan.mjs`, không dựng bản ghi giả cho quá khứ; (2) chặn bản ghi mới sai và PR đổi lõi thiếu ca; (3) chặn nợ trùng lặp mới đã xác nhận; (4) chỉ siết toàn hệ sau khi repo thử đã tích hợp. Không chặn chạy sản xuất vì một báo cáo học thiếu dữ liệu. Không dùng LLM làm cổng cứng; heuristic dò mã trùng chỉ sinh ứng viên.
+
+## 8b. Khai thác năng lực lõi (Framework Utilization) <!-- [2026-12-13 02:37 AM Johnny Chu - Chu Hoàng Anh] BAS-10 — phép đọc Utilization từ CAPABILITY-MAP, bằng chứng và bản ghim; advisory -->
+
+```text
+node tools/capability-check.mjs --utilization --repos <a,b,…> [--out <tệp.md>] [--json]
+```
+
+`Utilization = |R| / |D|`. Đây là **phép đọc**, không phải điểm Trust và không phải cổng chặn. Nguồn: `docs/CAPABILITY-MAP.md` (đường theo bảng `bizcity:khung@1`), `evidence/runs/`, `package.json`.
+
+| Phần | Gồm |
+|---|---|
+| **D** — có sẵn và phù hợp | hàng REUSE / ADAPT, cộng hàng A / B / C mà chỉ mục báo `OK` (lõi có mà app tự viết) |
+| **R** — dùng lại có bằng chứng | hàng REUSE / ADAPT có lượt `bizcity_verification_run@1` hợp lệ, `PASS`, cây sạch, commit nằm trong lịch sử nhánh, `core_version` = bản đang ghim, và map ghi đúng bản đó |
+| Công bố riêng, không vào D | `NOT_APPLICABLE` (kèm lý do), chưa có ở lõi (A / B + `NOT_FOUND`), nghiệp vụ C, chưa phân loại |
+
+Mỗi khoá năng lực đếm một lần: `(khoa-kebab)` ở cuối tên, không có thì tên. Mẫu 0 ⇒ N/A. Nâng bản lõi mà chưa chạy lại test ⇒ tử số tụt về 0: đúng ý, vì chưa ai chứng minh ở bản mới.
+
+**Giới hạn:** cột "Quyết định" do repo tự khai. Máy chặn được cách làm đẹp số bằng hàng trùng, lượt cũ hay `SKIP`; không biết một năng lực bị bỏ sót khỏi map hay một `NOT_APPLICABLE` có thật không. Con số chỉ có nghĩa sau khi người khác tác giả rà map. Một repo đạt 100 % không nói gì về repo khác.
 
 ## 9. Chỉ số
 
