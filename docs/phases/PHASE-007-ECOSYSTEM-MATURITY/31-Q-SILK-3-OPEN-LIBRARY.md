@@ -2,7 +2,7 @@
 
 <!-- [2026-12-14 12:43 AM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — gap analysis, quyết định đề xuất, kiến trúc, giao diện, lộ trình; theo đề bài Q-SILK-3 v0.1 của chủ. -->
 
-> **Trạng thái:** đề bài là đề xuất của chủ (v0.1). Bảy điểm ở §2 **chưa được duyệt từng điểm**; phần đã làm ở §4 không cần thêm quyền công bố. Chưa triển khai lên bizcity.vn.
+> **Trạng thái:** đề bài là đề xuất của chủ (v0.1). Bảy điểm ở §2 **chưa được duyệt từng điểm**; riêng phạm vi đồng ý cho 8 sợi open-ketoan đã mở sang **nội dung** ngày 14/12/2026 (open-ketoan #1672). Chưa triển khai lên bizcity.vn. <!-- [2026-12-14 12:49 AM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
 
 ## 1. Kiểm kê (đọc `origin/main`, 14/12/2026)
 
@@ -24,7 +24,7 @@ Bộ `mockups/` nhắc trong đề bài (reuse graph, portfolio, points simulato
 | # | Đề xuất | Trạng thái |
 |---|---|---|
 | 1 | Repo ngoài vào thư viện theo kiểu **kéo**: không tải tệp, không webhook, không tài khoản | chờ duyệt |
-| 2 | Mặc định `sharing: repo`; chỉ công bố khi có đồng ý và giấy phép phù hợp | đang áp (thẻ) |
+| 2 | Mặc định `sharing: repo`; chỉ công bố khi có đồng ý và giấy phép phù hợp | đang áp (thẻ và nội dung 8 sợi) |
 | 3 | GitHub là nguồn; platform phát hành bản đã kiểm; plugin chỉ đọc, dựng lại được | đang áp |
 | 4 | Mỗi sợi có trang; repo / người / tổ chức có portfolio; nhận hồ sơ là tuỳ chọn | trang sợi đã làm, portfolio chờ |
 | 5 | Tính theo quan hệ và bằng chứng; điểm `S + 5R` **chỉ nghiên cứu** | chờ duyệt; không bật |
@@ -33,7 +33,7 @@ Bộ `mockups/` nhắc trong đề bài (reuse graph, portfolio, points simulato
 
 **Cần chủ quyết trước khi đi tiếp:**
 
-1. **Phạm vi đồng ý.** `open-ketoan/docs/silk/CONSENT.md` ghi phạm vi là **thẻ**. Quy tắc, luồng, ví dụ là nội dung: muốn hiện trên web thì tệp đồng ý phải thêm dòng `silk-scope: content`, và đó là lời xác nhận rằng người được ghi công đã đồng ý đăng cả nội dung.
+1. ~~Phạm vi đồng ý.~~ **Đã quyết 14/12/2026:** chủ xác nhận người được ghi công đồng ý đăng cả nội dung 8 sợi; `CONSENT.md` có dòng `silk-scope: content` (lời chủ ghi lại, không phải chữ ký riêng). Thư viện thế hệ 25 phát nội dung.
 2. **Chia điểm cho đồng tác giả** và công thức `S + 5R`: chưa đề xuất bật.
 3. **Đồng ý thay cho nghiệp vụ của doanh nghiệp khác** ở repo ngoài: đề xuất dùng `.bizcity/open-agent.json` thêm `share.silk: "card" | "content"`; người có quyền ghi repo là người khai.
 
@@ -64,7 +64,7 @@ Khuôn đóng, một mục sai thì bỏ cả tệp; chữ là chữ thuần, pl
 | Cổng | Việc | Trạng thái |
 |---|---|---|
 | A | Kiểm kê, quyết định, chọn pilot FEFO | tài liệu này; chờ §2 |
-| B | 8 trang tài sản | mức thẻ: mã xong, chưa triển khai. Mức nội dung: chờ phạm vi đồng ý |
+| B | 8 trang tài sản | mã và dữ liệu nội dung xong (thế hệ 25); chưa triển khai |
 | B2 | FEFO thêm `## Luồng`, `## Ví dụ minh hoạ` | chưa làm (PR ở open-ketoan) |
 | C | Portfolio repo / người | chưa làm; cần gắn `credits` với mã số GitHub |
 | D | Đọc sợi của repo ngoài đã đồng ý | chưa làm; chờ quyết 3 |
@@ -72,14 +72,14 @@ Khuôn đóng, một mục sai thì bỏ cả tệp; chữ là chữ thuần, pl
 | F | Bảng Sáng tạo / Tái sử dụng; huy hiệu sau khi duyệt | chưa làm |
 | G | Quy mô, SEO, góc nhìn agent L0–L3 | sitemap trang sợi đã có; phần còn lại chưa |
 
-Cảnh báo: chừng nào chưa có phạm vi nội dung, trang FEFO công khai chỉ ghi "làm một phần, chưa kiểm", **không** nêu giới hạn lô hết hạn (open-ketoan #1637).
+Trang FEFO nêu rõ giới hạn lô hết hạn chưa bị loại (open-ketoan #1637) ngay đầu trang.
 
 ## 6. Tiêu chí nghiệm thu
 
 | AC | Kết quả 14/12/2026 |
 |---|---|
-| 01 | một phần: 8 thẻ, 8 đường dẫn trong WordPress dùng một lần; chưa triển khai; chưa có quy tắc công khai |
-| 02 | chưa đạt công khai; bản xem trước trên máy có R01–R05, giới hạn, `chưa kiểm` |
+| 01 | đạt ở WordPress dùng một lần: 8 sợi kèm quy tắc ghim `755ea661`; chưa triển khai |
+| 02 | đạt ở WordPress dùng một lần với dữ liệu thế hệ 25: R01–R05, giới hạn, `chưa kiểm`, `chưa ghi nghiệm thu`; chưa triển khai |
 | 03 | đạt ở vector: không có mục luồng thì không có lưu đồ |
 | 05 | một phần: thiếu `sharing: library` hoặc tệp đồng ý thì không phát; thẩm quyền người khai chưa kiểm được bằng máy |
 | 06 | một phần: dựng lại y hệt (T18) |
@@ -97,6 +97,6 @@ Cảnh báo: chừng nào chưa có phạm vi nội dung, trang FEFO công khai 
 | publish | `node tools/silk.mjs --self-test` | 67 ca đạt |
 | plugin | `php tests/run.php` (PHP 8.1, 7.4) | T1–T18 đạt |
 | chạy thật | WordPress PHP 8.2 dùng một lần, `wp tol sync` thế hệ 24, chữ ký `VERIFIED` | danh sách và trang FEFO 200, sợi không có 404 |
-| dữ liệu | `library/_silk/open-ketoan.json`, `source_sha` `d603cf7e` | thật, mức thẻ |
+| dữ liệu | `library/_silk/open-ketoan.json`, `source_sha` `755ea661`, manifest thế hệ 25 đã ký | thật, kèm nội dung |
 
 GitHub Actions đang khoá: đây là bằng chứng trên máy. Rút lại: hoàn tác PR; không đổi schema cơ sở dữ liệu.
