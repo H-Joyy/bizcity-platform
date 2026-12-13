@@ -129,6 +129,20 @@ Chủ quyết 13/12/2026: ngân sách đo **ghi nợ**, chưa chạy. Cho tới 
 
 Còn thiếu trước lượt đầu: kiểm hộp đen cho luật mới của S1, S4, S6; bộ chạy nối nhiều phiên; lệnh chi của chủ.
 
+## 6g. Đợt công bố đầu vào Open Library <!-- [2026-12-13 09:58 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
+
+Chủ quyết 13/12/2026: **công bố sợi**, đợt đầu là sợi có ghi công contributor hiện tại của open-ketoan.
+
+Tám sợi: `accounting.debt-reconciliation`, `accounting.posting-traceability`, `catalog.item-identity`, `inventory.fefo-picking`, `inventory.fifo-picking`, `inventory.short-receipt-return`, `inventory.stock-transfer`, `inventory.transfer-request`.
+
+Điều kiện trước khi một sợi lên:
+
+1. Người được ghi công đã được báo và có thể rút tên.
+2. Sợi có `sharing: library` và `consent_ref` trỏ tới tệp đồng ý (SILK-2).
+3. Bước công bố và bộ lọc nội dung đã có mã (MAT-11i, **chưa có**).
+
+Công bố không nâng trạng thái: sợi chưa duyệt vẫn hiện là chưa duyệt. Đồng ý thay cho nghiệp vụ của một doanh nghiệp khác (Q-SILK-3 ở repo ngoài) **chưa quyết**.
+
 ## 7. Nhật ký
 
 - 2026-12-13 04:58 PM — Mở MAT-11: kiểm kê, canon đề xuất, chuẩn nháp, bộ kiểm, khuôn.
@@ -136,3 +150,4 @@ Còn thiếu trước lượt đầu: kiểm hộp đen cho luật mới của S
 - 2026-12-13 07:51 PM — Rollout: init ba repo nghiệp vụ, kit và skill, đăng ký thiết kế đo (mục 6e).
 - 2026-12-13 08:00 PM — Chủ đồng ý làm Golden Case 2 và hoãn ngân sách đo (mục 6f).
 - 2026-12-13 08:30 PM — Chủ duyệt đáp án Golden Case 2 (`gold.json`), trước mọi lượt chạy.
+- 2026-12-13 09:58 PM — Chủ chọn công bố sợi, contributor hiện tại đi trước (mục 6g). Chưa sợi nào được công bố.
