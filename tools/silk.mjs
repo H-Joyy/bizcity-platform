@@ -21,6 +21,8 @@ import { join, resolve } from 'node:path';
 import { daily, diffSnapshots, impact, readmeBlock, reportSelfTest, show, syncReadme } from './lib/silk-report.mjs';
 import { publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
 import { kpi, kpiSelfTest } from './lib/silk-kpi.mjs';
+import { findLibrary, libraryCard, librarySelfTest, ownRepo } from './lib/silk-library.mjs';
+import { fileURLToPath } from 'node:url';
 
 const SCHEMA = 'bizcity_silk_thread@1';
 const ENUMS = {
@@ -198,6 +200,7 @@ function selfTest() {
   reportSelfTest(want);
   publishSelfTest(want);
   kpiSelfTest(want);
+  librarySelfTest(want);
   if (fails.length) { console.error('SILK self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
   console.log(`SILK self-test ĐẠT (${ran} ca)`);
 }
@@ -222,7 +225,14 @@ function main(argv) {
     } else { writeFileSync(file, indexText(repo, dir)); console.log(`đã ghi ${dir}/index.json`); }
   } else if (cmd === 'find' && arg) {
     const hits = find(buildIndex(repo, dir), arg);
-    if (!hits.length) return console.log('NOT_FOUND');
+    // [2026-12-13 11:20 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — repo không có thì tra Open Library (thư viện đi cùng bản công cụ đang chạy, hoặc --library)
+    if (!hits.length) {
+      const shared = findLibrary(resolve(opt('--library', join(fileURLToPath(import.meta.url), '..', '..'))), arg, ownRepo(repo));
+      if (!shared.length) return console.log('NOT_FOUND');
+      console.log('Repo này chưa có. Sợi của repo khác (dữ liệu tham chiếu, chưa được thư viện kiểm chứng):');
+      for (const h of shared) console.log(libraryCard(h));
+      return;
+    }
     for (const h of hits) console.log(`${h.id} — ${h.title}\n  ${h.intent}\n  mã: ${h.implementation} · kiểm: ${h.verification} · nghiệm thu: ${h.acceptance} · ghim ${h.commit.slice(0, 9)}\n  đọc: ${h.path}`);
   } else if (cmd === 'stale') {
     const r = stale(repo, opt('--ref', 'origin/main'), dir);

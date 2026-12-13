@@ -133,6 +133,9 @@ Index chung của Open Library (nhiều repo) là bước Publish: chỉ lấy s
 <!-- [2026-12-13 10:03 PM Johnny Chu - Chu Hoàng Anh] MAT-11i -->
 `node tools/silk.mjs publish --repo <repo> --library <bizcity-platform>` ghi `library/_silk/<repo>.json`: chỉ thẻ (ý định, trạng thái, ghi công) và link ghim commit, không chép quy tắc. Từ chối cả lượt nếu `check` không đạt, thiếu tệp đồng ý, có dữ liệu cá nhân hoặc bí mật, hay cây khác `--ref`. Sau đó dựng lại manifest của `library/`. Đồng ý thay cho nghiệp vụ của doanh nghiệp bên ngoài (Q-SILK-3) **chưa quyết**. Repo công khai không đồng nghĩa với đồng ý đưa vào thư viện chung.
 
+<!-- [2026-12-13 11:20 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
+**Xuyên repo:** `find` không thấy trong repo thì tra `library/_silk/`, bỏ sợi của chính repo và mục có link lạ, trả `owner/repo:id` và link ghim commit. Dùng lại = sợi của mình khai `derived_from`; `kpi` liệt kê ở `declared_reuse` (tự khai, chưa phải biên nhận nên `reused_by_other_repo` vẫn `UNKNOWN`). Thư viện mới hay cũ theo bản công cụ đang dùng (app dựng bằng kit: theo commit ghim).
+
 ## 7b. README và theo dõi theo ngày
 
 - `readme --write` sinh khối giữa `<!-- bizcity:silk-value:start -->` và `…:end -->`, chỉ sửa trong khối; số liệu lấy từ index; quá 25 sợi thì chỉ liệt kê theo nhóm. Khối **không** ghi ngày và số `stale` để không đổi theo mỗi commit mã; độ mới xem bằng `stale`.
