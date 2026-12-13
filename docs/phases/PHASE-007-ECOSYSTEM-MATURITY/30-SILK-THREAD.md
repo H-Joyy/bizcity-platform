@@ -146,6 +146,9 @@ Công bố không nâng trạng thái: sợi chưa duyệt vẫn hiện là chư
 <!-- [2026-12-13 10:06 PM Johnny Chu - Chu Hoàng Anh] MAT-11i -->
 **Đã đưa lên (13/12/2026):** chủ xác nhận contributor đã đồng ý (ghi ở open-ketoan `docs/silk/CONSENT.md`, PR #1653); `silk.mjs publish` ghi `library/_silk/open-ketoan.json` (8 sợi, chỉ thẻ và link ghim commit), manifest thế hệ 24 đã ký. Trang web Open Library **chưa đọc** tệp này.
 
+<!-- [2026-12-14 12:49 AM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
+**14/12/2026:** phạm vi đồng ý của 8 sợi này mở từ thẻ sang nội dung (open-ketoan #1672); index phát thêm `content`, manifest thế hệ 25. Trang hiển thị: [31](31-Q-SILK-3-OPEN-LIBRARY.md).
+
 ## 6h. Mốc KPI Native Silk <!-- [2026-12-13 10:13 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
 
 Mục tiêu (chủ, 13/12/2026): contributor làm việc bình thường thì tri thức tự sinh ra; chủ dự án không phải tự đi bóc tách. Đo bằng `silk.mjs kpi … --since 2026-12-13T21:00:00+07:00`.
