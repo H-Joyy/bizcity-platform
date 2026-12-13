@@ -3,7 +3,7 @@
 > **Nơi ở:** open-platform (`bizcity-platform/docs/standard/`) từ 2026-11-28 — bản chủ. Bản ở [open-ketoan `docs/contracts/BIZCITY-SITE-PROVISIONING-v1.md`](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/contracts/BIZCITY-SITE-PROVISIONING-v1.md) là bản chép giữ cho bộ kiểm của open-ketoan (SC-CON-4 / SC-CON-5 / SC-DOC-4), có dòng "Bản chủ" trỏ về đây — sửa ở đây trước rồi chép sang; thay hẳn bằng liên kết ở C6. Mã hiện thực: [open-core](https://github.com/hoanganh8389/open-core) `@bizcity/platform`.
 <!-- [2026-11-22 03:26 PM Johnny Chu - Chu Hoàng Anh] PHASE-039 — B5c: chuyển hợp đồng từ docs/phases/PHASE-039-NHIEU-CSDL-SITE-REGISTRY/30-HOP-DONG-PROVISIONING.md (bản nháp W0, chỉnh theo mã B5a / B5b / B5c); thêm phân trang con trỏ §4.4 -->
 
-> **Phiên bản:** 1.1.0 · 2026-12-11 · **Trạng thái:** Ổn định <!-- [2026-12-11 08:09 PM Johnny Chu - Chu Hoàng Anh] W005-1 — nhiều xưởng một hợp đồng (open-setup PHASE-005 §3): capabilities, productInput, export; thêm, không đổi cái cũ -->
+> **Phiên bản:** 1.2.0 · 2026-12-13 <!-- [2026-12-13 09:10 PM Johnny Chu - Chu Hoàng Anh] REL-0.6.0-API — restore nhận discardNewer; thêm, không đổi cái cũ --> · **Trạng thái:** Ổn định <!-- [2026-12-11 08:09 PM Johnny Chu - Chu Hoàng Anh] W005-1 — nhiều xưởng một hợp đồng (open-setup PHASE-005 §3): capabilities, productInput, export; thêm, không đổi cái cũ -->
 > **Từ 1.1.0 — nhiều xưởng:** mọi sản phẩm mà open-setup tạo cho khách (Open Kế Toán, Open Kiot, Open Cake, OpenVibe…) làm theo hợp đồng này. Mỗi bên làm hợp đồng gọi là một **xưởng**. Lệnh tuỳ chọn và trường riêng của sản phẩm: §9.
 > **Nguồn sự thật:** `apps/api/src/modules/sites/` (route, dịch vụ) · lõi `packages/platform/src/db/site-*.ts` · kiểm `apps/api/test/site-provisioning-*.test.ts`
 > **Chủ hợp đồng:** Open Kế Toán. **Phía gọi:** plugin WordPress (dự kiến — chủ dự án 2026-11-22), Site Manager (`bizcity_site_manager`), script vận hành. Sổ vận hành: [../ops/NHIEU-SITE.md](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/ops/NHIEU-SITE.md) · kiến trúc: [ADR-0036](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/adr/ADR-0036-mot-ban-ma-moi-site-mot-database.md), luật [R-SITE](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/rules/RULE-SITE.md).
@@ -42,7 +42,7 @@
 | `DELETE` | `/sites/{siteId}/domains/{domain}` | Bỏ tên miền (không bỏ được tên miền chính) | `200 Site` |
 | `POST` | `/sites/{siteId}/backups` | Sao lưu ngay | `202 { jobId }` |
 | `GET` | `/sites/{siteId}/backups` | Danh sách bản sao lưu | `200 { items }` |
-| `POST` | `/sites/{siteId}/restore` | Khôi phục từ một bản — thân `{ "backupId": "…" }`; database cũ giữ 7 ngày | `202 { jobId }` |
+| `POST` | `/sites/{siteId}/restore` | Khôi phục từ một bản — thân `{ "backupId": "…", "discardNewer": false }` (`discardNewer` tuỳ chọn, xem §5); database cũ giữ 7 ngày | `202 { jobId }` |
 | `DELETE` | `/sites/{siteId}` | Xoá mềm (cần đang khoá + bản sao lưu ≤ 24 giờ đã kiểm) | `202 { jobId }` |
 | `POST` | `/sites/{siteId}/owner/reset-password` <!-- [2026-11-22 08:45 PM Johnny Chu - Chu Hoàng Anh] PHASE-039 — B8 (S039-21/22): thêm, không đổi cái cũ --> | Mật khẩu ban đầu **mới** cho email chủ site, ở mọi đơn vị của site; thu mọi phiên đang mở. Site phải `active`. Mật khẩu trả một lần như lúc tạo (§4.3) | `202 { jobId }` |
 | `GET` | `/jobs/{jobId}` | Trạng thái việc | `200 Job` |
@@ -180,6 +180,8 @@ Trường tính lúc đọc (`backupAgeHours`, `attention` có `backup_stale`, `
 Mã phía cửa nghiệp vụ (không thuộc Provisioning API, phía gọi cần biết): `SITE_NOT_FOUND` (404), `SITE_UPGRADING` (503), `SITE_MIGRATION_FAILED` (503), `SITE_SUSPENDED` (**423** cho lệnh ghi khi site đang khoá — B6b; đăng nhập / xem / in / xuất vẫn được).
 
 Mã của việc thất bại (`error.code` ở `GET /jobs/{jobId}`): mã của lõi (`SITE_SLUG_TAKEN`, `SITE_STATE_INVALID`, `SITE_BACKUP_FAILED`, `SITE_BACKUP_NOT_FOUND`, `SITE_RESTORE_FAILED`, `SITE_BACKUP_UNAVAILABLE`…), `JOB_INTERRUPTED`, hoặc `SITE_JOB_FAILED` / `SITE_PROVISION_FAILED` cho lỗi lạ (chi tiết chỉ ở nhật ký máy chủ).
+
+**Khôi phục khi site đã đổi sau bản sao lưu** <!-- [2026-12-13 09:10 PM Johnny Chu - Chu Hoàng Anh] REL-0.6.0-API — restore nhận discardNewer; thêm, không đổi cái cũ -->: từ 1.2.0, xưởng không khôi phục đè dữ liệu mới hơn bản sao lưu — việc `failed` mã `SITE_RESTORE_FAILED`, site chạy tiếp như cũ. Phía gọi hỏi người vận hành; đồng ý bỏ phần mới thì gửi lệnh mới (`Idempotency-Key` mới) kèm `"discardNewer": true`. Mặc định `false`. Database trước khi khôi phục vẫn được giữ. Phía gọi không tự đặt `true`.
 
 ## 6. Ví dụ một lượt
 

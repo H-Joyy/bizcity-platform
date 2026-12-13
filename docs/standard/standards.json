@@ -476,7 +476,7 @@
     {
       "id": "bizcity_site_provisioning@1",
       "file": "BIZCITY-SITE-PROVISIONING-v1.md",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "accepted",
       "pillar": "T10",
       "reference": [
