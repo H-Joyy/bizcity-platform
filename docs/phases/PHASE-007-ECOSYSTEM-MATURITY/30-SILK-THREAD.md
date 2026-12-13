@@ -102,13 +102,29 @@ Thêm vào danh mục chỉ số phải nâng `metric_schema_version` cùng đ�
 |---|---|---|---|
 | P0 | kiểm kê, quyết định | — | ✔ |
 | P1 | chuẩn 0.2.0, bộ kiểm, nạp dần, impact | LR-03, 04, 06, 07, 11, 17 | ◐ có ca tự kiểm; LR-05 chờ người nghiệp vụ |
-| P2 | Native trong khối chung, starter, kit; retrofit open-ketoan | LR-01, 02, 12 | ◐ LR-02 chưa chạy với người dùng thật |
+| P2 | Native trong khối chung, starter, kit; retrofit open-ketoan | LR-01, 02, 12 | ◐ LR-01 đạt (dự án trống, chạy `starter` hai lần: lần 2 ghi 0 tệp); LR-02 chưa chạy; LR-12 còn chờ người nghiệp vụ duyệt ≥ 3 sợi |
 | P3 | khối README, delta ngày | LR-08, 09 | ◐ LR-10 (hai repo trùng ID) chưa làm |
 | P4 | Golden Case 2, 3 | LR-13, 14 | ☐ cần người duyệt và người dùng |
-| P5 | đo SL / SC | LR-15, 16, 18 | ☐ cần ngân sách; thiết kế đăng ký ở opensilk-benchmarks |
+| P5 | đo SL / SC | LR-15, 16, 18 | ☐ cần ngân sách, gold facts và oracle; mới có thiết kế nháp `experiments/less-rediscovery.json` (chưa khoá, 0 lượt) |
 | P6 | bảng điểm, mở rộng có kiểm soát | LR-18 | ☐ giữ mức nhắc tới khi có số |
+
+## 6e. Đã lên `main` (13/12/2026) <!-- [2026-12-13 07:51 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
+
+Bằng chứng chạy cục bộ (`LOCAL_ONLY`: CI GitHub không khởi động được vì tài khoản bị khoá thanh toán). Chưa phát hành bản nào; chưa đo ai thật sự dùng.
+
+| Repo | PR | Có gì |
+|---|---|---|
+| bizcity-platform | #187, #188 | chuẩn 0.2.0, `silk.mjs`, khối chung, starter |
+| open-ketoan | #1611, #1628 | 10 sợi retrospective (0 kiểm chứng bằng run_id, 0 nghiệm thu) |
+| open-cake · open-kiot · opensilk-pilot | #38 · #26 · #10 | `docs/silk` rỗng, khối README; số nghiệp vụ `UNKNOWN` |
+| open-silk | #693 | chỉ đồng bộ khối chung |
+| opensilk-{agent,accounting,crm,erp}-kit · opensilk-skills | #28, #29, #28, #29 · #19 | starter có Silk; đọc cả dấu cũ |
+| opensilk-benchmarks | #27 | thiết kế SL/SC, chưa chạy |
+
+Mốc nền delta ngày của open-ketoan: 10 sợi retrospective, `new_native` 0, `reused` `UNKNOWN`.
 
 ## 7. Nhật ký
 
 - 2026-12-13 04:58 PM — Mở MAT-11: kiểm kê, canon đề xuất, chuẩn nháp, bộ kiểm, khuôn.
 - 2026-12-13 06:38 PM — Chủ đồng ý Less Rediscovery; chuẩn 0.2.0, dấu `bizcity:skeleton@1`, Native Silk, khối README, delta ngày.
+- 2026-12-13 07:51 PM — Rollout: init ba repo nghiệp vụ, kit và skill, đăng ký thiết kế đo (mục 6e).
