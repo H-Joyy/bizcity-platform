@@ -2,7 +2,9 @@
 
 <!-- [2026-12-13 04:56 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — canon nguyên tắc Silk Thread, đề xuất theo đề bài của chủ 2026-12-13. -->
 
-> **Trạng thái:** đề xuất, chờ chủ duyệt. Phần cơ học ở [`bizcity_silk_thread@1`](../standard/BIZCITY-SILK-THREAD-v1.md). Canon này không nới [BIZCITY OPEN CANON](BIZCITY-OPEN-CANON-v1.md) hay [Lean Dual Trust](LEAN-DUAL-TRUST-CANON.md).
+> **Trạng thái:** chủ đồng ý định hướng 2026-12-13 (Less Rediscovery, Native Silk, README, theo dõi theo ngày); chi tiết kỹ thuật còn là nháp. <!-- [2026-12-13 06:38 PM Johnny Chu - Chu Hoàng Anh] MAT-11 --> Phần cơ học ở [`bizcity_silk_thread@1`](../standard/BIZCITY-SILK-THREAD-v1.md). Canon này không nới [BIZCITY OPEN CANON](BIZCITY-OPEN-CANON-v1.md) hay [Lean Dual Trust](LEAN-DUAL-TRUST-CANON.md).
+
+**Less Rebuilding. Less Rewriting. Less Rediscovery.** Framework lo phần không phải dựng lại, thư viện lo phần không phải viết lại, Silk Thread lo phần không phải tìm hiểu lại.
 
 **Mục tiêu:** càng nhiều người vibe coding trên OpenSilk, hệ sinh thái càng giàu tri thức nghiệp vụ; AI càng ít phải nghiên cứu lại, làm lại và mắc lại lỗi đã giải. Đây là mục tiêu, chưa phải kết quả đo được.
 

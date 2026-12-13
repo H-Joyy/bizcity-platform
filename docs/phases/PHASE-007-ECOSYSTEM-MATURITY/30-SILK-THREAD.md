@@ -60,9 +60,13 @@ Kết luận: chỉ thêm **một loại tệp, một bộ kiểm, một index s
 
 | Mã | Câu | Kết quả |
 |---|---|---|
-| Q-SILK-1…5 | [chuẩn §10](../../standard/BIZCITY-SILK-THREAD-v1.md#10-câu-hỏi-mở) | **chờ** |
+| Q-SILK-1 | tên | giữ "Silk Thread"; định danh là **Silk ID** (2026-12-13) |
+| Q-SILK-2 | INIT / AGENTS chung | đồng ý; Native mặc định, mức nhắc (2026-12-13) |
+| Q-SILK-3 | ai đồng ý công bố vào Open Library | **còn mở** |
+| Q-SILK-4 | khuôn `skeleton` | không thêm ô; đặt tên dấu quốc tế (2026-12-13) |
+| Q-SILK-5 | mở rộng chuẩn trong MAT-11 | đồng ý (2026-12-13) |
 
-Đã cho: tự merge từng lát của MAT-11 (chủ, 2026-12-13). Chưa cho: công bố vào Open Library, bắt buộc ở repo khác.
+Đã cho (chủ, 2026-12-13): hướng Less Rediscovery; Native Silk mặc định cho repo nghiệp vụ; khối README; theo dõi theo ngày; tự merge từng lát của MAT-11. **Chưa cho:** công bố tri thức vào Open Library, sửa sổ kế toán, chi tiền chạy API, phát hành, cổng chặn.
 
 ## 6. Đo (thiết kế, chưa chạy)
 
@@ -77,6 +81,34 @@ Ký tự A–D của đề bài **không** trùng A–E của SilkBench; không 
 
 Bài đo phải **thật sự cần tri thức nghiệp vụ** (vd điều chuyển có duyệt, shop nhận duyệt, thiếu hàng trả lại, giới hạn xem tồn). Bài MAT-02 đợt 1 cho thấy bài quá nhỏ không đo được gì.
 
+## 6b. Khác gì một bản tóm tắt bàn giao <!-- [2026-12-13 06:38 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
+
+Tóm tắt bàn giao (nhóm SC-1) rẻ hơn và phải là đối chứng. Silk chỉ đáng giữ nếu hơn ở bốn chỗ **máy kiểm được**: quy tắc có nguồn ghim commit; báo nguồn đã đổi (`stale`, `impact`); trạng thái không tự nâng; ID ổn định qua phiên và repo. Chưa có số nào chứng minh bốn chỗ đó tiết kiệm; nếu SC-3 không hơn SC-1 thì thu nhỏ Silk. Chưa khảo cứu tài liệu ngoài, nên không dẫn nghiên cứu nào.
+
+## 6c. Chỉ số KR (đề xuất, chưa vào danh mục)
+
+Thêm vào danh mục chỉ số phải nâng `metric_schema_version` cùng đợt Q-MAT-5 đang chờ, nên chưa thêm. Mọi số hiện là `UNKNOWN`.
+
+| KR | Đo | Ghi chú |
+|---|---|---|
+| KR01 giảm token tìm lại · KR02 thời gian tới đúng ngữ cảnh · KR03 token vào | SC-0…SC-3 | cần lượt có trả phí |
+| KR04 số lần phải giải thích lại · KR08 tỉ lệ bắt đúng quyết định | kịch bản ≥ 6 phiên | đáp án ghi trước |
+| KR05 bất biến trọng yếu còn nguyên | oracle độc lập | rào chắn, yêu cầu 100 % trong bài thử |
+| KR06 chi phí ròng mỗi thay đổi được nhận · KR07 chi phí giữ sợi | mọi lượt, kể cả hỏng | North Star cùng thời gian tới kết quả tin được |
+
+## 6d. Lát và nghiệm thu LR <!-- [2026-12-13 06:38 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
+
+| Lát | Nội dung | LR | Trạng thái |
+|---|---|---|---|
+| P0 | kiểm kê, quyết định | — | ✔ |
+| P1 | chuẩn 0.2.0, bộ kiểm, nạp dần, impact | LR-03, 04, 06, 07, 11, 17 | ◐ có ca tự kiểm; LR-05 chờ người nghiệp vụ |
+| P2 | Native trong khối chung, starter, kit; retrofit open-ketoan | LR-01, 02, 12 | ◐ LR-02 chưa chạy với người dùng thật |
+| P3 | khối README, delta ngày | LR-08, 09 | ◐ LR-10 (hai repo trùng ID) chưa làm |
+| P4 | Golden Case 2, 3 | LR-13, 14 | ☐ cần người duyệt và người dùng |
+| P5 | đo SL / SC | LR-15, 16, 18 | ☐ cần ngân sách; thiết kế đăng ký ở opensilk-benchmarks |
+| P6 | bảng điểm, mở rộng có kiểm soát | LR-18 | ☐ giữ mức nhắc tới khi có số |
+
 ## 7. Nhật ký
 
 - 2026-12-13 04:58 PM — Mở MAT-11: kiểm kê, canon đề xuất, chuẩn nháp, bộ kiểm, khuôn.
+- 2026-12-13 06:38 PM — Chủ đồng ý Less Rediscovery; chuẩn 0.2.0, dấu `bizcity:skeleton@1`, Native Silk, khối README, delta ngày.

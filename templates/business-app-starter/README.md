@@ -16,7 +16,7 @@ Bộ này **là tài liệu, chưa phải app chạy được**. Dùng cùng app
 | `docs/ACCEPTANCE.md` | agent, người làm nghiệp vụ duyệt ví dụ | khi nào coi là xong: ví dụ tính tay, ca phải bị từ chối, bằng chứng |
 | `AGENTS.md`, `CLAUDE.md`, `.github/pull_request_template.md` | công cụ | khối chung Lõi trước / Thư viện trước do `tools/agents-block.mjs --write` chèn; phần riêng của app viết ngoài khối |
 
-**Repo đã có tài liệu tương đương:** đừng tạo bản thứ hai. Chép riêng bảng `bizcity:khung@1` vào `docs/architecture/README.md` của repo và trỏ từng ô vào tệp đang có. Kiểm: `node tools/standard-check.mjs --repo <app>` (SC-STD-6 khuôn, SC-STD-7 ranh giới; chỉ nhắc, không chặn).
+**Repo đã có tài liệu tương đương:** đừng tạo bản thứ hai. Chép riêng bảng `bizcity:skeleton@1` vào `docs/architecture/README.md` của repo và trỏ từng ô vào tệp đang có. Kiểm: `node tools/standard-check.mjs --repo <app>` (SC-STD-6 khuôn, SC-STD-7 ranh giới; chỉ nhắc, không chặn).
 
 Cài tay (khi không dùng kit): chép thư mục này vào gốc app, rồi `node <bizcity-platform>/tools/agents-block.mjs --repo <app> --write`. Không sửa tay bên trong khối `bizcity:loi-truoc@1`.
 

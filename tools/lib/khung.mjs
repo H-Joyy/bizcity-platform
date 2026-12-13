@@ -16,20 +16,24 @@ export const SLOTS = Object.freeze({
   ACCEPTANCE: ['docs/ACCEPTANCE.md'],
   CONTRIBUTING: ['CONTRIBUTING.md', '.github/CONTRIBUTING.md'],
 });
-export const MAP_OPEN = '<!-- bizcity:khung@1';
-export const MAP_CLOSE = '<!-- /bizcity:khung -->';
+// [2026-12-13 06:32 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — chủ chốt 2026-12-13: dấu đặt tên quốc tế bizcity:skeleton@1; dấu cũ bizcity:khung@1 vẫn đọc.
+export const MAP_OPEN = '<!-- bizcity:skeleton@1';
+export const MAP_CLOSE = '<!-- /bizcity:skeleton -->';
+export const LEGACY_OPEN = '<!-- bizcity:khung@1';
+export const LEGACY_CLOSE = '<!-- /bizcity:khung -->';
+const hasMap = (md) => md.includes(MAP_OPEN) || md.includes(LEGACY_OPEN);
 /** Nơi được đặt bảng ánh xạ: một trong hai tệp này, không nơi nào khác. */
 export const MAP_FILES = ['docs/architecture/README.md', 'docs/ARCHITECTURE.md'];
 
 /** Đọc bảng ánh xạ "ô khuôn → tệp thật". Không có bảng ⇒ null. Trả { rows: { SLOT: { paths, na, why } }, errors }. */
 export function parseMap(md) {
-  const t = md.replace(/\r\n/g, '\n'); const a = t.indexOf(MAP_OPEN); if (a < 0) return null;
-  const b = t.indexOf(MAP_CLOSE, a); if (b < 0) return { rows: {}, errors: ['bảng ánh xạ khuôn thiếu dấu đóng'] };
+  const t = md.replace(/\r\n/g, '\n'); const current = t.indexOf(MAP_OPEN); const a = current < 0 ? t.indexOf(LEGACY_OPEN) : current; if (a < 0) return null;
+  const b = t.indexOf(current < 0 ? LEGACY_CLOSE : MAP_CLOSE, a); if (b < 0) return { rows: {}, errors: ['bảng ánh xạ khuôn thiếu dấu đóng'] };
   const rows = {}; const errors = [];
   for (const line of t.slice(a, b).split('\n')) {
     if (!line.startsWith('|')) continue;
     const c = line.split('|').slice(1, -1).map((x) => x.trim());
-    const slot = c[0]?.replace(/[`*]/g, ''); if (!slot || slot === 'Ô khuôn' || /^:?-+:?$/.test(slot)) continue;
+    const slot = c[0]?.replace(/[`*]/g, ''); if (!slot || slot === 'Ô khuôn' || slot === 'Slot' || /^:?-+:?$/.test(slot)) continue;
     if (!SLOTS[slot]) { errors.push(`ô khuôn lạ "${slot}"`); continue; }
     if (rows[slot]) { errors.push(`ô ${slot} khai hai lần`); continue; }
     const na = /\bNOT_APPLICABLE\b/.test(c[1] ?? ''); const paths = [...(c[1] ?? '').matchAll(/`([^`]+)`/g)].map((m) => m[1]);
@@ -44,7 +48,7 @@ export function parseMap(md) {
 
 /** Tình trạng từng ô của một repo: { slot, status: 'ok' | 'mapped' | 'na' | 'missing', paths }. `has(rel)` và `read(rel)` do bên gọi cấp. */
 export function slotStatus({ has, read }) {
-  const mapFile = MAP_FILES.find((f) => has(f) && read(f).includes(MAP_OPEN)); const map = mapFile ? parseMap(read(mapFile)) : null;
+  const mapFile = MAP_FILES.find((f) => has(f) && hasMap(read(f))); const map = mapFile ? parseMap(read(mapFile)) : null;
   const errors = (map?.errors ?? []).map((msg) => ({ where: mapFile, msg }));
   const slots = Object.entries(SLOTS).map(([slot, defaults]) => {
     const m = map?.rows[slot];

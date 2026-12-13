@@ -2,7 +2,7 @@
 
 <!-- [2026-12-13 04:56 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — chuẩn nháp Silk Thread theo đề bài của chủ 2026-12-13 ("One Business Intent. One Silk Thread."). -->
 
-> **Phiên bản:** 0.1.0-draft · 2026-12-13 · **Trạng thái:** **Nháp** — chờ chủ duyệt Q-SILK-1…5 (§10). Chưa bắt buộc repo nào.
+> **Phiên bản:** 0.2.0-draft · 2026-12-13 · **Trạng thái:** **Nháp** — Q-SILK-1, 2, 4, 5 chủ đã quyết 2026-12-13; Q-SILK-3 còn mở (§10). Native ở mức nhắc, không chặn repo nào. <!-- [2026-12-13 06:38 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
 > **Đứng dưới:** [Silk Thread Canon](../canon/SILK-THREAD-CANON.md) · [APP-SKELETON](BIZCITY-APP-SKELETON-v1.md) §2b (một nguồn cho mỗi ô) · [CAPABILITY-LEARNING](BIZCITY-CAPABILITY-LEARNING-v1.md).
 > **Kiểm:** `node tools/silk.mjs check --repo <repo>` · tự kiểm `node tools/silk.mjs --self-test`.
 > **Không nhầm với:** Silk Protocol ([NC-009](../research/NC-009-SILK-PROTOCOL.md), giao thức giữa các nút) và "sợi chỉ" định danh xuyên app của thương hiệu Open Silk. Silk Thread ở đây là **tệp tri thức của một năng lực nghiệp vụ**.
@@ -28,6 +28,8 @@ Silk **không** phải runtime, database, ledger, registry, điểm Trust, hay b
 ## 2. Tệp và vị trí
 
 `docs/silk/<id>.silk.md`, `id` dạng `nhóm.tên` (vd `inventory.transfer-request`). Index sinh máy: `docs/silk/index.json` (không sửa tay). Khuôn: [`templates/silk-thread/TEMPLATE.silk.md`](../../templates/silk-thread/TEMPLATE.silk.md).
+
+**Silk ID** = `id` = `capability_key` của Capability Learning. Trong repo dùng `id`; xuyên repo viết `owner/repo:id` kèm `version` và commit ghim. Silk ID không phải `item_id`, `doc_ref` hay Silk Protocol. ID giữ nguyên khi đổi mã nguồn hay tên hiển thị; đổi nghĩa thì sợi mới `supersedes` sợi cũ, không tái dùng ID đã bỏ. Biến thể ở repo khác ghi `derived_from`, không ghi đè sợi gốc.
 
 ## 3. Frontmatter (máy đọc)
 
@@ -64,6 +66,19 @@ Quy tắc viết:
 
 Tiền, sổ cái, tồn kho: Silk có thể khuyên viết lại màn hình hay luồng, nhưng **không bao giờ** khuyên viết lại sổ hay kernel có thẩm quyền.
 
+Cột `Loại` (tuỳ chọn) của bảng quy tắc: `invariant` · `policy` · `decision` · `exception` · `implementation`. Quy tắc đã duyệt khác quy tắc mã đang chạy: lệch thì ghi ở `Mâu thuẫn chưa giải`. Quy tắc riêng của một app không suy thành phổ quát.
+
+## 4b. Nạp dần, một nguồn
+
+| Mức | Lệnh | Nội dung |
+|---|---|---|
+| L0 thẻ | `find`, `show <id> --level card` | ID, ý định, trạng thái |
+| L1 cốt lõi | `show <id>` | ý định, **toàn bộ** quy tắc, quyết định, ngoại lệ, cảnh báo, mâu thuẫn, cách dùng lại |
+| L2 đủ | `show <id> --level context` | cả tệp |
+| L3 nguồn | mở tệp được dẫn | chỉ tệp việc đang làm cần |
+
+Các mức là phép cắt từ cùng một tệp, không sinh bản sao. Ngân sách token (50–150 / 300–800 / 1.000–3.000) chỉ để thử; không cắt bất biến cho vừa số.
+
 ## 5. Vòng đời là thao tác, không phải thang điểm mới
 
 | Thao tác | Việc | Đổi gì |
@@ -78,6 +93,19 @@ Tiền, sổ cái, tồn kho: Silk có thể khuyên viết lại màn hình hay
 
 **Bắt sợi theo ngoại lệ:** chỉ Spin khi người dùng giải thích hoặc sửa một nghiệp vụ, hoặc lát nghiệp vụ có nghiệm thu. Không tạo sợi cho mỗi hàm, prompt hay commit; sửa lỗi thuần đi Failure Ledger.
 
+### 5b. Khi nào agent đụng tới sợi
+
+| Tín hiệu | Việc |
+|---|---|
+| nghiệp vụ mới, khác biệt, có nguồn | tạo nháp |
+| đổi chính sách, bất biến, ngoại lệ, quyết định | sửa sợi đang có, giữ lịch sử |
+| mã / test / hợp đồng được dẫn đã đổi (`impact`) | đọc lại, gắn lại; chỉ sửa chữ khi tri thức đổi |
+| test hay phiếu nghiệm thu mới | gắn đúng phạm vi |
+| giao diện thuần, định dạng, chính tả, refactor, prompt lặp | không làm gì |
+| mâu thuẫn hoặc thiếu bằng chứng | ghi ra, giữ mức thấp |
+
+**Ghim commit:** tham chiếu tính theo một commit **đã có**. Đang sửa dở (cây bẩn) thì chưa được ghi `run` hay `accepted`; commit mã trước, ghim và sinh index / README ở commit tài liệu sau trong cùng PR. Sợi không cần chứa hash của commit chứa chính nó. Không có LLM (CI) thì công cụ chỉ báo `IMPACTED` / `STALE`, không tự viết tri thức.
+
 ## 6. Kiểm
 
 | Mã | Kiểm | Lệnh |
@@ -89,6 +117,7 @@ Tiền, sổ cái, tồn kho: Silk có thể khuyên viết lại màn hình hay
 | SILK-5 | mỗi quy tắc có nguồn | `check` |
 | SILK-6, 7 | commit có thật; tệp và symbol có ở commit đó | `check` |
 | SILK-8 | index đúng với các tệp | `index --check` |
+| SILK-10 | thân sợi không chứa email | `check` |
 | SILK-9 | nguồn đã đổi sau commit ghim ⇒ `STALE` (nhắc đọc lại, không tự sửa) | `stale` |
 
 Bộ kiểm chứng minh tham chiếu **có thật**, không chứng minh câu mô tả **đúng**. Đúng hay sai do người duyệt nghiệp vụ.
@@ -99,7 +128,13 @@ Bộ kiểm chứng minh tham chiếu **có thật**, không chứng minh câu m
 2. Agent đọc **một** tệp Silk hợp nhất.
 3. Chỉ mở tệp nguồn mà việc đang làm cần; chạy `stale` trước khi tin.
 
-Index chung của Open Library (nhiều repo) là bước Publish: chỉ lấy sợi `sharing: library` có đồng ý, qua bộ lọc nội dung của thư viện. **Chưa hiện thực** (Q-SILK-3).
+Index chung của Open Library (nhiều repo) là bước Publish: chỉ lấy sợi `sharing: library` có đồng ý, qua bộ lọc nội dung của thư viện. **Chưa hiện thực** (Q-SILK-3). Repo công khai không đồng nghĩa với đồng ý đưa vào thư viện chung.
+
+## 7b. README và theo dõi theo ngày
+
+- `readme --write` sinh khối giữa `<!-- bizcity:silk-value:start -->` và `…:end -->`, chỉ sửa trong khối; số liệu lấy từ index; quá 25 sợi thì chỉ liệt kê theo nhóm. Khối **không** ghi ngày và số `stale` để không đổi theo mỗi commit mã; độ mới xem bằng `stale`.
+- `daily --date YYYY-MM-DD` so commit cuối của ngày trước với ngày đó trên `origin/main` (giờ Việt Nam): `NEW` (native / retrospective), `ENRICHED`, `VERIFIED`, `ACCEPTED`, `STALE`, `RETIRED`; số ID có giá trị đếm một lần. Đổi ref, định dạng, dấu thời gian không tính. Lần đầu là mốc, không tính là mới. `REUSED` = `UNKNOWN` cho tới khi có biên nhận adoption. Không đọc được commit ⇒ `UNKNOWN`, không phải 0. Kết quả tính lại được từ Git nên **không lập sổ mới**.
+- Số đếm theo ngày là số vận hành, không phải bằng chứng hiệu quả.
 
 ## 8. Dùng tri thức, không ép dùng mã
 
@@ -111,14 +146,15 @@ Chưa có số nào. Thiết kế so sánh bốn nhóm (từ đầu · lõi · l
 
 ## 10. Câu hỏi mở
 
-| Mã | Câu | Đề xuất |
+| Mã | Câu | Đề xuất / quyết định |
 |---|---|---|
-| Q-SILK-1 | Tên "Silk Thread" trùng nghĩa cũ (sợi định danh / đồng bộ xuyên app) | giữ tên; viết "Silk Thread (tệp tri thức)"; nghĩa cũ đổi thành "Silk ID" khi sửa tài liệu thương hiệu |
-| Q-SILK-2 | Đưa luật Silk vào khối `AGENTS` dùng chung và khuôn init của mọi kit | chỉ sau khi Golden Case 1 được duyệt; nhắc, không chặn |
+| Q-SILK-1 | Tên "Silk Thread" trùng nghĩa cũ (sợi định danh / đồng bộ xuyên app) | **Quyết 2026-12-13:** giữ tên "Silk Thread" cho tài sản tri thức; định danh gọi **Silk ID** |
+| Q-SILK-2 | Đưa luật Silk vào khối `AGENTS` dùng chung và khuôn init của mọi kit | **Quyết 2026-12-13:** đưa vào khối chung và starter, Native mặc định, mức nhắc |
 | Q-SILK-3 | Mở Silk Index trong Open Library, và ai đồng ý thay cho nghiệp vụ của một doanh nghiệp | opt-in theo repo bằng tệp đồng ý Open Agent; mặc định `repo` |
-| Q-SILK-4 | Thêm ô Silk vào `bizcity:khung@1` | chưa; `docs/silk/` là tuỳ chọn |
-| Q-SILK-5 | Chuẩn này là ngoại lệ của "PHASE-007 không tạo chuẩn mới" | duyệt như một gói riêng (MAT-11) theo đề bài 2026-12-13 |
+| Q-SILK-4 | Thêm ô Silk vào `bizcity:khung@1` | **Quyết 2026-12-13:** không thêm ô thứ tám; dấu bảng khuôn đặt tên quốc tế `bizcity:skeleton@1` |
+| Q-SILK-5 | Chuẩn này là ngoại lệ của "PHASE-007 không tạo chuẩn mới" | **Quyết 2026-12-13:** mở rộng chuẩn trong MAT-11, có kiểm thử |
 
 ## 11. Lịch sử
 
+- **0.2.0-draft (2026-12-13):** Silk ID, loại quy tắc, nạp dần `show`, `impact`, khối README, delta `daily`, SILK-10, Native trong khối chung và starter.
 - **0.1.0-draft (2026-12-13):** bản đầu, MAT-11. Golden Case: mười sợi trích từ open-ketoan.

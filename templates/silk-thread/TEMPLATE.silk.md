@@ -21,11 +21,13 @@ sharing: repo
 <ai, việc gì, ngoài phạm vi là gì>
 
 ## Quy tắc hiện hành
-| ID | Quy tắc | Nguồn |
-|---|---|---|
-| R01 | <một quy tắc> | `docs/BUSINESS-SPEC.md` |
+| ID | Quy tắc | Loại | Nguồn |
+|---|---|---|---|
+| R01 | <một quy tắc> | policy | `docs/BUSINESS-SPEC.md` |
+
+Loại: `invariant` · `policy` · `decision` · `exception` · `implementation`. Giữ mã `BR-n` / `AT-n` của nguồn trong câu quy tắc.
 
 ## Nguồn
 - Đặc tả: `docs/BUSINESS-SPEC.md`
 
-<!-- Thêm mục khi có thật: Luồng · Bản đồ hiện thực · Test · Bằng chứng · Lỗi đã biết · Nghiệm thu · Dùng lại · Lịch sử · Ghi công · Sợi liên quan · Mâu thuẫn chưa giải -->
+<!-- Thêm mục khi có thật: Phạm vi áp dụng · Quyết định · Ngoại lệ · Cảnh báo · Luồng · Bản đồ hiện thực · Test · Bằng chứng · Lỗi đã biết · Nghiệm thu · Dùng lại · Lịch sử · Ghi công · Sợi liên quan · Mâu thuẫn chưa giải -->
