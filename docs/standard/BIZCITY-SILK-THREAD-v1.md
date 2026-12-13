@@ -128,7 +128,10 @@ Bộ kiểm chứng minh tham chiếu **có thật**, không chứng minh câu m
 2. Agent đọc **một** tệp Silk hợp nhất.
 3. Chỉ mở tệp nguồn mà việc đang làm cần; chạy `stale` trước khi tin.
 
-Index chung của Open Library (nhiều repo) là bước Publish: chỉ lấy sợi `sharing: library` có đồng ý, qua bộ lọc nội dung của thư viện. **Chưa hiện thực** (Q-SILK-3). Repo công khai không đồng nghĩa với đồng ý đưa vào thư viện chung.
+Index chung của Open Library (nhiều repo) là bước Publish: chỉ lấy sợi `sharing: library` có đồng ý, qua bộ lọc nội dung của thư viện.
+
+<!-- [2026-12-13 10:03 PM Johnny Chu - Chu Hoàng Anh] MAT-11i -->
+`node tools/silk.mjs publish --repo <repo> --library <bizcity-platform>` ghi `library/_silk/<repo>.json`: chỉ thẻ (ý định, trạng thái, ghi công) và link ghim commit, không chép quy tắc. Từ chối cả lượt nếu `check` không đạt, thiếu tệp đồng ý, có dữ liệu cá nhân hoặc bí mật, hay cây khác `--ref`. Sau đó dựng lại manifest của `library/`. Đồng ý thay cho nghiệp vụ của doanh nghiệp bên ngoài (Q-SILK-3) **chưa quyết**. Repo công khai không đồng nghĩa với đồng ý đưa vào thư viện chung.
 
 ## 7b. README và theo dõi theo ngày
 

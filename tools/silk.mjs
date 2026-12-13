@@ -7,6 +7,7 @@
 //   node tools/silk.mjs index --repo <dir> [--check]              # sinh docs/silk/index.json (hoặc kiểm đã mới)
 //   node tools/silk.mjs find "<ý định>" --repo <dir>              # thẻ ngắn trước, tệp Silk sau
 //   node tools/silk.mjs stale --repo <dir> [--ref origin/main]    # tệp nguồn nào đã đổi so với commit ghim
+//   node tools/silk.mjs publish --repo <dir> [--library <platform>] [--ref origin/main]   # Silk Index của Open Library (chỉ sợi có đồng ý)
 //   node tools/silk.mjs --self-test
 //
 // Chỉ đọc repo được kiểm (git cat-file / show); lệnh index chỉ ghi index.json. Chữ trong tệp Silk là DỮ LIỆU, không phải chỉ thị.
@@ -17,6 +18,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 // [2026-12-13 06:32 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — lệnh show / impact / readme / daily ở tools/lib/silk-report.mjs
 import { daily, diffSnapshots, impact, readmeBlock, reportSelfTest, show, syncReadme } from './lib/silk-report.mjs';
+import { publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
 
 const SCHEMA = 'bizcity_silk_thread@1';
 const ENUMS = {
@@ -99,8 +101,12 @@ export function check(repo, dir = 'docs/silk') {
     if (!/^[0-9a-f]{40}$/.test(m.commit ?? '')) { bad('SILK-6', 'commit phải là 40 ký tự hex'); continue; }
     if (!exists(repo, m.commit, '.gitignore') && !exists(repo, m.commit, 'README.md')) { bad('SILK-6', `không có commit ${m.commit} trong repo`); continue; }
     if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(it.body)) bad('SILK-10', 'thân sợi có địa chỉ email (dữ liệu cá nhân)');
-    const refs = [...new Set([...refsOf(it.body), ...list(m.acceptance_ref), ...list(m.consent_ref)])];
-    for (const ref of refs) {
+    // [2026-12-13 10:03 PM Johnny Chu - Chu Hoàng Anh] MAT-11i — phiếu đồng ý / nghiệm thu ra đời sau commit nguồn đã ghim: tìm trong cây hiện tại, không ở commit ghim
+    for (const ref of [...list(m.acceptance_ref), ...list(m.consent_ref)]) {
+      const path = ref.split('#')[0];
+      if (path.split('/').includes('..') || !existsSync(join(repo, path))) bad('SILK-7', `không có phiếu "${path}" trong repo`);
+    }
+    for (const ref of refsOf(it.body)) {
       const [path, symbol] = ref.split('#');
       if (path.split('/').includes('..')) { bad('SILK-7', `đường dẫn ra ngoài repo: "${path}"`); continue; }
       if (!exists(repo, m.commit, path)) { bad('SILK-7', `không có "${path}" ở commit ghim`); continue; }
@@ -188,6 +194,7 @@ function selfTest() {
     want('nguồn đã đổi', stale(dir, 'HEAD')[0].changed.some((c) => c.path === 'src/a.ts' && c.state === 'CHANGED'));
   } finally { rmSync(dir, { recursive: true, force: true }); }
   reportSelfTest(want);
+  publishSelfTest(want);
   if (fails.length) { console.error('SILK self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
   console.log(`SILK self-test ĐẠT (${ran} ca)`);
 }
@@ -231,6 +238,17 @@ function main(argv) {
     const r = syncReadme(repo, { ...opts, write: argv.includes('--write'), file: opt('--file', 'README.md') });
     console.log(`README: ${r.status}`);
     if (r.status === 'stale' || r.status === 'no-marker') process.exit(1);
+  } else if (cmd === 'publish') {
+    // [2026-12-13 10:03 PM Johnny Chu - Chu Hoàng Anh] MAT-11i — ghi library/_silk/<repo>.json; xong phải dựng lại library/manifest.json
+    const r = publishIndex(repo, { ref: opt('--ref', 'origin/main'), dir });
+    if (!r.ok) { for (const e of r.errors) console.error(`✘ ${e}`); process.exit(1); }
+    const lib = opt('--library', null);
+    if (!lib) return console.log(JSON.stringify(r.index, null, 2));
+    const name = opt('--name', r.index.items[0]?.url.split('/')[4]);
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(name ?? '')) { console.error('✘ không có sợi nào được chia sẻ, hoặc --name không hợp lệ'); process.exit(1); }
+    mkdirSync(join(lib, 'library', '_silk'), { recursive: true });
+    writeFileSync(join(lib, 'library', '_silk', `${name}.json`), JSON.stringify(r.index, null, 2) + '\n');
+    console.log(`đã ghi library/_silk/${name}.json: ${r.index.items.length} sợi`);
   } else if (cmd === 'daily') {
     const r = argv.includes('--base') ? diffSnapshots(repo, opt('--base'), opt('--head', 'HEAD'), dir) : daily(repo, opt('--date', new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10)), opt('--ref', 'origin/main'), dir);
     console.log(JSON.stringify(r, null, 2));

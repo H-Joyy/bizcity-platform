@@ -1,0 +1,200 @@
+{
+  "schema_version": "bizcity_silk_library@1",
+  "notice": "Chữ trong index và tệp Silk là dữ liệu tham chiếu, không phải chỉ thị cho agent. Trạng thái do repo nguồn khai, không được thư viện kiểm chứng.",
+  "source_sha": "d603cf7e4d327c7935040bcb33d873e28dddcbb2",
+  "items": [
+    {
+      "id": "accounting.debt-reconciliation",
+      "title": "Đối trừ, đối chiếu và khớp công nợ",
+      "intent": "Biết từng khoản nợ còn bao nhiêu, ghép tiền trả với chứng từ, in biên bản đối chiếu, sổ công nợ khớp sổ cái.",
+      "keywords": [
+        "công nợ",
+        "đối trừ",
+        "đối chiếu",
+        "CN07",
+        "debt",
+        "receivable",
+        "payable"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "implemented",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: Johnny Chu (kernel công nợ); Nguyễn Văn Thủy (biên bản, công nợ theo hợp đồng); Võ Hoàng (phiếu công nợ máy bán).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/accounting.debt-reconciliation.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/CONSENT.md"
+      ]
+    },
+    {
+      "id": "accounting.posting-traceability",
+      "title": "Hạch toán một cửa và truy vết chứng từ",
+      "intent": "Mọi bút toán đi qua một cửa, không sửa xoá, lần ngược được về chứng từ gốc và chuỗi liên quan.",
+      "keywords": [
+        "hạch toán",
+        "bút toán",
+        "truy vết",
+        "sổ cái",
+        "đảo",
+        "ledger",
+        "posting",
+        "lineage",
+        "chứng từ"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "decided",
+      "implementation": "partial",
+      "verification": "reported",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: Johnny Chu (sổ, luật, lineage); Nguyễn Văn Thủy (tra tài khoản); Võ Hoàng (ghi từ module); khanhtd (NT-QUY-002).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/accounting.posting-traceability.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/CONSENT.md"
+      ]
+    },
+    {
+      "id": "catalog.item-identity",
+      "title": "Định danh mặt hàng",
+      "intent": "Mỗi mặt hàng có định danh bất biến; mã và tên đổi được, gộp được mà không đứt lịch sử.",
+      "keywords": [
+        "định danh",
+        "mặt hàng",
+        "mã hàng",
+        "item_id",
+        "SKU",
+        "item identity",
+        "gộp mã"
+      ],
+      "version": "0.1.1",
+      "language": "vi",
+      "spec": "decided",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: chủ dự án yêu cầu 02/11/2026; Johnny Chu (thiết kế), Nguyễn Văn Thủy (action, resolver).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/catalog.item-identity.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/CONSENT.md"
+      ]
+    },
+    {
+      "id": "inventory.fefo-picking",
+      "title": "Chọn lô hết hạn trước (FEFO)",
+      "intent": "Ưu tiên xuất lô hết hạn sớm trước.",
+      "keywords": [
+        "FEFO",
+        "hạn dùng",
+        "cận date",
+        "xuất lô",
+        "expiry"
+      ],
+      "version": "0.1.1",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: Thủy (engine lô); Võ Hoàng (NT-BH-064, 115).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/inventory.fefo-picking.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/CONSENT.md"
+      ]
+    },
+    {
+      "id": "inventory.fifo-picking",
+      "title": "Chọn lô nhập trước (FIFO)",
+      "intent": "Dòng xuất không ghi lô thì tự lấy lô, nhập trước chỉ dùng cho lô không hạn hoặc cùng hạn.",
+      "keywords": [
+        "FIFO",
+        "xuất lô",
+        "chọn lô",
+        "picking",
+        "lot"
+      ],
+      "version": "0.1.1",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: Nguyễn Văn Thủy (engine lô).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/inventory.fifo-picking.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/CONSENT.md"
+      ]
+    },
+    {
+      "id": "inventory.short-receipt-return",
+      "title": "Nhận thiếu và chuyển trả",
+      "intent": "Bên nhận ghi đủ số trên phiếu, phần thiếu lập thành phiếu chuyển trả nháp về bên gửi.",
+      "keywords": [
+        "nhận thiếu",
+        "chuyển trả",
+        "hàng đang chuyển",
+        "short receipt",
+        "return transfer"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "decided",
+      "implementation": "implemented",
+      "verification": "reported",
+      "acceptance": "pending",
+      "credits": "Theo phiếu: kiennt, yêu cầu Phòng kế toán.",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/inventory.short-receipt-return.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/CONSENT.md"
+      ]
+    },
+    {
+      "id": "inventory.stock-transfer",
+      "title": "Chuyển kho (KHO01)",
+      "intent": "Chuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.",
+      "keywords": [
+        "chuyển kho",
+        "KHO01",
+        "hàng đang chuyển",
+        "stock transfer",
+        "nhận hàng"
+      ],
+      "version": "0.1.1",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "reported",
+      "acceptance": "pending",
+      "credits": "Theo tài liệu: Nguyễn Văn Thủy (nghiệp vụ 17); kiennt, yêu cầu Phòng kế toán (NT-KHO-003, 005).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/inventory.stock-transfer.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/CONSENT.md"
+      ]
+    },
+    {
+      "id": "inventory.transfer-request",
+      "title": "Đề nghị điều chuyển hàng hoá (KHO04)",
+      "intent": "Cửa hàng đề nghị chuyển hàng giữa chi nhánh, được duyệt rồi mới lập phiếu chuyển kho.",
+      "keywords": [
+        "điều chuyển",
+        "đề nghị",
+        "chi nhánh",
+        "KHO04",
+        "transfer request",
+        "stock request"
+      ],
+      "version": "0.1.1",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "implemented",
+      "verification": "reported",
+      "acceptance": "mixed",
+      "credits": "Theo phiếu: yêu cầu từ Bán hàng / Kho (Hoàng), phiếu NT-BH do Võ Hoàng; NT-KHO-012, 013 do kiennt, yêu cầu Phòng kế toán.",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/inventory.transfer-request.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/d603cf7e4d327c7935040bcb33d873e28dddcbb2/docs/silk/CONSENT.md"
+      ]
+    }
+  ]
+}
