@@ -47,7 +47,7 @@ Kết luận: chỉ thêm **một loại tệp, một bộ kiểm, một index s
 | MAT-11f | Native Silk vào khuôn init | repo mới có luật, khuôn, lệnh tra; không thêm bước cho người dùng | ✔ (mục 6e) |
 | MAT-11g | Golden Case 2: repo mới, một nghiệp vụ thật qua nhiều prompt | §4 | ◐ đã có bài 9 phiên, chủ đã duyệt đáp án (opensilk-benchmarks `experiments/golden-case-2/`); chưa chạy |
 | MAT-11h | Golden Case 3: A tạo → B dùng và sửa → C dùng bản sửa | §4 | ☐ sau 11g |
-| MAT-11i | Silk Index trong Open Library | chỉ sợi có đồng ý, qua bộ lọc nội dung | ☐ sau Q-SILK-3 |
+| MAT-11i | Silk Index trong Open Library | chỉ sợi có đồng ý, qua bộ lọc nội dung | ◐ 8 sợi open-ketoan trong `library/_silk/`; chưa hiện trên web |
 | MAT-11j | đo bốn nhóm | §6 | ☐ **nợ**: chủ hoãn ngân sách đo (13/12/2026) |
 
 ## 4. Tiêu chí nghiệm thu ba Golden Case
@@ -143,6 +143,9 @@ Tám sợi: `accounting.debt-reconciliation`, `accounting.posting-traceability`,
 
 Công bố không nâng trạng thái: sợi chưa duyệt vẫn hiện là chưa duyệt. Đồng ý thay cho nghiệp vụ của một doanh nghiệp khác (Q-SILK-3 ở repo ngoài) **chưa quyết**.
 
+<!-- [2026-12-13 10:06 PM Johnny Chu - Chu Hoàng Anh] MAT-11i -->
+**Đã đưa lên (13/12/2026):** chủ xác nhận contributor đã đồng ý (ghi ở open-ketoan `docs/silk/CONSENT.md`, PR #1653); `silk.mjs publish` ghi `library/_silk/open-ketoan.json` (8 sợi, chỉ thẻ và link ghim commit), manifest thế hệ 24 đã ký. Trang web Open Library **chưa đọc** tệp này.
+
 ## 7. Nhật ký
 
 - 2026-12-13 04:58 PM — Mở MAT-11: kiểm kê, canon đề xuất, chuẩn nháp, bộ kiểm, khuôn.
@@ -151,3 +154,4 @@ Công bố không nâng trạng thái: sợi chưa duyệt vẫn hiện là chư
 - 2026-12-13 08:00 PM — Chủ đồng ý làm Golden Case 2 và hoãn ngân sách đo (mục 6f).
 - 2026-12-13 08:30 PM — Chủ duyệt đáp án Golden Case 2 (`gold.json`), trước mọi lượt chạy.
 - 2026-12-13 09:58 PM — Chủ chọn công bố sợi, contributor hiện tại đi trước (mục 6g). Chưa sợi nào được công bố.
+- 2026-12-13 10:06 PM — Công bố đợt đầu: 8 sợi open-ketoan vào `library/_silk/`.
