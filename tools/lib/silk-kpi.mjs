@@ -38,10 +38,16 @@ export function kpi(repos, { library, ref = 'origin/main', since, dir = 'docs/si
   const sum = { retrospective: 0, native: 0, accepted: 0 };
   const people = new Set();
   let uncredited = 0;
+  const reuse = [];
   const per = repos.map((repo) => {
     let silks;
     try { silks = silksAt(repo, ref, dir); } catch { return { repo, status: 'UNKNOWN' }; }
     for (const { meta: m } of silks) {
+      // [2026-12-13 11:20 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — tái sử dụng tự khai: sợi trỏ sang sợi của repo khác (owner/repo:id)
+      for (const target of ['derived_from', 'extends', 'composed_of', 'requires'].flatMap((k) => list(m[k]))) {
+        const other = String(target).split(':')[0];
+        if (String(target).includes(':') && other !== m.repo) reuse.push({ by: `${m.repo}:${m.id}`, uses: target });
+      }
       if (m.origin === 'native') {
         sum.native++;
         if (list(m.contributors).length) for (const c of list(m.contributors)) people.add(c); else uncredited++;
@@ -56,7 +62,7 @@ export function kpi(repos, { library, ref = 'origin/main', since, dir = 'docs/si
     schema_version: 'bizcity_silk_kpi@1',
     retrospective: sum.retrospective, native: sum.native,
     native_contributors: [...people].sort(), native_without_contributor: uncredited,
-    indexed_in_library: indexed, reused_by_other_repo: 'UNKNOWN', accepted: sum.accepted,
+    indexed_in_library: indexed, reused_by_other_repo: 'UNKNOWN', declared_reuse: reuse, accepted: sum.accepted,
     repos: per,
   };
 }
@@ -71,11 +77,12 @@ export function kpiSelfTest(want) {
     const silk = (extra) => `---\nid: a.one\n${extra}\nacceptance: not-recorded\n---\n\n## Quy tắc hiện hành\n| R01 | x | \`src/a.ts#a\` |\n`;
     put('src/a.ts', '1\n'); put('docs/silk/a.one.silk.md', silk('origin: retrospective')); commit('base');
     put('src/a.ts', '2\n'); commit('đổi mã, quên sợi');
+    put('docs/silk/a.two.silk.md', '---\nid: a.two\nrepo: o/me\norigin: retrospective\nderived_from: [o/other:a.one, o/me:a.one]\n---\n'); commit('sợi dùng lại');
     put('src/a.ts', '3\n'); put('docs/silk/a.one.silk.md', silk('origin: native\ncontributors: [Thủy]')); commit('đổi mã và sợi');
     put('src/other.ts', 'x\n'); commit('vùng chưa có sợi');
     const r = kpi([dir], { ref: 'HEAD', since: '2000-01-01' });
     const c = r.repos[0].capture;
-    want('kpi: đếm native và người góp', r.native === 1 && r.retrospective === 0 && r.native_contributors.join() === 'Thủy');
+    want('kpi: đếm native và người góp', r.native === 1 && r.retrospective === 1 && r.declared_reuse.length === 1 && r.native_contributors.join() === 'Thủy');
     want('kpi: chỉ tính commit đụng vùng có sợi', c.relevant === 2 && c.with_silk === 1 && c.without_silk[0].subject === 'đổi mã, quên sợi');
     want('kpi: không đọc được ref là UNKNOWN', kpi([dir], { ref: 'khong-co' }).repos[0].status === 'UNKNOWN');
     want('kpi: không có thư viện là UNKNOWN', r.indexed_in_library === 'UNKNOWN' && r.reused_by_other_repo === 'UNKNOWN');
