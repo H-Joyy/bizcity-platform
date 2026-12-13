@@ -139,6 +139,10 @@ Index chung của Open Library (nhiều repo) là bước Publish: chỉ lấy s
 - `daily --date YYYY-MM-DD` so commit cuối của ngày trước với ngày đó trên `origin/main` (giờ Việt Nam): `NEW` (native / retrospective), `ENRICHED`, `VERIFIED`, `ACCEPTED`, `STALE`, `RETIRED`; số ID có giá trị đếm một lần. Đổi ref, định dạng, dấu thời gian không tính. Lần đầu là mốc, không tính là mới. `REUSED` = `UNKNOWN` cho tới khi có biên nhận adoption. Không đọc được commit ⇒ `UNKNOWN`, không phải 0. Kết quả tính lại được từ Git nên **không lập sổ mới**.
 - Số đếm theo ngày là số vận hành, không phải bằng chứng hiệu quả.
 
+## 7c. Chỉ số <!-- [2026-12-13 10:13 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
+
+`node tools/silk.mjs kpi --repo <repo>… --library <bizcity-platform> --since YYYY-MM-DD` tính từ Git: sợi retrospective / native, người có tên trong `contributors` của sợi native, số sợi trong `library/_silk/`, số được nghiệm thu; tái sử dụng giữ `UNKNOWN` cho tới khi có biên nhận. `capture` đếm merge đụng tệp mà một sợi đang dẫn: bao nhiêu có sửa sợi, liệt kê cái không. Merge không sửa sợi **chưa chắc là sót** (refactor, giao diện); người đọc dòng `Silk:` của PR để phân biệt. Vùng chưa có sợi không đo được.
+
 ## 8. Dùng tri thức, không ép dùng mã
 
 Với mỗi sợi, agent chọn và ghi một quyết định vào CAPABILITY-MAP: **INVOKE** (gọi), **COMPOSE** (ghép), **ADAPT** (chỉnh), **REGENERATE** (sinh lại mã từ quy tắc + hợp đồng + test), **BUILD** (viết mới). Sinh lại mã mà giữ quy tắc và test vẫn là khai thác Silk. Kernel tiền và tồn: chỉ INVOKE / COMPOSE / ADAPT qua cổng có thẩm quyền.

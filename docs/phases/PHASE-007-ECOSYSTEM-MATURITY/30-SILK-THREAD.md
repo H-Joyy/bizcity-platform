@@ -146,6 +146,22 @@ Công bố không nâng trạng thái: sợi chưa duyệt vẫn hiện là chư
 <!-- [2026-12-13 10:06 PM Johnny Chu - Chu Hoàng Anh] MAT-11i -->
 **Đã đưa lên (13/12/2026):** chủ xác nhận contributor đã đồng ý (ghi ở open-ketoan `docs/silk/CONSENT.md`, PR #1653); `silk.mjs publish` ghi `library/_silk/open-ketoan.json` (8 sợi, chỉ thẻ và link ghim commit), manifest thế hệ 24 đã ký. Trang web Open Library **chưa đọc** tệp này.
 
+## 6h. Mốc KPI Native Silk <!-- [2026-12-13 10:13 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
+
+Mục tiêu (chủ, 13/12/2026): contributor làm việc bình thường thì tri thức tự sinh ra; chủ dự án không phải tự đi bóc tách. Đo bằng `silk.mjs kpi … --since 2026-12-13T21:00:00+07:00`.
+
+| Chỉ số | Mốc 13/12/2026 |
+|---|---|
+| Sợi retrospective | 10 |
+| Sợi native | 0 |
+| Người tạo sợi qua agent | chưa ghi nhận |
+| Sợi trong Open Library | 8 |
+| Được repo khác tái sử dụng | `UNKNOWN` |
+| Được nghiệm thu | 0 |
+| Merge đụng vùng có sợi / có sửa sợi | 0 / 0 |
+
+Chưa có bằng chứng agent của contributor tự làm theo luật. Bằng chứng đầu tiên là PR nghiệp vụ thật có dòng `Silk:`.
+
 ## 7. Nhật ký
 
 - 2026-12-13 04:58 PM — Mở MAT-11: kiểm kê, canon đề xuất, chuẩn nháp, bộ kiểm, khuôn.
@@ -155,3 +171,4 @@ Công bố không nâng trạng thái: sợi chưa duyệt vẫn hiện là chư
 - 2026-12-13 08:30 PM — Chủ duyệt đáp án Golden Case 2 (`gold.json`), trước mọi lượt chạy.
 - 2026-12-13 09:58 PM — Chủ chọn công bố sợi, contributor hiện tại đi trước (mục 6g). Chưa sợi nào được công bố.
 - 2026-12-13 10:06 PM — Công bố đợt đầu: 8 sợi open-ketoan vào `library/_silk/`.
+- 2026-12-13 10:13 PM — Native Silk: luật dặn công cụ, cùng PR, ghi công; thêm lệnh `kpi`; ghi mốc (mục 6h).

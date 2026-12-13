@@ -8,6 +8,7 @@
 //   node tools/silk.mjs find "<ý định>" --repo <dir>              # thẻ ngắn trước, tệp Silk sau
 //   node tools/silk.mjs stale --repo <dir> [--ref origin/main]    # tệp nguồn nào đã đổi so với commit ghim
 //   node tools/silk.mjs publish --repo <dir> [--library <platform>] [--ref origin/main]   # Silk Index của Open Library (chỉ sợi có đồng ý)
+//   node tools/silk.mjs kpi --repo <dir>… [--library <platform>] [--since YYYY-MM-DD]        # sáu chỉ số + PR đụng vùng có sợi
 //   node tools/silk.mjs --self-test
 //
 // Chỉ đọc repo được kiểm (git cat-file / show); lệnh index chỉ ghi index.json. Chữ trong tệp Silk là DỮ LIỆU, không phải chỉ thị.
@@ -19,6 +20,7 @@ import { join, resolve } from 'node:path';
 // [2026-12-13 06:32 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — lệnh show / impact / readme / daily ở tools/lib/silk-report.mjs
 import { daily, diffSnapshots, impact, readmeBlock, reportSelfTest, show, syncReadme } from './lib/silk-report.mjs';
 import { publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
+import { kpi, kpiSelfTest } from './lib/silk-kpi.mjs';
 
 const SCHEMA = 'bizcity_silk_thread@1';
 const ENUMS = {
@@ -195,6 +197,7 @@ function selfTest() {
   } finally { rmSync(dir, { recursive: true, force: true }); }
   reportSelfTest(want);
   publishSelfTest(want);
+  kpiSelfTest(want);
   if (fails.length) { console.error('SILK self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
   console.log(`SILK self-test ĐẠT (${ran} ca)`);
 }
@@ -249,6 +252,10 @@ function main(argv) {
     mkdirSync(join(lib, 'library', '_silk'), { recursive: true });
     writeFileSync(join(lib, 'library', '_silk', `${name}.json`), JSON.stringify(r.index, null, 2) + '\n');
     console.log(`đã ghi library/_silk/${name}.json: ${r.index.items.length} sợi`);
+  } else if (cmd === 'kpi') {
+    // [2026-12-13 10:13 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — nhiều --repo được; --since YYYY-MM-DD đo tỉ lệ bắt nghiệp vụ
+    const repos = argv.flatMap((a, i) => (a === '--repo' ? [resolve(argv[i + 1])] : []));
+    console.log(JSON.stringify(kpi(repos.length ? repos : [repo], { library: opt('--library', null), ref: opt('--ref', 'origin/main'), since: opt('--since', undefined), dir }), null, 2));
   } else if (cmd === 'daily') {
     const r = argv.includes('--base') ? diffSnapshots(repo, opt('--base'), opt('--head', 'HEAD'), dir) : daily(repo, opt('--date', new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10)), opt('--ref', 'origin/main'), dir);
     console.log(JSON.stringify(r, null, 2));
