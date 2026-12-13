@@ -1,0 +1,1377 @@
+{
+ "notice": "Vector chung cho Node (tools/lib/silk-content.mjs) và PHP (tracking-open-library). content = phép chiếu của markdown.",
+ "markdown": "# Silk — x\n\n## Ý định\n\nXuất lô hết hạn sớm trước. **Cảnh báo: lô đã hết hạn chưa bị loại.**\n\n## Quy tắc hiện hành\n\n| ID | Quy tắc | Nguồn |\n|---|---|---|\n| R01 | Hạn sớm nhất trước <img src=x> | `src/lot.ts#availableLots` · `docs/a.md` |\n| R02 | Lô ghi trên dòng được ưu tiên | đặc tả |\n\n## Luồng\n\n1. Lấy lô ghi trên dòng (R02)\n2. Còn thiếu thì tự chọn theo hạn (R01)\n\n## Ví dụ minh hoạ\n\n| Lô | Hạn | Tồn |\n|---|---|---|\n| LOT-001 | 2027-01-10 | 5 |\n\n## Test\n\n`test/lo.test.ts`\n\n## Nghiệm thu\n\nChưa có phiếu.\n\n## Ghi công\n\nA.",
+ "content": {
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "intent": [
+   "Xuất lô hết hạn sớm trước."
+  ],
+  "warnings": [
+   "Cảnh báo: lô đã hết hạn chưa bị loại."
+  ],
+  "rules": [
+   {
+    "id": "R01",
+    "type": null,
+    "text": "Hạn sớm nhất trước <img src=x>",
+    "sources": [
+     {
+      "label": "src/lot.ts#availableLots",
+      "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+     },
+     {
+      "label": "docs/a.md",
+      "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "type": null,
+    "text": "Lô ghi trên dòng được ưu tiên",
+    "sources": []
+   }
+  ],
+  "flow": [
+   {
+    "text": "Lấy lô ghi trên dòng",
+    "rules": [
+     "R02"
+    ]
+   },
+   {
+    "text": "Còn thiếu thì tự chọn theo hạn",
+    "rules": [
+     "R01"
+    ]
+   }
+  ],
+  "example": {
+   "columns": [
+    "Lô",
+    "Hạn",
+    "Tồn"
+   ],
+   "rows": [
+    [
+     "LOT-001",
+     "2027-01-10",
+     "5"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "key": "tests",
+    "text": [
+     "test/lo.test.ts"
+    ]
+   },
+   {
+    "key": "acceptance",
+    "text": [
+     "Chưa có phiếu."
+    ]
+   }
+  ]
+ },
+ "valid": {
+  "schema_version": "bizcity_silk_library@1",
+  "notice": "n",
+  "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "items": [
+   {
+    "id": "a.one",
+    "title": "t",
+    "intent": "i",
+    "keywords": [
+     "k"
+    ],
+    "version": "0.1.0",
+    "language": "vi",
+    "spec": "mixed",
+    "implementation": "partial",
+    "verification": "none",
+    "acceptance": "not-recorded",
+    "credits": "A.",
+    "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/a.one.silk.md",
+    "consent": [
+     "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+    ],
+    "content": {
+     "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "intent": [
+      "Xuất lô hết hạn sớm trước."
+     ],
+     "warnings": [
+      "Cảnh báo: lô đã hết hạn chưa bị loại."
+     ],
+     "rules": [
+      {
+       "id": "R01",
+       "type": null,
+       "text": "Hạn sớm nhất trước <img src=x>",
+       "sources": [
+        {
+         "label": "src/lot.ts#availableLots",
+         "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+        },
+        {
+         "label": "docs/a.md",
+         "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+        }
+       ]
+      },
+      {
+       "id": "R02",
+       "type": null,
+       "text": "Lô ghi trên dòng được ưu tiên",
+       "sources": []
+      }
+     ],
+     "flow": [
+      {
+       "text": "Lấy lô ghi trên dòng",
+       "rules": [
+        "R02"
+       ]
+      },
+      {
+       "text": "Còn thiếu thì tự chọn theo hạn",
+       "rules": [
+        "R01"
+       ]
+      }
+     ],
+     "example": {
+      "columns": [
+       "Lô",
+       "Hạn",
+       "Tồn"
+      ],
+      "rows": [
+       [
+        "LOT-001",
+        "2027-01-10",
+        "5"
+       ]
+      ]
+     },
+     "sections": [
+      {
+       "key": "tests",
+       "text": [
+        "test/lo.test.ts"
+       ]
+      },
+      {
+       "key": "acceptance",
+       "text": [
+        "Chưa có phiếu."
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "invalid": [
+  {
+   "name": "url không ghim commit",
+   "index": {
+    "schema_version": "bizcity_silk_library@1",
+    "notice": "n",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "items": [
+     {
+      "id": "a.one",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "https://github.com/o/r/blob/main/docs/silk/a.one.silk.md",
+      "consent": [
+       "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+      ],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "Hạn sớm nhất trước <img src=x>",
+         "sources": [
+          {
+           "label": "src/lot.ts#availableLots",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+          },
+          {
+           "label": "docs/a.md",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+          }
+         ]
+        },
+        {
+         "id": "R02",
+         "type": null,
+         "text": "Lô ghi trên dòng được ưu tiên",
+         "sources": []
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "Lô",
+         "Hạn",
+         "Tồn"
+        ],
+        "rows": [
+         [
+          "LOT-001",
+          "2027-01-10",
+          "5"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "tests",
+         "text": [
+          "test/lo.test.ts"
+         ]
+        },
+        {
+         "key": "acceptance",
+         "text": [
+          "Chưa có phiếu."
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "url javascript",
+   "index": {
+    "schema_version": "bizcity_silk_library@1",
+    "notice": "n",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "items": [
+     {
+      "id": "a.one",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "javascript:alert(1)",
+      "consent": [
+       "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+      ],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "Hạn sớm nhất trước <img src=x>",
+         "sources": [
+          {
+           "label": "src/lot.ts#availableLots",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+          },
+          {
+           "label": "docs/a.md",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+          }
+         ]
+        },
+        {
+         "id": "R02",
+         "type": null,
+         "text": "Lô ghi trên dòng được ưu tiên",
+         "sources": []
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "Lô",
+         "Hạn",
+         "Tồn"
+        ],
+        "rows": [
+         [
+          "LOT-001",
+          "2027-01-10",
+          "5"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "tests",
+         "text": [
+          "test/lo.test.ts"
+         ]
+        },
+        {
+         "key": "acceptance",
+         "text": [
+          "Chưa có phiếu."
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "thiếu đồng ý",
+   "index": {
+    "schema_version": "bizcity_silk_library@1",
+    "notice": "n",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "items": [
+     {
+      "id": "a.one",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/a.one.silk.md",
+      "consent": [],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "Hạn sớm nhất trước <img src=x>",
+         "sources": [
+          {
+           "label": "src/lot.ts#availableLots",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+          },
+          {
+           "label": "docs/a.md",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+          }
+         ]
+        },
+        {
+         "id": "R02",
+         "type": null,
+         "text": "Lô ghi trên dòng được ưu tiên",
+         "sources": []
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "Lô",
+         "Hạn",
+         "Tồn"
+        ],
+        "rows": [
+         [
+          "LOT-001",
+          "2027-01-10",
+          "5"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "tests",
+         "text": [
+          "test/lo.test.ts"
+         ]
+        },
+        {
+         "key": "acceptance",
+         "text": [
+          "Chưa có phiếu."
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "trường lạ",
+   "index": {
+    "schema_version": "bizcity_silk_library@1",
+    "notice": "n",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "items": [
+     {
+      "id": "a.one",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/a.one.silk.md",
+      "consent": [
+       "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+      ],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "Hạn sớm nhất trước <img src=x>",
+         "sources": [
+          {
+           "label": "src/lot.ts#availableLots",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+          },
+          {
+           "label": "docs/a.md",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+          }
+         ]
+        },
+        {
+         "id": "R02",
+         "type": null,
+         "text": "Lô ghi trên dòng được ưu tiên",
+         "sources": []
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "Lô",
+         "Hạn",
+         "Tồn"
+        ],
+        "rows": [
+         [
+          "LOT-001",
+          "2027-01-10",
+          "5"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "tests",
+         "text": [
+          "test/lo.test.ts"
+         ]
+        },
+        {
+         "key": "acceptance",
+         "text": [
+          "Chưa có phiếu."
+         ]
+        }
+       ]
+      },
+      "score": 99
+     }
+    ]
+   }
+  },
+  {
+   "name": "trùng sợi",
+   "index": {
+    "schema_version": "bizcity_silk_library@1",
+    "notice": "n",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "items": [
+     {
+      "id": "a.one",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/a.one.silk.md",
+      "consent": [
+       "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+      ],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "Hạn sớm nhất trước <img src=x>",
+         "sources": [
+          {
+           "label": "src/lot.ts#availableLots",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+          },
+          {
+           "label": "docs/a.md",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+          }
+         ]
+        },
+        {
+         "id": "R02",
+         "type": null,
+         "text": "Lô ghi trên dòng được ưu tiên",
+         "sources": []
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "Lô",
+         "Hạn",
+         "Tồn"
+        ],
+        "rows": [
+         [
+          "LOT-001",
+          "2027-01-10",
+          "5"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "tests",
+         "text": [
+          "test/lo.test.ts"
+         ]
+        },
+        {
+         "key": "acceptance",
+         "text": [
+          "Chưa có phiếu."
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "a.one",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/a.one.silk.md",
+      "consent": [
+       "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+      ],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "Hạn sớm nhất trước <img src=x>",
+         "sources": [
+          {
+           "label": "src/lot.ts#availableLots",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+          },
+          {
+           "label": "docs/a.md",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+          }
+         ]
+        },
+        {
+         "id": "R02",
+         "type": null,
+         "text": "Lô ghi trên dòng được ưu tiên",
+         "sources": []
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "Lô",
+         "Hạn",
+         "Tồn"
+        ],
+        "rows": [
+         [
+          "LOT-001",
+          "2027-01-10",
+          "5"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "tests",
+         "text": [
+          "test/lo.test.ts"
+         ]
+        },
+        {
+         "key": "acceptance",
+         "text": [
+          "Chưa có phiếu."
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "id độc",
+   "index": {
+    "schema_version": "bizcity_silk_library@1",
+    "notice": "n",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "items": [
+     {
+      "id": "a\"><script>",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/a.one.silk.md",
+      "consent": [
+       "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+      ],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "Hạn sớm nhất trước <img src=x>",
+         "sources": [
+          {
+           "label": "src/lot.ts#availableLots",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+          },
+          {
+           "label": "docs/a.md",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+          }
+         ]
+        },
+        {
+         "id": "R02",
+         "type": null,
+         "text": "Lô ghi trên dòng được ưu tiên",
+         "sources": []
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "Lô",
+         "Hạn",
+         "Tồn"
+        ],
+        "rows": [
+         [
+          "LOT-001",
+          "2027-01-10",
+          "5"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "tests",
+         "text": [
+          "test/lo.test.ts"
+         ]
+        },
+        {
+         "key": "acceptance",
+         "text": [
+          "Chưa có phiếu."
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "link nguồn ngoài GitHub",
+   "index": {
+    "schema_version": "bizcity_silk_library@1",
+    "notice": "n",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "items": [
+     {
+      "id": "a.one",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/a.one.silk.md",
+      "consent": [
+       "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+      ],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "x",
+         "sources": [
+          {
+           "label": "l",
+           "url": "https://evil.example/x"
+          }
+         ]
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "Lô",
+         "Hạn",
+         "Tồn"
+        ],
+        "rows": [
+         [
+          "LOT-001",
+          "2027-01-10",
+          "5"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "tests",
+         "text": [
+          "test/lo.test.ts"
+         ]
+        },
+        {
+         "key": "acceptance",
+         "text": [
+          "Chưa có phiếu."
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "link nguồn đi ngược thư mục",
+   "index": {
+    "schema_version": "bizcity_silk_library@1",
+    "notice": "n",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "items": [
+     {
+      "id": "a.one",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/a.one.silk.md",
+      "consent": [
+       "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+      ],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "x",
+         "sources": [
+          {
+           "label": "l",
+           "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/../../x"
+          }
+         ]
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "Lô",
+         "Hạn",
+         "Tồn"
+        ],
+        "rows": [
+         [
+          "LOT-001",
+          "2027-01-10",
+          "5"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "tests",
+         "text": [
+          "test/lo.test.ts"
+         ]
+        },
+        {
+         "key": "acceptance",
+         "text": [
+          "Chưa có phiếu."
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "khối html thô trong content",
+   "index": {
+    "schema_version": "bizcity_silk_library@1",
+    "notice": "n",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "items": [
+     {
+      "id": "a.one",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/a.one.silk.md",
+      "consent": [
+       "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+      ],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "Hạn sớm nhất trước <img src=x>",
+         "sources": [
+          {
+           "label": "src/lot.ts#availableLots",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+          },
+          {
+           "label": "docs/a.md",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+          }
+         ]
+        },
+        {
+         "id": "R02",
+         "type": null,
+         "text": "Lô ghi trên dòng được ưu tiên",
+         "sources": []
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "Lô",
+         "Hạn",
+         "Tồn"
+        ],
+        "rows": [
+         [
+          "LOT-001",
+          "2027-01-10",
+          "5"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "tests",
+         "text": [
+          "test/lo.test.ts"
+         ]
+        },
+        {
+         "key": "acceptance",
+         "text": [
+          "Chưa có phiếu."
+         ]
+        }
+       ],
+       "html": "<p>x</p>"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "ví dụ lệch số cột",
+   "index": {
+    "schema_version": "bizcity_silk_library@1",
+    "notice": "n",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "items": [
+     {
+      "id": "a.one",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/a.one.silk.md",
+      "consent": [
+       "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+      ],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "Hạn sớm nhất trước <img src=x>",
+         "sources": [
+          {
+           "label": "src/lot.ts#availableLots",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+          },
+          {
+           "label": "docs/a.md",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+          }
+         ]
+        },
+        {
+         "id": "R02",
+         "type": null,
+         "text": "Lô ghi trên dòng được ưu tiên",
+         "sources": []
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "a",
+         "b"
+        ],
+        "rows": [
+         [
+          "1"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "tests",
+         "text": [
+          "test/lo.test.ts"
+         ]
+        },
+        {
+         "key": "acceptance",
+         "text": [
+          "Chưa có phiếu."
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "mục lạ",
+   "index": {
+    "schema_version": "bizcity_silk_library@1",
+    "notice": "n",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "items": [
+     {
+      "id": "a.one",
+      "title": "t",
+      "intent": "i",
+      "keywords": [
+       "k"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "A.",
+      "url": "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/a.one.silk.md",
+      "consent": [
+       "https://github.com/o/r/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/silk/CONSENT.md"
+      ],
+      "content": {
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "intent": [
+        "Xuất lô hết hạn sớm trước."
+       ],
+       "warnings": [
+        "Cảnh báo: lô đã hết hạn chưa bị loại."
+       ],
+       "rules": [
+        {
+         "id": "R01",
+         "type": null,
+         "text": "Hạn sớm nhất trước <img src=x>",
+         "sources": [
+          {
+           "label": "src/lot.ts#availableLots",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/lot.ts"
+          },
+          {
+           "label": "docs/a.md",
+           "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/a.md"
+          }
+         ]
+        },
+        {
+         "id": "R02",
+         "type": null,
+         "text": "Lô ghi trên dòng được ưu tiên",
+         "sources": []
+        }
+       ],
+       "flow": [
+        {
+         "text": "Lấy lô ghi trên dòng",
+         "rules": [
+          "R02"
+         ]
+        },
+        {
+         "text": "Còn thiếu thì tự chọn theo hạn",
+         "rules": [
+          "R01"
+         ]
+        }
+       ],
+       "example": {
+        "columns": [
+         "Lô",
+         "Hạn",
+         "Tồn"
+        ],
+        "rows": [
+         [
+          "LOT-001",
+          "2027-01-10",
+          "5"
+         ]
+        ]
+       },
+       "sections": [
+        {
+         "key": "agent",
+         "text": [
+          "x"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

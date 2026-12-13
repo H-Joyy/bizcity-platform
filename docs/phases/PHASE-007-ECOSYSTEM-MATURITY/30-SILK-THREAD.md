@@ -62,7 +62,7 @@ Kết luận: chỉ thêm **một loại tệp, một bộ kiểm, một index s
 |---|---|---|
 | Q-SILK-1 | tên | giữ "Silk Thread"; định danh là **Silk ID** (2026-12-13) |
 | Q-SILK-2 | INIT / AGENTS chung | đồng ý; Native mặc định, mức nhắc (2026-12-13) |
-| Q-SILK-3 | ai đồng ý công bố vào Open Library | **còn mở** |
+| Q-SILK-3 | ai đồng ý công bố vào Open Library | **còn mở** — phân tích và đề xuất ở [31](31-Q-SILK-3-OPEN-LIBRARY.md) |
 | Q-SILK-4 | khuôn `skeleton` | không thêm ô; đặt tên dấu quốc tế (2026-12-13) |
 | Q-SILK-5 | mở rộng chuẩn trong MAT-11 | đồng ý (2026-12-13) |
 

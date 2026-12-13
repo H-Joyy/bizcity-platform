@@ -136,6 +136,9 @@ Index chung của Open Library (nhiều repo) là bước Publish: chỉ lấy s
 <!-- [2026-12-13 11:20 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
 **Xuyên repo:** `find` không thấy trong repo thì tra `library/_silk/`, bỏ sợi của chính repo và mục có link lạ, trả `owner/repo:id` và link ghim commit. Dùng lại = sợi của mình khai `derived_from`; `kpi` liệt kê ở `declared_reuse` (tự khai, chưa phải biên nhận nên `reused_by_other_repo` vẫn `UNKNOWN`). Thư viện mới hay cũ theo bản công cụ đang dùng (app dựng bằng kit: theo commit ghim).
 
+<!-- [2026-12-14 12:45 AM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
+**Nội dung trên trang tài sản:** index thêm `content` (ý định, cảnh báo, quy tắc kèm nguồn ghim commit, luồng, ví dụ, test, nghiệm thu) **chỉ khi** tệp đồng ý có dòng `silk-scope: content` và nêu đúng Silk ID; không thì chỉ thẻ. Mục tuỳ chọn `## Luồng` / `## Flow` (danh sách đánh số, ghi mã quy tắc) và `## Ví dụ minh hoạ` / `## Illustrative example` (bảng dữ liệu giả định); không có thì trang không tự vẽ. Khuôn và vector: `schema/silk-library/`.
+
 ## 7b. README và theo dõi theo ngày
 
 - `readme --write` sinh khối giữa `<!-- bizcity:silk-value:start -->` và `…:end -->`, chỉ sửa trong khối; số liệu lấy từ index; quá 25 sợi thì chỉ liệt kê theo nhóm. Khối **không** ghi ngày và số `stale` để không đổi theo mỗi commit mã; độ mới xem bằng `stale`.
