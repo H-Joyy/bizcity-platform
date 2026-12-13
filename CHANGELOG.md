@@ -1,5 +1,10 @@
 # Changelog
 
+## [Chưa phát hành] — VR-02 nhóm lượt cha / con
+
+<!-- [2026-12-13 02:58 PM Johnny Chu - Chu Hoàng Anh] VR-02 -->
+- `bizcity_verification_run@1` (bản nháp): thêm §3b luật nhóm R-VR-12…15, `verification-run-check.mjs --group`, vector ở tệp riêng. Không đổi schema, không đổi bộ vector một lượt (bản ghim ở open-silk giữ nguyên băm).
+
 ## [Chưa phát hành]
 
 ### Thêm (chuẩn)

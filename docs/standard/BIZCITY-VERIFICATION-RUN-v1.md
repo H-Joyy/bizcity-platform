@@ -65,11 +65,28 @@ Thêm hai luật suy diễn, áp cho bên dùng bản ghi (cổng, bảng điể
 - **Thoát 0 không đủ để PASS.** Bên ghi phải kiểm báo cáo đọc được, không có ca hỏng, và công cụ không tự báo "KHÔNG ĐẠT" trước khi ghi `PASS`.
 - **Một lượt `partial` không thay kết quả của lượt `full`.** So sánh chỉ hợp lệ khi cùng `kind`, `scope` và `profile`; khác thì kết luận là "chưa so được", không nói tốt hơn hay kém hơn.
 
+## 3b. Nhóm lượt cha / con
+
+<!-- [2026-12-13 02:58 PM Johnny Chu - Chu Hoàng Anh] VR-02 — đề xuất (PHASE-007 open-silk, ATR-03) -->
+<!-- [2026-12-13 04:38 PM Johnny Chu - Chu Hoàng Anh] VR-02 — chủ duyệt đổi chuẩn (bizcity-platform#186) -->
+
+Một lượt lớn có thể chia thành nhiều lượt con `partial`, mỗi lượt con trỏ `relations.parent_run_id` về lượt cha. Lượt con có thể được chốt trước lượt cha. Áp khi kiểm cả nhóm:
+
+| Mã | Luật |
+|---|---|
+| R-VR-12 | Nhóm có ít nhất một lượt con; `run_id` không trùng; mỗi lượt con trỏ đúng về lượt cha. |
+| R-VR-13 | Cha `PASS` ⇒ mọi con `PASS`. |
+| R-VR-14 | Cha `PASS` ⇒ mọi con cùng `source.commit` và `source.lock_digest` với cha. |
+| R-VR-15 | Cha `PASS` và cả nhóm có `counts` cùng cấp ⇒ tổng của các con bằng của cha. |
+
+Các luật này không chứng minh đã chạy đủ phạm vi: bên ghi phải đối chiếu kế hoạch đã đóng băng với kết quả từng mục (để trong artifact), và cổng phát hành đọc kết luận đó.
+
 ## 4. Kiểm
 
 | Mã | Phép kiểm | Lệnh |
 |---|---|---|
 | SC-VR-1 | Mọi vector cho đúng kết quả **và** đúng luật bị vi phạm; mỗi đột biến tắt một luật của bộ kiểm phải bị vector bắt | `node tools/verification-run-check.mjs --self-test` |
+| SC-VR-3 | Một nhóm cha / con `{ parent, children }` đạt R-VR-12…15 | `node tools/verification-run-check.mjs --group <nhóm.json> [--json]` |
 | SC-VR-2 | Một manifest thật hợp lệ | `node tools/verification-run-check.mjs --file <manifest.json> [--json]` |
 
 Vector viết dạng bản ghi gốc + JSON Merge Patch (RFC 7386). Mọi cài đặt khác (ví dụ `@bizcity/testing/evidence` của open-silk, giữ **bản ghim** schema + vector cùng băm) phải cho cùng kết quả trên cùng bộ vector.

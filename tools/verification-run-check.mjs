@@ -4,6 +4,7 @@
 // [2026-12-07 Johnny Chu - Chu Hoàng Anh] VR-01 — bộ kiểm bizcity_verification_run@1 (BIZCITY-VERIFICATION-RUN-v1.md). Không phụ thuộc gói ngoài (R-PLAT-5), không gọi mạng.
 //   node tools/verification-run-check.mjs --self-test          # SC-VR-1: mọi vector cho đúng kết quả VÀ đúng luật; đột biến bộ kiểm phải bị vector bắt
 //   node tools/verification-run-check.mjs --file <manifest>    # kiểm một manifest thật; thoát 0 hợp lệ / 1 không hợp lệ / 2 dùng sai
+//   node tools/verification-run-check.mjs --group <tệp>        # SC-VR-3: { parent, children } — lượt cha và các lượt con
 //   … --json                                                   # in { valid, errors: [{ rule, message }] }
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -71,6 +72,43 @@ export function checkRun(run) {
   return [...errs, ...semanticErrors(run)];
 }
 
+// [2026-12-13 02:55 PM Johnny Chu - Chu Hoàng Anh] VR-02 — luật của một NHÓM lượt cha / con (R-VR-12…15): chỉ dựa trên manifest, không định nghĩa thêm trường
+const LEVEL_KEYS = ['total', 'passed', 'failed', 'skipped', 'todo', 'cancelled'];
+
+function linkErrors(parent, children) {
+  const errs = [];
+  if (!children.length) errs.push({ rule: 'R-VR-12', message: 'nhóm không có lượt con' });
+  if (new Set(children.map((c) => c.run_id)).size !== children.length) errs.push({ rule: 'R-VR-12', message: 'hai lượt con trùng run_id' });
+  for (const c of children) if (c.relations?.parent_run_id !== parent.run_id) errs.push({ rule: 'R-VR-12', message: `lượt con ${c.run_id} không trỏ về lượt cha` });
+  return errs;
+}
+
+function sumErrors(parent, children) {
+  const all = [parent, ...children];
+  if (all.some((r) => !r.counts) || new Set(all.map((r) => r.counts.level)).size !== 1) return [];
+  return LEVEL_KEYS.filter((k) => children.reduce((a, c) => a + (c.counts[k] ?? 0), 0) !== (parent.counts[k] ?? 0))
+    .map((k) => ({ rule: 'R-VR-15', message: `tổng counts.${k} của lượt con khác lượt cha` }));
+}
+
+function passErrors(parent, children) {
+  if (parent.status !== 'PASS') return [];
+  const errs = [];
+  for (const c of children) {
+    if (c.status !== 'PASS') errs.push({ rule: 'R-VR-13', message: `cha PASS nhưng lượt con ${c.run_id} là ${c.status}` });
+    const differs = ['commit', 'lock_digest'].filter((k) => (c.source?.[k] ?? null) !== (parent.source?.[k] ?? null));
+    if (differs.length) errs.push({ rule: 'R-VR-14', message: `lượt con ${c.run_id} khác ${differs.join(', ')} với lượt cha` });
+  }
+  return [...errs, ...sumErrors(parent, children)];
+}
+
+/** Kiểm một nhóm { parent, children }: từng manifest trước, rồi luật liên lượt. */
+export function checkGroup(group) {
+  const parent = group?.parent; const children = group?.children;
+  if (!parent || !Array.isArray(children)) return [{ rule: 'schema', message: 'cần { parent, children: [] }' }];
+  const own = [parent, ...children].flatMap((r) => checkRun(r));
+  return own.length ? own : [...linkErrors(parent, children), ...passErrors(parent, children)];
+}
+
 /** JSON Merge Patch (RFC 7386). */
 export function mergePatch(target, patch) {
   if (patch === null || typeof patch !== 'object' || Array.isArray(patch)) return structuredClone(patch);
@@ -105,22 +143,33 @@ const MUTANTS = {
   'chỉ kiểm schema': (r) => checkRun(r).filter((e) => e.rule === 'schema'),
 };
 
+const GROUPS = JSON.parse(readFileSync(join(DIR, 'vectors/verification-run-group.vectors.json'), 'utf8'));
+const GROUP_MUTANTS = Object.fromEntries(['R-VR-12', 'R-VR-13', 'R-VR-14', 'R-VR-15'].map((rule) => [`bỏ ${rule}`, (g) => checkGroup(g).filter((e) => e.rule !== rule)]));
+
+function readJson(file, what) {
+  try { return JSON.parse(readFileSync(file, 'utf8')); } catch (e) { console.error(`không đọc được ${what}: ${e.message}`); return undefined; }
+}
+
+function selfTest() {
+  const bad = [...runVectors(checkRun), ...runVectors(checkGroup, GROUPS)];
+  const n = VECTORS.cases.length + GROUPS.cases.length;
+  for (const b of bad) console.log(`  ✗ ${b}`);
+  const survived = [...Object.entries(MUTANTS).filter(([, m]) => runVectors(m).length === 0), ...Object.entries(GROUP_MUTANTS).filter(([, m]) => runVectors(m, GROUPS).length === 0)].map(([k]) => k);
+  for (const s of survived) console.log(`  ✗ đột biến sống sót: ${s}`);
+  const ok = !bad.length && !survived.length;
+  console.log(`SC-VR-1 verification-run-check --self-test: ${n} vector (${GROUPS.cases.length} vector nhóm), ${Object.keys(MUTANTS).length + Object.keys(GROUP_MUTANTS).length} đột biến — ${ok ? 'ĐẠT' : 'KHÔNG ĐẠT'}`);
+  return ok ? 0 : 1;
+}
+
 function main(argv) {
   const json = argv.includes('--json');
-  if (argv.includes('--self-test')) {
-    const bad = runVectors(checkRun);
-    const n = VECTORS.cases.length;
-    for (const b of bad) console.log(`  ✗ ${b}`);
-    const survived = Object.entries(MUTANTS).filter(([, m]) => runVectors(m).length === 0).map(([k]) => k);
-    for (const s of survived) console.log(`  ✗ đột biến sống sót: ${s}`);
-    const ok = !bad.length && !survived.length;
-    console.log(`SC-VR-1 verification-run-check --self-test: ${n} vector (${VECTORS.cases.filter((c) => c.valid).length} hợp lệ / ${VECTORS.cases.filter((c) => !c.valid).length} không), ${Object.keys(MUTANTS).length} đột biến — ${ok ? 'ĐẠT' : 'KHÔNG ĐẠT'}`);
-    return ok ? 0 : 1;
-  }
-  const fi = argv.indexOf('--file');
-  if (fi < 0 || !argv[fi + 1]) { console.error('Dùng: node tools/verification-run-check.mjs --self-test | --file <manifest.json> [--json]'); return 2; }
-  let run; try { run = JSON.parse(readFileSync(argv[fi + 1], 'utf8')); } catch (e) { console.error(`không đọc được manifest: ${e.message}`); return 2; }
-  const errs = checkRun(run);
+  if (argv.includes('--self-test')) return selfTest();
+  const group = argv.includes('--group');
+  const fi = argv.indexOf(group ? '--group' : '--file');
+  if (fi < 0 || !argv[fi + 1]) { console.error('Dùng: node tools/verification-run-check.mjs --self-test | --file <manifest.json> | --group <nhóm.json> [--json]'); return 2; }
+  const data = readJson(argv[fi + 1], group ? 'nhóm' : 'manifest');
+  if (data === undefined) return 2;
+  const errs = group ? checkGroup(data) : checkRun(data);
   if (json) console.log(JSON.stringify({ valid: !errs.length, errors: errs }));
   else { for (const e of errs) console.log(`  ✗ ${e.rule}: ${e.message}`); console.log(`verification-run-check: ${errs.length ? 'KHÔNG HỢP LỆ' : 'HỢP LỆ'}`); }
   return errs.length ? 1 : 0;
