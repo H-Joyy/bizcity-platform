@@ -68,6 +68,7 @@ Thêm hai luật suy diễn, áp cho bên dùng bản ghi (cổng, bảng điể
 ## 3b. Nhóm lượt cha / con
 
 <!-- [2026-12-13 02:58 PM Johnny Chu - Chu Hoàng Anh] VR-02 — đề xuất (PHASE-007 open-silk, ATR-03) -->
+<!-- [2026-12-13 04:38 PM Johnny Chu - Chu Hoàng Anh] VR-02 — chủ duyệt đổi chuẩn (bizcity-platform#186) -->
 
 Một lượt lớn có thể chia thành nhiều lượt con `partial`, mỗi lượt con trỏ `relations.parent_run_id` về lượt cha. Lượt con có thể được chốt trước lượt cha. Áp khi kiểm cả nhóm:
 
