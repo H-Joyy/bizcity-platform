@@ -1,5 +1,10 @@
 # Changelog
 
+## [Chưa phát hành] — REL-0.6.0-API
+
+<!-- [2026-12-13 09:10 PM Johnny Chu - Chu Hoàng Anh] REL-0.6.0-API -->
+- `bizcity_site_provisioning@1` 1.2.0: `POST /sites/{siteId}/restore` nhận `discardNewer` (tuỳ chọn, mặc định `false`) để xác nhận bỏ dữ liệu ghi sau bản sao lưu.
+
 ## [Chưa phát hành] — MAT-11 Less Rediscovery
 
 <!-- [2026-12-13 06:38 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
