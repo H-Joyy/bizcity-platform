@@ -22,3 +22,6 @@ Luật chung đứng **trên** mọi repo Bizcity Open và OpenSilk. Repo sản 
 **Ở lại open-hub (private, tài liệu sản phẩm và kinh doanh):** mô hình kinh doanh B2B, OPEN-HUB CORE / CLIENT, Hub thành công, chuẩn Hub ngành, hồ sơ cơ sở của hub ngành.
 
 **Đổi canon:** PR vào `docs/canon/` của repo này, bump phiên bản, ghi "repo nào phải sửa gì", chủ dự án duyệt. Repo con trỏ về `https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/canon/` (bộ kiểm `standard-check` SC-STD-1; liên kết cũ về open-hub chỉ còn được cảnh báo).
+
+<!-- [2026-12-13 04:59 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
+- [SILK-THREAD-CANON](SILK-THREAD-CANON.md) — đề xuất: One Business Intent. One Silk Thread.
