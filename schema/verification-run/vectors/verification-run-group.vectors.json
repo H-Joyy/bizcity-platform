@@ -1,0 +1,1502 @@
+{
+ "$comment": "[2026-12-13 02:55 PM Johnny Chu - Chu Hoàng Anh] VR-02 — vector của luật nhóm cha / con (R-VR-12…15); tệp riêng để không đổi băm bộ vector một lượt mà bên hiện thực đang ghim",
+ "bases": {
+  "group": {
+   "parent": {
+    "schema": "bizcity_verification_run@1",
+    "run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa",
+    "repo": "open-silk",
+    "app_id": null,
+    "scope": {
+     "mode": "full",
+     "name": "pnpm test",
+     "checks": [],
+     "filter": null
+    },
+    "kind": "test",
+    "runner": "node:test",
+    "runner_version": "24.15.0",
+    "source": {
+     "commit": "0123456789abcdef0123456789abcdef01234567",
+     "dirty": false,
+     "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "lock_digest": null,
+     "artifact_digest": null,
+     "core_version": "0.8.0-beta.10",
+     "app_version": null
+    },
+    "recipe": {
+     "command": [
+      "node",
+      "--test",
+      "packages/platform/test/*.test.mjs"
+     ],
+     "config_digest": null,
+     "test_digest": null,
+     "fixture_digest": null,
+     "missing": [
+      "fixture_digest"
+     ]
+    },
+    "environment": {
+     "type": "local",
+     "os": "win32",
+     "arch": "x64",
+     "runtime": "node 24.15.0",
+     "db_engine": "postgresql",
+     "db_version": "16",
+     "profile": "test",
+     "machine_class": null,
+     "workload": null
+    },
+    "started_at": "2026-12-07T10:15:00.123Z",
+    "finished_at": "2026-12-07T10:16:40.000Z",
+    "duration_ms": 99877,
+    "status": "PASS",
+    "exit_code": 0,
+    "reason": null,
+    "counts": {
+     "level": "case",
+     "total": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "todo": 0,
+     "cancelled": 0
+    },
+    "metrics": [],
+    "artifacts": [
+     {
+      "path": "artifacts/junit.xml",
+      "media_type": "application/xml",
+      "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "bytes": 2048,
+      "visibility": "private",
+      "availability": "present"
+     }
+    ],
+    "relations": {},
+    "provenance": {
+     "type": "machine",
+     "tool": "@bizcity/testing",
+     "tool_version": "0.8.0-beta.10",
+     "ci_run_ref": null
+    }
+   },
+   "children": [
+    {
+     "schema": "bizcity_verification_run@1",
+     "run_id": "20261207T101500123Z-bbbbbbbbbbbbbbbb",
+     "repo": "open-silk",
+     "app_id": null,
+     "scope": {
+      "mode": "partial",
+      "name": "batch-b"
+     },
+     "kind": "test",
+     "runner": "node:test",
+     "runner_version": "24.15.0",
+     "source": {
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "dirty": false,
+      "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "lock_digest": null,
+      "artifact_digest": null,
+      "core_version": "0.8.0-beta.10",
+      "app_version": null
+     },
+     "recipe": {
+      "command": [
+       "node",
+       "--test",
+       "packages/platform/test/*.test.mjs"
+      ],
+      "config_digest": null,
+      "test_digest": null,
+      "fixture_digest": null,
+      "missing": [
+       "fixture_digest"
+      ]
+     },
+     "environment": {
+      "type": "local",
+      "os": "win32",
+      "arch": "x64",
+      "runtime": "node 24.15.0",
+      "db_engine": "postgresql",
+      "db_version": "16",
+      "profile": "test",
+      "machine_class": null,
+      "workload": null
+     },
+     "started_at": "2026-12-07T10:15:00.123Z",
+     "finished_at": "2026-12-07T10:16:40.000Z",
+     "duration_ms": 99877,
+     "status": "PASS",
+     "exit_code": 0,
+     "reason": null,
+     "counts": {
+      "level": "case",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "cancelled": 0
+     },
+     "metrics": [],
+     "artifacts": [
+      {
+       "path": "artifacts/junit.xml",
+       "media_type": "application/xml",
+       "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "bytes": 2048,
+       "visibility": "private",
+       "availability": "present"
+      }
+     ],
+     "relations": {
+      "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+     },
+     "provenance": {
+      "type": "machine",
+      "tool": "@bizcity/testing",
+      "tool_version": "0.8.0-beta.10",
+      "ci_run_ref": null
+     }
+    },
+    {
+     "schema": "bizcity_verification_run@1",
+     "run_id": "20261207T101500123Z-cccccccccccccccc",
+     "repo": "open-silk",
+     "app_id": null,
+     "scope": {
+      "mode": "partial",
+      "name": "batch-c"
+     },
+     "kind": "test",
+     "runner": "node:test",
+     "runner_version": "24.15.0",
+     "source": {
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "dirty": false,
+      "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "lock_digest": null,
+      "artifact_digest": null,
+      "core_version": "0.8.0-beta.10",
+      "app_version": null
+     },
+     "recipe": {
+      "command": [
+       "node",
+       "--test",
+       "packages/platform/test/*.test.mjs"
+      ],
+      "config_digest": null,
+      "test_digest": null,
+      "fixture_digest": null,
+      "missing": [
+       "fixture_digest"
+      ]
+     },
+     "environment": {
+      "type": "local",
+      "os": "win32",
+      "arch": "x64",
+      "runtime": "node 24.15.0",
+      "db_engine": "postgresql",
+      "db_version": "16",
+      "profile": "test",
+      "machine_class": null,
+      "workload": null
+     },
+     "started_at": "2026-12-07T10:15:00.123Z",
+     "finished_at": "2026-12-07T10:16:40.000Z",
+     "duration_ms": 99877,
+     "status": "PASS",
+     "exit_code": 0,
+     "reason": null,
+     "counts": {
+      "level": "case",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "cancelled": 0
+     },
+     "metrics": [],
+     "artifacts": [
+      {
+       "path": "artifacts/junit.xml",
+       "media_type": "application/xml",
+       "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "bytes": 2048,
+       "visibility": "private",
+       "availability": "present"
+      }
+     ],
+     "relations": {
+      "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+     },
+     "provenance": {
+      "type": "machine",
+      "tool": "@bizcity/testing",
+      "tool_version": "0.8.0-beta.10",
+      "ci_run_ref": null
+     }
+    }
+   ]
+  }
+ },
+ "cases": [
+  {
+   "name": "cha và hai con khớp",
+   "valid": true,
+   "patch": {},
+   "base": "group"
+  },
+  {
+   "name": "cha FAIL, một con FAIL",
+   "valid": true,
+   "patch": {
+    "parent": {
+     "status": "FAIL",
+     "reason": {
+      "code": "TESTS_FAILED"
+     },
+     "exit_code": 1
+    },
+    "children": [
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-bbbbbbbbbbbbbbbb",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-b"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     },
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-cccccccccccccccc",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-c"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "FAIL",
+      "exit_code": 1,
+      "reason": {
+       "code": "TESTS_FAILED"
+      },
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     }
+    ]
+   },
+   "base": "group"
+  },
+  {
+   "name": "không có lượt con",
+   "valid": false,
+   "rule": "R-VR-12",
+   "patch": {
+    "children": []
+   },
+   "base": "group"
+  },
+  {
+   "name": "con trùng mã",
+   "valid": false,
+   "rule": "R-VR-12",
+   "patch": {
+    "children": [
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-bbbbbbbbbbbbbbbb",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-b"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     },
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-bbbbbbbbbbbbbbbb",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-b"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     }
+    ]
+   },
+   "base": "group"
+  },
+  {
+   "name": "con không trỏ về cha",
+   "valid": false,
+   "rule": "R-VR-12",
+   "patch": {
+    "children": [
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-bbbbbbbbbbbbbbbb",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-b"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     },
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-cccccccccccccccc",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-c"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-dddddddddddddddd"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     }
+    ]
+   },
+   "base": "group"
+  },
+  {
+   "name": "cha PASS, con FAIL",
+   "valid": false,
+   "rule": "R-VR-13",
+   "patch": {
+    "children": [
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-bbbbbbbbbbbbbbbb",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-b"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     },
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-cccccccccccccccc",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-c"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "FAIL",
+      "exit_code": 1,
+      "reason": {
+       "code": "TESTS_FAILED"
+      },
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     }
+    ]
+   },
+   "base": "group"
+  },
+  {
+   "name": "con khác commit",
+   "valid": false,
+   "rule": "R-VR-14",
+   "patch": {
+    "children": [
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-bbbbbbbbbbbbbbbb",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-b"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     },
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-cccccccccccccccc",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-c"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "ffffffffffffffffffffffffffffffffffffffff",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     }
+    ]
+   },
+   "base": "group"
+  },
+  {
+   "name": "con khác lock",
+   "valid": false,
+   "rule": "R-VR-14",
+   "patch": {
+    "children": [
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-bbbbbbbbbbbbbbbb",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-b"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     },
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-cccccccccccccccc",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-c"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     }
+    ]
+   },
+   "base": "group"
+  },
+  {
+   "name": "thiếu ca so với cha",
+   "valid": false,
+   "rule": "R-VR-15",
+   "patch": {
+    "parent": {
+     "counts": {
+      "level": "case",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "cancelled": 0
+     }
+    }
+   },
+   "base": "group"
+  },
+  {
+   "name": "ca đếm trùng",
+   "valid": false,
+   "rule": "R-VR-15",
+   "patch": {
+    "children": [
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-bbbbbbbbbbbbbbbb",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-b"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 1,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     },
+     {
+      "schema": "bizcity_verification_run@1",
+      "run_id": "20261207T101500123Z-cccccccccccccccc",
+      "repo": "open-silk",
+      "app_id": null,
+      "scope": {
+       "mode": "partial",
+       "name": "batch-c"
+      },
+      "kind": "test",
+      "runner": "node:test",
+      "runner_version": "24.15.0",
+      "source": {
+       "commit": "0123456789abcdef0123456789abcdef01234567",
+       "dirty": false,
+       "source_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "lock_digest": null,
+       "artifact_digest": null,
+       "core_version": "0.8.0-beta.10",
+       "app_version": null
+      },
+      "recipe": {
+       "command": [
+        "node",
+        "--test",
+        "packages/platform/test/*.test.mjs"
+       ],
+       "config_digest": null,
+       "test_digest": null,
+       "fixture_digest": null,
+       "missing": [
+        "fixture_digest"
+       ]
+      },
+      "environment": {
+       "type": "local",
+       "os": "win32",
+       "arch": "x64",
+       "runtime": "node 24.15.0",
+       "db_engine": "postgresql",
+       "db_version": "16",
+       "profile": "test",
+       "machine_class": null,
+       "workload": null
+      },
+      "started_at": "2026-12-07T10:15:00.123Z",
+      "finished_at": "2026-12-07T10:16:40.000Z",
+      "duration_ms": 99877,
+      "status": "PASS",
+      "exit_code": 0,
+      "reason": null,
+      "counts": {
+       "level": "case",
+       "total": 2,
+       "passed": 2,
+       "failed": 0,
+       "skipped": 0,
+       "todo": 0,
+       "cancelled": 0
+      },
+      "metrics": [],
+      "artifacts": [
+       {
+        "path": "artifacts/junit.xml",
+        "media_type": "application/xml",
+        "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 2048,
+        "visibility": "private",
+        "availability": "present"
+       }
+      ],
+      "relations": {
+       "parent_run_id": "20261207T101500123Z-aaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+       "type": "machine",
+       "tool": "@bizcity/testing",
+       "tool_version": "0.8.0-beta.10",
+       "ci_run_ref": null
+      }
+     }
+    ]
+   },
+   "base": "group"
+  }
+ ]
+}
