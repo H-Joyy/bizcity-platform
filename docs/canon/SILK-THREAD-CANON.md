@@ -1,0 +1,24 @@
+# Silk Thread Canon — One Business Intent. One Silk Thread.
+
+<!-- [2026-12-13 04:56 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — canon nguyên tắc Silk Thread, đề xuất theo đề bài của chủ 2026-12-13. -->
+
+> **Trạng thái:** đề xuất, chờ chủ duyệt. Phần cơ học ở [`bizcity_silk_thread@1`](../standard/BIZCITY-SILK-THREAD-v1.md). Canon này không nới [BIZCITY OPEN CANON](BIZCITY-OPEN-CANON-v1.md) hay [Lean Dual Trust](LEAN-DUAL-TRUST-CANON.md).
+
+**Mục tiêu:** càng nhiều người vibe coding trên OpenSilk, hệ sinh thái càng giàu tri thức nghiệp vụ; AI càng ít phải nghiên cứu lại, làm lại và mắc lại lỗi đã giải. Đây là mục tiêu, chưa phải kết quả đo được.
+
+## Ba tầng tài sản
+
+| Tầng | Là gì | Agent làm gì |
+|---|---|---|
+| 1. Năng lực framework | UAR, UIF, người dùng, quyền, chứng từ, đồng bộ, Trust | dùng, không viết lại |
+| 2. Thư viện kỹ thuật | hàm, lớp, SDK, mẫu | tra, import |
+| 3. Silk Thread | tri thức nghiệp vụ hoàn chỉnh của một năng lực | tra theo ý định, kế thừa quy tắc, ngoại lệ, test |
+
+## Nguyên tắc
+
+1. **Dẫn, không chép.** Git là nguồn lịch sử.
+2. **Bắt theo ngoại lệ.** Người dùng cứ vibe coding; agent tự giữ lại thứ đáng giữ. Không bắt ai viết thêm tài liệu, không đổ hội thoại.
+3. **Trung thực trước đầy đủ.** Sợi chỉ có đặc tả vẫn có giá trị, miễn ghi đúng là chưa có mã.
+4. **Riêng tư mặc định.** Chia sẻ phải có đồng ý; repo công khai không đồng nghĩa với đồng ý đưa vào thư viện chung.
+5. **Dùng lại khi rẻ hơn, viết khi đơn giản hơn, luôn kiểm.** Tiền và tồn kho chỉ đi qua kernel có thẩm quyền.
+6. **Đo rồi mới nói.** Công bố cả kết quả âm, kể cả khi Silk làm tốn hơn.

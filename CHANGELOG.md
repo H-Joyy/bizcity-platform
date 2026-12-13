@@ -1,5 +1,10 @@
 # Changelog
 
+## [Chưa phát hành] — MAT-11 Silk Thread (nháp)
+
+<!-- [2026-12-13 04:59 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
+- `bizcity_silk_thread@1` 0.1.0-draft, canon đề xuất, khuôn `templates/silk-thread/`, bộ kiểm `tools/silk.mjs` (15 ca tự kiểm). Chưa bắt buộc repo nào.
+
 ## [Chưa phát hành] — VR-02 nhóm lượt cha / con
 
 <!-- [2026-12-13 02:58 PM Johnny Chu - Chu Hoàng Anh] VR-02 -->
