@@ -15,6 +15,7 @@ implementation: spec-only
 verification: none
 acceptance: not-recorded
 sharing: repo
+contributors: [<người chỉ đạo phiên>]
 ---
 
 ## Ý định
