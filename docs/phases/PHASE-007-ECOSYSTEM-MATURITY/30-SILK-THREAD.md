@@ -45,7 +45,7 @@ Kết luận: chỉ thêm **một loại tệp, một bộ kiểm, một index s
 | MAT-11d | Golden Case 1: mười sợi ở open-ketoan | `silk check` 0 phát hiện; trạng thái không vượt bằng chứng | ◐ nháp; chủ chọn KHO04, KHO01, định danh mặt hàng để duyệt, chưa ai duyệt |
 | MAT-11e | chủ duyệt Q-SILK-1…5 | câu trả lời ghi ở §5 | ◐ 4/5 đã quyết; Q-SILK-3 còn mở |
 | MAT-11f | Native Silk vào khuôn init | repo mới có luật, khuôn, lệnh tra; không thêm bước cho người dùng | ✔ (mục 6e) |
-| MAT-11g | Golden Case 2: repo mới, một nghiệp vụ thật qua nhiều prompt | §4 | ◐ đã có bài 9 phiên và đáp án nháp (opensilk-benchmarks `experiments/golden-case-2/`); chưa chạy |
+| MAT-11g | Golden Case 2: repo mới, một nghiệp vụ thật qua nhiều prompt | §4 | ◐ đã có bài 9 phiên, chủ đã duyệt đáp án (opensilk-benchmarks `experiments/golden-case-2/`); chưa chạy |
 | MAT-11h | Golden Case 3: A tạo → B dùng và sửa → C dùng bản sửa | §4 | ☐ sau 11g |
 | MAT-11i | Silk Index trong Open Library | chỉ sợi có đồng ý, qua bộ lọc nội dung | ☐ sau Q-SILK-3 |
 | MAT-11j | đo bốn nhóm | §6 | ☐ **nợ**: chủ hoãn ngân sách đo (13/12/2026) |
@@ -127,7 +127,7 @@ Mốc nền delta ngày của open-ketoan: 10 sợi retrospective, `new_native` 
 
 Chủ quyết 13/12/2026: ngân sách đo **ghi nợ**, chưa chạy. Cho tới khi có lượt đo, mọi số KR là `UNKNOWN` và Silk giữ mức nhắc.
 
-Còn thiếu trước lượt đầu: kiểm hộp đen cho luật mới của S1, S4, S6; bộ chạy nối nhiều phiên; một người đọc `gold.json`; lệnh chi của chủ.
+Còn thiếu trước lượt đầu: kiểm hộp đen cho luật mới của S1, S4, S6; bộ chạy nối nhiều phiên; lệnh chi của chủ.
 
 ## 7. Nhật ký
 
@@ -135,3 +135,4 @@ Còn thiếu trước lượt đầu: kiểm hộp đen cho luật mới của S
 - 2026-12-13 06:38 PM — Chủ đồng ý Less Rediscovery; chuẩn 0.2.0, dấu `bizcity:skeleton@1`, Native Silk, khối README, delta ngày.
 - 2026-12-13 07:51 PM — Rollout: init ba repo nghiệp vụ, kit và skill, đăng ký thiết kế đo (mục 6e).
 - 2026-12-13 08:00 PM — Chủ đồng ý làm Golden Case 2 và hoãn ngân sách đo (mục 6f).
+- 2026-12-13 08:30 PM — Chủ duyệt đáp án Golden Case 2 (`gold.json`), trước mọi lượt chạy.
