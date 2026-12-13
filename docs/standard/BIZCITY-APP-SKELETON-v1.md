@@ -70,7 +70,7 @@ Plugin WordPress (`runtime: wordpress-php`) giữ phần áp dụng được: `b
 
 | Luật | Nội dung |
 |---|---|
-| R-STD-10 | Mỗi ô có **một** nguồn. Repo đã có tài liệu tương đương thì ánh xạ bằng bảng `<!-- bizcity:khung@1 -->` trong `docs/architecture/README.md` (hoặc `docs/ARCHITECTURE.md`), không tạo bản thứ hai. Ô không dùng: `NOT_APPLICABLE` kèm lý do |
+| R-STD-10 | Mỗi ô có **một** nguồn. Repo đã có tài liệu tương đương thì ánh xạ bằng bảng `<!-- bizcity:skeleton@1 -->` (dấu cũ `bizcity:khung@1` vẫn được đọc) <!-- [2026-12-13 06:32 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — đặt tên quốc tế --> trong `docs/architecture/README.md` (hoặc `docs/ARCHITECTURE.md`), không tạo bản thứ hai. Ô không dùng: `NOT_APPLICABLE` kèm lý do |
 | R-STD-11 | Một app, một runtime: chạy trên `@bizcity/server`, không dựng máy chủ HTTP riêng. Không import ruột gói lõi hay thư mục nguồn lõi. Chỉ Open-Kế toán ghi bảng sổ kế toán |
 
 App không dùng gói lõi (Python, WordPress, repo công cụ) không bị áp mục này và không phải đổi runtime.

@@ -193,7 +193,7 @@ Triển khai theo nấc: (1) chỉ báo cáo với repo cũ, ghi nợ qua `no-ch
 node tools/capability-check.mjs --utilization --repos <a,b,…> [--out <tệp.md>] [--json]
 ```
 
-`Utilization = |R| / |D|`. Đây là **phép đọc**, không phải điểm Trust và không phải cổng chặn. Nguồn: `docs/CAPABILITY-MAP.md` (đường theo bảng `bizcity:khung@1`), `evidence/runs/`, `package.json`.
+`Utilization = |R| / |D|`. Đây là **phép đọc**, không phải điểm Trust và không phải cổng chặn. Nguồn: `docs/CAPABILITY-MAP.md` (đường theo bảng `bizcity:skeleton@1`), `evidence/runs/`, `package.json`.
 
 | Phần | Gồm |
 |---|---|

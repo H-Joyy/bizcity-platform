@@ -1,5 +1,11 @@
 # Changelog
 
+## [Chưa phát hành] — MAT-11 Less Rediscovery
+
+<!-- [2026-12-13 06:38 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
+- **Đổi dấu khuôn:** `bizcity:khung@1` → `bizcity:skeleton@1`. Repo không phải làm gì: dấu cũ vẫn được đọc; muốn đổi thì sửa hai dòng dấu trong `docs/architecture/README.md`.
+- `bizcity_silk_thread@1` 0.2.0-draft; `silk.mjs` thêm `show`, `impact`, `readme`, `daily`; khối `AGENTS` chung thêm luật Native Silk (mức nhắc); Starter có `docs/silk/`.
+
 ## [Chưa phát hành] — MAT-11 Silk Thread (nháp)
 
 <!-- [2026-12-13 04:59 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->

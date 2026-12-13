@@ -38,7 +38,7 @@ Máy quét cú pháp các điều trên (`standard-check --repo`, SC-STD-7). Vi�
 
 Bảng máy đọc (SC-STD-6). Repo đã có tài liệu tương đương thì **sửa đường dẫn ở đây**, không tạo bản thứ hai. Ô không dùng ghi `NOT_APPLICABLE` kèm lý do.
 
-<!-- bizcity:khung@1 — bảng ánh xạ khuôn; giữ hai dấu, sửa đường dẫn -->
+<!-- bizcity:skeleton@1 — bảng ánh xạ khuôn; giữ hai dấu, sửa đường dẫn -->
 | Ô khuôn | Tệp thật | Ghi chú |
 |---|---|---|
 | CANON | `docs/00-CANON.md` | |
@@ -48,4 +48,4 @@ Bảng máy đọc (SC-STD-6). Repo đã có tài liệu tương đương thì *
 | CAPABILITY-MAP | `docs/CAPABILITY-MAP.md` | |
 | ACCEPTANCE | `docs/ACCEPTANCE.md` | |
 | CONTRIBUTING | `CONTRIBUTING.md` | |
-<!-- /bizcity:khung -->
+<!-- /bizcity:skeleton -->

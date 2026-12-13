@@ -15,6 +15,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+// [2026-12-13 06:32 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — lệnh show / impact / readme / daily ở tools/lib/silk-report.mjs
+import { daily, diffSnapshots, impact, readmeBlock, reportSelfTest, show, syncReadme } from './lib/silk-report.mjs';
 
 const SCHEMA = 'bizcity_silk_thread@1';
 const ENUMS = {
@@ -28,6 +30,7 @@ const ENUMS = {
 const REQUIRED = ['silk', 'id', 'title', 'intent', 'version', 'language', 'repo', 'commit', 'updated', ...Object.keys(ENUMS)];
 const SECTIONS = { vi: ['Ý định', 'Quy tắc hiện hành', 'Nguồn'], en: ['Intent', 'Current rules', 'Sources'] };
 const RELATIONS = ['requires', 'extends', 'related', 'supersedes', 'derived_from', 'composed_of'];
+const RULE_TYPES = ['invariant', 'policy', 'decision', 'exception', 'implementation'];
 const ID_RE = /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+$/;
 // Tham chiếu: đường dẫn tương đối có "/" và (đuôi tệp | "/" cuối | #symbol). Không nhận "/api/…", mã quyền, khoá cấu hình.
 const REF_RE = /^[\w@.\-[\]]+(?:\/[\w@.\-[\]]+)*(?:\/|\/[\w@.\-[\]]+\.[A-Za-z0-9]+)?(?:#[\w$.\-]+)?$/;
@@ -84,14 +87,22 @@ export function check(repo, dir = 'docs/silk') {
     if (m.sharing === 'library' && !list(m.consent_ref).length) bad('SILK-2', 'sharing: library cần consent_ref: [tệp đồng ý chia sẻ]');
     for (const r of RELATIONS) for (const t of list(m[r])) if (!t.includes(':') && !ids.has(t)) bad('SILK-3', `${r}: không có Silk "${t}" (repo khác ghi repo:id)`);
     for (const s of SECTIONS[m.language] ?? SECTIONS.en) if (!new RegExp(`^## ${escapeRe(s)}\\b`, 'm').test(it.body) && !it.body.includes(`\n## ${s}`)) bad('SILK-4', `thiếu mục "## ${s}"`);
-    for (const row of it.body.split(/\r?\n/).filter((l) => /^\|\s*R\d{2}\s*\|/.test(l))) {
+    // Cột Loại / Type là tuỳ chọn; mỗi bảng theo tiêu đề của chính nó.
+    let typeAt = -1;
+    for (const row of it.body.split(/\r?\n/)) {
+      if (/^\|\s*ID\s*\|/.test(row)) { typeAt = row.split('|').map((c) => c.trim()).findIndex((c) => c === 'Loại' || c === 'Type'); continue; }
+      if (!/^\|\s*R\d{2}\s*\|/.test(row)) continue;
+      const type = typeAt > 0 ? row.split('|')[typeAt]?.trim() : null;
+      if (typeAt > 0 && !RULE_TYPES.includes(type)) bad('SILK-5', `quy tắc ${row.split('|')[1].trim()}: loại "${type}" ngoài ${RULE_TYPES.join(' | ')}`);
       if (!refsOf(row).length) bad('SILK-5', `quy tắc ${row.split('|')[1].trim()} không dẫn nguồn`);
     }
     if (!/^[0-9a-f]{40}$/.test(m.commit ?? '')) { bad('SILK-6', 'commit phải là 40 ký tự hex'); continue; }
     if (!exists(repo, m.commit, '.gitignore') && !exists(repo, m.commit, 'README.md')) { bad('SILK-6', `không có commit ${m.commit} trong repo`); continue; }
+    if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(it.body)) bad('SILK-10', 'thân sợi có địa chỉ email (dữ liệu cá nhân)');
     const refs = [...new Set([...refsOf(it.body), ...list(m.acceptance_ref), ...list(m.consent_ref)])];
     for (const ref of refs) {
       const [path, symbol] = ref.split('#');
+      if (path.split('/').includes('..')) { bad('SILK-7', `đường dẫn ra ngoài repo: "${path}"`); continue; }
       if (!exists(repo, m.commit, path)) { bad('SILK-7', `không có "${path}" ở commit ghim`); continue; }
       if (symbol && !new RegExp(`(^|[^\\w$])${escapeRe(symbol)}([^\\w$]|$)`).test(git(repo, ['show', `${m.commit}:${path}`]))) bad('SILK-7', `"${path}" không chứa "${symbol}"`);
     }
@@ -138,7 +149,8 @@ export function stale(repo, ref = 'origin/main', dir = 'docs/silk') {
 function selfTest() {
   const dir = mkdtempSync(join(tmpdir(), 'silk-'));
   const fails = [];
-  const want = (name, ok) => { if (!ok) fails.push(name); };
+  let ran = 0;
+  const want = (name, ok) => { ran++; if (!ok) fails.push(name); };
   try {
     const run = (...a) => git(dir, a);
     run('init', '-q'); run('config', 'user.email', 't@example.invalid'); run('config', 'user.name', 't');
@@ -159,6 +171,10 @@ function selfTest() {
     want('tự nâng accepted', codes({ acceptance: 'accepted' }).includes('SILK-2'));
     want('tự nâng run', codes({ verification: 'run' }).includes('SILK-2'));
     want('library thiếu đồng ý', codes({ sharing: 'library' }).includes('SILK-2'));
+    want('loại quy tắc lạ', codes({}, '| ID | Quy tắc | Loại | Nguồn |\n| R01 | x | luật | `src/a.ts` |').includes('SILK-5'));
+    want('loại quy tắc đúng', !codes({}, '| ID | Quy tắc | Loại | Nguồn |\n| R01 | x | invariant | `src/a.ts` |').includes('SILK-5'));
+    want('đường dẫn ra ngoài', codes({}, '| R01 | x | `../a/b.ts` |').includes('SILK-7'));
+    want('email trong thân', codes({}, '| R01 | a@b.vn | `src/a.ts` |').includes('SILK-10'));
     want('quan hệ treo', codes({ requires: '[inventory.khong-co]' }).includes('SILK-3'));
     want('commit sai', codes({ commit: 'abc' }).includes('SILK-6'));
     want('giá trị ngoài enum', codes({ implementation: 'done' }).includes('SILK-1'));
@@ -171,8 +187,9 @@ function selfTest() {
     writeFileSync(join(dir, 'src/a.ts'), 'export function canChange() { return 1; }\n'); run('add', '-A'); run('commit', '-qm', 'doi');
     want('nguồn đã đổi', stale(dir, 'HEAD')[0].changed.some((c) => c.path === 'src/a.ts' && c.state === 'CHANGED'));
   } finally { rmSync(dir, { recursive: true, force: true }); }
+  reportSelfTest(want);
   if (fails.length) { console.error('SILK self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
-  console.log('SILK self-test ĐẠT (15 ca)');
+  console.log(`SILK self-test ĐẠT (${ran} ca)`);
 }
 
 function main(argv) {
@@ -200,8 +217,26 @@ function main(argv) {
   } else if (cmd === 'stale') {
     const r = stale(repo, opt('--ref', 'origin/main'), dir);
     for (const s of r) console.log(`${s.changed.length ? 'STALE' : 'OK   '} ${s.id}${s.changed.length ? ': ' + s.changed.map((c) => `${c.state} ${c.path}`).join(', ') : ''}`);
+  } else if (cmd === 'show' && arg) {
+    const text = show(repo, arg, opt('--level', 'essence'), dir);
+    if (text === null) return console.log('NOT_FOUND');
+    process.stdout.write(text);
+  } else if (cmd === 'impact') {
+    const r = impact(repo, opt('--base', 'origin/main'), opt('--head', null), dir);
+    if (!r.impacted.length) return console.log(`NO_OP: ${r.changed} tệp đổi, không sợi nào dẫn tới`);
+    for (const h of r.impacted) console.log(`IMPACTED ${h.id}: ${h.files.map((f) => `${f.state} ${f.path}${f.to ? ` -> ${f.to}` : ''}`).join(', ')}`);
+  } else if (cmd === 'readme') {
+    const opts = { dir, lang: opt('--lang', undefined), linkBase: opt('--link-base', '') };
+    if (argv.includes('--print')) return console.log(readmeBlock(repo, opts));
+    const r = syncReadme(repo, { ...opts, write: argv.includes('--write'), file: opt('--file', 'README.md') });
+    console.log(`README: ${r.status}`);
+    if (r.status === 'stale' || r.status === 'no-marker') process.exit(1);
+  } else if (cmd === 'daily') {
+    const r = argv.includes('--base') ? diffSnapshots(repo, opt('--base'), opt('--head', 'HEAD'), dir) : daily(repo, opt('--date', new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10)), opt('--ref', 'origin/main'), dir);
+    console.log(JSON.stringify(r, null, 2));
+    if (r.status !== 'OK') process.exit(1);
   } else {
-    console.log('dùng: silk.mjs check|index|find "<ý định>"|stale --repo <dir> [--dir docs/silk]; silk.mjs --self-test');
+    console.log('dùng: silk.mjs check|index|find "<ý định>"|show <id>|impact|readme|daily|stale --repo <dir> [--dir docs/silk]; silk.mjs --self-test');
     process.exit(2);
   }
 }
