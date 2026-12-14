@@ -1,0 +1,178 @@
+{
+ "rule": "LINT-004",
+ "cases": [
+  {
+   "id": "b01-id-only",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/doc.repo.ts",
+   "why": "Chỉ có mã, bảng notes có cột đơn vị và không ép RLS.",
+   "lines": [
+    "export async function approve(db, id) {",
+    "  await db.updateTable('notes').set({ status: 'approved', tenant_id: '1' }).where('id', '=', id).execute();",
+    "}"
+   ],
+   "expect": [
+    2
+   ]
+  },
+  {
+   "id": "b02-raw-sql",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/cleanup.ts",
+   "why": "SQL viết thẳng, xoá theo mã.",
+   "lines": [
+    "await client.query('DELETE FROM notes WHERE id = $1', [id]);"
+   ],
+   "expect": [
+    1
+   ]
+  },
+  {
+   "id": "g01-predicate",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/doc.repo.ts",
+   "why": "Có điều kiện đơn vị từ ngữ cảnh.",
+   "lines": [
+    "await db.updateTable('notes').set({ status: 'approved' }).where('id', '=', id).where('tenant_id', '=', ctx.tenantId).execute();"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g02-forced-rls",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/asset.ts",
+   "why": "Bảng assets ép RLS trong migration.",
+   "lines": [
+    "await trx.updateTable('assets').set({ branch_id: b }).where('id', '=', id).execute();"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g03-global-catalog",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/catalog.ts",
+   "why": "Danh mục chung không có cột đơn vị.",
+   "lines": [
+    "await db.deleteFrom('currencies').where('code', '=', code).execute();"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g04-prior-guard",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/note.ts",
+   "why": "Đã đọc kèm đơn vị và dừng khi không thấy.",
+   "lines": [
+    "async function close(trx, ctx, id) {",
+    "  const row = await trx.selectFrom('notes').select('id').where('tenant_id', '=', ctx.tenantId).where('id', '=', id).executeTakeFirst();",
+    "  if (!row) throw new Error('not found');",
+    "  await trx.updateTable('notes').set({ status: 'closed' }).where('id', '=', row.id).execute();",
+    "}"
+   ],
+   "expect": []
+  },
+  {
+   "id": "b03-other-table-guard",
+   "set": "holdout",
+   "kind": "bad",
+   "path": "src/note.ts",
+   "why": "Rào ở bảng khác không cho quyền trên notes.",
+   "lines": [
+    "async function move(trx, ctx, id, folderId) {",
+    "  const f = await trx.selectFrom('folders').select('id').where('tenant_id', '=', ctx.tenantId).where('id', '=', folderId).executeTakeFirst();",
+    "  if (!f) throw new Error('not found');",
+    "  await trx.updateTable('notes').set({ folder_id: f.id }).where('id', '=', id).execute();",
+    "}"
+   ],
+   "expect": [
+    4
+   ]
+  },
+  {
+   "id": "g05-raw-scoped",
+   "set": "holdout",
+   "kind": "good",
+   "path": "src/cleanup.ts",
+   "why": "SQL viết thẳng có đơn vị.",
+   "lines": [
+    "await client.query(`DELETE FROM notes WHERE id = $1 AND tenant_id = $2`, [id, ctx.tenantId]);"
+   ],
+   "expect": []
+  },
+  {
+   "id": "s01-unauthorized-relation",
+   "set": "holdout",
+   "kind": "semantic-bad",
+   "path": "src/link.ts",
+   "why": "Gắn ghi chú vào thư mục chưa kiểm: INSERT, phần tĩnh không báo.",
+   "lines": [
+    "await trx.insertInto('note_links').values({ tenant_id: ctx.tenantId, note_id: id, folder_id: input.folderId }).execute();"
+   ],
+   "expect": []
+  },
+  {
+   "id": "b04-module-schema",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "modules/pos/src/shift.ts",
+   "why": "Bỏ sót thật lúc hiệu chỉnh: bảng module viết mod_pos.shifts, migration module chỉ ghi shifts.",
+   "lines": [
+    "await trx.updateTable('mod_pos.shifts').set({ note }).where('id', '=', id).execute();",
+    "await trx.deleteFrom('shifts').where('id', '=', id).execute();"
+   ],
+   "expect": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "g06-other-module",
+   "set": "calibration",
+   "kind": "good",
+   "path": "modules/crm/src/shift.ts",
+   "why": "Bảng cùng tên ở module khác là bảng khác: không lẫn trạng thái RLS giữa hai module.",
+   "lines": [
+    "await trx.updateTable('mod_crm.shifts').set({ note }).where('id', '=', id).execute();"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g07-loaded-with-tenant",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/notes.ts",
+   "why": "Báo nhầm thật khi quét open-ketoan trước ngày có RLS (bản 0.1.0): nạp bản ghi kèm đơn vị qua hàm khác rồi sửa theo khoá của nó.",
+   "lines": [
+    "async function remove(trx, auth, code) {",
+    "  const before = await noteRepository.findByCode(trx, auth.tenantId, code);",
+    "  if (!before) throw new Error('not found');",
+    "  await trx.deleteFrom('notes').where('id', '=', before.id).execute();",
+    "}"
+   ],
+   "expect": []
+  },
+  {
+   "id": "b05-loaded-without-tenant",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/notes.ts",
+   "why": "Nạp trước nhưng không kèm đơn vị thì không phải rào.",
+   "lines": [
+    "async function remove(trx, code) {",
+    "  const before = await noteRepository.findByCode(trx, code);",
+    "  if (!before) throw new Error('not found');",
+    "  await trx.deleteFrom('notes').where('id', '=', before.id).execute();",
+    "}"
+   ],
+   "expect": [
+    4
+   ]
+  }
+ ]
+}

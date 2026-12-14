@@ -14,6 +14,7 @@ Bộ này **là tài liệu, chưa phải app chạy được**. Dùng cùng app
 | `CONTRIBUTING.md` | người giữ repo | mức việc, các bước, ai duyệt |
 | `bizcity.app.json` | agent | manifest `bizcity_app@1` |
 | `bizcity.i18n.json` | agent | phạm vi đo đa ngôn ngữ; sửa `repo` và `paths`, rồi `i18n-check debt --init` khi repo còn sạch để sổ nợ bắt đầu từ 0 <!-- [2026-12-14 08:35 PM Johnny Chu - Chu Hoàng Anh] I18N-06 --> |
+| `bizcity.lint.json` | agent | phạm vi đo OpenSilk Lint; sửa `repo`, `paths`, `tenancy.migrations`, rồi `lint debt --init` khi repo còn sạch <!-- [2026-12-14 10:18 PM Johnny Chu - Chu Hoàng Anh] LINT-05 --> |
 | `docs/CAPABILITY-MAP.md` | agent | từng năng lực: đã tra gì, ở bản lõi nào, dùng lại / tự viết, vì sao |
 | `docs/ACCEPTANCE.md` | agent, người làm nghiệp vụ duyệt ví dụ | khi nào coi là xong: ví dụ tính tay, ca phải bị từ chối, bằng chứng |
 | `AGENTS.md`, `CLAUDE.md`, `.github/pull_request_template.md` | công cụ | khối chung Lõi trước / Thư viện trước do `tools/agents-block.mjs --write` chèn; phần riêng của app viết ngoài khối |

@@ -1,0 +1,9 @@
+{
+  "schema": "bizcity_lint_policy@1",
+  "repo": "my-app",
+  "policy_version": "1",
+  "paths": ["src", "modules", "apps/*/src", "test"],
+  "exclude": ["**/node_modules/**", "**/dist/**", "**/*.d.ts", "**/fixtures/**"],
+  "debt": "tools/lint/no.json",
+  "tenancy": { "column": "tenant_id", "migrations": ["modules/*/migrations"] }
+}

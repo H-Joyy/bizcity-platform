@@ -1,0 +1,103 @@
+{
+ "rule": "LINT-002",
+ "cases": [
+  {
+   "id": "b01-row-and-state",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/doc.ts",
+   "why": "Thân tài liệu nằm ở cột body và lại nằm trong JSON state.",
+   "lines": [
+    "await trx.insertInto('documents').values({",
+    "  id,",
+    "  body: fullText,",
+    "  state: JSON.stringify({ rawBody: fullText, page: 1 }),",
+    "}).execute();"
+   ],
+   "expect": [
+    4
+   ]
+  },
+  {
+   "id": "b02-two-columns",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/file.ts",
+   "why": "Hai cột cùng một nội dung.",
+   "lines": [
+    "await db.updateTable('attachments').set({ content: file.html, preview_html: file.html }).where('id', '=', id).execute();"
+   ],
+   "expect": [
+    1
+   ]
+  },
+  {
+   "id": "g01-reference",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/doc.ts",
+   "why": "State chỉ giữ mã và phiên bản.",
+   "lines": [
+    "await trx.insertInto('documents').values({ id, body: fullText, state: JSON.stringify({ documentId: id, versionId }) }).execute();"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g02-outbox",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/outbox.ts",
+   "why": "Outbox giữ nguyên nội dung để phát lại.",
+   "lines": [
+    "await trx.insertInto('event_outbox').values({ payload, envelope: JSON.stringify({ payload }) }).execute();"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g03-accounting-snapshot",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/version.ts",
+   "why": "Ảnh chụp phiên bản chứng từ là bất biến, phải đủ nội dung.",
+   "lines": [
+    "await trx.insertInto('document_versions').values({ doc_ref: ref, snapshot: doc.payload, current: doc.payload }).execute();"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g04-derived-differs",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/doc.ts",
+   "why": "Hàm băm và bản rút gọn không phải bản sao.",
+   "lines": [
+    "await trx.insertInto('documents').values({ body: text, body_hash: sha(text), excerpt: text.slice(0, 200) }).execute();"
+   ],
+   "expect": []
+  },
+  {
+   "id": "b03-save-function",
+   "set": "holdout",
+   "kind": "bad",
+   "path": "src/agent.ts",
+   "why": "Hàm lưu trạng thái nhận hai bản cùng nội dung.",
+   "lines": [
+    "await saveState({ transcript, context: { history: transcript } });"
+   ],
+   "expect": [
+    1
+   ]
+  },
+  {
+   "id": "g05-small-fields",
+   "set": "holdout",
+   "kind": "good",
+   "path": "src/user.ts",
+   "why": "Cùng người tạo và người sửa: mã nhỏ, không phải nội dung lớn.",
+   "lines": [
+    "await trx.insertInto('notes').values({ created_by: actor, updated_by: actor, title: name, label: name }).execute();"
+   ],
+   "expect": []
+  }
+ ]
+}

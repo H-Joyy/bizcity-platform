@@ -1,0 +1,29 @@
+{
+ "$comment": "[2026-12-14 10:15 PM Johnny Chu - Chu Hoàng Anh] LINT-03 — hai báo nhầm của bản 0.1.0; đã thành vector tốt g06 và sửa ở 0.2.0.",
+ "schema": "bizcity_lint_labels@1",
+ "repo": "open-ketoan",
+ "set": "calibration",
+ "commit": "06960a56c1f8d853aa555f05707d474f4d90a9f3",
+ "reviewer": {
+  "by": "Johnny Chu - Chu Hoàng Anh",
+  "independent": false
+ },
+ "labels": [
+  {
+   "fp": "0cf59f9b11fb8f61",
+   "rule": "LINT-001",
+   "rule_version": "0.1.0",
+   "path": "apps/api/test/ket-noi.test.ts",
+   "verdict": "FP",
+   "why": "toBe kiểm cùng một đối tượng, không phải so kết quả với chính nó"
+  },
+  {
+   "fp": "bb9f182299c4dbce",
+   "rule": "LINT-001",
+   "rule_version": "0.1.0",
+   "path": "apps/api/test/nhat-ky-loi.test.ts",
+   "verdict": "FP",
+   "why": "toBe kiểm cùng một đối tượng, không phải so kết quả với chính nó"
+  }
+ ]
+}

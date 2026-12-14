@@ -1,5 +1,12 @@
 # Changelog
 
+## [Chưa phát hành] — PHASE-010 OpenSilk Lint (nháp, chỉ cảnh báo)
+
+<!-- [2026-12-14 10:18 PM Johnny Chu - Chu Hoàng Anh] LINT-01 -->
+- Chuẩn nháp `bizcity_lint@1`, ADR-0006; `tools/lint.mjs` với năm luật LINT-001…005, danh bạ và vector ở `schema/lint/`, sổ đo ở `ledger/lint/`.
+- Khối AGENTS chung thêm một dòng Lint; Starter có `bizcity.lint.json`. Repo chưa có tệp chính sách thì không phải làm gì.
+- `tools/code-quality-check.mjs` tách hai hàm dùng chung, không đổi hành vi. Lớp semantic tắt mặc định, không gửi mã ra ngoài.
+
 ## [Chưa phát hành] — BIZ-SPEC-CORE Khuôn tài liệu nghiệp vụ xuất phát từ open-silk
 
 <!-- [2026-12-14 08:33 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC-CORE -->

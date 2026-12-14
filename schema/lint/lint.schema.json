@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bizcity.vn/schema/lint/lint.schema.json",
+  "$comment": "[2026-12-14 10:02 PM Johnny Chu - Chu Hoàng Anh] LINT-01 — khuôn máy đọc của bizcity_lint@1 (OpenSilk Lint, BIZCITY-LINT-v1.md): danh bạ luật, chính sách của repo, sổ nợ, ngoại lệ, nhãn đã rà, vector. Bộ kiểm: tools/lint.mjs.",
+  "title": "bizcity_lint@1",
+  "$defs": {
+    "ruleId": { "type": "string", "pattern": "^LINT-[0-9]{3}$" },
+    "semver": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "fp": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "time": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$" },
+    "relPath": { "type": "string", "minLength": 1, "pattern": "^(?![A-Za-z]:)(?!/)(?!\\.\\./)[^\\\\]+$" },
+    "texts": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } },
+    "rule": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "slug", "aliases", "version", "title", "owner", "lifecycle", "severity", "execution", "scope", "provenance", "invariant", "detects", "not_detected", "exclusions", "remediation", "vectors", "cost", "semantic"],
+      "properties": {
+        "id": { "$ref": "#/$defs/ruleId" },
+        "slug": { "type": "string", "pattern": "^[a-z][a-z0-9-]+$" },
+        "aliases": { "type": "array", "items": { "type": "string", "pattern": "^OSQ-[0-9]{3}$" } },
+        "version": { "$ref": "#/$defs/semver" },
+        "title": { "type": "string", "minLength": 3 },
+        "owner": { "type": "string", "minLength": 2 },
+        "lifecycle": { "enum": ["candidate", "shadow", "calibrated", "verified", "enforced", "deprecated"] },
+        "severity": { "enum": ["warn", "error"] },
+        "execution": { "enum": ["static", "semantic", "hybrid"] },
+        "scope": {
+          "type": "object", "additionalProperties": false, "required": ["files", "description"],
+          "properties": { "files": { "enum": ["test", "source"] }, "description": { "type": "string", "minLength": 3 } }
+        },
+        "provenance": {
+          "type": "object", "additionalProperties": false, "required": ["inspired_by", "commit", "relation"],
+          "properties": { "inspired_by": { "type": "string" }, "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }, "relation": { "type": "string", "minLength": 3 } }
+        },
+        "invariant": { "type": "string", "minLength": 10 },
+        "detects": { "$ref": "#/$defs/texts" },
+        "not_detected": { "$ref": "#/$defs/texts" },
+        "exclusions": { "$ref": "#/$defs/texts" },
+        "remediation": { "type": "string", "minLength": 10 },
+        "vectors": { "type": "string", "pattern": "^vectors/LINT-[0-9]{3}\\.json$" },
+        "cost": {
+          "type": "object", "additionalProperties": false, "required": ["static", "semantic"],
+          "properties": { "static": { "type": "string" }, "semantic": { "type": "string" } }
+        },
+        "semantic": {
+          "type": "object", "additionalProperties": false, "required": ["instruction"],
+          "properties": { "instruction": { "type": "string", "minLength": 40 } }
+        }
+      }
+    },
+    "registry": {
+      "type": "object", "additionalProperties": false, "required": ["schema", "version", "rules"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "schema": { "const": "bizcity_lint_registry@1" },
+        "version": { "$ref": "#/$defs/semver" },
+        "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rule" } }
+      }
+    },
+    "policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "repo", "policy_version", "paths", "exclude", "debt"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "schema": { "const": "bizcity_lint_policy@1" },
+        "repo": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "policy_version": { "type": "string", "minLength": 1 },
+        "paths": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\*\\*)[^\\\\]+$" } },
+        "exclude": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "debt": { "$ref": "#/$defs/relPath" },
+        "exceptions": { "$ref": "#/$defs/relPath" },
+        "enforce": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/ruleId" } },
+        "not_applicable": {
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": false, "required": ["rule", "reason"], "properties": { "rule": { "$ref": "#/$defs/ruleId" }, "reason": { "type": "string", "minLength": 10 } } }
+        },
+        "tenancy": {
+          "type": "object", "additionalProperties": false, "required": ["column", "migrations"],
+          "properties": { "column": { "type": "string", "pattern": "^[a-z_]+$" }, "migrations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } } }
+        },
+        "semantic": {
+          "type": "object", "additionalProperties": false, "required": ["allow_send", "max_calls", "max_input_tokens"],
+          "properties": {
+            "allow_send": { "type": "boolean" },
+            "max_calls": { "type": "integer", "minimum": 1, "maximum": 2000 },
+            "max_input_tokens": { "type": "integer", "minimum": 1000 },
+            "timeout_s": { "type": "integer", "minimum": 10, "maximum": 3600 },
+            "concurrency": { "type": "integer", "minimum": 1, "maximum": 16 }
+          }
+        }
+      }
+    },
+    "debtEntry": {
+      "type": "object", "additionalProperties": false, "required": ["fp", "rule", "path", "anchor"],
+      "properties": { "fp": { "$ref": "#/$defs/fp" }, "rule": { "$ref": "#/$defs/ruleId" }, "path": { "$ref": "#/$defs/relPath" }, "anchor": { "type": "string", "maxLength": 400 } }
+    },
+    "debt": {
+      "type": "object", "additionalProperties": false, "required": ["schema", "repo", "policy_hash", "commit", "rules", "known"],
+      "properties": {
+        "_note": { "type": "string" },
+        "schema": { "const": "bizcity_lint_debt@1" },
+        "repo": { "type": "string" },
+        "policy_hash": { "$ref": "#/$defs/sha256" },
+        "commit": { "type": ["string", "null"] },
+        "rules": { "type": "object" },
+        "known": { "type": "array", "items": { "$ref": "#/$defs/debtEntry" } }
+      }
+    },
+    "exceptions": {
+      "type": "object", "additionalProperties": false, "required": ["schema", "exceptions"],
+      "properties": {
+        "schema": { "const": "bizcity_lint_exceptions@1" },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "fp", "rule", "reason", "owner", "approver", "created_at", "expires_at"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^LINT-EX-[0-9]{4}$" }, "fp": { "$ref": "#/$defs/fp" }, "rule": { "$ref": "#/$defs/ruleId" },
+              "reason": { "type": "string", "minLength": 10 }, "owner": { "type": "string", "minLength": 2 }, "approver": { "type": "string", "minLength": 2 },
+              "created_at": { "$ref": "#/$defs/time" }, "expires_at": { "$ref": "#/$defs/time" }, "owner_decision": { "type": "string", "minLength": 3 }
+            }
+          }
+        }
+      }
+    },
+    "labels": {
+      "type": "object", "additionalProperties": false, "required": ["schema", "repo", "set", "commit", "reviewer", "labels"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "schema": { "const": "bizcity_lint_labels@1" },
+        "repo": { "type": "string" },
+        "set": { "enum": ["calibration", "holdout"] },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "reviewer": { "type": "object", "additionalProperties": false, "required": ["by", "independent"], "properties": { "by": { "type": "string", "minLength": 2 }, "independent": { "type": "boolean" } } },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["fp", "rule", "rule_version", "path", "verdict", "why"],
+            "properties": {
+              "fp": { "$ref": "#/$defs/fp" }, "rule": { "$ref": "#/$defs/ruleId" }, "rule_version": { "$ref": "#/$defs/semver" }, "path": { "$ref": "#/$defs/relPath" },
+              "verdict": { "enum": ["TP", "FP", "UNSURE"] }, "why": { "type": "string", "minLength": 5 }
+            }
+          }
+        }
+      }
+    },
+    "vectors": {
+      "type": "object", "additionalProperties": false, "required": ["rule", "cases"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "rule": { "$ref": "#/$defs/ruleId" },
+        "cases": {
+          "type": "array", "minItems": 5,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "set", "kind", "path", "why", "lines", "expect"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[bgs][0-9]{2}-[a-z0-9-]+$" },
+              "set": { "enum": ["calibration", "holdout"] },
+              "kind": { "enum": ["bad", "good", "semantic-bad"] },
+              "path": { "$ref": "#/$defs/relPath" },
+              "why": { "type": "string", "minLength": 10 },
+              "lines": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "expect": { "type": "array", "items": { "type": "integer", "minimum": 1 } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

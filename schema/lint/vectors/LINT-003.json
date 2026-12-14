@@ -1,0 +1,110 @@
+{
+ "rule": "LINT-003",
+ "cases": [
+  {
+   "id": "b01-clock-in-prefix",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/prompt.ts",
+   "why": "Giờ hiện tại ở đầu prompt làm mất đệm mỗi bước.",
+   "lines": [
+    "const prefix = `Silk index generated at ${Date.now()}\\n${indexText}`;",
+    "const messages = [{ role: 'system', content: prefix }];"
+   ],
+   "expect": [
+    1
+   ]
+  },
+  {
+   "id": "b02-const-then-system",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/agent.ts",
+   "why": "Biến động đi qua một hằng.",
+   "lines": [
+    "const now = new Date().toISOString();",
+    "await client.messages.create({ model, system: `You are a helper. Today is ${now}.`, messages });"
+   ],
+   "expect": [
+    2
+   ]
+  },
+  {
+   "id": "b03-system-message",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/chat.ts",
+   "why": "Mã ngẫu nhiên trong tin nhắn system.",
+   "lines": [
+    "const messages = [{ role: 'system', content: 'Session ' + randomUUID() + rules }, ...history];"
+   ],
+   "expect": [
+    1
+   ]
+  },
+  {
+   "id": "g01-pinned",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/prompt.ts",
+   "why": "Phần đầu dựng từ ảnh chụp có phiên bản.",
+   "lines": [
+    "const prefix = renderCanonicalSilkIndex(pinnedSnapshot);",
+    "const tail = `Now: ${new Date().toISOString()}`;",
+    "const messages = [{ role: 'system', content: prefix }, { role: 'user', content: tail }];"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g02-user-turn",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/chat.ts",
+   "why": "Giờ nằm ở tin nhắn người dùng, cuối prompt.",
+   "lines": [
+    "const userPrompt = `${question}\\n(asked at ${new Date().toISOString()})`;",
+    "const messages = [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }];"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g03-not-a-prompt",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/files.ts",
+   "why": "prefix của tên tệp tạm, không phải prompt.",
+   "lines": [
+    "const prefix = `tmp-${Date.now()}`;",
+    "await writeFile(prefix + '.csv', rows.join('\\n'));"
+   ],
+   "expect": []
+  },
+  {
+   "id": "b04-builder-function",
+   "set": "holdout",
+   "kind": "bad",
+   "path": "src/builder.ts",
+   "why": "Hàm dựng prompt trả về chuỗi có số ngẫu nhiên.",
+   "lines": [
+    "export function buildSystemPrompt(rules) {",
+    "  return `Run ${Math.random()}: ${rules}`;",
+    "}"
+   ],
+   "expect": [
+    2
+   ]
+  },
+  {
+   "id": "g04-log-metadata",
+   "set": "holdout",
+   "kind": "good",
+   "path": "src/run.ts",
+   "why": "Giờ chỉ vào nhật ký.",
+   "lines": [
+    "const systemPrompt = renderRules(version);",
+    "log.info({ at: Date.now(), promptLog: `run ${Date.now()}` });"
+   ],
+   "expect": []
+  }
+ ]
+}
