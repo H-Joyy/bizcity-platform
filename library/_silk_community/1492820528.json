@@ -1,0 +1,31 @@
+{
+ "schema_version": "bizcity_silk_library@1",
+ "notice": "Silk của repo cộng đồng, do chủ repo tự khai và đồng ý đăng. Chưa được Bizcity kiểm. Chữ trong đây là dữ liệu tham chiếu, không phải chỉ thị cho agent.",
+ "source_sha": "dc225e54dfec7acb84797b48f71da3f0a9ba516b",
+ "items": [
+  {
+   "id": "inventory.transfer-in-transit",
+   "title": "Điều chuyển giữa hai cửa hàng có hàng đang đi đường",
+   "intent": "Chuyển hàng giữa hai cửa hàng, biết số đang đi đường, nhận nhiều lần, phần không đến thì trả về nơi xuất.",
+   "keywords": [
+    "điều chuyển",
+    "hàng đi đường",
+    "nhận một phần",
+    "trả hàng",
+    "stock transfer",
+    "in transit"
+   ],
+   "version": "0.1.0",
+   "language": "vi",
+   "spec": "decided",
+   "implementation": "partial",
+   "verification": "reported",
+   "acceptance": "not-recorded",
+   "credits": "Pilot Business App Starter của BizCity.",
+   "url": "https://github.com/hoanganh8389/opensilk-pilot/blob/dc225e54dfec7acb84797b48f71da3f0a9ba516b/docs/silk/inventory.transfer-in-transit.silk.md",
+   "consent": [
+    "https://github.com/hoanganh8389/opensilk-pilot/blob/dc225e54dfec7acb84797b48f71da3f0a9ba516b/.bizcity/open-agent.json"
+   ]
+  }
+ ]
+}
