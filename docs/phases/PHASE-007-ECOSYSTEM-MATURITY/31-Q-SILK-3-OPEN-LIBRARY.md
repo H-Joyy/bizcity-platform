@@ -2,7 +2,7 @@
 
 <!-- [2026-12-14 12:43 AM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — gap analysis, quyết định đề xuất, kiến trúc, giao diện, lộ trình; theo đề bài Q-SILK-3 v0.1 của chủ. -->
 
-> **Trạng thái:** đề bài là đề xuất của chủ (v0.1). Bảy điểm ở §2 **chưa được duyệt từng điểm**; riêng phạm vi đồng ý cho 8 sợi open-ketoan đã mở sang **nội dung** ngày 14/12/2026 (open-ketoan #1672). Chưa triển khai lên bizcity.vn. <!-- [2026-12-14 12:49 AM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
+> **Trạng thái:** đề bài là đề xuất của chủ (v0.1). Bảy điểm ở §2 **chưa được duyệt từng điểm**; riêng phạm vi đồng ý cho 8 sợi open-ketoan đã mở sang **nội dung** ngày 14/12/2026 (open-ketoan #1672). **Đã triển khai lên bizcity.vn 14/12/2026** (plugin 0.12.0, open-hub 2.13.1). <!-- [2026-12-14 12:49 AM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
 
 ## 1. Kiểm kê (đọc `origin/main`, 14/12/2026)
 
@@ -64,7 +64,7 @@ Khuôn đóng, một mục sai thì bỏ cả tệp; chữ là chữ thuần, pl
 | Cổng | Việc | Trạng thái |
 |---|---|---|
 | A | Kiểm kê, quyết định, chọn pilot FEFO | tài liệu này; chờ §2 |
-| B | 8 trang tài sản | mã và dữ liệu nội dung xong (thế hệ 25); chưa triển khai |
+| B | 8 trang tài sản | đã triển khai (thế hệ 25) |
 | B2 | FEFO thêm `## Luồng`, `## Ví dụ minh hoạ` | chưa làm (PR ở open-ketoan) |
 | C | Portfolio repo / người | chưa làm; cần gắn `credits` với mã số GitHub |
 | D | Đọc sợi của repo ngoài đã đồng ý | chưa làm; chờ quyết 3 |
@@ -78,8 +78,8 @@ Trang FEFO nêu rõ giới hạn lô hết hạn chưa bị loại (open-ketoan 
 
 | AC | Kết quả 14/12/2026 |
 |---|---|
-| 01 | đạt ở WordPress dùng một lần: 8 sợi kèm quy tắc ghim `755ea661`; chưa triển khai |
-| 02 | đạt ở WordPress dùng một lần với dữ liệu thế hệ 25: R01–R05, giới hạn, `chưa kiểm`, `chưa ghi nghiệm thu`; chưa triển khai |
+| 01 | đạt trên bizcity.vn: 8 trang, 45 quy tắc ghim `755ea661` |
+| 02 | đạt trên bizcity.vn: R01–R05, giới hạn, `chưa kiểm`, `chưa ghi nghiệm thu` |
 | 03 | đạt ở vector: không có mục luồng thì không có lưu đồ |
 | 05 | một phần: thiếu `sharing: library` hoặc tệp đồng ý thì không phát; thẩm quyền người khai chưa kiểm được bằng máy |
 | 06 | một phần: dựng lại y hệt (T18) |
@@ -98,5 +98,8 @@ Trang FEFO nêu rõ giới hạn lô hết hạn chưa bị loại (open-ketoan 
 | plugin | `php tests/run.php` (PHP 8.1, 7.4) | T1–T18 đạt |
 | chạy thật | WordPress PHP 8.2 dùng một lần, `wp tol sync` thế hệ 24, chữ ký `VERIFIED` | danh sách và trang FEFO 200, sợi không có 404 |
 | dữ liệu | `library/_silk/open-ketoan.json`, `source_sha` `755ea661`, manifest thế hệ 25 đã ký | thật, kèm nội dung |
+
+<!-- [2026-12-14 04:40 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
+| công khai | `https://bizcity.vn/open-library/silks/`, đọc 14/12/2026 sau khi chủ triển khai | danh sách và 8 trang 200, sợi không có 404, sitemap 16 đường; `canonical` từng trang đúng sau open-hub #37 |
 
 GitHub Actions đang khoá: đây là bằng chứng trên máy. Rút lại: hoàn tác PR; không đổi schema cơ sở dữ liệu.
