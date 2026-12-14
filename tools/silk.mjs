@@ -266,6 +266,9 @@ function main(argv) {
     mkdirSync(join(lib, 'library', '_silk'), { recursive: true });
     writeFileSync(join(lib, 'library', '_silk', `${name}.json`), JSON.stringify(r.index, null, 2) + '\n');
     console.log(`đã ghi library/_silk/${name}.json: ${r.index.items.length} sợi`);
+    // [2026-12-14 04:55 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — tệp người để riêng (bên đọc cũ bỏ qua); không còn ai khai gh: thì xoá tệp cũ.
+    const who = join(lib, 'library', '_silk', `_people-${name}.json`);
+    if (r.people) { writeFileSync(who, JSON.stringify(r.people, null, 2) + '\n'); console.log(`đã ghi library/_silk/_people-${name}.json: ${r.people.people.length} người`); } else rmSync(who, { force: true });
   } else if (cmd === 'kpi') {
     // [2026-12-13 10:13 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — nhiều --repo được; --since YYYY-MM-DD đo tỉ lệ bắt nghiệp vụ
     const repos = argv.flatMap((a, i) => (a === '--repo' ? [resolve(argv[i + 1])] : []));

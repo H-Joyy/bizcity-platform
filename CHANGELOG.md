@@ -1,5 +1,10 @@
 # Changelog
 
+## [Chưa phát hành] — POS-V2 định vị liên thông kế toán
+
+<!-- [2026-12-14 04:33 PM Johnny Chu - Chu Hoàng Anh] POS-V2 -->
+- Chiến lược §13 và canon LDT §17 ghi quyết định 14/12; PHASE-008 (lộ trình, GAP, checklist). Không đổi chuẩn, hợp đồng, mã hay trạng thái canon.
+
 ## [Chưa phát hành] — REL-0.6.0-API
 
 <!-- [2026-12-13 09:10 PM Johnny Chu - Chu Hoàng Anh] REL-0.6.0-API -->
