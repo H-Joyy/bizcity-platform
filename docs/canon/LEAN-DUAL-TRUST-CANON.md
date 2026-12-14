@@ -451,3 +451,19 @@ Hai core càng trưởng thành phải càng ổn định và tinh gọn. Busine
 ## 17. Định vị 2026-12-14 (bổ sung của bizcity-platform)
 
 Trọng tâm thị trường đổi theo [chiến lược §13](../strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md): phần mềm doanh nghiệp liên quan kế toán. Canon này **không đổi nội dung, luật, mã luật hay trạng thái** (`proposed-for-repository-adoption` giữ nguyên). Technical Trust và Business / Financial Trust vẫn chứng minh riêng; điểm Trust của lõi không suy ra độ đúng kế toán của một ứng dụng.
+
+## 18. Mỗi repo nghiệp vụ là một nhà máy tài sản nghiệp vụ (bổ sung của bizcity-platform)
+
+<!-- [2026-12-14 08:48 PM Johnny Chu - Chu Hoàng Anh] BIZ-FACTORY — chủ dự án chỉ đạo 2026-12-14 -->
+
+Chủ dự án chốt ngày 14/12/2026: Open-Kế toán, Open-Kiot, Open-Cake và mọi repo lấy OpenSilk làm framework sản xuất tài sản nghiệp vụ theo chuẩn ngay từ lúc khởi tạo. Silk nhiều lên thì hệ sinh thái OpenSilk hình thành. Đây là bánh xe ở §9 nói theo ba thứ tích lũy; **không thêm luật, registry hay công cụ**.
+
+| Tích lũy | Nghĩa là | Cơ chế đang có | Có sẵn khi khởi tạo | Bằng chứng là có tác dụng |
+|---|---|---|---|---|
+| **Code** | Nghiệp vụ thực tế làm OpenSilk hoàn thiện hơn, ứng dụng sau thừa hưởng nhiều hơn | `bizcity_core_first@1` (A / B / C), `src/core-candidate/`, Capability Learning, Open Library | khối "Lõi trước" trong `AGENTS.md`, `docs/CAPABILITY-MAP.md` | app xoá được bản trùng; năng lực có app thứ hai dùng |
+| **Tri thức** | Mỗi yêu cầu nghiệp vụ có thể trở thành một Business Silk; AI không nghiên cứu lại từ đầu | khuôn tài liệu 20 mục (open-silk), `bizcity_silk_thread@1` §5d, Open Library | `AI-DOC-…/`, `docs/silk/` | `silk kpi`: Silk được dùng lại, được viết bản tiếp theo |
+| **Chất lượng** | Test, Conformance Engine và Quality Ratchet giảm nợ kỹ thuật khi mở rộng | Conformance Engine = `selfcheck`, `standard-check` và các bộ kiểm hợp đồng; Quality Ratchet = `code-quality-check` và các cổng "nợ chỉ được giảm" | ô bằng chứng trong mẫu PR, `docs/ACCEPTANCE.md`; `bizcity.code-quality.json` bật khi app có mã | số nợ giảm; lỗi cũ không quay lại |
+
+Vòng của một yêu cầu: link repo và một câu → tài liệu 20 mục → mã, test → Silk cùng PR → yêu cầu sau viết tiếp từ Silk đó.
+
+Giới hạn giữ nguyên: "có thể trở thành" Silk, không phải yêu cầu nào cũng thành (sửa nhỏ, prompt lặp thì không); số Silk chỉ là chỉ số phụ (§9); Silk công bố ra Open Library cần chủ đồng ý; không tự nâng trạng thái. Chưa có phép đo so sánh thì không nói tiết kiệm bao nhiêu.
