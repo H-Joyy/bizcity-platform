@@ -1373,5 +1373,121 @@
     ]
    }
   }
+ ],
+ "people_valid": {
+  "schema_version": "bizcity_silk_people@1",
+  "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "repo": "o/r",
+  "people": [
+   {
+    "login": "octo-cat",
+    "silks": [
+     "a.one"
+    ]
+   }
+  ]
+ },
+ "people_invalid": [
+  {
+   "name": "tên có thẻ",
+   "file": {
+    "schema_version": "bizcity_silk_people@1",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "repo": "o/r",
+    "people": [
+     {
+      "login": "a\"><script>",
+      "silks": [
+       "a.one"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "trùng người",
+   "file": {
+    "schema_version": "bizcity_silk_people@1",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "repo": "o/r",
+    "people": [
+     {
+      "login": "octo-cat",
+      "silks": [
+       "a.one"
+      ]
+     },
+     {
+      "login": "Octo-Cat",
+      "silks": [
+       "a.two"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "trường lạ (điểm)",
+   "file": {
+    "schema_version": "bizcity_silk_people@1",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "repo": "o/r",
+    "people": [
+     {
+      "login": "octo-cat",
+      "silks": [
+       "a.one"
+      ],
+      "score": 9
+     }
+    ]
+   }
+  },
+  {
+   "name": "không có sợi",
+   "file": {
+    "schema_version": "bizcity_silk_people@1",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "repo": "o/r",
+    "people": [
+     {
+      "login": "x",
+      "silks": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "id sợi độc",
+   "file": {
+    "schema_version": "bizcity_silk_people@1",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "repo": "o/r",
+    "people": [
+     {
+      "login": "x",
+      "silks": [
+       "../x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "repo sai",
+   "file": {
+    "schema_version": "bizcity_silk_people@1",
+    "source_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "repo": "o/r/../x",
+    "people": [
+     {
+      "login": "octo-cat",
+      "silks": [
+       "a.one"
+      ]
+     }
+    ]
+   }
+  }
  ]
 }

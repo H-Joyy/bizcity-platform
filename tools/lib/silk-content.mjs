@@ -65,6 +65,24 @@ export function contentOf(meta, body) {
   return out;
 }
 
+// [2026-12-14 04:55 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — người được ghi công: chỉ `contributors: [gh:<tên>]` khai trong sợi, không suy từ chữ "Ghi công" hay git blame.
+export const GH_RE = /^gh:([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))$/;
+const LOGIN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
+
+/** Kiểm khuôn tệp người ghi công (chung vector với bản PHP). */
+export function checkPeople(d) {
+  const keys = (o, want) => o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).sort().join() === [...want].sort().join();
+  if (!keys(d, ['schema_version', 'source_sha', 'repo', 'people']) || d.schema_version !== 'bizcity_silk_people@1') return ['schema_version'];
+  if (!/^[0-9a-f]{40}$/.test(d.source_sha) || !/^[\w.-]+\/[\w.-]+$/.test(d.repo) || !Array.isArray(d.people) || d.people.length > 200) return ['đầu tệp sai'];
+  const seen = new Set();
+  return d.people.flatMap((p, n) => {
+    const ok = keys(p, ['login', 'silks']) && LOGIN_RE.test(p.login) && !seen.has(p.login.toLowerCase()) && Array.isArray(p.silks) && p.silks.length > 0 && p.silks.length <= 500
+      && new Set(p.silks).size === p.silks.length && p.silks.every((x) => typeof x === 'string' && /^[a-z0-9][a-z0-9.-]{0,99}$/.test(x));
+    if (ok) seen.add(p.login.toLowerCase());
+    return ok ? [] : [`người ${n} sai khuôn`];
+  });
+}
+
 /** Kiểm khuôn một index công bố (dùng chung vector với bản PHP của tracking-open-library). Trả danh sách lỗi. */
 export function checkIndex(d) {
   const e = [];
