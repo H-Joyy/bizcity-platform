@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-14T15:33:11.042Z",
+  "generated": "2026-12-14T16:10:37.804Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -738,18 +738,25 @@
           "line": 18
         },
         {
+          "id": "LINT-12",
+          "group": "Đang làm / có mã",
+          "text": "App dựng từ khuôn của open-silk có sẵn Lint: paths: [\".\"], sổ nợ rỗng không bị chặn khi luật lên bản <!-- [2026-12-14 11:08 PM Johnny Chu - Chu Hoàng Anh] LINT-12 -->",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 19
+        },
+        {
           "id": "LINT-10",
           "group": "Bị chặn",
           "text": "Lượt semantic thật đầu tiên: chủ chọn provider, cho phép gửi mã, đặt hạn mức",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
-          "line": 19
+          "line": 20
         },
         {
           "id": "LINT-11",
           "group": "Bị chặn",
           "text": "Người rà độc lập gán nhãn; đủ điều kiện mới đề nghị nâng nấc",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
-          "line": 20
+          "line": 21
         }
       ]
     }

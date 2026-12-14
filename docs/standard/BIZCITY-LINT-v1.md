@@ -43,7 +43,7 @@ Bí danh `OSQ-001…005` trỏ về cùng số.
 | R-LINT-1 | Một luật phải có mã, phiên bản, chủ, phạm vi, xuất xứ, bất biến, ngoại lệ, cách sửa, chi phí và vector: ≥ 2 ca xấu, ≥ 3 ca tốt, mỗi loại có ca giữ riêng. |
 | R-LINT-2 | Phần tĩnh đi trước. Điều máy không phân biệt được thì **không báo**, và ghi vào `not_detected`. |
 | R-LINT-3 | Vi phạm mới của luật đang chặn ⇒ KHÔNG ĐẠT. Vi phạm mới của luật shadow ⇒ cảnh báo. Nợ cũ không chặn ai. |
-| R-LINT-4 | Đổi phạm vi đo, hoặc đổi phiên bản luật ⇒ lập lại sổ nợ trong PR có người duyệt. |
+| R-LINT-4 | Đổi phạm vi đo, hoặc đổi phiên bản một luật **đang có nợ** ⇒ lập lại sổ nợ trong PR có người duyệt. Luật không có nợ thì lên bản không cần làm gì. <!-- [2026-12-14 11:08 PM Johnny Chu - Chu Hoàng Anh] LINT-12 --> |
 | R-LINT-5 | Repo chỉ bật chặn được luật đã ở nấc verified hoặc enforced trong danh bạ. |
 | R-LINT-6 | Thiếu sổ, thiếu TypeScript, tệp lỗi cú pháp, thiếu khai `tenancy` ⇒ BỊ CHẶN. SKIP, NOT_RUN không phải ĐẠT. |
 | R-LINT-7 | Ngoại lệ ghi cho đúng một phát hiện, có lý do, người nhận, người duyệt khác người nhận, hạn dùng. |
