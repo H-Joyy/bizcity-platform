@@ -29,7 +29,7 @@ Bộ `mockups/` nhắc trong đề bài (reuse graph, portfolio, points simulato
 | 4 | Mỗi sợi có trang; repo / người / tổ chức có portfolio; nhận hồ sơ là tuỳ chọn | trang sợi đã làm, portfolio chờ |
 | 5 | Tính theo quan hệ và bằng chứng; điểm `S + 5R` **chỉ nghiên cứu** | chờ duyệt; không bật |
 | 6 | Leaderboard, huy hiệu, đồ thị, lịch sử | chờ §5 cổng E, F |
-| 7 | Nghiệm thu bằng 8 sợi open-ketoan và một repo ngoài độc lập | 8 thẻ có; repo ngoài chưa có |
+| 7 | Nghiệm thu bằng 8 sợi open-ketoan và một repo ngoài độc lập | 8 thẻ có; `opensilk-pilot` đã đi hết đường; repo của người ngoài chưa có <!-- [2026-12-14 06:49 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
 
 **Cần chủ quyết trước khi đi tiếp:**
 
@@ -67,7 +67,7 @@ Khuôn đóng, một mục sai thì bỏ cả tệp; chữ là chữ thuần, pl
 | B | 8 trang tài sản | đã triển khai (thế hệ 25) |
 | B2 | FEFO thêm `## Luồng`, `## Ví dụ minh hoạ` | xong: FEFO 0.2.0 (open-ketoan #1718), manifest thế hệ 26, nháp chưa người nghiệp vụ duyệt <!-- [2026-12-14 04:47 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
 | C | Portfolio repo / người | mã xong (plugin 0.13.0, manifest thế hệ 27; `contributors: [gh:…]` open-ketoan #1722), **đã triển khai** (đọc trên bizcity.vn: repo 8 sợi, 3 portfolio 6/4/3 sợi, người chưa xác nhận 404, trang cá nhân noindex) <!-- [2026-12-14 05:28 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->; tổ chức chưa làm; dùng tên đăng nhập, chưa dùng mã số GitHub <!-- [2026-12-14 05:17 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
-| D | Đọc sợi của repo ngoài đã đồng ý | mã xong: `tools/silk-community.mjs` ghi `library/_silk_community/<mã repo>.json` (thư mục riêng, agent không đọc; không danh sách người; bỏ sợi khai repo khác hoặc nghi chỉ dẫn nhúng). Chạy thật 14/12: 6 repo đã đồng ý liệt kê, **chưa repo nào khai `share.silk`** nên chưa có sợi nào <!-- [2026-12-14 05:37 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
+| D | Đọc sợi của repo ngoài đã đồng ý | **đã chạy trên bizcity.vn** (thế hệ 28): `opensilk-pilot` khai `share.silk: card`, một thẻ có nhãn "chưa kiểm", noindex, không vào sitemap. Repo này cùng chủ với dự án, **chưa có repo của người khác** nào khai. Cập nhật bằng tay: `community-repos refresh --write` → `silk-community refresh --write` (cần `GITHUB_TOKEN`, không có thì GitHub chặn 403) → `publish-library --write` <!-- [2026-12-14 06:49 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
 | E | Đồ thị tái sử dụng đã xác minh | chưa làm |
 | F | Bảng Sáng tạo / Tái sử dụng; huy hiệu sau khi duyệt | chưa làm |
 | G | Quy mô, SEO, góc nhìn agent L0–L3 | sitemap trang sợi đã có; phần còn lại chưa |
@@ -103,6 +103,6 @@ Trang FEFO nêu rõ giới hạn lô hết hạn chưa bị loại (open-ketoan 
 | công khai | `https://bizcity.vn/open-library/silks/`, đọc 14/12/2026 sau khi chủ triển khai | danh sách và 8 trang 200, sợi không có 404, sitemap 16 đường; `canonical` từng trang đúng sau open-hub #37 |
 
 
-Repo ngoài: `node tools/silk-community.mjs --self-test` đạt; `refresh` chạy thật (chạy thử) ra 0 sợi. Chưa có repo ngoài thật nào chạy hết đường này.
+Repo ngoài: `node tools/silk-community.mjs --self-test` đạt. Đọc bizcity.vn sau khi chủ đồng bộ: danh sách 200 có 9 sợi, trang sợi pilot 200 kèm nhãn "Bizcity chưa kiểm" và `noindex`, trang repo 200, sitemap không có pilot. <!-- [2026-12-14 06:49 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
 
 GitHub Actions đang khoá: đây là bằng chứng trên máy. Rút lại: hoàn tác PR; không đổi schema cơ sở dữ liệu.
