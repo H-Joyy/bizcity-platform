@@ -29,6 +29,7 @@ Phase này không tạo sổ, chuẩn, registry, bộ kiểm hay điểm Trust m
 | MAT-10 | open-agent (mới) · bizcity-platform · tracking-open-library | Open Agent Network: danh tính, biên nhận ký, chia sẻ repo, trang agent | [21 §6](21-KIEN-TRUC-OPEN-AGENT.md#6-nghiệm-thu) | ◐ Q-OA duyệt; công cụ công khai, bốn kit cài sẵn, đọc repo đồng ý xong; còn trang hiển thị và chạy thử <!-- [2026-12-12 06:29 PM Johnny Chu - Chu Hoàng Anh] MAT-10a — mở MAT-10 --> |
 | MAT-07e | — | nâng cổng thành bắt buộc | chủ duyệt sau khi có số của MAT-07b | ☐ |
 | MAT-11 | bizcity-platform (chuẩn) · open-ketoan (pilot) | Silk Thread: một ý định nghiệp vụ, một sợi liên kết | [30 §3–§4](30-SILK-THREAD.md) | ◐ chuẩn nháp, bộ kiểm, Golden Case 1 nháp; chờ Q-SILK-1…5 <!-- [2026-12-13 04:59 PM Johnny Chu - Chu Hoàng Anh] MAT-11 --> |
+| MAT-12 | bizcity-platform (công cụ, skill) · open-ketoan (thí điểm) | Tiếp nhận nghiệp vụ thành Silk trước khi code | [32](32-NATIVE-BUSINESS-SILK-INTAKE.md) | ◐ công cụ và skill xong; thí điểm chờ PR đầu tiên của contributor <!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 --> |
 
 ## 2. Đợt thử biên nhận (MAT-07b)
 
