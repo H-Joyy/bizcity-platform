@@ -32,8 +32,19 @@ Mẫu sau khi có luật còn nhỏ, nhưng không có lượt nào tự tạo s
 
 Chạy trên 556 PR ở trên:
 
-- **Nhắc 29 PR** (5 %). Đọc tên nhánh và tệp, khoảng 6 PR có vẻ chỉ là giao diện, giữ chỗ hoặc hạ tầng. Chưa đọc từng diff, nên đây là ước lượng.
-- **39 PR đổi mã API mà không nhắc.** Theo tên nhánh, gần hết là nâng lõi, đăng nhập, phát hành. Một hai PR (biểu đồ bán hàng, tồn máy bán) có thể có nghiệp vụ.
+<!-- [2026-12-14 11:30 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — thay ước lượng theo tên nhánh bằng kết quả đọc diff -->
+**Đọc diff ngày 14/12/2026** (lượt quét lại ra 558 PR, 28 PR bị nhắc; mốc nền ở §1 ghi 556 và 29, có lẽ do mốc giờ bắt đầu khác nhau):
+
+| Kết quả | Số PR | PR ở open-ketoan |
+|---|---|---|
+| Nhắc đúng: có luật nghiệp vụ | 21 | 1708, 1687, 1635, 1521, 1486, 1484, 1481, 1379, 1377, 1369, 1289, 1240, 1238, 1237, 1144, 1141, 1139, 1138, 1115, 1083, 1082 |
+| Nhắc nhầm: giao diện, sửa lỗi nhỏ | 5 (18 %) | 1688, 1163, 1143, 1087, 1086 |
+| Lưng chừng | 2 | 1350 (định danh tài sản vào lõi), 1048 (làm lại màn, kèm một hàm lọc theo quyền) |
+| Sót | ít nhất 1 | 1519 (biểu đồ bán hàng: công thức doanh thu thuần, vòng quay tồn) |
+
+- **Cách đọc:** phiếu, migration và tệp quy tắc làm PR bị nhắc; tệp dài đọc phần đầu. Một người đọc, chưa có người rà thứ hai. Trong 43 PR đổi mã máy chủ mà không bị nhắc, chỉ mở diff 4 PR, còn lại xem tên và tệp, nên số sót là mức tối thiểu.
+- **Giữ nguyên luật nhắc.** Bỏ qua PR chỉ đổi giao diện thì hết hai lượt nhầm (1163, 1143) nhưng mất hai lượt đúng (1379 thứ tự lấy giá hợp đồng, 1289 phạm vi áp dụng). Nhầm tốn một dòng `Silk: NO-OP`; sót thì mất tri thức.
+- **Chưa đủ điều kiện bắt buộc** (§6 cần nhắc sai ≤ 5 %).
 - Đã sửa trong lúc đo: chữ trong chuỗi SQL, phiếu chỉ đổi trạng thái, PR đồng bộ nhánh.
 
 Cổng không chặn. Nó không biết nội dung sợi đúng hay sai.
@@ -92,3 +103,4 @@ Phát hiện đáng giá nhất: bảng giá của phần mềm là giá đã g�
 ## 7. Nhật ký
 
 - 2026-12-14: công cụ, skill, mốc nền, Golden Case, lượt thử đầu.
+- 2026-12-14: đọc diff 28 PR bị nhắc, thay số ước lượng ở §2.
