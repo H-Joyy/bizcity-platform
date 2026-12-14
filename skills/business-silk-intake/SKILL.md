@@ -46,10 +46,12 @@ Chuẩn: [`bizcity_silk_thread@1`](../../docs/standard/BIZCITY-SILK-THREAD-v1.md
 
 PDF hoặc Markdown viết theo skill [`business-specification`](https://github.com/hoanganh8389/open-ketoan/blob/main/skills/business-specification/SKILL.md) kết thúc bằng khối này. Đi tiếp từ đó, đừng tách lại từ đầu:
 
+- **Có bản Markdown thì đọc bản đó;** chữ chép từ PDF có thể hỏng dù nhìn trên trang vẫn đúng. Chỉ có PDF mà mã hay dấu lạ (`&5($T(`, `F501`) thì đọc lại bằng hình của trang, không đoán.
 - **Tin sau khi đối chiếu.** Mở từng Silk ở `existing` bằng `silk show <id>`; so `base_commit` với `main` hiện tại (`git log <base_commit>..origin/main -- <sources>`). ID, phiên bản hay commit không thấy thật thì báo người dùng và coi như không có. Nguồn đã đổi sau commit đó thì đọc lại phần đổi.
 - **Giữ nguyên mã** BR, FR, UAT, EX, INV, Q trong phiếu, sợi, tên test và mô tả PR.
 - `decision` là đề nghị. Tìm lại ở bước 2 rồi mới quyết; `candidate` là tên gợi ý, chưa phải Silk đã có.
 - `open_decisions` là danh sách câu hỏi của bước 8. `blocking` còn mục nào thì chưa code phần phụ thuộc mục đó.
+- `decision: EVOLVE` là bản tiếp theo của một sợi đã có: chỉ làm phần **sửa**, **thay** và mã mới; quy tắc **kế thừa** đã có mã và test thì giữ, chạy lại test cũ. Mã mới trùng mã đã dùng trong sợi thì đổi mã mới, không đổi mã cũ. <!-- [2026-12-14 08:07 PM Johnny Chu - Chu Hoàng Anh] SILK-LOOP — khép vòng -->
 - Bảng điểm trong tài liệu do người viết tự chấm. Không chép thành `verification` hay `acceptance` của sợi.
 - `sharing: private` thì làm sạch trước khi ghi vào repo công khai, như bước 5.
 
@@ -64,12 +66,15 @@ Mỗi `UAT` tự động được thành một test mang mã đó trong tên.
 | giả định kỹ thuật | loại `implementation`, câu bắt đầu bằng "Giả định:" |
 | trái với luật hay mã đang chạy | `Mâu thuẫn chưa giải`, dẫn cả hai bên |
 | chưa quyết | `Chưa quyết`, mỗi câu một mã |
+| câu hỏi đã có người chốt | chuyển sang `Quyết định`, giữ mã `Q`, dẫn nơi ghi lời chốt; xoá khỏi `Chưa quyết` |
+| màn hình, mockup | `Màn và mockup`: mã màn, đang có, đề xuất chưa có mã, mockup gần nhất (vẽ lại bằng dữ liệu mẫu, không phải ảnh chụp) |
 | đã chạy thật | `Bằng chứng`, kèm `run_id` |
 
 ## Trong và sau khi code
 
 - Giữ nguyên Silk ID. Người dùng chốt hoặc sửa một điều thì sửa phiếu và sợi ngay trong nhánh đó.
 - Sau commit mã: gắn hàm, hợp đồng, test vào sợi, ghim lại commit, nâng `implementation` đúng mức. `verification: run` chỉ khi có `run_id` của lượt chạy thật; `accepted` chỉ khi có biên bản.
+- **Khép vòng** (chuẩn §5d): phần màn đã có mã chuyển từ "đề xuất" sang "đang có"; câu đã chốt sang `Quyết định`; `Lịch sử` ghi tài liệu nào gây ra thay đổi. Yêu cầu sau viết tiếp từ ba chỗ này.
 - `silk index`, `silk check`, `silk readme --write`, rồi `silk gate --repo . --base origin/main`.
 - Có tệp sợi trong PR thì cổng tự hiểu CREATE / EVOLVE. Chỉ REUSE và NO-OP cần một dòng trong **commit**: `Silk: REUSE <id>` hoặc `Silk: NO-OP — <lý do>`. Chép dòng đó vào mô tả PR.
 - Ghi công: `contributors` (dạng `gh:<tài khoản>`) là người chỉ đạo phiên và người có tên trong nguồn. Không biết tài khoản thì bỏ hẳn trường đó, đừng điền "chưa rõ". Không biết ai soạn đặc tả thì nói vậy ở mục `Ghi công`, đừng gán cho một phòng ban. Không ghi agent.

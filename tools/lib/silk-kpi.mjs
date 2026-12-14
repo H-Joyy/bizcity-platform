@@ -57,7 +57,8 @@ export function kpi(repos, { library, ref = 'origin/main', since, dir = 'docs/si
     return { repo, status: 'OK', silks: silks.length, ...(since ? { capture: capture(repo, { ref, since, dir }) } : {}) };
   });
   const lib = library && join(library, 'library', '_silk');
-  const indexed = !library ? 'UNKNOWN' : !existsSync(lib) ? 0 : readdirSync(lib).filter((f) => f.endsWith('.json')).reduce((n, f) => n + JSON.parse(readFileSync(join(lib, f), 'utf8')).items.length, 0);
+  // [2026-12-14 08:07 PM Johnny Chu - Chu Hoàng Anh] SILK-LOOP — _silk còn có tệp người góp (_people-*.json) không có items; trước đây làm kpi sập
+  const indexed = !library ? 'UNKNOWN' : !existsSync(lib) ? 0 : readdirSync(lib).filter((f) => f.endsWith('.json')).reduce((n, f) => n + (JSON.parse(readFileSync(join(lib, f), 'utf8')).items?.length ?? 0), 0);
   return {
     schema_version: 'bizcity_silk_kpi@1',
     retrospective: sum.retrospective, native: sum.native,
@@ -85,6 +86,8 @@ export function kpiSelfTest(want) {
     want('kpi: đếm native và người góp', r.native === 1 && r.retrospective === 1 && r.declared_reuse.length === 1 && r.native_contributors.join() === 'Thủy');
     want('kpi: chỉ tính commit đụng vùng có sợi', c.relevant === 2 && c.with_silk === 1 && c.without_silk[0].subject === 'đổi mã, quên sợi');
     want('kpi: không đọc được ref là UNKNOWN', kpi([dir], { ref: 'khong-co' }).repos[0].status === 'UNKNOWN');
+    put('library/_silk/a.json', '{"items":[{},{}]}'); put('library/_silk/_people-a.json', '{"people":[]}');
+    want('kpi: tệp người góp trong thư viện không làm sập, không tính là sợi', kpi([dir], { ref: 'HEAD', library: dir }).indexed_in_library === 2);
     want('kpi: không có thư viện là UNKNOWN', r.indexed_in_library === 'UNKNOWN' && r.reused_by_other_repo === 'UNKNOWN');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }

@@ -31,4 +31,4 @@ Loại: `invariant` · `policy` · `decision` · `exception` · `implementation`
 ## Nguồn
 - Đặc tả: `docs/BUSINESS-SPEC.md`
 
-<!-- Thêm mục khi có thật: Phạm vi áp dụng · Quyết định · Ngoại lệ · Cảnh báo · Luồng · Bản đồ hiện thực · Test · Bằng chứng · Lỗi đã biết · Nghiệm thu · Dùng lại · Lịch sử · Ghi công · Sợi liên quan · Mâu thuẫn chưa giải -->
+<!-- Thêm mục khi có thật: Phạm vi áp dụng · Quyết định · Ngoại lệ · Cảnh báo · Luồng · Bản đồ hiện thực · Test · Bằng chứng · Lỗi đã biết · Nghiệm thu · Dùng lại · Lịch sử · Ghi công · Sợi liên quan · Mâu thuẫn chưa giải · Chưa quyết · Màn và mockup (mã màn | đang có | đề xuất chưa có mã | mockup gần nhất) -->
