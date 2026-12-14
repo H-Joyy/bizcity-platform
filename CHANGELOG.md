@@ -1,5 +1,10 @@
 # Changelog
 
+## [Chưa phát hành] — MAT-13 Đặc tả nghiệp vụ từ một đường dẫn (thí điểm)
+
+<!-- [2026-12-14 10:30 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC -->
+- Skill `business-silk-intake` nhận tiếp tài liệu có khối `silk_handoff`. Không đổi chuẩn, schema hay công cụ; repo khác không phải làm gì.
+
 ## [Chưa phát hành] — POS-V2 định vị liên thông kế toán
 
 <!-- [2026-12-14 04:33 PM Johnny Chu - Chu Hoàng Anh] POS-V2 -->
