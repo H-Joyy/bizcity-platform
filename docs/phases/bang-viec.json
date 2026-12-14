@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-14T10:41:50.860Z",
+  "generated": "2026-12-14T10:44:48.008Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -459,8 +459,8 @@
         },
         {
           "id": "POS-010",
-          "group": "Chưa làm",
-          "text": "Đồng bộ mô tả / topic GitHub (cần chủ cho phép sync --apply)",
+          "group": "Xong",
+          "text": "Đồng bộ mô tả / topic GitHub — chủ cho phép 14/12; npm run sync -- --apply đổi hai mô tả (open-silk, clone-everything), topic không đổi; chạy lại không còn khác biệt <!-- [2026-12-14 05:44 PM Johnny Chu - Chu Hoàng Anh] POS-010 -->",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 17
         },

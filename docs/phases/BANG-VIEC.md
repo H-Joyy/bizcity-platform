@@ -8,9 +8,9 @@
 |---|---|
 | Đang làm / có mã | 4 |
 | Bị chặn | 1 |
-| Chưa làm | 38 |
+| Chưa làm | 37 |
 | Hoãn | 0 |
-| Xong | 25 |
+| Xong | 26 |
 | Huỷ | 0 |
 | Đã chuyển | 0 |
 | Theo dõi ở repo khác | 0 |
@@ -27,7 +27,7 @@
 | [PHASE-005-LEAN-CODE](PHASE-005-LEAN-CODE/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-006-BUSINESS-APP-STARTER](PHASE-006-BUSINESS-APP-STARTER/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-007-ECOSYSTEM-MATURITY](PHASE-007-ECOSYSTEM-MATURITY/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
-| [PHASE-008-ACCOUNTING-CONNECTED](PHASE-008-ACCOUNTING-CONNECTED/) | Đang làm / có mã | 10 | 2 | 1 | 6 | 19 |
+| [PHASE-008-ACCOUNTING-CONNECTED](PHASE-008-ACCOUNTING-CONNECTED/) | Đang làm / có mã | 11 | 2 | 1 | 5 | 19 |
 
 ## Đang làm / có mã (4)
 
@@ -44,7 +44,7 @@
 |---|---|---|
 | [POS-016](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L23) | PHASE-008-ACCOUNTING-CONNECTED | Lượt đo đầu tiên (chủ duyệt ngân sách) |
 
-## Chưa làm (38)
+## Chưa làm (37)
 
 | Mã | Phase | Việc |
 |---|---|---|
@@ -80,7 +80,6 @@
 | [UIF-KT-2](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L20) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | sáu test luồng vàng + ca âm + fixture (UIF-L1) |
 | [UIF-KT-3](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L21) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | keys + document_links trên bản ghi vòng đời; UIF-AT15 |
 | [UIF-KT-4](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L22) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | rà 0205 một dòng nhiều thẻ + giá vốn đổi sau ghi tăng |
-| [POS-010](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L17) | PHASE-008-ACCOUNTING-CONNECTED | Đồng bộ mô tả / topic GitHub (cần chủ cho phép sync --apply) |
 | [POS-011](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L18) | PHASE-008-ACCOUNTING-CONNECTED | Trang open-hub /open-silk/, /vibe-anything/ và landing page theo content pack (cần đọc router, deploy do chủ) |
 | [POS-015](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L22) | PHASE-008-ACCOUNTING-CONNECTED | Harness cho arm C/D/E và nhánh Supabase, adapter sổ chung, kế toán duyệt acceptance |
 | [POS-017](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L24) | PHASE-008-ACCOUNTING-CONNECTED | Review và duyệt nội dung 6 tuần rồi mới đăng |

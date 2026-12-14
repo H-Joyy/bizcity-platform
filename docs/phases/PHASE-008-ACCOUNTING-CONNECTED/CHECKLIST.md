@@ -14,7 +14,7 @@
 | POS-007 | Lan toả khối README và geo.json sang 18 repo (đã merge) | ✅ |
 | POS-008 | Chủ trả lời Q-POS-1…6 — Q-POS-1…3 theo bản đã merge; Q-POS-4…6 còn mở | 🟡 |
 | POS-009 | Merge #55, sinh lại và merge các PR lan toả theo cổng của từng repo — #55 và 18 PR lan toả đã merge; cổng kiểm ở README §5 | ✅ |
-| POS-010 | Đồng bộ mô tả / topic GitHub (cần chủ cho phép `sync --apply`) | ☐ |
+| POS-010 | Đồng bộ mô tả / topic GitHub — chủ cho phép 14/12; `npm run sync -- --apply` đổi hai mô tả (open-silk, clone-everything), topic không đổi; chạy lại không còn khác biệt <!-- [2026-12-14 05:44 PM Johnny Chu - Chu Hoàng Anh] POS-010 --> | ✅ |
 | POS-011 | Trang open-hub `/open-silk/`, `/vibe-anything/` và landing page theo content pack (cần đọc router, deploy do chủ) | ☐ |
 | POS-012 | Trang tài sản Silk và hồ sơ người góp trên tracking-open-library; cập nhật README thiếu route Silk; kiểm thế hệ manifest đang chạy — route Silk và portfolio đã vào README (tracking #26, #28); trang sợi và portfolio người / repo đã chạy (PHASE-007 · 31 cổng B, C); portfolio tổ chức chưa làm | 🟡 |
 | POS-013 | Cập nhật trạng thái Q-SILK-3 trong chuẩn Silk Thread theo đồng ý nội dung #1672 — chuẩn Silk Thread §3, §5 | ✅ |

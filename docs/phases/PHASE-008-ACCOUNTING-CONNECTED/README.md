@@ -50,7 +50,7 @@ Checklist: [CHECKLIST.md](CHECKLIST.md).
 - **Q-POS-3** open-ketoan giữ câu mở đầu "Framework Dual Trust cho phần mềm doanh nghiệp, không chỉ ERP." hay đổi theo định vị mới?
 - **Q-POS-4** Màu, banner, slug landing page trong BRAND / content pack.
 - **Q-POS-5** Ngân sách và model cho ABCDE và nhánh Supabase.
-- **Q-POS-6** Câu cũ còn ở nơi ngoài 18 repo: open-hub (`/open-silk/`, `/vibe-anything/`), mô tả / topic GitHub (`npm run sync -- --apply`), luật cá nhân của phiên làm việc và skill `opensilk-voice`.
+- **Q-POS-6** Câu cũ còn ở nơi ngoài 18 repo: open-hub (`/open-silk/`, `/vibe-anything/`), mô tả / topic GitHub (đã đồng bộ 14/12, POS-010), luật cá nhân của phiên làm việc và skill `opensilk-voice`.
 
 ## 5. Bằng chứng và giới hạn
 
@@ -60,5 +60,5 @@ Checklist: [CHECKLIST.md](CHECKLIST.md).
 - clone-everything: cổng bắt được `SKILL.md` ở gốc chưa mirror câu mới; đã sửa trước khi merge.
 - **Chưa đạt, có sẵn trên `main`, không do PR:** open-silk 993 đạt · 2 hỏng · 772 bỏ qua (`s046-4-bi-danh`, `s046-luot-d2`); open-cake 1 hỏng (`loi-dev` · core:link).
 - **Chưa đo được:** test cần PostgreSQL (không có ở máy này), gồm phần lớn open-kiot và các ca bỏ qua của open-silk / open-cake.
-- Chưa đăng bài, phase này chưa deploy gì, chưa đổi metadata GitHub, chưa chạy benchmark trả phí.
+- Chưa đăng bài, phase này chưa deploy gì, chưa chạy benchmark trả phí.
 - Chưa đo lượng tìm kiếm, thứ hạng hay độ chính xác khi AI trích; chưa audit mã nguồn website.
