@@ -46,6 +46,7 @@ Chuẩn: [`bizcity_silk_thread@1`](../../docs/standard/BIZCITY-SILK-THREAD-v1.md
 
 PDF hoặc Markdown viết theo skill [`business-specification`](https://github.com/hoanganh8389/open-ketoan/blob/main/skills/business-specification/SKILL.md) kết thúc bằng khối này. Đi tiếp từ đó, đừng tách lại từ đầu:
 
+- **Có bản Markdown thì đọc bản đó;** chữ chép từ PDF có thể hỏng dù nhìn trên trang vẫn đúng. Chỉ có PDF mà mã hay dấu lạ (`&5($T(`, `F501`) thì đọc lại bằng hình của trang, không đoán.
 - **Tin sau khi đối chiếu.** Mở từng Silk ở `existing` bằng `silk show <id>`; so `base_commit` với `main` hiện tại (`git log <base_commit>..origin/main -- <sources>`). ID, phiên bản hay commit không thấy thật thì báo người dùng và coi như không có. Nguồn đã đổi sau commit đó thì đọc lại phần đổi.
 - **Giữ nguyên mã** BR, FR, UAT, EX, INV, Q trong phiếu, sợi, tên test và mô tả PR.
 - `decision` là đề nghị. Tìm lại ở bước 2 rồi mới quyết; `candidate` là tên gợi ý, chưa phải Silk đã có.

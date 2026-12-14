@@ -129,6 +129,8 @@ Tài liệu nghiệp vụ → sợi → mã và bằng chứng → sợi → **t
 | Câu nào đã chốt | `## Quyết định`: chuyển từ `Chưa quyết` sang, **giữ mã `Q`**, ghi ngày và nơi ghi lời chốt. Kéo theo đổi luật thì sửa quy tắc tương ứng |
 | Vì sao đổi | `## Lịch sử`: phiên bản, tài liệu hoặc phiếu gây ra thay đổi |
 
+Người và AI thường mở thẳng sợi, không qua trang dẫn của repo. Repo có khuôn tài liệu nghiệp vụ thì dưới tên sợi đặt một dòng dẫn tới khuôn đó.
+
 Yêu cầu kế tiếp cùng ý định là EVOLVE trên cùng Silk ID: giữ mã cũ, đánh số tiếp. Ba mục trên là tuỳ chọn; sợi cũ không phải sửa. Vòng có lớn lên hay không đọc ở `kpi --since` (`intake`: EVOLVE, REUSE so với CREATE), không ước lượng.
 
 **Ghim commit:** tham chiếu tính theo một commit **đã có**. Đang sửa dở (cây bẩn) thì chưa được ghi `run` hay `accepted`; commit mã trước, ghim và sinh index / README ở commit tài liệu sau trong cùng PR. Sợi không cần chứa hash của commit chứa chính nó. Không có LLM (CI) thì công cụ chỉ báo `IMPACTED` / `STALE`, không tự viết tri thức.
