@@ -446,3 +446,8 @@ Hai core càng trưởng thành phải càng ổn định và tinh gọn. Busine
 | open-ketoan | AGENTS.md trỏ canon này; mẫu core admission vào ADR mới; trả lời câu 16.2.1 | cùng đợt |
 | opensilk-growth | thông điệp USP "AI nhanh. Nghiệp vụ chuẩn. Số liệu có căn cứ." vào `brand/messaging.json` khi chủ duyệt câu chữ | khi chủ duyệt |
 | opensilk-benchmarks | LDT-K04 / K05 / K06 thành workload đo được | sau baseline SilkBench |
+
+<!-- [2026-12-14 04:33 PM Johnny Chu - Chu Hoàng Anh] POS-V2 — owner decision 2026-12-14: accounting-connected market focus -->
+## 17. Định vị 2026-12-14 (bổ sung của bizcity-platform)
+
+Trọng tâm thị trường đổi theo [chiến lược §13](../strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md): phần mềm doanh nghiệp liên quan kế toán. Canon này **không đổi nội dung, luật, mã luật hay trạng thái** (`proposed-for-repository-adoption` giữ nguyên). Technical Trust và Business / Financial Trust vẫn chứng minh riêng; điểm Trust của lõi không suy ra độ đúng kế toán của một ứng dụng.
