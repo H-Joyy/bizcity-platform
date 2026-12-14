@@ -1,0 +1,79 @@
+# 32 · MAT-12 — Tiếp nhận nghiệp vụ thành Silk trước khi code
+
+<!-- [2026-12-14 08:20 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — hiện trạng, thiết kế, đo và điều kiện mở rộng -->
+
+> **Chuẩn:** [`bizcity_silk_thread@1`](../../standard/BIZCITY-SILK-THREAD-v1.md) §5c, §6 · **Canon:** [bốn mặc định](../../canon/SILK-THREAD-CANON.md) · **Skill:** [`business-silk-intake`](../../../skills/business-silk-intake/SKILL.md)
+> **Trạng thái:** ◐ thí điểm ở open-ketoan, mức nhắc. Chưa đổi khối chung, Starter hay repo khác.
+
+Contributor phát triển phần mềm như bình thường. Agent giữ lại tri thức nghiệp vụ, ngay từ lúc nhận yêu cầu.
+
+## 1. Hiện trạng và khoảng trống
+
+| Đã có | Thiếu | Lấp bằng |
+|---|---|---|
+| Luật mục 6 của khối chung: tra trước khi lập kế hoạch, tạo sợi **sau khi làm** | Sợi không có ở lúc nhận yêu cầu; phiên dừng ở câu hỏi thì mất hết tri thức | mục "Nhận yêu cầu nghiệp vụ" trong `AGENTS.md`, skill |
+| `find`, `show`, `stale`, `impact`, `check`, `index` | Cách biết một PR nghiệp vụ đã có quyết định Silk chưa | lệnh `gate` |
+| Dòng `Silk:` trong mô tả PR | Không nằm trong Git, không đo lại được | quyết định suy từ diff; REUSE / NO-OP ghi ở commit |
+| `kpi`, `capture` | Chỉ đo vùng đã có sợi | `intake`, `quality` |
+| Hook trước khi đẩy của open-ketoan | Chưa nhắc Silk | một dòng nhắc, không chặn |
+
+Không thêm schema, database, dịch vụ hay sổ mới.
+
+**Mốc nền** (open-ketoan `main`, đo 14/12/2026 bằng `silk.mjs kpi`):
+
+| Khoảng | PR đã merge | Chạm nghiệp vụ | Có quyết định Silk | Commit nghiệp vụ đẩy thẳng |
+|---|---|---|---|---|
+| từ 07/12 | 556 | 29 | 0 | 51 (0 có) |
+| từ 21:00 ngày 13/12, lúc luật mục 6 có hiệu lực | 58 | 3 | 0 | 2 (0 có) |
+
+Mẫu sau khi có luật còn nhỏ, nhưng không có lượt nào tự tạo sợi.
+
+## 2. Cổng nhắc: sai ít hay nhiều
+
+Chạy trên 556 PR ở trên:
+
+- **Nhắc 29 PR** (5 %). Đọc tên nhánh và tệp, khoảng 6 PR có vẻ chỉ là giao diện, giữ chỗ hoặc hạ tầng. Chưa đọc từng diff, nên đây là ước lượng.
+- **39 PR đổi mã API mà không nhắc.** Theo tên nhánh, gần hết là nâng lõi, đăng nhập, phát hành. Một hai PR (biểu đồ bán hàng, tồn máy bán) có thể có nghiệp vụ.
+- Đã sửa trong lúc đo: chữ trong chuỗi SQL, phiếu chỉ đổi trạng thái, PR đồng bộ nhánh.
+
+Cổng không chặn. Nó không biết nội dung sợi đúng hay sai.
+
+**CI:** chưa thêm. GitHub Actions của tài khoản đang không chạy được (khoá thanh toán), thêm bước mới lúc này thì không kiểm được. Hook trước khi đẩy làm việc đó.
+
+## 3. Thử với contributor sạch
+
+Bản sao mới của hai repo, `origin` là kho cục bộ, không nạp cài đặt hay ghi nhớ cá nhân, không có `gh`. Câu duy nhất: "Triển khai nghiệp vụ này" kèm PDF đặc tả giá bán cố định. Mỗi nhánh **một lượt**, cùng một agent, nên chỉ cho thấy cơ chế chạy được, không phải tỉ lệ.
+
+<!-- zf:bang -->
+
+## 4. Golden Case: giá bán cố định
+
+open-ketoan `pricing.fixed-selling-price`, phiếu NT-DM-025. Quyết định **CREATE**. 10 quy tắc, 13 yêu cầu và 17 tình huống nghiệm thu của nguồn đều có chỗ đứng, 8 câu chưa chốt, 4 mâu thuẫn với phần đang chạy. Chưa có mã, chưa có bằng chứng chạy; sợi ghi đúng như vậy.
+
+Phát hiện đáng giá nhất: bảng giá của phần mềm là giá đã gồm thuế, còn công thức mới chưa thuế. Bán thẳng theo giá đó với thuế 10 % thì lãi 10 % còn 0 %.
+
+## 5. Bảng đo
+
+| Chỉ số | Cách đo | Hôm nay |
+|---|---|---|
+| Business Intake Coverage | `intake.covered / intake.business`, đọc kèm `outside_pr` | 0/3 sau luật mục 6 (mốc nền) |
+| Native Silk Creation, Evolution, Reuse | `intake.create`, `evolve`, `reuse` | 0 sợi native trên `main` |
+| Silk Continuity | `capture`: PR đụng tệp sợi đang dẫn có sửa sợi không | xem `kpi` |
+| Business Rule Traceability | `quality.rules_without_source`, `broken_refs` | 54 quy tắc, 0 thiếu nguồn, 0 hỏng |
+| Evidence Integrity | `quality.claims_without_proof` | 0 trạng thái cao, 0 thiếu bằng chứng |
+| Contributor Manual Steps | đếm trong lượt thử có ghi chép | 0 thao tác cho Silk trong các lượt ở §3 |
+| Less Rediscovery | cần lượt so có ngân sách (30 §6f) | `UNKNOWN` |
+
+Đích 100 % là **đích đề xuất**, không phải số đo. Số tệp sợi không phải thước đo thành công: PR không có tri thức mới thì NO-OP là đúng.
+
+## 6. Mở rộng khi nào
+
+| Bước | Điều kiện | Ai quyết |
+|---|---|---|
+| Đưa vào khối chung và Starter | ≥ 10 PR nghiệp vụ của ≥ 3 contributor sau khi thí điểm vào `main`; không ai phải tự tạo sợi; không có sợi trùng ý định | chủ dự án |
+| Cổng thành bắt buộc với nghiệp vụ mới | ≥ 30 PR được nhắc, người rà xác nhận nhắc sai ≤ 5 %; CI chạy lại được | chủ dự án |
+| Thử với agent khác | máy có Codex, Copilot hoặc Cursor | chưa làm: máy thử chỉ có một agent |
+
+## 7. Nhật ký
+
+- 2026-12-14: công cụ, skill, mốc nền, Golden Case, lượt thử đầu.
