@@ -20,22 +20,23 @@ const UNSAFE = [
 ];
 
 /** Dựng index của một repo từ cây tại `ref`. Trả { ok, errors, index }; có lỗi thì không phát gì. */
-export function publishIndex(repo, { ref = 'origin/main', dir = 'docs/silk' } = {}) {
+export function publishIndex(repo, { ref = 'origin/main', dir = 'docs/silk', grant = null } = {}) {
+  // [2026-12-14 05:32 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — grant: repo ngoài đồng ý qua .bizcity/open-agent.json { slug, scope: 'card'|'content', url }; không cần consent_ref.
   const errors = [];
   const sha = git(repo, ['rev-parse', `${ref}^{commit}`]).trim();
   try { git(repo, ['diff', '--quiet', sha, '--', dir]); } catch { errors.push(`${dir} trên đĩa khác ${ref} — chỉ công bố đúng cái đã vào nhánh`); }
-  errors.push(...check(repo, dir).findings.map((f) => `${f.code} ${f.where}: ${f.msg}`));
+  errors.push(...check(repo, dir).findings.filter((f) => !(grant && f.code === 'SILK-2' && f.msg.startsWith('sharing: library cần consent_ref'))).map((f) => `${f.code} ${f.where}: ${f.msg}`));
   if (errors.length) return { ok: false, errors, index: null };
   const items = []; const people = new Map(); let repoName = null;
   for (const path of git(repo, ['ls-tree', '--name-only', sha, `${dir}/`]).split('\n').filter((p) => p.endsWith('.silk.md')).sort()) {
     const text = git(repo, ['show', `${sha}:${path}`]);
     const { meta: m, body } = parse(text);
-    if (m.sharing !== 'library') continue;
+    if (m.sharing !== 'library' || (grant && m.repo?.toLowerCase() !== grant.slug.toLowerCase())) continue; // sợi khai repo khác: bỏ, không cho đứng tên repo người ta
     for (const [name, re] of UNSAFE) if (re.test(text)) errors.push(`${path}: có ${name}`);
-    for (const c of list(m.consent_ref)) { try { git(repo, ['cat-file', '-e', `${sha}:${c.split('#')[0]}`]); } catch { errors.push(`${path}: tệp đồng ý "${c}" không có ở ${ref}`); } }
+    for (const c of grant ? [] : list(m.consent_ref)) { try { git(repo, ['cat-file', '-e', `${sha}:${c.split('#')[0]}`]); } catch { errors.push(`${path}: tệp đồng ý "${c}" không có ở ${ref}`); } }
     const credit = sections(body).find((s) => /^(Ghi công|Attribution|Credits)/.test(s.head));
     // [2026-12-14 12:30 AM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — nội dung chỉ đi khi tệp đồng ý ghi "silk-scope: content" VÀ nêu đúng Silk ID; thiếu một trong hai thì chỉ thẻ.
-    const full = list(m.consent_ref).some((c) => { const t = tryShow(repo, sha, c.split('#')[0]); return t !== null && SCOPE_MARK.test(t.replace(/\r/g, '')) && t.includes(`\`${m.id}\``); });
+    const full = grant ? grant.scope === 'content' : list(m.consent_ref).some((c) => { const t = tryShow(repo, sha, c.split('#')[0]); return t !== null && SCOPE_MARK.test(t.replace(/\r/g, '')) && t.includes(`\`${m.id}\``); });
     // [2026-12-14 04:55 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — chỉ sợi đã chia sẻ mới góp vào danh sách người ghi công.
     repoName = m.repo;
     for (const c of list(m.contributors)) { const login = GH_RE.exec(c)?.[1]; if (login && !people.get(login)?.includes(m.id)) people.set(login, [...(people.get(login) ?? []), m.id]); }
@@ -45,7 +46,7 @@ export function publishIndex(repo, { ref = 'origin/main', dir = 'docs/silk' } = 
       spec: m.spec, implementation: m.implementation, verification: m.verification, acceptance: m.acceptance,
       credits: credit ? credit.text.split('\n').slice(1).join(' ').trim() : null,
       url: `https://github.com/${m.repo}/blob/${sha}/${path}`,
-      consent: list(m.consent_ref).map((c) => `https://github.com/${m.repo}/blob/${sha}/${c}`),
+      consent: grant ? [grant.url] : list(m.consent_ref).map((c) => `https://github.com/${m.repo}/blob/${sha}/${c}`),
     });
   }
   if (errors.length) return { ok: false, errors, index: null };
