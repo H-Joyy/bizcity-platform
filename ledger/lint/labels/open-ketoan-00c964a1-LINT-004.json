@@ -1,0 +1,309 @@
+{
+ "$comment": "[2026-12-14 10:15 PM Johnny Chu - Chu Hoàng Anh] LINT-03 — quét lại bản open-ketoan NGAY TRƯỚC khi có RLS để có dữ liệu hiệu chỉnh. Rà bằng cách đọc quanh chỗ báo; UNSURE = chưa lần tới nơi gọi.",
+ "schema": "bizcity_lint_labels@1",
+ "repo": "open-ketoan",
+ "set": "calibration",
+ "commit": "00c964a10ae2ba197b63d174b75c100d9a18e7d3",
+ "reviewer": {
+  "by": "Johnny Chu - Chu Hoàng Anh",
+  "independent": false
+ },
+ "labels": [
+  {
+   "fp": "cf3ddce6c6ec06cc",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/core/events.ts",
+   "verdict": "FP",
+   "why": "bộ phát sự kiện của hệ thống, khoá lấy từ chính dòng giao nhận đang xử lý"
+  },
+  {
+   "fp": "530390549f4563a0",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/core/events.ts",
+   "verdict": "FP",
+   "why": "bộ phát sự kiện của hệ thống, khoá lấy từ chính dòng giao nhận đang xử lý"
+  },
+  {
+   "fp": "87bd6064834fe457",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/core/events.ts",
+   "verdict": "FP",
+   "why": "danh sách khoá đọc kèm tenant_id ngay phía trên"
+  },
+  {
+   "fp": "2e0a61a4692fffde",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/core/security/session-state.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "553476d7f180373c",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/assets/asset-plan.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "5fec692ae312d835",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/auth/auth.repository.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "d0fac45e45ab53fe",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/catalog/catalog.service.ts",
+   "verdict": "FP",
+   "why": "hàm bọc where() có điều kiện tenant_id"
+  },
+  {
+   "fp": "1c350affd7c0c2f9",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/catalog/catalog.service.ts",
+   "verdict": "FP",
+   "why": "hàm bọc where() có điều kiện tenant_id"
+  },
+  {
+   "fp": "8442064a86a898f7",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/catalog/catalog.service.ts",
+   "verdict": "FP",
+   "why": "hàm bọc where() có điều kiện tenant_id"
+  },
+  {
+   "fp": "34eeffb68a0bc4f6",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/debts/debt.service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "88ff043f1864f861",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/debts/debt.service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "fb19acee0ce82c19",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/debts/debt.service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "504bf484de99d0a9",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/debts/debt.service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "12fe7120765c1b2a",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/debts/debt.service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "e5e6327df89bdafc",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/documents/document.repository.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "0d923f15b084d5d2",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/documents/document.service.ts",
+   "verdict": "FP",
+   "why": "row nạp kèm tenantId ở hàm bao ngoài"
+  },
+  {
+   "fp": "09ab046dc4517da9",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/inventory/inventory-movement.repository.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "12582ebb82c98ea8",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/ledger/ledger.repository.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "fc333c2abf063ee1",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/ledger/ledger.service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "f2761b4f0fc0ddee",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/ledger/ledger.service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "5357cde59d0581f9",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/posting/posting.service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "c2dedf8cd785eb0e",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/signatures/signature.routes.ts",
+   "verdict": "FP",
+   "why": "chữ ký nạp theo phiếu đã đọc kèm tenant_id"
+  },
+  {
+   "fp": "091977e39ce97a65",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/tax-info/tax-info.service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "b60ffd2b5ae9d388",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/tax-info/tax-info.service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "96fe765364078dc7",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/tax-info/tax-patch.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "78f9786613df98d5",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/tax-invoices/tax-invoice.repository.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "b3e9fb410e4a9ad0",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/modules/vouchers/voucher.service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "df6be51d0bba5332",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/phan-he/mua-hang/analysis.ts",
+   "verdict": "FP",
+   "why": "việc nền chạy theo từng đơn vị"
+  },
+  {
+   "fp": "d01254b76ca1885b",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/phan-he/mua-hang/demo.ts",
+   "verdict": "FP",
+   "why": "khoá của phiếu vừa lưu trong cùng đơn vị"
+  },
+  {
+   "fp": "789d3b379cf3f3a2",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/phan-he/mua-hang/service.ts",
+   "verdict": "FP",
+   "why": "phiếu nạp kèm tenantId, không thấy thì dừng"
+  },
+  {
+   "fp": "b544605ac99e379c",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/phan-he/mua-hang/service.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "3c594f9098903a05",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/phan-he/mua-hang/service.ts",
+   "verdict": "FP",
+   "why": "danh sách phiếu đọc kèm tenant_id"
+  },
+  {
+   "fp": "260b1fdeb251d37a",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/phan-he/mua-hang/ton-max.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "6fbcd19d6c238f6a",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/phan-he/mua-hang/ton-max.ts",
+   "verdict": "FP",
+   "why": "phiếu nạp kèm tenantId ngay phía trên"
+  },
+  {
+   "fp": "f89e23099894c0be",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/phan-he/mua-hang/ton-max.ts",
+   "verdict": "FP",
+   "why": "phiếu nạp kèm tenantId ngay phía trên"
+  },
+  {
+   "fp": "9ce20ac45f773a6f",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/phan-he/quy/payment-requests/payment-request.routes.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  },
+  {
+   "fp": "dac84e073e8b404d",
+   "rule": "LINT-004",
+   "rule_version": "0.2.0",
+   "path": "apps/api/src/phan-he/thue/authority-invoices/authority-invoice.routes.ts",
+   "verdict": "UNSURE",
+   "why": "chỉ nhận khoá, phải lần tới nơi gọi; chưa lần"
+  }
+ ]
+}

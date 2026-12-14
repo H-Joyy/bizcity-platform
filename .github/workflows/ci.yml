@@ -15,3 +15,5 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm test
+      # [2026-12-14 10:18 PM Johnny Chu - Chu Hoàng Anh] LINT-01 — vector của OpenSilk Lint cần TypeScript; cài ngoài repo vì repo này không có phụ thuộc (R-PLAT-5).
+      - run: npm install --prefix "$RUNNER_TEMP/ts" --no-audit --no-fund typescript@5.6.3 && node tools/lint.mjs --self-test --ts "$RUNNER_TEMP/ts" --require-ts

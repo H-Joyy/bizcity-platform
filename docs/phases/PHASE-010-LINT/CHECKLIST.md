@@ -1,0 +1,20 @@
+# PHASE-010 — Checklist
+
+<!-- [2026-12-14 10:18 PM Johnny Chu - Chu Hoàng Anh] LINT-00 -->
+
+Ký hiệu: ☐ chưa · 🟡 đang · ✅ xong · ⛔ chờ. "Xong" = có mã hoặc tài liệu, test và bằng chứng trong nhánh; chưa có nghĩa là đã vào `main`.
+
+| Mã | Việc và điều kiện nghiệm thu | Trạng thái |
+|---|---|---|
+| LINT-00 | Kiểm toán năm repo, LobeHub, ALint; có commit | ✅ |
+| LINT-01 | Danh bạ, schema, năm bộ dò, vector, cổng, đệm; SC-LINT-1…4 | ✅ |
+| LINT-02 | Quét bốn repo, ghi sổ bằng chứng, bảng điểm sinh | ✅ |
+| LINT-03 | Hiệu chỉnh trên mã thật, nhãn, sửa báo nhầm và bỏ sót | ✅ |
+| LINT-04 | Adapter ALint; thử đường ống bằng model giả | ✅ |
+| LINT-05 | Khối AGENTS dùng chung, Starter có `bizcity.lint.json` | ✅ |
+| LINT-06 | open-silk: chính sách, sổ nợ, bọc lệnh | 🟡 |
+| LINT-07 | open-ketoan: giữ chỗ, rồi chính sách và sổ nợ | 🟡 |
+| LINT-08 | open-cake, open-kiot nhận chuẩn khi có người làm tiếp ở repo đó | ☐ |
+| LINT-09 | Đồng bộ khối AGENTS sang các repo bằng `agents-block` | ☐ |
+| LINT-10 | Lượt semantic thật đầu tiên: chủ chọn provider, cho phép gửi mã, đặt hạn mức | ⛔ |
+| LINT-11 | Người rà độc lập gán nhãn; đủ điều kiện mới đề nghị nâng nấc | ⛔ |

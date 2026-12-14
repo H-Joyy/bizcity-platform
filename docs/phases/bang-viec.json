@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-14T14:30:47.328Z",
+  "generated": "2026-12-14T15:17:05.142Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -659,6 +659,97 @@
           "text": "open-kiot: bộ chữ riêng sang defineMessages",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
           "line": 38
+        }
+      ]
+    },
+    {
+      "name": "PHASE-010-LINT",
+      "path": "docs/phases/PHASE-010-LINT",
+      "status": "Đang làm / có mã",
+      "items": [
+        {
+          "id": "LINT-00",
+          "group": "Xong",
+          "text": "Kiểm toán năm repo, LobeHub, ALint; có commit",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 9
+        },
+        {
+          "id": "LINT-01",
+          "group": "Xong",
+          "text": "Danh bạ, schema, năm bộ dò, vector, cổng, đệm; SC-LINT-1…4",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 10
+        },
+        {
+          "id": "LINT-02",
+          "group": "Xong",
+          "text": "Quét bốn repo, ghi sổ bằng chứng, bảng điểm sinh",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 11
+        },
+        {
+          "id": "LINT-03",
+          "group": "Xong",
+          "text": "Hiệu chỉnh trên mã thật, nhãn, sửa báo nhầm và bỏ sót",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 12
+        },
+        {
+          "id": "LINT-04",
+          "group": "Xong",
+          "text": "Adapter ALint; thử đường ống bằng model giả",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 13
+        },
+        {
+          "id": "LINT-05",
+          "group": "Xong",
+          "text": "Khối AGENTS dùng chung, Starter có bizcity.lint.json",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 14
+        },
+        {
+          "id": "LINT-06",
+          "group": "Đang làm / có mã",
+          "text": "open-silk: chính sách, sổ nợ, bọc lệnh",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 15
+        },
+        {
+          "id": "LINT-07",
+          "group": "Đang làm / có mã",
+          "text": "open-ketoan: giữ chỗ, rồi chính sách và sổ nợ",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 16
+        },
+        {
+          "id": "LINT-08",
+          "group": "Chưa làm",
+          "text": "open-cake, open-kiot nhận chuẩn khi có người làm tiếp ở repo đó",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 17
+        },
+        {
+          "id": "LINT-09",
+          "group": "Chưa làm",
+          "text": "Đồng bộ khối AGENTS sang các repo bằng agents-block",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 18
+        },
+        {
+          "id": "LINT-10",
+          "group": "Bị chặn",
+          "text": "Lượt semantic thật đầu tiên: chủ chọn provider, cho phép gửi mã, đặt hạn mức",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 19
+        },
+        {
+          "id": "LINT-11",
+          "group": "Bị chặn",
+          "text": "Người rà độc lập gán nhãn; đủ điều kiện mới đề nghị nâng nấc",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 20
         }
       ]
     }

@@ -6,15 +6,15 @@
 
 | Cột | Số việc |
 |---|---|
-| Đang làm / có mã | 6 |
-| Bị chặn | 6 |
-| Chưa làm | 41 |
+| Đang làm / có mã | 8 |
+| Bị chặn | 8 |
+| Chưa làm | 43 |
 | Hoãn | 0 |
-| Xong | 33 |
+| Xong | 39 |
 | Huỷ | 0 |
 | Đã chuyển | 0 |
 | Theo dõi ở repo khác | 0 |
-| **Tổng** | **86** |
+| **Tổng** | **98** |
 
 ## Theo phase
 
@@ -29,8 +29,9 @@
 | [PHASE-007-ECOSYSTEM-MATURITY](PHASE-007-ECOSYSTEM-MATURITY/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-008-ACCOUNTING-CONNECTED](PHASE-008-ACCOUNTING-CONNECTED/) | Đang làm / có mã | 11 | 2 | 1 | 5 | 19 |
 | [PHASE-009-I18N](PHASE-009-I18N/) | Đang làm / có mã | 7 | 2 | 5 | 4 | 18 |
+| [PHASE-010-LINT](PHASE-010-LINT/) | Đang làm / có mã | 6 | 2 | 2 | 2 | 12 |
 
-## Đang làm / có mã (6)
+## Đang làm / có mã (8)
 
 | Mã | Phase | Việc |
 |---|---|---|
@@ -40,8 +41,10 @@
 | [POS-012](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L19) | PHASE-008-ACCOUNTING-CONNECTED | Trang tài sản Silk và hồ sơ người góp trên tracking-open-library; cập nhật README thiếu route Silk; kiểm thế hệ manifest đang chạy — route … |
 | [I18N-03](PHASE-009-I18N/CHECKLIST.md#L14) | PHASE-009-I18N | Chủ duyệt mockup (đã duyệt 2026-12-14); trả lời Q-I18N-1…6 (chưa) <!-- [2026-12-14 09:30 PM Johnny Chu - Chu Hoàng Anh] I18N-03 — chủ duyệt… |
 | [I18N-20](PHASE-009-I18N/CHECKLIST.md#L36) | PHASE-009-I18N | open-ketoan: S047-17…S047-22 trong PHASE-047 · 40 |
+| [LINT-06](PHASE-010-LINT/CHECKLIST.md#L15) | PHASE-010-LINT | open-silk: chính sách, sổ nợ, bọc lệnh |
+| [LINT-07](PHASE-010-LINT/CHECKLIST.md#L16) | PHASE-010-LINT | open-ketoan: giữ chỗ, rồi chính sách và sổ nợ |
 
-## Bị chặn (6)
+## Bị chặn (8)
 
 | Mã | Phase | Việc |
 |---|---|---|
@@ -51,8 +54,10 @@
 | [I18N-13](PHASE-009-I18N/CHECKLIST.md#L27) | PHASE-009-I18N | VFER-014, 018, 020 metadata, lỗi, mẫu in |
 | [I18N-14](PHASE-009-I18N/CHECKLIST.md#L28) | PHASE-009-I18N | VFER-019 Module SDK; template có danh mục mẫu chạy được |
 | [I18N-15](PHASE-009-I18N/CHECKLIST.md#L29) | PHASE-009-I18N | VFER-021 khoá trợ giúp không sinh từ tiêu đề |
+| [LINT-10](PHASE-010-LINT/CHECKLIST.md#L19) | PHASE-010-LINT | Lượt semantic thật đầu tiên: chủ chọn provider, cho phép gửi mã, đặt hạn mức |
+| [LINT-11](PHASE-010-LINT/CHECKLIST.md#L20) | PHASE-010-LINT | Người rà độc lập gán nhãn; đủ điều kiện mới đề nghị nâng nấc |
 
-## Chưa làm (41)
+## Chưa làm (43)
 
 | Mã | Phase | Việc |
 |---|---|---|
@@ -97,3 +102,5 @@
 | [I18N-16](PHASE-009-I18N/CHECKLIST.md#L30) | PHASE-009-I18N | Lane I chuyển 733 chữ của màn lane I |
 | [I18N-21](PHASE-009-I18N/CHECKLIST.md#L37) | PHASE-009-I18N | open-cake: bộ chữ riêng sang defineMessages |
 | [I18N-22](PHASE-009-I18N/CHECKLIST.md#L38) | PHASE-009-I18N | open-kiot: bộ chữ riêng sang defineMessages |
+| [LINT-08](PHASE-010-LINT/CHECKLIST.md#L17) | PHASE-010-LINT | open-cake, open-kiot nhận chuẩn khi có người làm tiếp ở repo đó |
+| [LINT-09](PHASE-010-LINT/CHECKLIST.md#L18) | PHASE-010-LINT | Đồng bộ khối AGENTS sang các repo bằng agents-block |

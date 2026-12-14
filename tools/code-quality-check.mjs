@@ -98,6 +98,43 @@ export function fromDepcruise(out, repo) {
 const AGENT = /\b(claude|copilot|codex|cursor|gpt|gemini|assistant|agent|bot)\b/i;
 const worse = (f, d) => f.measure != null && d.measure != null && f.measure > d.measure;
 
+// [2026-12-14 09:54 PM Johnny Chu - Chu Hoàng Anh] LINT-01 — tách hai hàm dưới khỏi checkGate (không đổi hành vi) để tools/lint.mjs dùng chung, không chép bánh cóc lần hai.
+/** Ngoại lệ còn hiệu lực theo R-STD-LCQ-5: người duyệt độc lập, chưa hết hạn, quá 30 ngày phải có owner_decision. Trả { ex: Map dấu vân → ngoại lệ, bad: câu lỗi[] }. */
+export function approvedExceptions(list, now) {
+  const ex = new Map(); const bad = [];
+  for (const e of list ?? []) {
+    if (e.approver.trim().toLowerCase() === e.owner.trim().toLowerCase() || AGENT.test(e.approver)) bad.push(`${e.id}: người duyệt không độc lập (${e.approver})`);
+    else if (Date.parse(e.expires_at) <= Date.parse(now)) bad.push(`${e.id}: hết hạn ${e.expires_at}`);
+    else if (Date.parse(e.expires_at) - Date.parse(e.created_at) > 30 * DAY && !e.owner_decision) bad.push(`${e.id}: dài quá 30 ngày mà thiếu owner_decision`);
+    else ex.set(e.fp, e);
+  }
+  return { ex, bad };
+}
+/**
+ * Ghép phát hiện với nợ đã biết: trước theo dấu vân; phần còn lại ghép 1–1 cùng luật theo cùng mốc (dời tệp) rồi cùng tệp (sửa / đổi tên) — mang nợ theo, KHÔNG tính đã trả (LCQ-AT05).
+ * Trả { fresh: phát hiện mới, gone: nợ đã mất, moved, matched: [phát hiện, nợ][] }.
+ */
+export function matchDebt(findings, view) {
+  const known = new Map(view.map((d) => [d.fp, d]));
+  const seen = new Set(); const fresh = []; const matched = []; const moved = [];
+  for (const f of findings) {
+    const d = known.get(f.fp);
+    if (d) { seen.add(f.fp); matched.push([f, d]); } else fresh.push(f);
+  }
+  const gone = view.filter((d) => !seen.has(d.fp));
+  for (const pass of ['anchor', 'path']) {
+    for (let i = fresh.length - 1; i >= 0; i--) {
+      const f = fresh[i];
+      const j = gone.findIndex((d) => d.rule === f.rule && d[pass] === f[pass]);
+      if (j < 0) continue;
+      const [d] = gone.splice(j, 1); fresh.splice(i, 1);
+      moved.push({ from: d.fp, to: f.fp, rule: f.rule, path: f.path, by: pass });
+      matched.push([f, d]);
+    }
+  }
+  return { fresh, gone, moved, matched };
+}
+
 /**
  * So báo cáo với sổ nợ ban đầu + ngoại lệ. Trả { verdict, errors: [{ rule, level, message }], delta }.
  * verdict: PASS · FAIL (nợ mới / nợ tăng / ngoại lệ sai) · BLOCKED (thiếu công cụ, quét thiếu, chính sách / phạm vi lệch sổ nợ, khuôn sai) · NOT_MEASURED (chưa có báo cáo).
@@ -140,36 +177,14 @@ export function checkGate({ policy, report, debt, exceptions, now }) {
   }
   if (errors.length) return finish();
 
-  const ex = new Map();
-  for (const e of exceptions?.exceptions ?? []) {
-    if (e.approver.trim().toLowerCase() === e.owner.trim().toLowerCase() || AGENT.test(e.approver)) { add('R-STD-LCQ-5', 'fail', `${e.id}: người duyệt không độc lập (${e.approver})`); continue; }
-    if (Date.parse(e.expires_at) <= Date.parse(now)) { add('R-STD-LCQ-5', 'fail', `${e.id}: hết hạn ${e.expires_at}`); continue; }
-    if (Date.parse(e.expires_at) - Date.parse(e.created_at) > 30 * DAY && !e.owner_decision) { add('R-STD-LCQ-5', 'fail', `${e.id}: dài quá 30 ngày mà thiếu owner_decision`); continue; }
-    ex.set(e.fp, e);
-  }
+  const { ex, bad } = approvedExceptions(exceptions?.exceptions, now);
+  for (const m of bad) add('R-STD-LCQ-5', 'fail', m);
 
   // Chế độ tệp đổi: chỉ so phần sổ nợ của tệp đổi với luật đã chạy — nợ ở tệp khác không bị tính "đã trả".
   const view = debt.known.filter(inScope);
-  const known = new Map(view.map((d) => [d.fp, d]));
-  const seen = new Set(); const fresh = [];
-  for (const f of report.findings) {
-    const d = known.get(f.fp);
-    if (!d) { fresh.push(f); continue; }
-    seen.add(f.fp);
-    if (worse(f, d)) (ex.has(f.fp) ? delta.excepted : delta.worsened).push({ ...f, was: d.measure });
-  }
-  const gone = view.filter((d) => !seen.has(d.fp));
-  // Dời tệp (cùng mốc) hoặc sửa / đổi tên trong cùng tệp (cùng tệp): ghép 1–1 với nợ cũ đã mất — mang nợ theo, KHÔNG tính đã trả (LCQ-AT05).
-  for (const pass of ['anchor', 'path']) {
-    for (let i = fresh.length - 1; i >= 0; i--) {
-      const f = fresh[i];
-      const j = gone.findIndex((d) => d.rule === f.rule && d[pass] === f[pass]);
-      if (j < 0) continue;
-      const [d] = gone.splice(j, 1); fresh.splice(i, 1);
-      delta.moved.push({ from: d.fp, to: f.fp, rule: f.rule, path: f.path, by: pass });
-      if (worse(f, d)) (ex.has(f.fp) ? delta.excepted : delta.worsened).push({ ...f, was: d.measure });
-    }
-  }
+  const { fresh, gone, moved, matched } = matchDebt(report.findings, view);
+  for (const [f, d] of matched) if (worse(f, d)) (ex.has(f.fp) ? delta.excepted : delta.worsened).push({ ...f, was: d.measure });
+  delta.moved.push(...moved);
   for (const f of fresh) (ex.has(f.fp) ? delta.excepted : delta.new).push(f);
   delta.retired = gone;
   for (const f of delta.new) add('R-STD-LCQ-1', 'fail', `nợ mới ${f.rule} ${f.path}${f.line ? `:${f.line}` : ''}${f.measure != null ? ` (${f.measure})` : ''}`);

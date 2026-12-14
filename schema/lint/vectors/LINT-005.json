@@ -1,0 +1,111 @@
+{
+ "rule": "LINT-005",
+ "cases": [
+  {
+   "id": "b01-name-token",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/schema.ts",
+   "why": "Mô tả chỉ là tên.",
+   "lines": [
+    "const schema = z.string().describe('documentId');"
+   ],
+   "expect": [
+    1
+   ]
+  },
+  {
+   "id": "b02-restates-key",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/schema.ts",
+   "why": "Mô tả nhắc lại tên trường.",
+   "lines": [
+    "const input = z.object({",
+    "  documentId: z.string().describe('Document ID'),",
+    "  limit: z.number().max(200).describe('Số dòng mỗi trang, tối đa 200'),",
+    "});"
+   ],
+   "expect": [
+    2
+   ]
+  },
+  {
+   "id": "b03-json-schema",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "src/tool.ts",
+   "why": "JSON Schema nhắc lại khoá.",
+   "lines": [
+    "const tool = { parameters: { type: 'object', properties: {",
+    "  orderCode: { type: 'string', description: 'order code' },",
+    "} } };"
+   ],
+   "expect": [
+    2
+   ]
+  },
+  {
+   "id": "g01-semantics",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/schema.ts",
+   "why": "Nói phạm vi và tính bất biến.",
+   "lines": [
+    "const schema = z.string().describe('Immutable ID of the document within its authorized tenant.');"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g02-unit",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/schema.ts",
+   "why": "Nói đơn vị.",
+   "lines": [
+    "const input = z.object({ timeout: z.number().describe('Timeout in milliseconds, default 5000') });"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g03-localized",
+   "set": "calibration",
+   "kind": "good",
+   "path": "src/schema.ts",
+   "why": "Nhãn tiếng Việt cho tên trường tiếng Anh là bản dịch có mục đích.",
+   "lines": [
+    "const input = z.object({ warehouse: z.string().describe('Kho'), regime: z.enum(R).describe('Chế độ kế toán') });"
+   ],
+   "expect": []
+  },
+  {
+   "id": "b04-param",
+   "set": "holdout",
+   "kind": "bad",
+   "path": "src/api.ts",
+   "why": "@param nhắc lại tên.",
+   "lines": [
+    "/**",
+    " * Duyệt chứng từ.",
+    " * @param documentId document id",
+    " * @param reason Lý do, ghi vào nhật ký",
+    " */",
+    "export function approve(documentId, reason) {}"
+   ],
+   "expect": [
+    3
+   ]
+  },
+  {
+   "id": "g04-describe-block",
+   "set": "holdout",
+   "kind": "good",
+   "path": "src/x.test-helper.ts",
+   "why": "describe của khung test không phải mô tả schema.",
+   "lines": [
+    "describe('documentId', () => { run(); });"
+   ],
+   "expect": []
+  }
+ ]
+}

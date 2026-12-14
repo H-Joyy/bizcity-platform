@@ -1,0 +1,239 @@
+{
+  "$comment": "[2026-12-14 10:02 PM Johnny Chu - Chu Hoàng Anh] LINT-01 — danh bạ luật OpenSilk Lint, nguồn duy nhất của năm luật. Bí danh OSQ-00x của bản nháp trước chỉ để tra, không phát hành. Đổi cách dò của một luật ⇒ tăng version của luật đó.",
+  "schema": "bizcity_lint_registry@1",
+  "version": "0.1.0",
+  "rules": [
+    {
+      "id": "LINT-001",
+      "slug": "no-self-proving-tests",
+      "aliases": [
+        "OSQ-001"
+      ],
+      "version": "0.2.0",
+      "title": "Test không tự chứng minh",
+      "owner": "bizcity-platform",
+      "lifecycle": "shadow",
+      "severity": "warn",
+      "execution": "hybrid",
+      "scope": {
+        "files": "test",
+        "description": "Tệp test / spec TypeScript, JavaScript"
+      },
+      "provenance": {
+        "inspired_by": "https://github.com/lobehub/lobehub/blob/0d849bb1f4fb14145b464428ffde1fd9e60f17e8/packages/alint/rules/no-self-proving-tests/rule.alint.toml",
+        "commit": "0d849bb1f4fb14145b464428ffde1fd9e60f17e8",
+        "relation": "Chỉ lấy ý tưởng. Câu chữ, phần tĩnh và vector viết mới; giấy phép LobeHub hạn chế sản phẩm phái sinh nên không chép rule."
+      },
+      "invariant": "Test so hành vi của mã thật với kết quả mong đợi có nguồn độc lập, hoặc với một bất biến có nghĩa.",
+      "detects": [
+        "Hai vế so theo nội dung (toEqual, deepEqual) là cùng một lời gọi; hoặc hai vế là cùng một chữ, một biến",
+        "Gọi thẳng mock rồi so với chính giá trị đã cài cho mock",
+        "So một hằng với chính chữ vừa gán trong test"
+      ],
+      "not_detected": [
+        "Chép lại cách tính của mã thật vào test rồi test bản chép — cần lớp semantic",
+        "Giá trị mong đợi tính gián tiếp qua biến trung gian",
+        "toBe / strictEqual trên hai lần gọi giống nhau: có thể là kiểm cùng tham chiếu, cần biết kiểu dữ liệu"
+      ],
+      "exclusions": [
+        "Mock là biên của một mã thật được gọi trong test",
+        "Tính chất biến hình ghi rõ ở tên test: tất định, lặp lại không đổi, cùng tham chiếu (đệm)",
+        "Cặp giống / khác: cùng hàm được so bằng ở đầu vào này và so khác ở đầu vào khác",
+        "Mã định danh công khai, hợp đồng quyền và bảo mật"
+      ],
+      "remediation": "Ghi kết quả mong đợi bằng số liệu đã được duyệt hoặc một bất biến; gọi mã thật thay cho mock. Giữ các phép so còn giá trị, không xoá cả test.",
+      "vectors": "vectors/LINT-001.json",
+      "cost": {
+        "static": "0 lượt gọi model; đọc cú pháp tại máy, có đệm theo tệp × luật.",
+        "semantic": "Tắt mặc định. Chỉ chạy khi chính sách repo cho gửi mã và còn trong hạn mức."
+      },
+      "semantic": {
+        "instruction": "Review one test file. Report a test only when nothing in it could fail if the production code were wrong: the expected value is produced by the same code path as the actual value, a stub is asserted against its own configured result, or the production algorithm is re-implemented inside the test and only that copy is exercised. Stay silent for real consumers with stubbed boundaries, documented metamorphic properties (determinism, idempotency, round trip, conservation), public identifiers, and permission or security contracts. Anchor on the assertion. If independence cannot be judged from this file, report nothing."
+      }
+    },
+    {
+      "id": "LINT-002",
+      "slug": "no-duplicate-persisted-payload",
+      "aliases": [
+        "OSQ-002"
+      ],
+      "version": "0.1.0",
+      "title": "Không lưu trùng nội dung lớn",
+      "owner": "bizcity-platform",
+      "lifecycle": "shadow",
+      "severity": "warn",
+      "execution": "hybrid",
+      "scope": {
+        "files": "source",
+        "description": "Lệnh ghi CSDL, hàm save / persist / store / upsert"
+      },
+      "provenance": {
+        "inspired_by": "https://github.com/lobehub/lobehub/blob/0d849bb1f4fb14145b464428ffde1fd9e60f17e8/packages/alint/rules/no-duplicate-persisted-payload/rule.alint.toml",
+        "commit": "0d849bb1f4fb14145b464428ffde1fd9e60f17e8",
+        "relation": "Chỉ lấy ý tưởng. Câu chữ, phần tĩnh và vector viết mới; giấy phép LobeHub hạn chế sản phẩm phái sinh nên không chép rule."
+      },
+      "invariant": "Một nội dung lớn có một bản gốc cho cùng mục đích và vòng đời; nơi khác giữ mã, phiên bản hoặc hàm băm.",
+      "detects": [
+        "Cùng một biến nội dung nằm ở hai trường của cùng một lượt ghi, kể cả lồng trong JSON"
+      ],
+      "not_detected": [
+        "Bản dựng lại được (HTML từ Markdown) lưu cạnh bản gốc",
+        "Trùng giữa hai lượt ghi hoặc hai bảng khác nhau",
+        "Đối tượng trả về mà nơi khác mới lưu"
+      ],
+      "exclusions": [
+        "Bảng lịch sử: audit, snapshot, version, event, outbox / inbox, ledger, log, evidence",
+        "Bản đã che, bản rút gọn, hàm băm, kích thước — nội dung khác nhau thật",
+        "Mã, ngày, số, trạng thái và siêu dữ liệu nhỏ"
+      ],
+      "remediation": "Giữ một bản gốc, trường còn lại lưu mã + phiên bản hoặc hàm băm. Không bỏ bản sao của chứng từ, outbox hay snapshot kế toán khi chưa kiểm người đọc cũ và đường phát lại.",
+      "vectors": "vectors/LINT-002.json",
+      "cost": {
+        "static": "0 lượt gọi model; đọc cú pháp tại máy, có đệm theo tệp × luật.",
+        "semantic": "Tắt mặc định. Chỉ chạy khi chính sách repo cho gửi mã và còn trong hạn mức."
+      },
+      "semantic": {
+        "instruction": "Review one source file that writes durable state. Report a large value (document body, rendered page, command output, serialized state) that is written twice for the same purpose and lifetime inside this file, or a rendering that readers here could derive from the stored original. Name both locations. Never report immutable accounting snapshots, audit trails, historical document versions, outbox payloads needed for replay, redacted or truncated copies, compatibility fields behind a migration, or small metadata. When the readers are not visible, use low confidence and say which reader must be checked."
+      }
+    },
+    {
+      "id": "LINT-003",
+      "slug": "no-volatile-prompt-prefix",
+      "aliases": [
+        "OSQ-003"
+      ],
+      "version": "0.1.0",
+      "title": "Phần đầu prompt không biến động",
+      "owner": "bizcity-platform",
+      "lifecycle": "shadow",
+      "severity": "warn",
+      "execution": "hybrid",
+      "scope": {
+        "files": "source",
+        "description": "Mã dựng prompt, chỉ mục Silk, ngữ cảnh cho agent"
+      },
+      "provenance": {
+        "inspired_by": "https://github.com/lobehub/lobehub/blob/0d849bb1f4fb14145b464428ffde1fd9e60f17e8/packages/alint/rules/no-volatile-prompt-prefix/rule.alint.toml",
+        "commit": "0d849bb1f4fb14145b464428ffde1fd9e60f17e8",
+        "relation": "Chỉ lấy ý tưởng. Câu chữ, phần tĩnh và vector viết mới; giấy phép LobeHub hạn chế sản phẩm phái sinh nên không chép rule."
+      },
+      "invariant": "Phần đầu prompt giống nhau từng byte khi tri thức không đổi; dữ liệu đổi liên tục nằm ở cuối.",
+      "detects": [
+        "Giờ hiện tại, số ngẫu nhiên, mã sinh mới được ghép vào prompt hệ thống hoặc phần đầu prompt, trực tiếp hoặc qua một hằng trong cùng tệp"
+      ],
+      "not_detected": [
+        "Thứ tự danh sách không ổn định",
+        "Giá trị biến động truyền từ tệp khác qua tham số",
+        "Vị trí thật của một khối trong prompt cuối cùng"
+      ],
+      "exclusions": [
+        "Tin nhắn người dùng, phần cuối prompt",
+        "Mã, tên tệp, nhật ký — không đưa vào prompt",
+        "Đổi quyền, phiên bản hợp đồng hoặc tri thức thì phần đầu PHẢI đổi"
+      ],
+      "remediation": "Dựng phần đầu từ ảnh chụp có phiên bản; đưa giờ, mã phiên, phần vừa đổi xuống cuối. Không giữ ảnh cũ khi quyền hoặc tri thức đã đổi.",
+      "vectors": "vectors/LINT-003.json",
+      "cost": {
+        "static": "0 lượt gọi model; đọc cú pháp tại máy, có đệm theo tệp × luật.",
+        "semantic": "Tắt mặc định. Chỉ chạy khi chính sách repo cho gửi mã và còn trong hạn mức."
+      },
+      "semantic": {
+        "instruction": "Review one file that builds prompts or context for a language model. Report content rendered near the front of a prompt that is reused across steps or turns and that changes although the underlying knowledge did not: clocks, random identifiers, counters, live sizes, unstable ordering. Stay silent for one-shot prompts, values placed in the last message, log metadata, versioned snapshots, and refreshes required by a permission, security or contract change. State where in the prompt the value lands and why it varies."
+      }
+    },
+    {
+      "id": "LINT-004",
+      "slug": "no-unscoped-resource-mutation",
+      "aliases": [
+        "OSQ-004"
+      ],
+      "version": "0.2.0",
+      "title": "Không sửa, xoá dữ liệu ngoài phạm vi đơn vị",
+      "owner": "bizcity-platform",
+      "lifecycle": "shadow",
+      "severity": "warn",
+      "execution": "hybrid",
+      "scope": {
+        "files": "source",
+        "description": "Kysely updateTable / deleteFrom, SQL UPDATE / DELETE viết thẳng"
+      },
+      "provenance": {
+        "inspired_by": "https://github.com/lobehub/lobehub/blob/0d849bb1f4fb14145b464428ffde1fd9e60f17e8/packages/alint/rules/no-unscoped-resource-mutation/rule.alint.toml",
+        "commit": "0d849bb1f4fb14145b464428ffde1fd9e60f17e8",
+        "relation": "Chỉ lấy ý tưởng. Câu chữ, phần tĩnh và vector viết mới; giấy phép LobeHub hạn chế sản phẩm phái sinh nên không chép rule."
+      },
+      "invariant": "Sửa hoặc xoá dữ liệu của đơn vị phải có ranh giới đơn vị thấy được: điều kiện trên câu lệnh, RLS ép ở CSDL, hoặc rào trước đó dừng khi không thấy.",
+      "detects": [
+        "Sửa / xoá bảng có cột đơn vị mà câu lệnh không có điều kiện đơn vị và migration không ép RLS cho bảng đó"
+      ],
+      "not_detected": [
+        "Thiếu quyền theo vai (action, UAR) — kiểm bằng bộ kiểm quyền của lõi",
+        "Gắn quan hệ tới đối tượng của đơn vị khác khi INSERT",
+        "Bảng chỉ dựa vào RLS nhưng chạy ở việc nền chưa gắn đơn vị: có đếm riêng (rls_only), không báo",
+        "Điều kiện đơn vị nằm trong hàm bọc câu lệnh, hoặc do nơi gọi bảo đảm: phần tĩnh vẫn báo, người rà phải lần tới hàm đó"
+      ],
+      "exclusions": [
+        "Bảng ép RLS (FORCE ROW LEVEL SECURITY) trong migration",
+        "Bảng danh mục chung không có cột đơn vị",
+        "Cùng hàm đã đọc bảng đó kèm đơn vị và dừng khi không thấy",
+        "Việc hệ thống xuyên đơn vị có ngoại lệ được duyệt",
+        "Khoá trong điều kiện lấy từ bản ghi đã nạp kèm đơn vị trong cùng hàm (const x = await …tenantId…; where id = x.id)"
+      ],
+      "remediation": "Thêm điều kiện đơn vị lấy từ ngữ cảnh đã xác thực, hoặc thêm RLS cho bảng bằng migration; kèm test hai đơn vị chứng minh bị từ chối và dữ liệu không đổi. Không tin mã đơn vị do máy khách gửi.",
+      "vectors": "vectors/LINT-004.json",
+      "cost": {
+        "static": "0 lượt gọi model; đọc cú pháp tại máy, có đệm theo tệp × luật.",
+        "semantic": "Tắt mặc định. Chỉ chạy khi chính sách repo cho gửi mã và còn trong hạn mức."
+      },
+      "semantic": {
+        "instruction": "Review one service or repository file. Report a visible update, delete or relation write on tenant-owned data that uses an identifier supplied by the caller while this file shows neither an ownership predicate nor an earlier check that stops on denial. For relations check both ends. Respect database row level security, documented privileged maintenance, children constrained to an authorized parent, and global catalogs. Do not claim exploitability when callers or helpers are not visible: say which guard must be traced. Anchor on the mutation."
+      }
+    },
+    {
+      "id": "LINT-005",
+      "slug": "no-redundant-api-copy",
+      "aliases": [
+        "OSQ-005"
+      ],
+      "version": "0.1.0",
+      "title": "Mô tả API phải thêm thông tin",
+      "owner": "bizcity-platform",
+      "lifecycle": "shadow",
+      "severity": "warn",
+      "execution": "hybrid",
+      "scope": {
+        "files": "source",
+        "description": "describe() của schema, description trong JSON Schema, @param"
+      },
+      "provenance": {
+        "inspired_by": "https://github.com/lobehub/lobehub/blob/0d849bb1f4fb14145b464428ffde1fd9e60f17e8/packages/alint/rules/no-redundant-api-copy/rule.alint.toml",
+        "commit": "0d849bb1f4fb14145b464428ffde1fd9e60f17e8",
+        "relation": "Chỉ lấy ý tưởng. Câu chữ, phần tĩnh và vector viết mới; giấy phép LobeHub hạn chế sản phẩm phái sinh nên không chép rule."
+      },
+      "invariant": "Mỗi câu mô tả API, CLI, schema thêm nghĩa mà cái tên chưa nói.",
+      "detects": [
+        "Mô tả trùng tên trường hoặc tên tham số",
+        "Mô tả chỉ là một tên viết liền (documentId, user_code)"
+      ],
+      "not_detected": [
+        "Câu dài lặp lại chính sách đã nói trong cùng tệp",
+        "Thông báo bỏ tính năng không nói việc phải làm",
+        "API cài đặt trùng nhau — đó là việc của jscpd (LCQ) và PE08, không phải luật này"
+      ],
+      "exclusions": [
+        "Đơn vị, ràng buộc, ví dụ, giá trị mặc định",
+        "Ghi chú di trú, cảnh báo an toàn",
+        "Bản dịch có mục đích: nhãn tiếng Việt cho tên trường tiếng Anh"
+      ],
+      "remediation": "Nói điều cái tên chưa nói: phạm vi, đơn vị, ràng buộc, ví dụ. Không có gì để thêm thì bỏ câu mô tả.",
+      "vectors": "vectors/LINT-005.json",
+      "cost": {
+        "static": "0 lượt gọi model; đọc cú pháp tại máy, có đệm theo tệp × luật.",
+        "semantic": "Tắt mặc định. Chỉ chạy khi chính sách repo cho gửi mã và còn trong hạn mức."
+      },
+      "semantic": {
+        "instruction": "Review one public schema, command definition or reference page. Report a description only when deleting it would lose nothing: it restates the identifier, or repeats a policy already stated earlier in this same file. Stay silent for units, limits, examples, defaults, migration and compatibility notes, safety warnings, short command summaries and deliberate translations. Never judge implementation duplication. Quote the redundant phrase and suggest the missing meaning or removal."
+      }
+    }
+  ]
+}

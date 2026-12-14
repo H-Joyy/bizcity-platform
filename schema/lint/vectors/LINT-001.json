@@ -1,0 +1,164 @@
+{
+ "rule": "LINT-001",
+ "cases": [
+  {
+   "id": "b01-same-call",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "test/vat.test.ts",
+   "why": "Hai vế cùng gọi hàm đang kiểm: hàm sai thì vẫn xanh.",
+   "lines": [
+    "test('tính VAT', () => {",
+    "  expect(calculateVAT(invoice)).toEqual(calculateVAT(invoice));",
+    "});"
+   ],
+   "expect": [
+    2
+   ]
+  },
+  {
+   "id": "b02-stub-direct",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "test/client.test.ts",
+   "why": "Gọi thẳng mock, không có mã thật ở giữa.",
+   "lines": [
+    "const fetchRate = vi.fn().mockResolvedValue(25000);",
+    "it('lấy tỷ giá', async () => {",
+    "  expect(await fetchRate('USD')).toBe(25000);",
+    "});"
+   ],
+   "expect": [
+    3
+   ]
+  },
+  {
+   "id": "b03-tautology",
+   "set": "calibration",
+   "kind": "bad",
+   "path": "test/smoke.test.mjs",
+   "why": "So một chữ với chính nó.",
+   "lines": [
+    "test('chạy được', () => {",
+    "  const status = 'posted';",
+    "  assert.equal(status, 'posted');",
+    "  assert.strictEqual(true, true);",
+    "});"
+   ],
+   "expect": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "g01-independent",
+   "set": "calibration",
+   "kind": "good",
+   "path": "test/vat.test.ts",
+   "why": "Kết quả mong đợi là số tính tay.",
+   "lines": [
+    "test('tính VAT', () => {",
+    "  expect(calculateVAT({ netAmount: 1_000_000, vatRate: 0.1 })).toBe(100_000);",
+    "});"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g02-real-consumer",
+   "set": "calibration",
+   "kind": "good",
+   "path": "test/rate.test.ts",
+   "why": "Mock là biên mạng; convert là mã thật.",
+   "lines": [
+    "test('đổi ngoại tệ', async () => {",
+    "  const fetchRate = vi.fn().mockResolvedValue(25000);",
+    "  expect(await convert(2, 'USD', { fetchRate })).toBe(50000);",
+    "});"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g03-metamorphic",
+   "set": "calibration",
+   "kind": "good",
+   "path": "test/code.test.ts",
+   "why": "Tất định và phân biệt: cặp giống / khác của cùng một hàm.",
+   "lines": [
+    "test('mã tự sinh', () => {",
+    "  expect(autoCode('o1', 'c2')).toBe(autoCode('o1', 'c2'));",
+    "  expect(autoCode('o1', 'c2')).not.toBe(autoCode('o1', 'c3'));",
+    "});"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g04-documented-stable",
+   "set": "calibration",
+   "kind": "good",
+   "path": "test/store.test.ts",
+   "why": "Tên test nói rõ tính chất cần giữ: cùng tham chiếu.",
+   "lines": [
+    "test('ảnh chụp giữ cùng tham chiếu khi chưa đổi', () => {",
+    "  expect(store.snapshot()).toBe(store.snapshot());",
+    "});"
+   ],
+   "expect": []
+  },
+  {
+   "id": "b04-jest-arrow",
+   "set": "holdout",
+   "kind": "bad",
+   "path": "src/__tests__/price.spec.ts",
+   "why": "Mock bằng hàm mũi tên, so với chính giá trị trong hàm.",
+   "lines": [
+    "it('giá', () => {",
+    "  const getPrice = jest.fn(() => 120);",
+    "  expect(getPrice()).toBe(120);",
+    "});"
+   ],
+   "expect": [
+    3
+   ]
+  },
+  {
+   "id": "g05-idempotent-post",
+   "set": "holdout",
+   "kind": "good",
+   "path": "test/post.test.ts",
+   "why": "Ghi sổ lần hai không tạo thêm bút toán: so với số dòng, không phải với chính lời gọi.",
+   "lines": [
+    "test('ghi sổ hai lần', async () => {",
+    "  await post(doc);",
+    "  await post(doc);",
+    "  expect(await countEntries(doc.id)).toBe(1);",
+    "});"
+   ],
+   "expect": []
+  },
+  {
+   "id": "s01-copied-implementation",
+   "set": "holdout",
+   "kind": "semantic-bad",
+   "path": "test/fifo.test.ts",
+   "why": "Chép lại FIFO vào test rồi test bản chép — phần tĩnh không thấy, cần lớp semantic.",
+   "lines": [
+    "function fifo(layers, qty) { return layers.reduce((s, l) => s + l.cost * Math.min(l.qty, qty), 0); }",
+    "test('FIFO', () => { expect(fifo([{ qty: 1, cost: 10 }], 1)).toBe(10); });"
+   ],
+   "expect": []
+  },
+  {
+   "id": "g06-same-instance",
+   "set": "calibration",
+   "kind": "good",
+   "path": "test/log.test.ts",
+   "why": "Báo nhầm thật ở open-ketoan (bản 0.1.0): toBe kiểm một thể hiện cho mỗi thư mục, không phải so nội dung.",
+   "lines": [
+    "it('một DailyFile cho mỗi thư mục', () => {",
+    "  expect(dailyFile('db-migrate', dir)).toBe(dailyFile('db-migrate', dir));",
+    "});"
+   ],
+   "expect": []
+  }
+ ]
+}
