@@ -13,7 +13,7 @@ const oneLine = (s) => String(s ?? '').replace(/[\x00-\x1f\x7f]+/g, ' ');
 export function loadLibrary(root) {
   const dir = join(root, 'library', '_silk');
   if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => {
+  return readdirSync(dir).filter((f) => f.endsWith('.json') && !f.startsWith('_')).sort().flatMap((f) => {
     try { return JSON.parse(readFileSync(join(dir, f), 'utf8')).items; } catch { return []; }
   }).flatMap((it) => {
     const repo = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/[0-9a-f]{40}\/[\w./-]+$/.exec(it?.url ?? '')?.[1];
