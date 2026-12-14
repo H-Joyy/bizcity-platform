@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-14T15:17:05.142Z",
+  "generated": "2026-12-14T15:33:11.042Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -711,15 +711,15 @@
         },
         {
           "id": "LINT-06",
-          "group": "Đang làm / có mã",
-          "text": "open-silk: chính sách, sổ nợ, bọc lệnh",
+          "group": "Xong",
+          "text": "open-silk: chính sách, sổ nợ, bọc lệnh, test đơn vị khác sửa / xoá bị từ chối (#718) <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-06 -->",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
           "line": 15
         },
         {
           "id": "LINT-07",
-          "group": "Đang làm / có mã",
-          "text": "open-ketoan: giữ chỗ, rồi chính sách và sổ nợ",
+          "group": "Xong",
+          "text": "open-ketoan: giữ chỗ (#1761), chính sách và sổ nợ (#1762) <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-07 -->",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
           "line": 16
         },
@@ -732,8 +732,8 @@
         },
         {
           "id": "LINT-09",
-          "group": "Chưa làm",
-          "text": "Đồng bộ khối AGENTS sang các repo bằng agents-block",
+          "group": "Đang làm / có mã",
+          "text": "Đồng bộ khối AGENTS: open-silk, open-ketoan xong; open-cake, open-kiot chưa <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-09 -->",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
           "line": 18
         },

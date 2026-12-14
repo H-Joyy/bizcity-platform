@@ -29,6 +29,7 @@ Commit đã đọc: bizcity-platform 8f453a74, open-silk acec33a7, open-ketoan (
 - **LINT-004 trên open-ketoan trước khi có RLS** (commit 00c964a1): bản 0.1.0 báo 45, bản 0.2.0 báo 37. Trong 37 có **14 báo nhầm, 0 đúng, 23 chưa rõ** vì phải lần tới nơi gọi. Vì vậy luật này **chưa được nâng nấc** và không nên bật chặn ở repo không có RLS.
 - **Bỏ sót đã sửa:** tên bảng module `mod_<khoá>.<bảng>` không khớp migration, làm nhiều lệnh ghi của open-ketoan rơi vào nhóm "chưa biết" (84 → 1).
 - **Đệm:** open-ketoan 2.161 tệp, nguội 19,7 giây, ấm 2,6 giây trên máy dev.
+- **Chỗ dựa của LINT-004** <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-06 -->: ở open-silk, test `lint004-tenant-deny` trên Postgres 16 cho thấy câu sửa / xoá theo khoá của đơn vị khác trúng 0 dòng, dữ liệu không đổi; bỏ RLS thì chính câu đó lọt. `at16-isolation` và `at17-db-roles`: 11 / 11 đạt.
 - **Semantic:** chưa gọi model thật lần nào. Adapter đã thử với một model giả trong máy: gọi, đọc kết quả, đệm, sửa một luật chỉ gọi lại luật đó, chặn tệp có bí mật.
 
 Nhãn do người viết luật gán, chưa có người rà độc lập.

@@ -12,9 +12,9 @@ Ký hiệu: ☐ chưa · 🟡 đang · ✅ xong · ⛔ chờ. "Xong" = có mã h
 | LINT-03 | Hiệu chỉnh trên mã thật, nhãn, sửa báo nhầm và bỏ sót | ✅ |
 | LINT-04 | Adapter ALint; thử đường ống bằng model giả | ✅ |
 | LINT-05 | Khối AGENTS dùng chung, Starter có `bizcity.lint.json` | ✅ |
-| LINT-06 | open-silk: chính sách, sổ nợ, bọc lệnh | 🟡 |
-| LINT-07 | open-ketoan: giữ chỗ, rồi chính sách và sổ nợ | 🟡 |
+| LINT-06 | open-silk: chính sách, sổ nợ, bọc lệnh, test đơn vị khác sửa / xoá bị từ chối (#718) <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-06 --> | ✅ |
+| LINT-07 | open-ketoan: giữ chỗ (#1761), chính sách và sổ nợ (#1762) <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-07 --> | ✅ |
 | LINT-08 | open-cake, open-kiot nhận chuẩn khi có người làm tiếp ở repo đó | ☐ |
-| LINT-09 | Đồng bộ khối AGENTS sang các repo bằng `agents-block` | ☐ |
+| LINT-09 | Đồng bộ khối AGENTS: open-silk, open-ketoan xong; open-cake, open-kiot chưa <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-09 --> | 🟡 |
 | LINT-10 | Lượt semantic thật đầu tiên: chủ chọn provider, cho phép gửi mã, đặt hạn mức | ⛔ |
 | LINT-11 | Người rà độc lập gán nhãn; đủ điều kiện mới đề nghị nâng nấc | ⛔ |
