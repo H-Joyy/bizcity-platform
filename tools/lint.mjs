@@ -56,7 +56,7 @@ function loadTs(repo) {
 function walk(repo, dirs, keep) {
   const out = [];
   const go = (rel) => {
-    if (statSync(join(repo, rel)).isDirectory()) { for (const n of readdirSync(join(repo, rel)).sort()) if (!/^(node_modules|dist|dist-release|\.git|coverage|build)$/.test(n)) go(`${rel}/${n}`); } else if (keep.test(rel)) out.push(rel);
+    if (statSync(join(repo, rel)).isDirectory()) { for (const n of readdirSync(join(repo, rel)).sort()) if (!/^(node_modules|dist|dist-release|\.git|coverage|build)$/.test(n)) go(rel === '.' ? n : `${rel}/${n}`); } else if (keep.test(rel)) out.push(rel);
   };
   for (const d of dirs) go(d);
   return [...new Set(out)];
@@ -150,7 +150,9 @@ export function checkGate({ policy, report, debt, exceptions, now, strict = fals
   else {
     for (const m of schemaErrors('debt', debt)) add('schema', 'blocked', `sổ nợ: ${m}`);
     if (debt.policy_hash !== report.policy_hash) add('R-LINT-4', 'blocked', 'phạm vi trong chính sách đổi so với sổ nợ — cần PR đổi chính sách kèm sổ nợ có người duyệt');
-    for (const [id, v] of Object.entries(report.rules)) if (debt.rules?.[id] !== v) add('R-LINT-4', 'blocked', `${id} đổi phiên bản ${debt.rules?.[id] ?? '—'} → ${v} — chạy debt --rebase ${id}, PR có người duyệt`);
+    // Luật không có nợ nào trong sổ thì đổi phiên bản không giấu được gì: phát hiện nào cũng là mới. Nhờ vậy app mới dựng từ khuôn không bị chặn khi luật lên bản.
+    const owed = new Set((debt.known ?? []).map((d) => d.rule));
+    for (const [id, v] of Object.entries(report.rules)) if (owed.has(id) && debt.rules?.[id] !== v) add('R-LINT-4', 'blocked', `${id} đổi phiên bản ${debt.rules?.[id] ?? '—'} → ${v} — chạy debt --rebase ${id}, PR có người duyệt`);
   }
   for (const m of exceptions ? schemaErrors('exceptions', exceptions) : []) add('schema', 'blocked', `ngoại lệ: ${m}`);
   if (errors.length) return done();
@@ -303,6 +305,7 @@ function selfTestRegistry() {
     ['thiếu sổ nợ', { policy, report: base }, 'BLOCKED', 0],
     ['phạm vi đổi', { policy, report: w({ policy_hash: 'b'.repeat(64) }), debt }, 'BLOCKED', 0],
     ['luật đổi phiên bản', { policy, report: w({ rules: { ...base.rules, 'LINT-002': '9.0.0' } }), debt }, 'BLOCKED', 0],
+    ['luật đổi phiên bản nhưng không có nợ ⇒ không chặn, phát hiện vẫn là mới', { policy, report: w({ rules: { ...base.rules, 'LINT-005': '9.0.0' }, findings: [a, b, F('src/d.ts', 'LINT-005', 'mo ta')] }), debt }, 'PASS', 1],
     ['tệp lỗi cú pháp', { policy, report: w({ fatal: 1 }), debt }, 'BLOCKED', 0],
     ['LINT-004 thiếu tenancy', { policy, report: w({ missing: ['LINT-004'] }), debt }, 'BLOCKED', 0],
     ['chỉ tệp đổi: nợ tệp khác không tính đã trả', { policy, report: w({ scope: { base: 'x', files: ['src/a.ts'], wide: [] }, findings: [a] }), debt }, 'PASS', 0, (r) => r.delta.retired.length === 0],
