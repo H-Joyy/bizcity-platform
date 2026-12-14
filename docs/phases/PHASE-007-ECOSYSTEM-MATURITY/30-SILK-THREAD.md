@@ -43,11 +43,11 @@ Kết luận: chỉ thêm **một loại tệp, một bộ kiểm, một index s
 | MAT-11b | canon + chuẩn nháp + khuôn | `standard-check` đạt | ✔ |
 | MAT-11c | `tools/silk.mjs` | `--self-test` 15 ca, trong `npm test` | ✔ |
 | MAT-11d | Golden Case 1: mười sợi ở open-ketoan | `silk check` 0 phát hiện; trạng thái không vượt bằng chứng | ◐ nháp; chủ chọn KHO04, KHO01, định danh mặt hàng để duyệt, chưa ai duyệt |
-| MAT-11e | chủ duyệt Q-SILK-1…5 | câu trả lời ghi ở §5 | ◐ 4/5 đã quyết; Q-SILK-3 còn mở |
+| MAT-11e | chủ duyệt Q-SILK-1…5 | câu trả lời ghi ở §5 | ◐ 4/5 đã quyết; Q-SILK-3 quyết một phần (8 sợi open-ketoan), repo ngoài: có cơ chế tự khai, chưa repo nào khai |
 | MAT-11f | Native Silk vào khuôn init | repo mới có luật, khuôn, lệnh tra; không thêm bước cho người dùng | ✔ (mục 6e) |
 | MAT-11g | Golden Case 2: repo mới, một nghiệp vụ thật qua nhiều prompt | §4 | ◐ đã có bài 9 phiên, chủ đã duyệt đáp án (opensilk-benchmarks `experiments/golden-case-2/`); chưa chạy |
 | MAT-11h | Golden Case 3: A tạo → B dùng và sửa → C dùng bản sửa | §4 | ☐ sau 11g |
-| MAT-11i | Silk Index trong Open Library | chỉ sợi có đồng ý, qua bộ lọc nội dung | ◐ 8 sợi open-ketoan trong `library/_silk/`; chưa hiện trên web |
+| MAT-11i | Silk Index trong Open Library | chỉ sợi có đồng ý, qua bộ lọc nội dung | ✔ 8 sợi open-ketoan trong `library/_silk/`, hiện trên bizcity.vn từ 14/12/2026 ([31](31-Q-SILK-3-OPEN-LIBRARY.md)) |
 | MAT-11j | đo bốn nhóm | §6 | ☐ **nợ**: chủ hoãn ngân sách đo (13/12/2026) |
 
 ## 4. Tiêu chí nghiệm thu ba Golden Case
@@ -62,7 +62,7 @@ Kết luận: chỉ thêm **một loại tệp, một bộ kiểm, một index s
 |---|---|---|
 | Q-SILK-1 | tên | giữ "Silk Thread"; định danh là **Silk ID** (2026-12-13) |
 | Q-SILK-2 | INIT / AGENTS chung | đồng ý; Native mặc định, mức nhắc (2026-12-13) |
-| Q-SILK-3 | ai đồng ý công bố vào Open Library | **còn mở** — phân tích và đề xuất ở [31](31-Q-SILK-3-OPEN-LIBRARY.md) |
+| Q-SILK-3 | ai đồng ý công bố vào Open Library | **quyết một phần** (14/12/2026): 8 sợi open-ketoan được công bố cả nội dung (open-ketoan #1672). Sợi của repo ngoài: đã có cơ chế repo tự khai `share.silk` (cổng D, chưa repo nào khai); bảy điểm ở [31] §2 chưa được duyệt từng điểm. Phân tích ở [31](31-Q-SILK-3-OPEN-LIBRARY.md) <!-- [2026-12-14 05:15 PM Johnny Chu - Chu Hoàng Anh] POS-013 --> |
 | Q-SILK-4 | khuôn `skeleton` | không thêm ô; đặt tên dấu quốc tế (2026-12-13) |
 | Q-SILK-5 | mở rộng chuẩn trong MAT-11 | đồng ý (2026-12-13) |
 
