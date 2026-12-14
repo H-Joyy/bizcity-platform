@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-14T09:48:31.679Z",
+  "generated": "2026-12-14T10:41:50.860Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -399,133 +399,133 @@
           "group": "Xong",
           "text": "Baseline growth: test, audit, PR đang mở, repo và nhánh đang dở (làm trên worktree sạch)",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
-          "line": 7
-        },
-        {
-          "id": "POS-002",
-          "group": "Đang làm / có mã",
-          "text": "Quyết định 14/12 vào chiến lược và canon, không sửa văn bản lịch sử",
-          "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 8
         },
         {
-          "id": "POS-003",
-          "group": "Đang làm / có mã",
-          "text": "Thông điệp, phân tầng A–D, trang chiến lược EN/VI trong growth (PR #55)",
+          "id": "POS-002",
+          "group": "Xong",
+          "text": "Quyết định 14/12 vào chiến lược và canon, không sửa văn bản lịch sử — platform #203",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 9
         },
         {
-          "id": "POS-004",
-          "group": "Đang làm / có mã",
-          "text": "Entity, từ khoá, mô tả repo, FAQ, skill, chuẩn README / GEO (PR #55)",
+          "id": "POS-003",
+          "group": "Xong",
+          "text": "Thông điệp, phân tầng A–D, trang chiến lược EN/VI trong growth (PR #55)",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 10
         },
         {
-          "id": "POS-005",
-          "group": "Đang làm / có mã",
-          "text": "Drift gate: test chặn headline cũ, số thiếu trạng thái, so sánh chưa đo (PR #55)",
+          "id": "POS-004",
+          "group": "Xong",
+          "text": "Entity, từ khoá, mô tả repo, FAQ, skill, chuẩn README / GEO (PR #55)",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 11
         },
         {
-          "id": "POS-006",
-          "group": "Đang làm / có mã",
-          "text": "Cẩm nang thương hiệu, banner, sổ nội dung, bản nháp EN/VI (PR #55)",
+          "id": "POS-005",
+          "group": "Xong",
+          "text": "Drift gate: test chặn headline cũ, số thiếu trạng thái, so sánh chưa đo (PR #55) — test chạy tại máy; CI chưa chạy",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 12
         },
         {
-          "id": "POS-007",
-          "group": "Đang làm / có mã",
-          "text": "Lan toả khối README và geo.json sang 18 repo (PR nháp, chờ #55)",
+          "id": "POS-006",
+          "group": "Xong",
+          "text": "Cẩm nang thương hiệu, banner, sổ nội dung, bản nháp EN/VI (PR #55) — nội dung tuần 2, 5, 6 chưa viết",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 13
         },
         {
-          "id": "POS-008",
-          "group": "Chưa làm",
-          "text": "Chủ trả lời Q-POS-1…6",
+          "id": "POS-007",
+          "group": "Xong",
+          "text": "Lan toả khối README và geo.json sang 18 repo (đã merge)",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 14
         },
         {
-          "id": "POS-009",
-          "group": "Chưa làm",
-          "text": "Merge #55, sinh lại và merge các PR lan toả theo cổng của từng repo",
+          "id": "POS-008",
+          "group": "Đang làm / có mã",
+          "text": "Chủ trả lời Q-POS-1…6 — Q-POS-1…3 theo bản đã merge; Q-POS-4…6 còn mở",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 15
+        },
+        {
+          "id": "POS-009",
+          "group": "Xong",
+          "text": "Merge #55, sinh lại và merge các PR lan toả theo cổng của từng repo — #55 và 18 PR lan toả đã merge; cổng kiểm ở README §5",
+          "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
+          "line": 16
         },
         {
           "id": "POS-010",
           "group": "Chưa làm",
           "text": "Đồng bộ mô tả / topic GitHub (cần chủ cho phép sync --apply)",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
-          "line": 16
+          "line": 17
         },
         {
           "id": "POS-011",
           "group": "Chưa làm",
           "text": "Trang open-hub /open-silk/, /vibe-anything/ và landing page theo content pack (cần đọc router, deploy do chủ)",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
-          "line": 17
-        },
-        {
-          "id": "POS-012",
-          "group": "Chưa làm",
-          "text": "Trang tài sản Silk và hồ sơ người góp trên tracking-open-library; cập nhật README thiếu route Silk; kiểm thế hệ manifest đang chạy",
-          "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 18
         },
         {
-          "id": "POS-013",
-          "group": "Chưa làm",
-          "text": "Cập nhật trạng thái Q-SILK-3 trong chuẩn Silk Thread theo đồng ý nội dung #1672",
+          "id": "POS-012",
+          "group": "Đang làm / có mã",
+          "text": "Trang tài sản Silk và hồ sơ người góp trên tracking-open-library; cập nhật README thiếu route Silk; kiểm thế hệ manifest đang chạy — route Silk và portfolio đã vào README (tracking #26, #28); trang sợi và portfolio người / repo đã chạy (PHASE-007 · 31 cổng B, C); portfolio tổ chức chưa làm",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 19
         },
         {
-          "id": "POS-014",
-          "group": "Đang làm / có mã",
-          "text": "Kế hoạch so sánh Supabase (benchmarks #34)",
+          "id": "POS-013",
+          "group": "Xong",
+          "text": "Cập nhật trạng thái Q-SILK-3 trong chuẩn Silk Thread theo đồng ý nội dung #1672 — chuẩn Silk Thread §3, §5",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 20
+        },
+        {
+          "id": "POS-014",
+          "group": "Xong",
+          "text": "Kế hoạch so sánh Supabase (benchmarks #34) — benchmarks #34; chưa chạy lượt nào",
+          "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
+          "line": 21
         },
         {
           "id": "POS-015",
           "group": "Chưa làm",
           "text": "Harness cho arm C/D/E và nhánh Supabase, adapter sổ chung, kế toán duyệt acceptance",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
-          "line": 21
+          "line": 22
         },
         {
           "id": "POS-016",
           "group": "Bị chặn",
           "text": "Lượt đo đầu tiên (chủ duyệt ngân sách)",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
-          "line": 22
+          "line": 23
         },
         {
           "id": "POS-017",
           "group": "Chưa làm",
           "text": "Review và duyệt nội dung 6 tuần rồi mới đăng",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
-          "line": 23
+          "line": 24
         },
         {
           "id": "POS-018",
           "group": "Chưa làm",
           "text": "Baseline SEO / GEO (indexed, truy vấn, agent chọn đúng) trước khi đặt mục tiêu D30 / D90",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
-          "line": 24
+          "line": 25
         },
         {
           "id": "POS-019",
           "group": "Chưa làm",
           "text": "Đề xuất chỉ số mới cho use case liên thông kế toán vào opensilk-agent-adoption.json (schema + test, giữ chuỗi cũ)",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
-          "line": 25
+          "line": 26
         }
       ]
     }
