@@ -68,7 +68,7 @@ Khuôn đóng, một mục sai thì bỏ cả tệp; chữ là chữ thuần, pl
 | B2 | FEFO thêm `## Luồng`, `## Ví dụ minh hoạ` | xong: FEFO 0.2.0 (open-ketoan #1718), manifest thế hệ 26, nháp chưa người nghiệp vụ duyệt <!-- [2026-12-14 04:47 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
 | C | Portfolio repo / người | mã xong (plugin 0.13.0, manifest thế hệ 27; `contributors: [gh:…]` open-ketoan #1722), **đã triển khai** (đọc trên bizcity.vn: repo 8 sợi, 3 portfolio 6/4/3 sợi, người chưa xác nhận 404, trang cá nhân noindex) <!-- [2026-12-14 05:28 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->; tổ chức chưa làm; dùng tên đăng nhập, chưa dùng mã số GitHub <!-- [2026-12-14 05:17 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
 | D | Đọc sợi của repo ngoài đã đồng ý | **đã chạy trên bizcity.vn** (thế hệ 28): `opensilk-pilot` khai `share.silk: card`, một thẻ có nhãn "chưa kiểm", noindex, không vào sitemap. Repo này cùng chủ với dự án, **chưa có repo của người khác** nào khai. Cập nhật bằng tay: `community-repos refresh --write` → `silk-community refresh --write` (cần `GITHUB_TOKEN`, không có thì GitHub chặn 403) → `publish-library --write` <!-- [2026-12-14 06:49 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
-| E | Đồ thị tái sử dụng đã xác minh | chưa làm |
+| E | Đồ thị tái sử dụng đã xác minh | cơ chế xong: `_reuse-*.json` (luật ở chuẩn Silk §"Đếm dùng lại"). **Chưa có lượt nào**: không sợi nào khai `derived_from`; pilot không dùng quy tắc của sợi "đề nghị điều chuyển" nên không khai <!-- [2026-12-14 07:17 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
 | F | Bảng Sáng tạo / Tái sử dụng; huy hiệu sau khi duyệt | chưa làm |
 | G | Quy mô, SEO, góc nhìn agent L0–L3 | sitemap trang sợi đã có; phần còn lại chưa |
 

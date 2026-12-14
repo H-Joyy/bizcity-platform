@@ -269,6 +269,8 @@ function main(argv) {
     // [2026-12-14 04:55 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — tệp người để riêng (bên đọc cũ bỏ qua); không còn ai khai gh: thì xoá tệp cũ.
     const who = join(lib, 'library', '_silk', `_people-${name}.json`);
     if (r.people) { writeFileSync(who, JSON.stringify(r.people, null, 2) + '\n'); console.log(`đã ghi library/_silk/_people-${name}.json: ${r.people.people.length} người`); } else rmSync(who, { force: true });
+    const re = join(lib, 'library', '_silk', `_reuse-${name}.json`); // Gate E: lượt dùng lại có phiếu; không còn thì xoá
+    if (r.reuse) { writeFileSync(re, JSON.stringify(r.reuse, null, 2) + '\n'); console.log(`đã ghi library/_silk/_reuse-${name}.json: ${r.reuse.edges.length} lượt dùng lại`); } else rmSync(re, { force: true });
   } else if (cmd === 'kpi') {
     // [2026-12-13 10:13 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — nhiều --repo được; --since YYYY-MM-DD đo tỉ lệ bắt nghiệp vụ
     const repos = argv.flatMap((a, i) => (a === '--repo' ? [resolve(argv[i + 1])] : []));

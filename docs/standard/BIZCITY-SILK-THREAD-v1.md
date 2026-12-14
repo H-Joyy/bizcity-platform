@@ -191,3 +191,7 @@ Chưa có số nào. Thiết kế so sánh bốn nhóm (từ đầu · lõi · l
 - **Bổ sung thí điểm (2026-12-14):** §5c tiếp nhận trước khi code, cổng `gate` mức nhắc, `kpi` thêm `intake` và `quality`. Không đổi frontmatter, sợi cũ không phải sửa.
 - **0.2.0-draft (2026-12-13):** Silk ID, loại quy tắc, nạp dần `show`, `impact`, khối README, delta `daily`, SILK-10, Native trong khối chung và starter.
 - **0.1.0-draft (2026-12-13):** bản đầu, MAT-11. Golden Case: mười sợi trích từ open-ketoan.
+
+## Đếm dùng lại (Gate E) <!-- [2026-12-14 07:17 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
+
+Một lượt dùng lại được thư viện hiện khi đủ cả ba: sợi của repo dùng (`sharing: library`) khai `derived_from: [owner/repo:id]` trỏ sợi đang công bố; khai `verification: run` và `runs:`; có phiếu `evidence/runs/<run_id>.json` (`bizcity_verification_run@1`) ghi `PASS`, cây sạch, chạy trên commit thuộc lịch sử repo. Thư viện chỉ kiểm phiếu, **không chạy lại test**, nên chữ hiển thị là "có phiếu test", không phải "đã chứng nhận". Đếm số lượng và đưa link; không điểm, không hạng; cùng chủ thì ghi rõ.
