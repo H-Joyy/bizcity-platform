@@ -3,7 +3,7 @@
 <!-- [2026-12-14 10:30 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC — hiện trạng, phần đã dựng, kết quả đo, việc còn lại -->
 
 > **Skill:** [`business-specification`](https://github.com/hoanganh8389/open-ketoan/pull/1736) (open-ketoan) · **Tiếp nhận:** [`business-silk-intake`](../../../skills/business-silk-intake/SKILL.md) · **Trước đó:** [32 · MAT-12](32-NATIVE-BUSINESS-SILK-INTAKE.md)
-> **Trạng thái:** ◐ thí điểm ở open-ketoan. Chưa đưa vào khối chung, Starter hay repo khác.
+> **Trạng thái:** ◐ khuôn gốc ở open-silk; open-ketoan, open-cake và Starter đã có trang dẫn; open-kiot chờ chủ merge ([#32](https://github.com/hoanganh8389/open-kiot/pull/32)). Nội dung chưa kế toán nào chấm. <!-- [2026-12-14 09:10 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC-CORE -->
 
 Kế toán dán đường dẫn open-ketoan và một câu vào ChatGPT hoặc Claude, nhận về tài liệu nghiệp vụ đã đối chiếu với mã và Silk có sẵn. Developer đưa tài liệu đó cho agent và đi tiếp, không phải phân tích lại.
 
@@ -79,7 +79,23 @@ Tổng 8,81 USD. Chi tiết: [opensilk-benchmarks](https://github.com/hoanganh83
 
 Bản tóm tắt gần như luôn giữ danh sách thư mục gốc, nên trang dẫn thành thư mục ở gốc repo và đầu README có bảng "mở gì trước" ([#1748](https://github.com/hoanganh8389/open-ketoan/pull/1748)). Mười phiên, dán link gốc, AI đọc bản tóm tắt: **10/10 tự mở trang dẫn; 9/10 đủ 20 mục và khối bàn giao**; bản lời dặn cuối cùng 6/6, trong đó 2 phiên chạy trên `main`. Thêm 6,26 USD.
 
-**Vẫn chưa đo:** ChatGPT và claude.ai thật; nội dung đúng hay sai theo kế toán; phiên mới tự ra PDF; chặng developer.
+### Vòng 5: link repo nào cũng ra cùng chuẩn
+
+<!-- [2026-12-14 09:10 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC-CORE — chủ 2026-12-14: chuẩn phải xuất phát từ framework -->
+
+Khuôn dời về open-silk (open-silk#715). Mười hai phiên, dán link gốc open-silk, open-cake, open-kiot:
+
+| Bản | Đủ 20 mục đúng tên | Lỗi còn thấy |
+|---|---|---|
+| trang dẫn chỉ trỏ tới khuôn | 0/3 (một phiên không đếm được) | đổi tên mục; một phiên không tìm ra khuôn |
+| thêm tên mục và khoá bàn giao thành dòng ngắn ngay ở trang dẫn | 5/5 | phiên kiểm kê sót màn KHO02; một phiên ghi sai giá trị `decision` |
+| thêm link thẳng tới màn và phiếu của open-ketoan | 3/3 (chỉ thử link open-silk) | – |
+
+Vòng lặp Silk từ link open-silk: một phiên duyệt giá bán, nhận đúng `pricing.fixed-selling-price`, chọn `EVOLVE`, giữ mã cũ và đánh số tiếp. Mới là một ví dụ. Chủ dự án chạy một phiên ChatGPT thật với link open-ketoan: đủ 20/20 mục và ra PDF. Thêm 7,38 USD.
+
+Chủ dự án cho đưa vào Starter trước khi đạt ngưỡng ở §5; phần kế toán chấm và chặng developer vẫn phải làm.
+
+**Vẫn chưa đo:** ChatGPT và claude.ai thật đủ số phiên; nội dung đúng hay sai theo kế toán; phiên mới tự ra PDF; chặng developer.
 
 ## 5. Việc tiếp
 
