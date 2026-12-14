@@ -35,7 +35,7 @@ Bộ `mockups/` nhắc trong đề bài (reuse graph, portfolio, points simulato
 
 1. ~~Phạm vi đồng ý.~~ **Đã quyết 14/12/2026:** chủ xác nhận người được ghi công đồng ý đăng cả nội dung 8 sợi; `CONSENT.md` có dòng `silk-scope: content` (lời chủ ghi lại, không phải chữ ký riêng). Thư viện thế hệ 25 phát nội dung.
 2. **Chia điểm cho đồng tác giả** và công thức `S + 5R`: chưa đề xuất bật.
-3. **Đồng ý thay cho nghiệp vụ của doanh nghiệp khác** ở repo ngoài: đề xuất dùng `.bizcity/open-agent.json` thêm `share.silk: "card" | "content"`; người có quyền ghi repo là người khai.
+3. ~~Đồng ý của repo ngoài.~~ **Đã quyết 14/12/2026:** `.bizcity/open-agent.json` thêm `share.silk: "card" | "content"`; người có quyền ghi repo là người khai; không khai thì không đăng gì. <!-- [2026-12-14 05:37 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
 
 ## 3. Kiến trúc
 
@@ -57,7 +57,7 @@ Khuôn đóng, một mục sai thì bỏ cả tệp; chữ là chữ thuần, pl
 - `/open-library/silks/`: thẻ sợi, tìm theo ý định hoặc từ khoá. `/open-library/silk/<owner>/<repo>/<id>/`: trang tài sản. Có bản `/vi/`.
 - Thứ tự khối: ý định → **giới hạn đã biết** → sáu ô trạng thái → luồng → ví dụ giả định → quy tắc và nguồn → test, nghiệm thu, dùng lại → cách dùng lại → ghi công.
 - Ô "Tái sử dụng đã xác minh" là `Unknown`, "Giá trị đo được" là `Not measured`. Không hiện điểm, hạng, huy hiệu.
-- Màu nhấn đỏ trắng; theo `prefers-color-scheme`; bảng cuộn ngang trên mobile; trạng thái luôn có chữ.
+- **Nền trắng, chữ đen, nhấn đỏ, không có chế độ tối** (chủ yêu cầu 14/12/2026: nền đen khó đọc); bảng cuộn ngang trên mobile; trạng thái luôn có chữ. <!-- [2026-12-14 05:37 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
 
 ## 5. Lộ trình theo cổng
 
@@ -67,7 +67,7 @@ Khuôn đóng, một mục sai thì bỏ cả tệp; chữ là chữ thuần, pl
 | B | 8 trang tài sản | đã triển khai (thế hệ 25) |
 | B2 | FEFO thêm `## Luồng`, `## Ví dụ minh hoạ` | xong: FEFO 0.2.0 (open-ketoan #1718), manifest thế hệ 26, nháp chưa người nghiệp vụ duyệt <!-- [2026-12-14 04:47 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
 | C | Portfolio repo / người | mã xong (plugin 0.13.0, manifest thế hệ 27; `contributors: [gh:…]` open-ketoan #1722), **đã triển khai** (đọc trên bizcity.vn: repo 8 sợi, 3 portfolio 6/4/3 sợi, người chưa xác nhận 404, trang cá nhân noindex) <!-- [2026-12-14 05:28 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->; tổ chức chưa làm; dùng tên đăng nhập, chưa dùng mã số GitHub <!-- [2026-12-14 05:17 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
-| D | Đọc sợi của repo ngoài đã đồng ý | chưa làm; chờ quyết 3 |
+| D | Đọc sợi của repo ngoài đã đồng ý | mã xong: `tools/silk-community.mjs` ghi `library/_silk_community/<mã repo>.json` (thư mục riêng, agent không đọc; không danh sách người; bỏ sợi khai repo khác hoặc nghi chỉ dẫn nhúng). Chạy thật 14/12: 6 repo đã đồng ý liệt kê, **chưa repo nào khai `share.silk`** nên chưa có sợi nào <!-- [2026-12-14 05:37 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
 | E | Đồ thị tái sử dụng đã xác minh | chưa làm |
 | F | Bảng Sáng tạo / Tái sử dụng; huy hiệu sau khi duyệt | chưa làm |
 | G | Quy mô, SEO, góc nhìn agent L0–L3 | sitemap trang sợi đã có; phần còn lại chưa |
@@ -86,7 +86,7 @@ Trang FEFO nêu rõ giới hạn lô hết hạn chưa bị loại (open-ketoan 
 | 12 | chưa kiểm: rút đồng ý ⇒ mất ở thế hệ kế; chưa có ca thử cache và sitemap |
 | 14 | đạt từ trước (T6) |
 | 15 | đạt phần khuôn đóng và thoát chữ (T18, vector); không thêm lượt tải mạng nào |
-| 18 | một phần: ảnh desktop, mobile, tối ở WordPress dùng một lần (`tracking-open-library/docs/evidence/q-silk-3/`), chưa phải staging |
+| 18 | một phần: ảnh desktop, mobile ở WordPress dùng một lần (`tracking-open-library/docs/evidence/q-silk-3/`), chưa phải staging; chế độ tối đã bỏ theo quyết định của chủ <!-- [2026-12-14 05:37 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
 | 20 | đạt: vector chung Node và PHP |
 | 04, 07–11, 13, 16, 17, 19, 21 | chưa làm |
 
@@ -101,5 +101,8 @@ Trang FEFO nêu rõ giới hạn lô hết hạn chưa bị loại (open-ketoan 
 
 <!-- [2026-12-14 04:40 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->
 | công khai | `https://bizcity.vn/open-library/silks/`, đọc 14/12/2026 sau khi chủ triển khai | danh sách và 8 trang 200, sợi không có 404, sitemap 16 đường; `canonical` từng trang đúng sau open-hub #37 |
+
+
+Repo ngoài: `node tools/silk-community.mjs --self-test` đạt; `refresh` chạy thật (chạy thử) ra 0 sợi. Chưa có repo ngoài thật nào chạy hết đường này.
 
 GitHub Actions đang khoá: đây là bằng chứng trên máy. Rút lại: hoàn tác PR; không đổi schema cơ sở dữ liệu.

@@ -65,7 +65,8 @@ export function configErrors(c) {
   want(list(c.agents, 50, (a) => keys(a, ['id', 'public_key', 'status'], ['handle', 'replaces']) && RE.key.test(a.public_key) && a.id === agentId(a.public_key) && ['active', 'revoked'].includes(a.status)
     && (a.handle === undefined || RE.handle.test(a.handle)) && (a.replaces === undefined || RE.agent.test(a.replaces))), 'agents');
   want(new Set((c.agents ?? []).map?.((a) => a.id) ?? []).size === (c.agents?.length ?? 0), 'agent trùng');
-  want(c.share === null || (keys(c.share, ['public', 'since']) && typeof c.share.public === 'boolean' && RE.time.test(c.share.since)), 'share');
+  // [2026-12-14 05:32 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — share.silk tuỳ chọn: đồng ý đưa Silk vào Open Library ('card' chỉ thẻ, 'content' cả quy tắc).
+  want(c.share === null || (keys(c.share, ['public', 'since'], ['silk']) && typeof c.share.public === 'boolean' && RE.time.test(c.share.since) && (c.share.silk === undefined || ['card', 'content'].includes(c.share.silk))), 'share');
   return e;
 }
 /** Cấu hình có thuộc repo này không. Bản fork chép tệp theo nhưng slug khác ⇒ bỏ qua cả phần nhận agent lẫn phần chia sẻ. */

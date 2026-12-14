@@ -305,6 +305,42 @@
    "expect": "VALID"
   },
   {
+   "name": "chia sẻ Silk mức thẻ",
+   "check": "config",
+   "patch": {
+    "share": {
+     "public": true,
+     "since": "2026-12-12T10:00:00Z",
+     "silk": "card"
+    }
+   },
+   "expect": "VALID"
+  },
+  {
+   "name": "chia sẻ Silk cả nội dung",
+   "check": "config",
+   "patch": {
+    "share": {
+     "public": true,
+     "since": "2026-12-12T10:00:00Z",
+     "silk": "content"
+    }
+   },
+   "expect": "VALID"
+  },
+  {
+   "name": "mức Silk lạ bị từ chối",
+   "check": "config",
+   "patch": {
+    "share": {
+     "public": true,
+     "since": "2026-12-12T10:00:00Z",
+     "silk": "all"
+    }
+   },
+   "expect": "INVALID"
+  },
+  {
    "name": "mã agent không suy từ khoá",
    "check": "config",
    "patch": {
