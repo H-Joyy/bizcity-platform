@@ -6,15 +6,15 @@
 
 | Cột | Số việc |
 |---|---|
-| Đang làm / có mã | 4 |
-| Bị chặn | 1 |
-| Chưa làm | 37 |
+| Đang làm / có mã | 6 |
+| Bị chặn | 6 |
+| Chưa làm | 41 |
 | Hoãn | 0 |
-| Xong | 26 |
+| Xong | 33 |
 | Huỷ | 0 |
 | Đã chuyển | 0 |
 | Theo dõi ở repo khác | 0 |
-| **Tổng** | **68** |
+| **Tổng** | **86** |
 
 ## Theo phase
 
@@ -28,8 +28,9 @@
 | [PHASE-006-BUSINESS-APP-STARTER](PHASE-006-BUSINESS-APP-STARTER/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-007-ECOSYSTEM-MATURITY](PHASE-007-ECOSYSTEM-MATURITY/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-008-ACCOUNTING-CONNECTED](PHASE-008-ACCOUNTING-CONNECTED/) | Đang làm / có mã | 11 | 2 | 1 | 5 | 19 |
+| [PHASE-009-I18N](PHASE-009-I18N/) | Đang làm / có mã | 7 | 2 | 5 | 4 | 18 |
 
-## Đang làm / có mã (4)
+## Đang làm / có mã (6)
 
 | Mã | Phase | Việc |
 |---|---|---|
@@ -37,14 +38,21 @@
 | [UIF-P-4](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L26) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | bizcity-platform |
 | [POS-008](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L15) | PHASE-008-ACCOUNTING-CONNECTED | Chủ trả lời Q-POS-1…6 — Q-POS-1…3 theo bản đã merge; Q-POS-4…6 còn mở |
 | [POS-012](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L19) | PHASE-008-ACCOUNTING-CONNECTED | Trang tài sản Silk và hồ sơ người góp trên tracking-open-library; cập nhật README thiếu route Silk; kiểm thế hệ manifest đang chạy — route … |
+| [I18N-03](PHASE-009-I18N/CHECKLIST.md#L14) | PHASE-009-I18N | Chủ duyệt mockup (đã duyệt 2026-12-14); trả lời Q-I18N-1…6 (chưa) <!-- [2026-12-14 09:30 PM Johnny Chu - Chu Hoàng Anh] I18N-03 — chủ duyệt… |
+| [I18N-20](PHASE-009-I18N/CHECKLIST.md#L36) | PHASE-009-I18N | open-ketoan: S047-17…S047-22 trong PHASE-047 · 40 |
 
-## Bị chặn (1)
+## Bị chặn (6)
 
 | Mã | Phase | Việc |
 |---|---|---|
 | [POS-016](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L23) | PHASE-008-ACCOUNTING-CONNECTED | Lượt đo đầu tiên (chủ duyệt ngân sách) |
+| [I18N-11](PHASE-009-I18N/CHECKLIST.md#L25) | PHASE-009-I18N | VFER-013 ô số đọc theo ngôn ngữ; test todo chuyển xanh |
+| [I18N-12](PHASE-009-I18N/CHECKLIST.md#L26) | PHASE-009-I18N | VFER-015, 016, 017 đổi ngôn ngữ, danh mục công khai, formatter theo ngữ cảnh |
+| [I18N-13](PHASE-009-I18N/CHECKLIST.md#L27) | PHASE-009-I18N | VFER-014, 018, 020 metadata, lỗi, mẫu in |
+| [I18N-14](PHASE-009-I18N/CHECKLIST.md#L28) | PHASE-009-I18N | VFER-019 Module SDK; template có danh mục mẫu chạy được |
+| [I18N-15](PHASE-009-I18N/CHECKLIST.md#L29) | PHASE-009-I18N | VFER-021 khoá trợ giúp không sinh từ tiêu đề |
 
-## Chưa làm (37)
+## Chưa làm (41)
 
 | Mã | Phase | Việc |
 |---|---|---|
@@ -85,3 +93,7 @@
 | [POS-017](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L24) | PHASE-008-ACCOUNTING-CONNECTED | Review và duyệt nội dung 6 tuần rồi mới đăng |
 | [POS-018](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L25) | PHASE-008-ACCOUNTING-CONNECTED | Baseline SEO / GEO (indexed, truy vấn, agent chọn đúng) trước khi đặt mục tiêu D30 / D90 |
 | [POS-019](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L26) | PHASE-008-ACCOUNTING-CONNECTED | Đề xuất chỉ số mới cho use case liên thông kế toán vào opensilk-agent-adoption.json (schema + test, giữ chuỗi cũ) |
+| [I18N-07](PHASE-009-I18N/CHECKLIST.md#L18) | PHASE-009-I18N | Đồng bộ khối AGENTS sang các repo bằng agents-block sau khi merge |
+| [I18N-16](PHASE-009-I18N/CHECKLIST.md#L30) | PHASE-009-I18N | Lane I chuyển 733 chữ của màn lane I |
+| [I18N-21](PHASE-009-I18N/CHECKLIST.md#L37) | PHASE-009-I18N | open-cake: bộ chữ riêng sang defineMessages |
+| [I18N-22](PHASE-009-I18N/CHECKLIST.md#L38) | PHASE-009-I18N | open-kiot: bộ chữ riêng sang defineMessages |

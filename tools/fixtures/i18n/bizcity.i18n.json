@@ -1,0 +1,1 @@
+{ "schema": "bizcity_i18n_policy@1", "repo": "demo", "policy_version": "1", "source_locale": "vi", "locales": ["vi", "en"], "paths": ["src"], "exclude": ["**/*.test.*"], "catalogs": ["src/messages.ts"], "formatters": ["src/format.ts"], "debt": "i18n.no.json", "areas": [{ "id": "all", "name": "Tất cả", "paths": ["src"] }] }

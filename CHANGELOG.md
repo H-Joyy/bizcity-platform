@@ -12,6 +12,13 @@
 - `bizcity_silk_thread@1` §5d và mục tuỳ chọn `Màn và mockup`; `silk show` giữ mục này ở mức cốt lõi. Sợi cũ không phải sửa.
 - Sửa lỗi: `silk kpi --library` sập khi thư viện có tệp `_people-*.json`.
 
+## [Chưa phát hành] — PHASE-009 i18n xuyên suốt (nháp)
+
+<!-- [2026-12-14 08:35 PM Johnny Chu - Chu Hoàng Anh] I18N-01 -->
+- Chuẩn nháp `bizcity_i18n@1`; bộ đo và bánh cóc `tools/i18n-check.mjs`; baseline open-silk, open-ketoan, open-cake, open-kiot ở `ledger/i18n/`.
+- Khối AGENTS chung thêm một dòng i18n; Starter có `bizcity.i18n.json`. Repo chưa có tệp chính sách thì không phải làm gì.
+- Không đổi hợp đồng công khai của gói `@bizcity/*` hay `@ketoan/*`.
+
 ## [Chưa phát hành] — MAT-13 Đặc tả nghiệp vụ từ một đường dẫn (thí điểm)
 
 <!-- [2026-12-14 10:30 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC -->
