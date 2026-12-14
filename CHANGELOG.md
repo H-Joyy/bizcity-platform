@@ -1,5 +1,11 @@
 # Changelog
 
+## [Chưa phát hành] — SILK-LOOP Sợi là điểm bắt đầu của yêu cầu sau (thí điểm)
+
+<!-- [2026-12-14 08:07 PM Johnny Chu - Chu Hoàng Anh] SILK-LOOP — chuẩn §5d -->
+- `bizcity_silk_thread@1` §5d và mục tuỳ chọn `Màn và mockup`; `silk show` giữ mục này ở mức cốt lõi. Sợi cũ không phải sửa.
+- Sửa lỗi: `silk kpi --library` sập khi thư viện có tệp `_people-*.json`.
+
 ## [Chưa phát hành] — MAT-13 Đặc tả nghiệp vụ từ một đường dẫn (thí điểm)
 
 <!-- [2026-12-14 10:30 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC -->

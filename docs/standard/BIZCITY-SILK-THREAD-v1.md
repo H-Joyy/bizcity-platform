@@ -50,7 +50,7 @@ Tuỳ chọn: `keywords`, `requires`, `extends`, `related`, `supersedes`, `deriv
 
 ## 4. Thân tệp
 
-Ba mục bắt buộc (vi: `Ý định`, `Quy tắc hiện hành`, `Nguồn`; en: `Intent`, `Current rules`, `Sources`). Thêm khi có: Luồng, Bản đồ hiện thực, Hợp đồng và chính sách, Năng lực framework, Test, Bằng chứng, Lỗi đã biết, Nghiệm thu, Dùng lại, Lịch sử, Ghi công, Sợi liên quan, Mâu thuẫn chưa giải.
+Ba mục bắt buộc (vi: `Ý định`, `Quy tắc hiện hành`, `Nguồn`; en: `Intent`, `Current rules`, `Sources`). Thêm khi có: Luồng, Bản đồ hiện thực, Hợp đồng và chính sách, Năng lực framework, Test, Bằng chứng, Lỗi đã biết, Nghiệm thu, Dùng lại, Lịch sử, Ghi công, Sợi liên quan, Mâu thuẫn chưa giải, Chưa quyết, Quyết định, Màn và mockup.
 
 Quy tắc viết:
 
@@ -118,6 +118,18 @@ Thứ tự trong nhánh: đặc tả đã làm sạch (phiếu hoặc BUSINESS-S
 | NO-OP | không có tri thức đáng giữ | commit có dòng `Silk: NO-OP — <lý do>` |
 
 Cách viết cũ (`Silk: <id>`, `Silk: không — <lý do>`, `Silk: dùng owner/repo:id`) vẫn đọc được. Đặt dòng ở commit vì mô tả PR không nằm trong Git nên không đo lại được. Mục tuỳ chọn `## Chưa quyết` giữ câu hỏi người nghiệp vụ chưa trả lời. Cách làm từng bước: skill [`business-silk-intake`](../../skills/business-silk-intake/SKILL.md).
+
+### 5d. Khép vòng: sợi là điểm bắt đầu của yêu cầu sau <!-- [2026-12-14 08:07 PM Johnny Chu - Chu Hoàng Anh] SILK-LOOP — thí điểm ở open-ketoan -->
+
+Tài liệu nghiệp vụ → sợi → mã và bằng chứng → sợi → **tài liệu nghiệp vụ kế tiếp**. Chiều về chỉ chạy được khi sợi trả lời được ba câu, nên sau mỗi lượt code cập nhật đúng ba chỗ:
+
+| Người viết yêu cầu sau cần biết | Chỗ ghi |
+|---|---|
+| Màn trông ra sao, phần nào đã có thật | `## Màn và mockup`: mã màn · đang có · đề xuất chưa có mã · mockup gần nhất (tệp trong repo, dữ liệu mẫu). Đề xuất đã có mã thì chuyển sang "đang có", kèm `tệp#symbol`. Dòng cuối: số mã lớn nhất đã dùng |
+| Câu nào đã chốt | `## Quyết định`: chuyển từ `Chưa quyết` sang, **giữ mã `Q`**, ghi ngày và nơi ghi lời chốt. Kéo theo đổi luật thì sửa quy tắc tương ứng |
+| Vì sao đổi | `## Lịch sử`: phiên bản, tài liệu hoặc phiếu gây ra thay đổi |
+
+Yêu cầu kế tiếp cùng ý định là EVOLVE trên cùng Silk ID: giữ mã cũ, đánh số tiếp. Ba mục trên là tuỳ chọn; sợi cũ không phải sửa. Vòng có lớn lên hay không đọc ở `kpi --since` (`intake`: EVOLVE, REUSE so với CREATE), không ước lượng.
 
 **Ghim commit:** tham chiếu tính theo một commit **đã có**. Đang sửa dở (cây bẩn) thì chưa được ghi `run` hay `accepted`; commit mã trước, ghim và sinh index / README ở commit tài liệu sau trong cùng PR. Sợi không cần chứa hash của commit chứa chính nó. Không có LLM (CI) thì công cụ chỉ báo `IMPACTED` / `STALE`, không tự viết tri thức.
 
