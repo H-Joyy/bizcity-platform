@@ -21,7 +21,7 @@ Chuẩn: [`bizcity_silk_thread@1`](../../docs/standard/BIZCITY-SILK-THREAD-v1.md
 ## Trước khi code
 
 1. **Đọc nguồn.** Đọc cả chữ và hình: mockup thường chứa điều phần chữ không có. Không đọc được một phần (ảnh mờ, tệp khoá, thiếu công cụ) thì nói rõ phần nào, không đoán nội dung.
-2. **Tìm cái đã có.** `silk find "<ý định>" --repo .`, thử hai ba cách gọi. Rồi tìm trong phiếu nghiệp vụ, hướng dẫn, mã, migration và hợp đồng: tính năng có thể đã chạy mà chưa có sợi. `NOT_FOUND` không có nghĩa là chưa ai làm.
+2. **Tìm cái đã có.** `silk find "<ý định>" --repo .`, thử hai ba cách gọi. Rồi tìm trong phiếu nghiệp vụ, hướng dẫn, mã, migration và hợp đồng: tính năng có thể đã chạy mà chưa có sợi. Xem cả việc chưa vào `main`: bảng giữ chỗ của repo và `git log --all --oneline -- docs/silk`. `NOT_FOUND` không có nghĩa là chưa ai làm; `find` trả sợi khác chủ đề thì đọc câu ý định rồi bỏ qua.
 3. **Tách nội dung**, giữ nguyên mã của nguồn (`FR01`, `UAT03`…):
    - ý định, quy tắc, lý do, điều không bao giờ được sai, luồng, dữ liệu vào / ra, ngoại lệ, tình huống nghiệm thu;
    - **điều chưa chốt** và **mâu thuẫn** với luật, mã, hợp đồng đang chạy. Tự tính lại ví dụ có số.

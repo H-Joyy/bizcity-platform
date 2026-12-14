@@ -17,7 +17,8 @@ export function sections(body) {
   return lf(body).split(/^(?=## )/m).filter((p) => p.startsWith('## ')).map((p) => ({ head: p.slice(3, p.indexOf('\n') < 0 ? p.length : p.indexOf('\n')).trim(), text: p.trimEnd() }));
 }
 // L1 giữ TOÀN BỘ quy tắc: thà dài hơn ngân sách còn hơn mất bất biến.
-const ESSENCE = /^(Ý định|Intent|Quy tắc hiện hành|Current rules|Quyết định|Decisions|Ngoại lệ|Exceptions|Phạm vi áp dụng|Applicability|Mâu thuẫn chưa giải|Open conflicts|Cảnh báo|Warnings|Dùng lại|Reuse)\b/;
+// [2026-12-14 07:40 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — câu chưa quyết cũng là cốt lõi: thiếu nó thì agent sau tưởng đã chốt
+const ESSENCE = /^(Ý định|Intent|Quy tắc hiện hành|Current rules|Quyết định|Decisions|Ngoại lệ|Exceptions|Phạm vi áp dụng|Applicability|Mâu thuẫn chưa giải|Open conflicts|Chưa quyết|Open questions|Cảnh báo|Warnings|Dùng lại|Reuse)\b/;
 
 export function show(repo, id, level = 'essence', dir = 'docs/silk') {
   if (!/^[a-z0-9.-]+$/.test(id)) return null;
@@ -192,6 +193,7 @@ export function reportSelfTest(want) {
     const added = commit('new', '2026-01-02T23:30:00+07:00');
     want('L0 gọn', !show(dir, 'inventory.transfer-request', 'card').includes('R01'));
     want('L1 giữ quy tắc, bỏ luồng', show(dir, 'inventory.transfer-request').includes('R01') && !show(dir, 'inventory.transfer-request').includes('bí mật luồng'));
+    { const keep = readFileSync(silkFile, 'utf8'); writeFileSync(silkFile, `${keep}\n## Chưa quyết\nQ1 thuế\n`); want('L1 giữ câu chưa quyết', show(dir, 'inventory.transfer-request').includes('Q1 thuế')); writeFileSync(silkFile, keep); }
     want('L2 đủ', show(dir, 'inventory.transfer-request', 'context').includes('bí mật luồng'));
     want('id lạ', show(dir, '../x') === null);
     const first = diffSnapshots(dir, src, added);
