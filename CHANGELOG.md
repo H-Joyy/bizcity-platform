@@ -1,5 +1,11 @@
 # Changelog
 
+## [Chưa phát hành] — BIZ-SPEC-CORE Khuôn tài liệu nghiệp vụ xuất phát từ open-silk
+
+<!-- [2026-12-14 08:33 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC-CORE -->
+- Canon LDT §18: mỗi repo dùng lõi là một nhà máy tài sản nghiệp vụ; ba tích lũy (code, tri thức, chất lượng) nối vào cơ chế đang có. `standard-check` SC-STD-2 nhắc app dùng `@bizcity/*` thiếu trang dẫn tài liệu nghiệp vụ hoặc `docs/silk/` (chỉ cảnh báo). <!-- [2026-12-14 08:48 PM Johnny Chu - Chu Hoàng Anh] BIZ-FACTORY -->
+- Khuôn 20 mục và skill `business-specification` có bản gốc ở open-silk; mẫu `business-app-starter` thêm trang dẫn `AI-DOC-…/`. Repo app đang chạy: thêm trang dẫn và một dòng ở README.
+
 ## [Chưa phát hành] — SILK-LOOP Sợi là điểm bắt đầu của yêu cầu sau (thí điểm)
 
 <!-- [2026-12-14 08:07 PM Johnny Chu - Chu Hoàng Anh] SILK-LOOP — chuẩn §5d -->

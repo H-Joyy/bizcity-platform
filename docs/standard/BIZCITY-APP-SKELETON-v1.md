@@ -122,6 +122,7 @@ Giữ nguyên ba luật đang chạy ở open-ketoan; repo khác dùng cùng khu
 | SC-STD-1 | HOUSE | tệp trỏ canon (`docs/canon/README.md`, `docs/00-CANON.md`, hoặc `CANON-SPINE.md` ở plugin WordPress) trỏ canon open-hub **và** bản đồ chuẩn này | `tools/standard-check.mjs --repo` |
 | SC-STD-2 | HOUSE | có `README`, `AGENTS.md` (hoặc `CLAUDE.md`) — thiếu là chặn với app Node, cảnh báo với plugin; `CHANGELOG.md`, `LICENSE`, và `docs/phases/CLAIMS.md` (app Node) — thiếu là cảnh báo | như trên |
 | SC-STD-2 (1.1.0) | HOUSE | có `docs/NO-CHUAN-NEN.md` (R-STD-9) — thiếu là cảnh báo | `tools/standard-check.mjs` |
+| SC-STD-2 (nhà máy nghiệp vụ) | HOUSE | app dùng gói `@bizcity/*` có trang dẫn viết tài liệu nghiệp vụ (trỏ khuôn chung ở open-silk) và `docs/silk/index.json` — thiếu là cảnh báo <!-- [2026-12-14 08:48 PM Johnny Chu - Chu Hoàng Anh] BIZ-FACTORY --> | `tools/standard-check.mjs` |
 | SC-STD-6 (1.2.0) | HOUSE | bảy ô khuôn có tệp thật hoặc ánh xạ hợp lệ (R-STD-10); **advisory**, không hạ mức S | `tools/standard-check.mjs --repo` |
 | SC-STD-7 (1.2.0) | HOUSE | quét cú pháp: import ruột lõi, import thư mục nguồn lõi, runtime thứ hai, module đi vòng SDK, ghi thẳng bảng sổ (R-STD-1 / 4 / 11); **advisory**. Viết lại thứ lõi đã có thì máy không chắc bắt được, người duyệt đối chiếu CAPABILITY-MAP | như trên |
 | SC-STD-DEBT-1 | HOUSE | sổ nợ `no-chuan.json`: mã luật đúng khuôn, tệp chuẩn có thật | `tools/no-chuan.mjs --check` |
