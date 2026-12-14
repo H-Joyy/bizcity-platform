@@ -45,7 +45,7 @@ Bản mẫu đang chạy: open-cake `apps/web/src/screens/catalog/` (`index.tsx`
 | R-WEB-7 · R-BLOCK | nút bị khoá phải nói **vì sao** và **cách mở**; quyền hỏi bằng `useCan`, máy chủ vẫn là cửa |
 | R-WEB-8 | `ErrorBoundary` ở khung và mỗi màn, báo lỗi về máy chủ (≤ 10 / phút), không gửi dữ liệu khách |
 | R-WEB-10 | danh sách dài: ảo hoá + phân trang con trỏ |
-| R-WEB-11 | chữ nằm trong tệp ngôn ngữ theo khoá; không `dangerouslySetInnerHTML` với dữ liệu người dùng |
+| R-WEB-11 | chữ nằm trong tệp ngôn ngữ theo khoá (cách làm: [I18N](BIZCITY-I18N-v1.md) <!-- [2026-12-14 08:35 PM Johnny Chu - Chu Hoàng Anh] I18N-01 -->); không `dangerouslySetInnerHTML` với dữ liệu người dùng |
 | R-WEB-12 | màu, cỡ chữ, khoảng cách lấy từ **token** (`tokens.css` / `theme.css`); chữ ≥ 15 px, nút ≥ 44 px; không màu cứng |
 | R-WEB-14 | tệp < 200 dòng; tên tệp kebab-case, thành phần PascalCase |
 | R-WEB-15 | dùng được bằng bàn phím; nút biểu tượng có nhãn `aria-*` |

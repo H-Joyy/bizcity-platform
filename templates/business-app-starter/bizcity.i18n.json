@@ -1,0 +1,12 @@
+{
+  "schema": "bizcity_i18n_policy@1",
+  "repo": "my-app",
+  "policy_version": "1",
+  "source_locale": "vi",
+  "locales": ["vi", "en"],
+  "paths": ["src", "modules", "apps/*/src"],
+  "exclude": ["**/node_modules/**", "**/test/**", "**/*.test.*", "**/dist/**", "**/*.d.ts"],
+  "advisory": ["I18N-TEXT-META", "I18N-TEXT-CODE"],
+  "debt": "tools/i18n/no.json",
+  "areas": [{ "id": "app", "name": "Toàn app", "paths": ["src", "modules", "apps/*/src"] }]
+}

@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-14T10:44:48.008Z",
+  "generated": "2026-12-14T13:35:49.416Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -526,6 +526,139 @@
           "text": "Đề xuất chỉ số mới cho use case liên thông kế toán vào opensilk-agent-adoption.json (schema + test, giữ chuỗi cũ)",
           "file": "docs/phases/PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md",
           "line": 26
+        }
+      ]
+    },
+    {
+      "name": "PHASE-009-I18N",
+      "path": "docs/phases/PHASE-009-I18N",
+      "status": "Đang làm / có mã",
+      "items": [
+        {
+          "id": "I18N-00",
+          "group": "Xong",
+          "text": "Kiểm toán năm repo, có commit và bằng chứng",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 11
+        },
+        {
+          "id": "I18N-01",
+          "group": "Xong",
+          "text": "Chuẩn bizcity_i18n@1 nháp, ma trận trách nhiệm, bất biến",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 12
+        },
+        {
+          "id": "I18N-02",
+          "group": "Xong",
+          "text": "Bộ đo và bánh cóc i18n-check: SC-I18N-1…3",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 13
+        },
+        {
+          "id": "I18N-03",
+          "group": "Bị chặn",
+          "text": "Chủ trả lời Q-I18N-1…6 và duyệt mockup",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 14
+        },
+        {
+          "id": "I18N-04",
+          "group": "Xong",
+          "text": "Baseline bốn repo (có vùng Mua hàng, Bán hàng) vào sổ bằng chứng, bảng điểm sinh",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 15
+        },
+        {
+          "id": "I18N-05",
+          "group": "Xong",
+          "text": "Kế hoạch di trú",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 16
+        },
+        {
+          "id": "I18N-06",
+          "group": "Xong",
+          "text": "Khối AGENTS dùng chung và starter có luật i18n",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 17
+        },
+        {
+          "id": "I18N-07",
+          "group": "Chưa làm",
+          "text": "Đồng bộ khối AGENTS sang các repo bằng agents-block sau khi merge",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 18
+        },
+        {
+          "id": "I18N-10",
+          "group": "Xong",
+          "text": "Test bất biến vi/en trên Postgres và web-shell; chính sách và sổ nợ; hướng dẫn docs/guides/I18N.md",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 24
+        },
+        {
+          "id": "I18N-11",
+          "group": "Bị chặn",
+          "text": "VFER-013 ô số đọc theo ngôn ngữ; test todo chuyển xanh",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 25
+        },
+        {
+          "id": "I18N-12",
+          "group": "Bị chặn",
+          "text": "VFER-015, 016, 017 đổi ngôn ngữ, danh mục công khai, formatter theo ngữ cảnh",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 26
+        },
+        {
+          "id": "I18N-13",
+          "group": "Bị chặn",
+          "text": "VFER-014, 018, 020 metadata, lỗi, mẫu in",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 27
+        },
+        {
+          "id": "I18N-14",
+          "group": "Bị chặn",
+          "text": "VFER-019 Module SDK; template có danh mục mẫu chạy được",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 28
+        },
+        {
+          "id": "I18N-15",
+          "group": "Bị chặn",
+          "text": "VFER-021 khoá trợ giúp không sinh từ tiêu đề",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 29
+        },
+        {
+          "id": "I18N-16",
+          "group": "Chưa làm",
+          "text": "Lane I chuyển 733 chữ của màn lane I",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 30
+        },
+        {
+          "id": "I18N-20",
+          "group": "Đang làm / có mã",
+          "text": "open-ketoan: S047-17…S047-22 trong PHASE-047 · 40",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 36
+        },
+        {
+          "id": "I18N-21",
+          "group": "Chưa làm",
+          "text": "open-cake: bộ chữ riêng sang defineMessages",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 37
+        },
+        {
+          "id": "I18N-22",
+          "group": "Chưa làm",
+          "text": "open-kiot: bộ chữ riêng sang defineMessages",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 38
         }
       ]
     }

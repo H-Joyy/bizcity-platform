@@ -1,0 +1,17 @@
+{
+  "counts": { "uses": 3, "providers": 1, "exempt": 1, "level": 2 },
+  "findings": [
+    "I18N-ENGINE src/Screen.tsx:1 import react-i18next",
+    "I18N-TEXT-META src/Screen.tsx:4 Tổng tiền",
+    "I18N-TEXT-META src/Screen.tsx:4 Đã duyệt",
+    "I18N-TEXT-CODE src/Screen.tsx:8 Không có đơn",
+    "I18N-TEXT-JSX src/Screen.tsx:14 Lưu",
+    "I18N-TEXT-JSX src/Screen.tsx:15 Search",
+    "I18N-TEXT-JSX src/Screen.tsx:16 Danh sách",
+    "I18N-FORMAT src/Screen.tsx:16 n.toLocaleString('vi-VN')",
+    "I18N-LOGIC src/Screen.tsx:21 Đang áp dụng",
+    "I18N-UNKNOWN src/Screen.tsx:17 sales:order.nope",
+    "I18N-MISSING src/messages.ts:3 sales:order.late en",
+    "I18N-PARAM src/messages.ts:4 sales:order.count en"
+  ]
+}

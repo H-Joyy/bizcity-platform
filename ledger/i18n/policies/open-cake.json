@@ -1,0 +1,7 @@
+{
+  "$comment": "[2026-12-14 08:29 PM Johnny Chu - Chu Hoàng Anh] I18N-04 — chính sách ĐO cho open-cake (repo chưa nhận chuẩn, nên chính sách để ở đây; nhận rồi thì dời về bizcity.i18n.json của repo).",
+  "schema": "bizcity_i18n_policy@1", "repo": "open-cake", "policy_version": "2026-12-14.measure-1", "source_locale": "vi", "locales": ["vi", "en"],
+  "paths": ["apps/*/src", "packages/*/src"], "exclude": ["**/node_modules/**", "**/test/**", "**/tests/**", "**/*.test.*", "**/dist/**", "**/*.d.ts"],
+  "catalogs": ["apps/web/src/i18n/**", "packages/ui-kit/src/vi.ts"], "debt": "tools/i18n/no.json",
+  "areas": [{ "id": "web", "name": "Màn web", "role": "other", "paths": ["apps/web/src", "packages/ui-kit/src"] }]
+}

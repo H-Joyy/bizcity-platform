@@ -2,7 +2,7 @@
   "$comment": "[2026-11-24 11:48 PM Johnny Chu - Chu Hoàng Anh] STD-1 — sổ chuẩn nền máy đọc: mỗi chuẩn một dòng (tệp, phiên bản, trạng thái, trụ cột, bản mẫu, phép kiểm). tools/standard-check.mjs tự kiểm sổ này với thư mục docs/standard/. bizcity.vn và repo app đọc tệp này để biết chuẩn nào đang hiệu lực. [2026-11-25 10:30 AM Johnny Chu - Chu Hoàng Anh] STD-4 — chủ duyệt tám câu hỏi 2026-11-25: mọi chuẩn 1.0.0, chấp nhận.",
   "schema": "bizcity_standard_map@1",
   "version": "1.0.0",
-  "updated": "2026-12-06",
+  "updated": "2026-12-14",
   "map": "docs/standard/README.md",
   "architecture": "docs/ARCHITECTURE.md",
   "canon": "https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/canon/BIZCITY-OPEN-CANON-v1.md",
@@ -773,6 +773,22 @@
         "open-core"
       ],
       "checks": []
+    },
+    {
+      "id": "bizcity_i18n@1",
+      "file": "BIZCITY-I18N-v1.md",
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "pillar": "T9",
+      "reference": [
+        "open-silk"
+      ],
+      "checks": [
+        "SC-I18N-1",
+        "SC-I18N-2",
+        "SC-I18N-3"
+      ],
+      "tool": "tools/i18n-check.mjs"
     },
     {
       "id": "bizcity_core_first@1",

@@ -12,5 +12,6 @@
 | [PHASE-006 — Business App Starter: mỗi app nghiệp vụ làm app sau dễ hơn](PHASE-006-BUSINESS-APP-STARTER/README.md) | bizcity-platform · opensilk-skills · open-silk · repo pilot · open-setup | ◐ <!-- [2026-12-11 09:27 PM Johnny Chu - Chu Hoàng Anh] BAS-00 — PHASE-006 W0: Bizcity Business App Starter — kiểm kê, quyết định chờ chủ duyệt, gói việc --> W0 kiểm kê xong; chờ chủ duyệt Q-BAS-1…5 |
 | [PHASE-007 — Độ trưởng thành hệ sinh thái: đo giá trị AI tạo ra và khép vòng học](PHASE-007-ECOSYSTEM-MATURITY/README.md) | bizcity-platform · opensilk-benchmarks · open-silk · open-ketoan · tracking-open-library | ◐ mốc đầu xong; đang thử biên nhận tra cứu (chỉ nhắc) |
 | [PHASE-008 — Định vị liên thông kế toán (Positioning & Growth v2)](PHASE-008-ACCOUNTING-CONNECTED/README.md) | opensilk-growth · bizcity-platform · opensilk-benchmarks · repo sản phẩm, kit, skill | ◐ <!-- [2026-12-14 04:33 PM Johnny Chu - Chu Hoàng Anh] POS-V2 --> W1–W3 đã mở PR, chờ chủ duyệt |
+| [PHASE-009 — i18n xuyên suốt OpenSilk](PHASE-009-I18N/README.md) | open-silk · open-ketoan · bizcity-platform · open-cake · open-kiot | ◐ <!-- [2026-12-14 08:35 PM Johnny Chu - Chu Hoàng Anh] I18N-00 --> chờ chủ chốt Q-I18N-1…6 |
 
 Bảng việc (tệp sinh): [BANG-VIEC.md](BANG-VIEC.md).

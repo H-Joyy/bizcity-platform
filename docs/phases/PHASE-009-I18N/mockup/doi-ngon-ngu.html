@@ -1,0 +1,148 @@
+<!doctype html>
+<!-- [2026-12-14 08:38 PM Johnny Chu - Chu Hoàng Anh] I18N-03 — mockup đổi ngôn ngữ VI / EN ở Mua hàng và Bán hàng. Dữ liệu mẫu. Chờ chủ duyệt trước khi viết mã (R-STD-WEB-2). -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đổi ngôn ngữ — mockup</title>
+<style>
+:root { --bg:#f3f5f8; --card:#fff; --line:#d9dfe8; --text:#1c2638; --muted:#5b6779; --base:#235da7; --soft:#e8f0fa; --nav:#1c2b45; --ok:#1d7a46; --okbg:#e5f4eb; --warn:#8a5a00; --warnbg:#fdf2dc; --bad:#b3261e; --badbg:#fdebea; }
+* { box-sizing:border-box; }
+body { margin:0; background:#c9ced8; color:var(--text); font:15px/1.45 "Segoe UI", system-ui, sans-serif; }
+button, select, input { font:inherit; color:inherit; }
+:focus-visible { outline:2px solid var(--base); outline-offset:2px; }
+.bar { background:var(--nav); color:#fff; padding:10px 16px; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; }
+.bar b { margin-right:auto; }
+.seg { display:inline-flex; border:1px solid #55647f; border-radius:8px; overflow:hidden; }
+.seg button { background:none; border:0; padding:8px 12px; cursor:pointer; color:#dbe3f0; }
+.seg button[aria-pressed=true] { background:#fff; color:var(--nav); font-weight:600; }
+.frame { margin:20px auto; width:min(1240px, calc(100% - 24px)); background:var(--bg); border:1px solid var(--line); container-type:inline-size; min-height:720px; position:relative; }
+.frame.phone { width:min(390px, 100%); }
+.top { background:var(--card); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; padding:0 16px; min-height:56px; }
+.top strong { white-space:nowrap; } .top .sp { flex:1; }
+.lang { position:relative; }
+.lang > button, .btn { min-height:40px; border:1px solid var(--line); background:var(--card); border-radius:8px; padding:0 14px; cursor:pointer; white-space:nowrap; }
+.btn.pri { background:var(--base); color:#fff; border-color:var(--base); }
+.btn[disabled] { opacity:.55; cursor:not-allowed; }
+.menu { position:absolute; right:0; top:46px; width:290px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px; z-index:5; }
+.menu h6 { margin:6px 8px; font-size:13px; color:var(--muted); font-weight:600; }
+.menu button { display:flex; width:100%; justify-content:space-between; min-height:44px; align-items:center; border:0; background:none; border-radius:8px; padding:0 10px; cursor:pointer; text-align:left; }
+.menu button[aria-checked=true] { background:var(--soft); font-weight:600; }
+.menu p { margin:6px 10px 8px; font-size:13px; color:var(--muted); }
+.body { display:grid; grid-template-columns:210px minmax(0,1fr); }
+.side { background:var(--card); border-right:1px solid var(--line); padding:12px 8px; min-height:660px; }
+.side a { display:block; padding:10px 12px; border-radius:8px; color:inherit; text-decoration:none; } .side a[aria-current] { background:var(--soft); color:var(--base); font-weight:600; }
+.main { padding:18px; display:grid; gap:14px; align-content:start; min-width:0; }
+.head { display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .head h1 { font-size:22px; margin:0 auto 0 0; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; }
+.filters { display:flex; flex-wrap:wrap; gap:8px; padding:12px; border-bottom:1px solid var(--line); }
+.filters input { flex:1 1 220px; min-height:40px; border:1px solid var(--line); border-radius:8px; padding:0 12px; min-width:0; }
+table { width:100%; border-collapse:collapse; } th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); } th { font-size:13px; color:var(--muted); font-weight:600; }
+.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } .code { font-family:Consolas, monospace; white-space:nowrap; }
+tfoot td { font-weight:700; border:0; }
+.tag { padding:3px 8px; border-radius:6px; font-size:13px; white-space:nowrap; } .tag.ok { background:var(--okbg); color:var(--ok); } .tag.draft { background:#eceff4; color:var(--muted); } .tag.wait { background:var(--warnbg); color:var(--warn); }
+.cards { display:none; }
+.cards article { padding:12px; border-bottom:1px solid var(--line); display:grid; grid-template-columns:1fr auto; gap:4px 10px; }
+.form { padding:16px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; } .form label { display:grid; gap:5px; font-size:14px; color:var(--muted); } .form input, .form select { min-height:42px; border:1px solid var(--line); border-radius:8px; padding:0 12px; background:#fff; color:var(--text); width:100%; min-width:0; }
+.form .err input { border-color:var(--bad); } .form .err span { color:var(--bad); font-size:13px; }
+.states { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } .state { padding:18px; min-height:190px; display:grid; gap:8px; align-content:center; justify-items:start; } .state h3 { margin:0; font-size:16px; } .state p { margin:0; color:var(--muted); }
+.sk { height:14px; border-radius:4px; background:#e3e8ef; width:100%; } .sk:nth-child(3) { width:70%; }
+.state code { font-size:13px; color:var(--muted); }
+.same { padding:14px 16px; } .same h2 { margin:0 0 8px; font-size:16px; } .same td:first-child { color:var(--muted); }
+.note { font-size:13px; color:var(--muted); margin:0; }
+[hidden] { display:none !important; }
+@container (max-width:720px) {
+  .body { grid-template-columns:minmax(0,1fr); } .side { display:none; } .main { padding:12px; } .list table { display:none; } .cards { display:block; } .form, .states { grid-template-columns:minmax(0,1fr); }
+  .top { padding:0 12px; } .same .code { white-space:normal; } .same th, .same td { padding:10px 6px; }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Mockup: đổi ngôn ngữ (dữ liệu mẫu)</b>
+  <span class="seg" data-group="view"><button data-v="buy" aria-pressed="true">Mua hàng</button><button data-v="sell">Bán hàng</button><button data-v="states">Bốn trạng thái</button></span>
+  <span class="seg" data-group="size"><button data-v="desk" aria-pressed="true">Máy tính</button><button data-v="phone">Điện thoại</button></span>
+  <span class="seg" data-group="num"><button data-v="vi" aria-pressed="true">Số kiểu Việt</button><button data-v="loc">Số theo ngôn ngữ (Q-I18N-3)</button></span>
+</div>
+
+<div class="frame" id="frame">
+  <header class="top"><strong>Open Kế Toán</strong><span class="sp"></span>
+    <div class="lang"><button id="langBtn" aria-haspopup="menu" aria-expanded="false"></button>
+      <div class="menu" id="menu" role="menu" hidden><h6 data-t="lang.title"></h6>
+        <button role="menuitemradio" data-lang="vi"><span lang="vi">Tiếng Việt</span><span class="code">vi</span></button>
+        <button role="menuitemradio" data-lang="en"><span lang="en">English</span><span class="code">en</span></button>
+        <p data-t="lang.note"></p></div></div>
+  </header>
+  <div class="body">
+    <nav class="side"><a href="#" data-nav="buy" data-t="nav.buy"></a><a href="#" data-nav="sell" data-t="nav.sell"></a><a href="#" data-nav="states" data-t="nav.states"></a></nav>
+    <main class="main">
+      <section data-view="buy" class="main" style="padding:0">
+        <div class="head"><h1 data-t="buy.title"></h1><button class="btn" data-t="act.export"></button><button class="btn pri" data-t="buy.new"></button></div>
+        <div class="card list"><div class="filters"><input data-ph="buy.search"><button class="btn" data-t="act.filter"></button></div>
+          <table><thead><tr id="buyHead"></tr></thead><tbody id="buyRows"></tbody><tfoot><tr><td colspan="4" data-t="list.total"></td><td class="n" id="buySum"></td><td></td></tr></tfoot></table>
+          <div class="cards" id="buyCards"></div></div>
+      </section>
+      <section data-view="sell" class="main" style="padding:0" hidden>
+        <div class="head"><h1><span data-t="sell.title"></span> <span class="code">BH00012</span></h1><button class="btn" data-t="act.cancel"></button><button class="btn pri" data-t="act.post"></button></div>
+        <div class="card form">
+          <label><span data-t="f.customer"></span><input value="KH003 · Chị Thu" readonly></label>
+          <label><span data-t="f.date"></span><input value="14/12/2026" readonly></label>
+          <label><span data-t="f.status"></span><input id="stInput" readonly></label>
+          <label class="err"><span style="color:var(--muted);font-size:14px" data-t="f.qty"></span><input value="0" readonly><span data-t="e.qty"></span></label>
+          <label><span data-t="f.price"></span><input class="n" id="price" readonly></label>
+          <label><span data-t="f.note"></span><input value="Giao trước 10 giờ" readonly></label>
+        </div>
+      </section>
+      <section data-view="states" class="states" hidden>
+        <div class="card state" aria-busy="true"><h3 data-t="s.loading"></h3><div class="sk"></div><div class="sk"></div></div>
+        <div class="card state"><h3 data-t="s.empty"></h3><p data-t="s.emptyHint"></p><button class="btn pri" data-t="sell.new"></button></div>
+        <div class="card state"><h3 data-t="s.error"></h3><p data-t="s.errorHint"></p><button class="btn" data-t="act.retry"></button><code>UPSTREAM_TIMEOUT · r-7f3a</code></div>
+        <div class="card state"><h3 data-t="s.denied"></h3><p data-t="s.deniedHint"></p><code>FORBIDDEN</code></div>
+      </section>
+      <section class="card same"><h2 data-t="inv.title"></h2>
+        <table><thead><tr><th data-t="inv.what"></th><th>vi</th><th>en</th></tr></thead><tbody id="inv"></tbody></table></section>
+      <p class="note" data-t="foot"></p>
+    </main>
+  </div>
+</div>
+
+<script>
+const M = {
+  vi: { 'lang.title':'Ngôn ngữ của tôi','lang.note':'Chỉ đổi chữ trên màn. Chứng từ, số tiền và mẫu in giữ nguyên.','nav.buy':'Mua hàng','nav.sell':'Bán hàng','nav.states':'Trạng thái màn','act.export':'Xuất Excel','act.filter':'Lọc','act.cancel':'Huỷ','act.post':'Ghi sổ','act.retry':'Thử lại','buy.title':'Chứng từ mua hàng','buy.new':'Thêm phiếu mua','buy.search':'Tìm số phiếu, nhà cung cấp','list.total':'Cộng','sell.title':'Phiếu bán','sell.new':'Thêm phiếu bán',
+    'c.no':'Số chứng từ','c.date':'Ngày','c.partner':'Nhà cung cấp','c.note':'Diễn giải','c.total':'Thành tiền','c.status':'Trạng thái','st.posted':'Đã ghi sổ','st.draft':'Nháp','st.pending':'Chờ duyệt','f.customer':'Khách hàng','f.date':'Ngày chứng từ','f.status':'Trạng thái','f.qty':'Số lượng','f.price':'Đơn giá','f.note':'Ghi chú','e.qty':'Nhập số lượng lớn hơn 0',
+    's.loading':'Đang tải…','s.empty':'Chưa có phiếu bán','s.emptyHint':'Thêm phiếu đầu tiên để bắt đầu.','s.error':'Không tải được danh sách','s.errorHint':'Kiểm tra kết nối rồi thử lại.','s.denied':'Bạn không có quyền xem mục này','s.deniedHint':'Nhờ quản trị cấp quyền xem Bán hàng.',
+    'inv.title':'Những thứ không đổi theo ngôn ngữ','inv.what':'Dữ liệu','inv.no':'Số chứng từ','inv.money':'Tiền lưu trong sổ','inv.status':'Mã trạng thái','inv.name':'Tên và ghi chú người nhập','inv.err':'Mã lỗi','inv.print':'Ngôn ngữ mẫu in','foot':'Dữ liệu mẫu, không phải số liệu thật.' },
+  en: { 'lang.title':'My language','lang.note':'Changes on-screen text only. Documents, amounts and printed forms stay the same.','nav.buy':'Purchasing','nav.sell':'Sales','nav.states':'Screen states','act.export':'Export to Excel','act.filter':'Filter','act.cancel':'Cancel','act.post':'Post','act.retry':'Try again','buy.title':'Purchase documents','buy.new':'New purchase','buy.search':'Search document no. or supplier','list.total':'Total','sell.title':'Sales invoice','sell.new':'New sales invoice',
+    'c.no':'Document no.','c.date':'Date','c.partner':'Supplier','c.note':'Description','c.total':'Amount','c.status':'Status','st.posted':'Posted','st.draft':'Draft','st.pending':'Awaiting approval','f.customer':'Customer','f.date':'Document date','f.status':'Status','f.qty':'Quantity','f.price':'Unit price','f.note':'Note','e.qty':'Enter a quantity greater than 0',
+    's.loading':'Loading…','s.empty':'No sales invoices yet','s.emptyHint':'Add the first one to get started.','s.error':'Could not load the list','s.errorHint':'Check your connection, then try again.','s.denied':'You do not have permission to view this','s.deniedHint':'Ask an administrator for access to Sales.',
+    'inv.title':'What does not change with the language','inv.what':'Data','inv.no':'Document no.','inv.money':'Amount in the ledger','inv.status':'Status code','inv.name':'Names and notes as typed','inv.err':'Error code','inv.print':'Printed form language','foot':'Sample data, not real figures.' },
+};
+const ROWS = [['MH00021','14/12/2026','Công ty Minh Phát','Nhập hàng tháng 12',12450000,'posted'],['MH00022','14/12/2026','Cửa hàng Hoà Bình','Bổ sung bao bì',1234567,'pending'],['MH00023','13/12/2026','Công ty An Khang','Hàng khuyến mại',860000,'draft']];
+const s = { lang:'vi', view:'buy', size:'desk', num:'vi' }; const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
+const t = (k) => M[s.lang][k] ?? M.vi[k] ?? k; const money = (v) => v.toLocaleString(s.num === 'loc' && s.lang === 'en' ? 'en-US' : 'vi-VN');
+const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c]);
+const tag = (c) => `<span class="tag ${{ posted:'ok', draft:'draft', pending:'wait' }[c]}">${t('st.' + c)}</span>`;
+function draw() {
+  $('#frame').lang = s.lang; $('#frame').classList.toggle('phone', s.size === 'phone');
+  $$('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); }); $$('[data-ph]').forEach((e) => { e.placeholder = t(e.dataset.ph); e.setAttribute('aria-label', t(e.dataset.ph)); });
+  $('#langBtn').textContent = s.lang === 'vi' ? 'Tiếng Việt ▾' : 'English ▾'; $$('[data-lang]').forEach((b) => b.setAttribute('aria-checked', b.dataset.lang === s.lang));
+  $$('[data-group]').forEach((g) => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === s[g.dataset.group])));
+  $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== s.view; }); $$('[data-nav]').forEach((a) => (a.dataset.nav === s.view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#buyHead').innerHTML = ['no','date','partner','note','total','status'].map((k) => `<th class="${k === 'total' ? 'n' : ''}">${t('c.' + k)}</th>`).join('');
+  $('#buyRows').innerHTML = ROWS.map((r) => `<tr><td class="code">${r[0]}</td><td>${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="n">${money(r[4])}</td><td>${tag(r[5])}</td></tr>`).join('');
+  $('#buyCards').innerHTML = ROWS.map((r) => `<article><b class="code">${r[0]}</b>${tag(r[5])}<span>${esc(r[2])}</span><b class="n">${money(r[4])}</b><span class="note">${r[1]}</span></article>`).join('');
+  $('#buySum').textContent = money(ROWS.reduce((a, r) => a + r[4], 0)); $('#stInput').value = t('st.draft'); $('#price').value = money(506018);
+  $('#inv').innerHTML = [['inv.no','MH00022'],['inv.money','1234567'],['inv.status','pending'],['inv.name','Cửa hàng Hoà Bình'],['inv.err','FORBIDDEN'],['inv.print','vi']].map(([k, v]) => `<tr><td>${t(k)}</td><td class="code">${esc(v)}</td><td class="code">${esc(v)}</td></tr>`).join('');
+}
+const menu = (open) => { $('#menu').hidden = !open; $('#langBtn').setAttribute('aria-expanded', open); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button, a'); const g = b?.closest('[data-group]');
+  if (g) s[g.dataset.group] = b.dataset.v; else if (b?.dataset.lang) { s.lang = b.dataset.lang; menu(false); $('#langBtn').focus(); } else if (b?.dataset.nav) { e.preventDefault(); s.view = b.dataset.nav; } else if (b?.id === 'langBtn') { menu($('#menu').hidden); return; } else { if (!e.target.closest('#menu')) menu(false); return; }
+  draw();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#menu').hidden) { menu(false); $('#langBtn').focus(); } });
+const q = new URLSearchParams(location.search); for (const k of Object.keys(s)) if (q.get(k)) s[k] = q.get(k);
+draw(); if (q.get('menu')) menu(true);
+</script>
+</body>
+</html>
