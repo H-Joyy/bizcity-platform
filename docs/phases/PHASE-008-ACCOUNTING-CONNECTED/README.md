@@ -53,6 +53,6 @@ Checklist: [CHECKLIST.md](CHECKLIST.md).
 ## 5. Bằng chứng và giới hạn
 
 - Local (Windows, Node): growth `npm test` 78/78, audit growth 100/100, sitemap và scoreboard khớp; benchmarks `npm test` 48/48.
-- CI: **chưa kiểm** ở lượt này. Selfcheck riêng của từng repo nhận khối README: NOT_RUN.
+- CI: **không chạy** — GitHub trả "account is locked due to a billing issue" (growth #55 run 49256567942; `main` cũng đỏ từ trước). Dấu đỏ trên các PR không phải kết quả kiểm. Selfcheck riêng của từng repo nhận khối README: NOT_RUN.
 - Chưa đăng bài, chưa deploy, chưa đổi metadata GitHub, chưa chạy benchmark trả phí.
 - Chưa đo lượng tìm kiếm, thứ hạng hay độ chính xác khi AI trích; chưa audit mã nguồn website.
