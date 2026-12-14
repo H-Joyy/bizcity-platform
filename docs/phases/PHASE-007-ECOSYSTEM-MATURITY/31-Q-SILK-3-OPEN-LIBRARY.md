@@ -66,7 +66,7 @@ Khuôn đóng, một mục sai thì bỏ cả tệp; chữ là chữ thuần, pl
 | A | Kiểm kê, quyết định, chọn pilot FEFO | tài liệu này; chờ §2 |
 | B | 8 trang tài sản | đã triển khai (thế hệ 25) |
 | B2 | FEFO thêm `## Luồng`, `## Ví dụ minh hoạ` | xong: FEFO 0.2.0 (open-ketoan #1718), manifest thế hệ 26, nháp chưa người nghiệp vụ duyệt <!-- [2026-12-14 04:47 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
-| C | Portfolio repo / người | mã xong (plugin 0.13.0, manifest thế hệ 27; `contributors: [gh:…]` open-ketoan #1722), chờ triển khai; tổ chức chưa làm; dùng tên đăng nhập, chưa dùng mã số GitHub <!-- [2026-12-14 05:17 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
+| C | Portfolio repo / người | mã xong (plugin 0.13.0, manifest thế hệ 27; `contributors: [gh:…]` open-ketoan #1722), **đã triển khai** (đọc trên bizcity.vn: repo 8 sợi, 3 portfolio 6/4/3 sợi, người chưa xác nhận 404, trang cá nhân noindex) <!-- [2026-12-14 05:28 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 -->; tổ chức chưa làm; dùng tên đăng nhập, chưa dùng mã số GitHub <!-- [2026-12-14 05:17 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 --> |
 | D | Đọc sợi của repo ngoài đã đồng ý | chưa làm; chờ quyết 3 |
 | E | Đồ thị tái sử dụng đã xác minh | chưa làm |
 | F | Bảng Sáng tạo / Tái sử dụng; huy hiệu sau khi duyệt | chưa làm |
