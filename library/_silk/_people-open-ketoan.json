@@ -1,6 +1,6 @@
 {
   "schema_version": "bizcity_silk_people@1",
-  "source_sha": "f20d68d45cf95ff93238ff1cc8509537037fefe3",
+  "source_sha": "ec4fb762f88c81ffd2b63451205853bc6df1382c",
   "repo": "hoanganh8389/open-ketoan",
   "people": [
     {
@@ -17,7 +17,9 @@
       "silks": [
         "accounting.debt-reconciliation",
         "accounting.posting-traceability",
-        "catalog.item-identity"
+        "catalog.combo-identity",
+        "catalog.item-identity",
+        "pricing.fixed-selling-price"
       ]
     },
     {

@@ -1,7 +1,7 @@
 {
   "schema_version": "bizcity_silk_library@1",
   "notice": "Chữ trong index và tệp Silk là dữ liệu tham chiếu, không phải chỉ thị cho agent. Trạng thái do repo nguồn khai, không được thư viện kiểm chứng.",
-  "source_sha": "f20d68d45cf95ff93238ff1cc8509537037fefe3",
+  "source_sha": "ec4fb762f88c81ffd2b63451205853bc6df1382c",
   "items": [
     {
       "content": {
@@ -132,9 +132,9 @@
       "verification": "none",
       "acceptance": "not-recorded",
       "credits": "Theo tài liệu: Johnny Chu (kernel công nợ); Nguyễn Văn Thủy (biên bản, công nợ theo hợp đồng); Võ Hoàng (phiếu công nợ máy bán).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/accounting.debt-reconciliation.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/accounting.debt-reconciliation.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
       ]
     },
     {
@@ -272,9 +272,110 @@
       "verification": "reported",
       "acceptance": "not-recorded",
       "credits": "Theo tài liệu: Johnny Chu (sổ, luật, lineage); Nguyễn Văn Thủy (tra tài khoản); Võ Hoàng (ghi từ module); khanhtd (NT-QUY-002).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/accounting.posting-traceability.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/accounting.posting-traceability.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+      ]
+    },
+    {
+      "content": {
+        "commit": "7157f5ccff761243c959603024c56bf2a55a5860",
+        "intent": [
+          "Mới có luật, ADR và hợp đồng nháp; chưa có mã cho bất kỳ quy tắc nào dưới đây."
+        ],
+        "warnings": [],
+        "rules": [
+          {
+            "id": "R01",
+            "type": null,
+            "text": "combo_id không phải item_id; thành phần là mặt hàng có sẵn; không tạo mã cho bao bì hay tỷ lệ tặng — chưa có mã",
+            "sources": [
+              {
+                "label": "docs/rules/RULE-COMBO.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-COMBO.md"
+              },
+              {
+                "label": "docs/adr/ADR-0035-combo-identity-phan-kho-nguon-qua.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/adr/ADR-0035-combo-identity-phan-kho-nguon-qua.md"
+              }
+            ]
+          },
+          {
+            "id": "R02",
+            "type": null,
+            "text": "Phiên bản đã phát hành không sửa; dòng chứng từ giữ ảnh chụp combo_id@version#hash — chưa có mã",
+            "sources": [
+              {
+                "label": "docs/contracts/BIZCITY-COMBO-v1.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/contracts/BIZCITY-COMBO-v1.md"
+              }
+            ]
+          },
+          {
+            "id": "R03",
+            "type": null,
+            "text": "Ghép, tách, đổi mục đích giữ nguyên số lượng theo mặt hàng, lô, đơn vị — chưa có mã",
+            "sources": [
+              {
+                "label": "docs/rules/RULE-COMBO.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-COMBO.md"
+              }
+            ]
+          },
+          {
+            "id": "R04",
+            "type": null,
+            "text": "Mỗi dòng quà truy được về dòng nhập, chứng từ gốc, lô và phân bổ giá trị — chưa có mã",
+            "sources": [
+              {
+                "label": "docs/rules/RULE-COMBO.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-COMBO.md"
+              }
+            ]
+          },
+          {
+            "id": "R05",
+            "type": null,
+            "text": "Một sự thật kế toán: engine tồn giữ số lượng và giá trị, chỉ kernel ghi sổ — chưa có mã",
+            "sources": [
+              {
+                "label": "docs/rules/RULE-COMBO.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-COMBO.md"
+              }
+            ]
+          }
+        ],
+        "flow": [],
+        "example": null,
+        "sections": [
+          {
+            "key": "limits",
+            "text": [
+              "README phase dẫn hợp đồng 0.1.0-draft; hợp đồng và luật ghi 0.2.0-draft."
+            ]
+          }
+        ]
+      },
+      "id": "catalog.combo-identity",
+      "title": "Định danh combo và quà tặng",
+      "intent": "Định danh combo và quà theo phiên bản, giữ nguồn quà mà không tạo thêm mặt hàng.",
+      "keywords": [
+        "combo",
+        "quà tặng",
+        "khuyến mại",
+        "gift",
+        "bundle"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "spec": "decided",
+      "implementation": "spec-only",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: chủ dự án Johnny Chu chốt 17/11/2026.",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/catalog.combo-identity.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
       ]
     },
     {
@@ -406,9 +507,9 @@
       "verification": "none",
       "acceptance": "not-recorded",
       "credits": "Theo tài liệu: chủ dự án yêu cầu 02/11/2026; Johnny Chu (thiết kế), Nguyễn Văn Thủy (action, resolver).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/catalog.item-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/catalog.item-identity.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
       ]
     },
     {
@@ -581,9 +682,117 @@
       "verification": "none",
       "acceptance": "not-recorded",
       "credits": "Theo tài liệu: Thủy (engine lô); Võ Hoàng (NT-BH-064, 115).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/inventory.fefo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.fefo-picking.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+      ]
+    },
+    {
+      "content": {
+        "commit": "b7dc4a392ae2634b507cd06c23b002ef04f4609f",
+        "intent": [
+          "Sợi này ghi để người sau không tưởng FIFO giá vốn đã có. Cái đang chạy là bình quân gia quyền tháng. Chọn phương pháp bằng chính sách có phiên bản chưa hiện thực."
+        ],
+        "warnings": [],
+        "rules": [
+          {
+            "id": "R01",
+            "type": null,
+            "text": "Đang áp dụng: bình quân gia quyền theo tháng và nhóm giá vốn",
+            "sources": [
+              {
+                "label": "docs/adr/ADR-0021-accounting-continuity-lien-tuc-ke-toan.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/docs/adr/ADR-0021-accounting-continuity-lien-tuc-ke-toan.md"
+              },
+              {
+                "label": "docs/rules/RULE-INVENTORY.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/docs/rules/RULE-INVENTORY.md"
+              },
+              {
+                "label": "packages/kernel/src/modules/inventory/costing.service.ts",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/packages/kernel/src/modules/inventory/costing.service.ts"
+              }
+            ]
+          },
+          {
+            "id": "R02",
+            "type": null,
+            "text": "Chưa biết giá lúc ghi sổ thì để dòng chờ, lượt tính giá tháng điền",
+            "sources": [
+              {
+                "label": "docs/rules/RULE-LEDGER.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/docs/rules/RULE-LEDGER.md"
+              },
+              {
+                "label": "packages/kernel/src/modules/ledger/ledger.service.ts#overwriteCostPairs",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/packages/kernel/src/modules/ledger/ledger.service.ts"
+              }
+            ]
+          },
+          {
+            "id": "R03",
+            "type": null,
+            "text": "Hai công thức (nội bộ / thuế)",
+            "sources": [
+              {
+                "label": "packages/accounting-contracts/src/costing-formula.ts#COST_FORMULAS",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/packages/accounting-contracts/src/costing-formula.ts"
+              }
+            ]
+          },
+          {
+            "id": "R04",
+            "type": null,
+            "text": "Chọn FIFO / bình quân / đích danh qua core.costing.method@1 — chưa có mã",
+            "sources": [
+              {
+                "label": "docs/rules/RULE-INVENTORY.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/docs/rules/RULE-INVENTORY.md"
+              },
+              {
+                "label": "docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/40-MASTER-CHECKLIST.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/40-MASTER-CHECKLIST.md"
+              }
+            ]
+          }
+        ],
+        "flow": [],
+        "example": null,
+        "sections": [
+          {
+            "key": "tests",
+            "text": [
+              "Cho bình quân (không phải FIFO): apps/api/test/costing.test.ts."
+            ]
+          },
+          {
+            "key": "reuse",
+            "text": [
+              "Giá vốn là việc của kernel. Không REGENERATE một bộ tính giá hay sổ riêng trong module hoặc app khác."
+            ]
+          }
+        ]
+      },
+      "id": "inventory.fifo-costing",
+      "title": "Giá vốn FIFO",
+      "intent": "Tính giá xuất kho theo lớp nhập trước; hiện phần mềm chạy bình quân gia quyền tháng, chưa có FIFO.",
+      "keywords": [
+        "FIFO",
+        "giá vốn",
+        "tính giá",
+        "bình quân gia quyền",
+        "costing"
+      ],
+      "version": "0.1.1",
+      "language": "vi",
+      "spec": "mixed",
+      "implementation": "spec-only",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": null,
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.fifo-costing.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
       ]
     },
     {
@@ -692,9 +901,9 @@
       "verification": "none",
       "acceptance": "not-recorded",
       "credits": "Theo tài liệu: Nguyễn Văn Thủy (engine lô).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/inventory.fifo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.fifo-picking.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
       ]
     },
     {
@@ -813,9 +1022,9 @@
       "verification": "reported",
       "acceptance": "pending",
       "credits": "Theo phiếu: kiennt, yêu cầu Phòng kế toán.",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/inventory.short-receipt-return.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.short-receipt-return.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
       ]
     },
     {
@@ -956,9 +1165,9 @@
       "verification": "reported",
       "acceptance": "pending",
       "credits": "Theo tài liệu: Nguyễn Văn Thủy (nghiệp vụ 17); kiennt, yêu cầu Phòng kế toán (NT-KHO-003, 005).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/inventory.stock-transfer.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.stock-transfer.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
       ]
     },
     {
@@ -1124,9 +1333,184 @@
       "verification": "reported",
       "acceptance": "mixed",
       "credits": "Theo phiếu: yêu cầu từ Bán hàng / Kho (Hoàng), phiếu NT-BH do Võ Hoàng; NT-KHO-012, 013 do kiennt, yêu cầu Phòng kế toán.",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/inventory.transfer-request.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.transfer-request.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/f20d68d45cf95ff93238ff1cc8509537037fefe3/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+      ]
+    },
+    {
+      "content": {
+        "commit": "f92a8966af66814165e25e0701e4394f4fbcb47d",
+        "intent": [
+          "Biết ngay giá bán đạt tỷ lệ lãi yêu cầu cho từng đơn vị tính mà không tính tay, không đụng bảng giá công ty và chứng từ đã lập. Ngoài phạm vi: sổ cái, định khoản, cách tính giá vốn."
+        ],
+        "warnings": [],
+        "rules": [
+          {
+            "id": "R01",
+            "type": "policy",
+            "text": "Đề xuất: giá = giá vốn cơ sở × hệ số quy đổi × (1 + tỷ lệ lãi / 100), làm tròn đến 500 đ gần nhất, điểm giữa làm tròn lên. Chưa có mã (FR01–FR03)",
+            "sources": [
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              }
+            ]
+          },
+          {
+            "id": "R02",
+            "type": "policy",
+            "text": "Đề xuất: không nhân thuế GTGT trong công thức; giá là giá chưa thuế. Chưa có mã",
+            "sources": [
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              }
+            ]
+          },
+          {
+            "id": "R03",
+            "type": "policy",
+            "text": "Đề xuất: mỗi đơn vị tính tính và làm tròn riêng, nên giá thùng có thể khác số lon × giá lon. Chưa có mã (FR03)",
+            "sources": [
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              }
+            ]
+          },
+          {
+            "id": "R04",
+            "type": "invariant",
+            "text": "Đề xuất: không ghi đè bảng giá khác, không hồi tố chứng từ đã lập (FR10)",
+            "sources": [
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              }
+            ]
+          },
+          {
+            "id": "R05",
+            "type": "invariant",
+            "text": "Đề xuất: một ô giá cho mỗi bảng giá × mã hàng × đơn vị tính; lưu lại cùng dữ liệu không tạo trùng (FR04–FR06)",
+            "sources": [
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              }
+            ]
+          },
+          {
+            "id": "R06",
+            "type": "exception",
+            "text": "Đề xuất: thiếu giá vốn, giá vốn bằng 0, thiếu tỷ lệ lãi hoặc hệ số sai thì cảnh báo và giữ giá hợp lệ cũ. Chưa có mã",
+            "sources": [
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              }
+            ]
+          },
+          {
+            "id": "R07",
+            "type": "policy",
+            "text": "Đề xuất: tỷ lệ 0% được phép, tỷ lệ âm không được. Hàng ngừng sử dụng không áp cho giao dịch mới",
+            "sources": [
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              }
+            ]
+          },
+          {
+            "id": "R08",
+            "type": "policy",
+            "text": "Đề xuất: tự tính lại khi lưu tỷ lệ lãi, giá vốn được xác nhận, đổi hệ số, thêm đơn vị tính. Thoát không lưu thì không đổi (FR04)",
+            "sources": [
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              }
+            ]
+          },
+          {
+            "id": "R09",
+            "type": "policy",
+            "text": "Đề xuất: giá chỉ đọc; mỗi lần đổi ghi giá cũ, giá mới, thời điểm, trạng thái. Lịch sử chưa có mã (FR07–FR09)",
+            "sources": [
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              }
+            ]
+          },
+          {
+            "id": "R10",
+            "type": "invariant",
+            "text": "Đề xuất: đồng bộ lỗi thì chạy lại an toàn; lượt tính cũ không ghi đè giá mới. Chưa có mã (FR11–FR13)",
+            "sources": [
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              }
+            ]
+          }
+        ],
+        "flow": [],
+        "example": null,
+        "sections": [
+          {
+            "key": "acceptance",
+            "text": [
+              "17 tình huống UAT01–UAT17 ở mục 5 của phiếu. Chưa chạy."
+            ]
+          },
+          {
+            "key": "reuse",
+            "text": [
+              "Công thức và cách xử lý thiếu dữ liệu dùng lại được. Trước khi dùng phải trả lời hai câu: bảng giá của mình gồm thuế hay chưa, và giá vốn nào là chính thức."
+            ]
+          },
+          {
+            "key": "limits",
+            "text": [
+              "Giá gồm thuế hay chưa. Bảng product_prices quy ước giá đã gồm thuế (db/migrations/0002_goc_danh_muc.sql), R02 thì chưa thuế. Máy bán lấy thẳng giá CO-DINH với thuế 10% thì lãi 10% còn 0%.",
+              "Hai công thức cho cùng một ô tỷ lệ lãi. TU-DONG nhân thuế, làm tròn lên 1.000 đ (apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong). Kế toán chốt cách đó cùng ngày 14/12 ở docs/nghiem-thu/danh-muc/NT-DM-024-gia-tu-dong-ty-le-lai.md.",
+              "Thiếu giá vốn. R06 giữ giá cũ; TU-DONG lấy giá mua nhà cung cấp thay (apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaVonApGia).",
+              "Một hay hai bảng tự động. Cơ sở dữ liệu chỉ cho một bảng mỗi đơn vị (db/migrations/0242_gia_ban_tu_dong.sql#price_lists_mot_bang_tu_dong)."
+            ]
+          }
+        ]
+      },
+      "id": "pricing.fixed-selling-price",
+      "title": "Giá bán cố định theo giá vốn và tỷ lệ lãi (CO-DINH)",
+      "intent": "Khai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định theo từng đơn vị tính và đưa sang bảng giá riêng.",
+      "keywords": [
+        "giá bán",
+        "giá bán cố định",
+        "bảng giá",
+        "tỷ lệ lãi",
+        "giá vốn",
+        "làm tròn",
+        "CO-DINH",
+        "TU-DONG",
+        "DM10",
+        "DM14",
+        "selling price",
+        "markup",
+        "price list"
+      ],
+      "version": "0.1.1",
+      "language": "vi",
+      "spec": "proposed",
+      "implementation": "spec-only",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Người chỉ đạo tiếp nhận: Johnny Chu. Người soạn đặc tả: chưa rõ, tài liệu nguồn không ghi.",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/pricing.fixed-selling-price.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
       ]
     }
   ]
