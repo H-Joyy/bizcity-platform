@@ -24,8 +24,9 @@ Không thêm framework, registry, database hay schema.
 |---|---|
 | [open-ketoan #1735](https://github.com/hoanganh8389/open-ketoan/pull/1735) | hai tài liệu mẫu: giá bán cố định; chi phí chờ phân bổ theo hợp đồng thuê |
 | [open-ketoan #1736](https://github.com/hoanganh8389/open-ketoan/pull/1736) | skill, khuôn, README, AGENTS, GEO; xếp trên #1735 |
-| open-ketoan, nhánh `feat/bizspec-xuat-pdf` (chưa đẩy) | công cụ xuất PDF, `llms.txt`; chờ #1735 vì cần dòng CLAIMS trên `main` |
-| PR này | skill tiếp nhận đọc tiếp `silk_handoff` |
+| open-ketoan [#1740](https://github.com/hoanganh8389/open-ketoan/pull/1740), [#1741](https://github.com/hoanganh8389/open-ketoan/pull/1741) | `xuat-pdf.mjs` xuất PDF và báo phần thiếu so với khuôn; `llms.txt` |
+| open-ketoan [#1744](https://github.com/hoanganh8389/open-ketoan/pull/1744) | mở khuôn trước tiên; trang dẫn cho trợ lý AI ở gốc repo |
+| [#213](https://github.com/hoanganh8389/bizcity-platform/pull/213) | skill tiếp nhận đọc tiếp `silk_handoff` |
 | [opensilk-benchmarks #35](https://github.com/hoanganh8389/opensilk-benchmarks/pull/35) | câu hỏi, bộ đếm, số đo |
 
 ## 3. Hai tài liệu mẫu
@@ -38,6 +39,8 @@ Không thêm framework, registry, database hay schema.
 Điểm do người viết tự chấm. Chưa kế toán nào nghiệm thu.
 
 ## 4. Đo bằng phiên mới
+
+### Vòng 1 và 2
 
 Tám phiên Claude (Sonnet, chỉ có web và ghi file), 14/12/2026, tổng 2,77 USD.
 
@@ -53,11 +56,31 @@ Tám phiên Claude (Sonnet, chỉ có web và ghi file), 14/12/2026, tổng 2,77
 
 **Chưa đo:** ChatGPT; nội dung đúng hay sai theo kế toán; phiên mới tự ra PDF (phiên đo không có shell); chặng developer từ tài liệu tới code.
 
+### Vòng 3: vì sao thiếu mục, và cách sửa
+
+<!-- [2026-12-15 01:15 AM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC — mười bốn phiên thêm, bốn nghiệp vụ không có mẫu -->
+
+Nhật ký cho thấy phiên thiếu mục vì **không hề thấy tên mục**: công cụ web chỉ đưa bản tóm tắt. Phiên đạt 20/20 ở vòng 2 là phiên duy nhất mở bảng trong `KHUON.md`.
+
+| Link người dùng dán | AI đọc web kiểu | Đủ 20 mục, FR có UAT, có `silk_handoff` |
+|---|---|---|
+| gốc repo | bản tóm tắt | **0/4** |
+| gốc repo | nguyên văn (công cụ mô phỏng) | 4/4 |
+| trang dẫn cho trợ lý AI | bản tóm tắt | 6/6 |
+
+- README giờ đưa trang dẫn làm link để dán. Dán link gốc thì chưa cam kết được.
+- Vòng 2 đẹp hơn thực tế: tên nhánh thử có chữ "bizspec", câu hỏi trùng ví dụ README.
+- Bài học dùng chung: tài liệu cho AI đọc qua web phải để danh sách bắt buộc trong bảng, và link đưa cho người dùng phải trỏ thẳng tới trang đó.
+
+Tổng 8,81 USD. Chi tiết: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/tree/main/experiments/business-specification).
+
+**Vẫn chưa đo:** ChatGPT và claude.ai thật; nội dung đúng hay sai theo kế toán; phiên mới tự ra PDF; chặng developer.
+
 ## 5. Việc tiếp
 
-1. Merge #1735, rồi #1736, rồi đẩy nhánh công cụ PDF.
+1. ✔ Đã merge mẫu, skill, công cụ PDF, trang dẫn.
 2. Kế toán trả lời câu hỏi chặn của mẫu hợp đồng thuê và chấm đúng / sai cả hai mẫu.
-3. Chạy tay trên ChatGPT và Claude theo `prompts.md`, lần này với mẫu đã có trên `main`.
+3. Chạy tay trên ChatGPT và Claude theo `prompts.md`, dán link trang dẫn.
 4. Một developer đưa PDF cho agent với câu "Triển khai nghiệp vụ này." và ghi lại agent có giữ mã, có hỏi câu chặn không.
 
 **Đưa vào chuẩn chung và Starter khi:** ít nhất 4/5 phiên mới mỗi nền tảng ra đủ khuôn, kế toán chấp nhận cả hai mẫu, và bước 4 đạt. Đây là ngưỡng đề nghị, chờ chủ duyệt.

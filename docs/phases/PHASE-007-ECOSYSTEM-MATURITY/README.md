@@ -30,7 +30,7 @@ Phase này không tạo sổ, chuẩn, registry, bộ kiểm hay điểm Trust m
 | MAT-07e | — | nâng cổng thành bắt buộc | chủ duyệt sau khi có số của MAT-07b | ☐ |
 | MAT-11 | bizcity-platform (chuẩn) · open-ketoan (pilot) | Silk Thread: một ý định nghiệp vụ, một sợi liên kết | [30 §3–§4](30-SILK-THREAD.md) | ◐ chuẩn nháp, bộ kiểm, Golden Case 1 nháp; chờ Q-SILK-1…5 <!-- [2026-12-13 04:59 PM Johnny Chu - Chu Hoàng Anh] MAT-11 --> |
 | MAT-12 | bizcity-platform (công cụ, skill) · open-ketoan (thí điểm) | Tiếp nhận nghiệp vụ thành Silk trước khi code | [32](32-NATIVE-BUSINESS-SILK-INTAKE.md) | ◐ công cụ và skill xong; thí điểm chờ PR đầu tiên của contributor <!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 --> |
-| MAT-13 | open-ketoan (skill, mẫu) · bizcity-platform (tiếp nhận) · opensilk-benchmarks (đo) | Đặc tả nghiệp vụ từ một đường dẫn và một câu nói | [33](33-DAC-TA-NGHIEP-VU-TU-LINK.md) | ◐ thí điểm ở open-ketoan; tìm đúng nguồn đạt, theo đủ khuôn chưa đạt <!-- [2026-12-14 10:30 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC --> |
+| MAT-13 | open-ketoan (skill, mẫu) · bizcity-platform (tiếp nhận) · opensilk-benchmarks (đo) | Đặc tả nghiệp vụ từ một đường dẫn và một câu nói | [33](33-DAC-TA-NGHIEP-VU-TU-LINK.md) | ◐ thí điểm ở open-ketoan; dán link trang dẫn: 6/6 phiên đủ khuôn; dán link gốc chưa chắc; chờ kế toán chấm, chạy trên chat thật <!-- [2026-12-14 10:30 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC --> |
 
 ## 2. Đợt thử biên nhận (MAT-07b)
 
