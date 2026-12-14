@@ -1,0 +1,35 @@
+{
+  "schema_version": "bizcity_silk_people@1",
+  "source_sha": "f20d68d45cf95ff93238ff1cc8509537037fefe3",
+  "repo": "hoanganh8389/open-ketoan",
+  "people": [
+    {
+      "login": "H-Joyy",
+      "silks": [
+        "accounting.debt-reconciliation",
+        "accounting.posting-traceability",
+        "inventory.fefo-picking",
+        "inventory.transfer-request"
+      ]
+    },
+    {
+      "login": "hoanganh8389",
+      "silks": [
+        "accounting.debt-reconciliation",
+        "accounting.posting-traceability",
+        "catalog.item-identity"
+      ]
+    },
+    {
+      "login": "Thuy2k",
+      "silks": [
+        "accounting.debt-reconciliation",
+        "accounting.posting-traceability",
+        "catalog.item-identity",
+        "inventory.fefo-picking",
+        "inventory.fifo-picking",
+        "inventory.stock-transfer"
+      ]
+    }
+  ]
+}
