@@ -104,6 +104,21 @@ Các mức là phép cắt từ cùng một tệp, không sinh bản sao. Ngân 
 | giao diện thuần, định dạng, chính tả, refactor, prompt lặp | không làm gì |
 | mâu thuẫn hoặc thiếu bằng chứng | ghi ra, giữ mức thấp |
 
+### 5c. Tiếp nhận trước khi code <!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 -->
+
+Sợi bắt đầu khi **nhận yêu cầu**, không phải khi xong mã. Thí điểm ở open-ketoan; repo khác chưa phải đổi gì.
+
+Thứ tự trong nhánh: đặc tả đã làm sạch (phiếu hoặc BUSINESS-SPEC) → sợi nháp ghim commit đó (`spec-only`, `none`, `not-recorded`) → mã và test → sợi gắn mã, ghim lại. Silk ID không đổi suốt chuỗi.
+
+| Quyết định | Khi | Cách ghi |
+|---|---|---|
+| CREATE | ý định khác biệt, có nguồn, chưa có sợi | tệp sợi mới trong diff là đủ |
+| EVOLVE | cùng ý định, đổi hoặc thêm tri thức | sợi sửa trong diff là đủ |
+| REUSE | sợi đang có đã đủ | commit có dòng `Silk: REUSE <id>` |
+| NO-OP | không có tri thức đáng giữ | commit có dòng `Silk: NO-OP — <lý do>` |
+
+Cách viết cũ (`Silk: <id>`, `Silk: không — <lý do>`, `Silk: dùng owner/repo:id`) vẫn đọc được. Đặt dòng ở commit vì mô tả PR không nằm trong Git nên không đo lại được. Mục tuỳ chọn `## Chưa quyết` giữ câu hỏi người nghiệp vụ chưa trả lời. Cách làm từng bước: skill [`business-silk-intake`](../../skills/business-silk-intake/SKILL.md).
+
 **Ghim commit:** tham chiếu tính theo một commit **đã có**. Đang sửa dở (cây bẩn) thì chưa được ghi `run` hay `accepted`; commit mã trước, ghim và sinh index / README ở commit tài liệu sau trong cùng PR. Sợi không cần chứa hash của commit chứa chính nó. Không có LLM (CI) thì công cụ chỉ báo `IMPACTED` / `STALE`, không tự viết tri thức.
 
 ## 6. Kiểm
@@ -119,6 +134,8 @@ Các mức là phép cắt từ cùng một tệp, không sinh bản sao. Ngân 
 | SILK-8 | index đúng với các tệp | `index --check` |
 | SILK-10 | thân sợi không chứa email | `check` |
 | SILK-9 | nguồn đã đổi sau commit ghim ⇒ `STALE` (nhắc đọc lại, không tự sửa) | `stale` |
+
+**Cổng Silk (`gate`, mức nhắc)** <!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 -->: `node tools/silk.mjs gate --repo <repo> --base origin/main` trả `COVERED`, `MISSING`, `INVALID`, `NOT_BUSINESS` hoặc `UNKNOWN` và luôn thoát 0 trừ khi thêm `--strict`. Dấu hiệu nghiệp vụ: phiếu hoặc BUSINESS-SPEC mới, tệp trong `domain/`, migration đổi cấu trúc, tệp mà một sợi đang dẫn. Giao diện, test, chú thích, sửa vài dòng trạng thái phiếu không bị nhắc. Cổng đoán theo đường dẫn: nó không biết nội dung đúng hay sai, và không được dùng để đòi sợi cho PR kỹ thuật hay nợ cũ.
 
 Bộ kiểm chứng minh tham chiếu **có thật**, không chứng minh câu mô tả **đúng**. Đúng hay sai do người duyệt nghiệp vụ.
 
@@ -149,6 +166,8 @@ Index chung của Open Library (nhiều repo) là bước Publish: chỉ lấy s
 
 `node tools/silk.mjs kpi --repo <repo>… --library <bizcity-platform> --since YYYY-MM-DD` tính từ Git: sợi retrospective / native, người có tên trong `contributors` của sợi native, số sợi trong `library/_silk/`, số được nghiệm thu; tái sử dụng giữ `UNKNOWN` cho tới khi có biên nhận. `capture` đếm merge đụng tệp mà một sợi đang dẫn: bao nhiêu có sửa sợi, liệt kê cái không. Merge không sửa sợi **chưa chắc là sót** (refactor, giao diện); người đọc dòng `Silk:` của PR để phân biệt. Vùng chưa có sợi không đo được.
 
+`--since` thêm hai khối cho mỗi repo <!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 -->: `intake` (số PR đã merge chạm nghiệp vụ, số có quyết định, từng loại CREATE / EVOLVE / REUSE / NO-OP, danh sách thiếu, và commit nghiệp vụ đẩy thẳng ngoài PR) và `quality` (số quy tắc, quy tắc thiếu nguồn, tham chiếu hỏng, trạng thái cao thiếu bằng chứng). Số tệp sợi không phải chỉ số thành công. Số thao tác tay của contributor và lượng tìm hiểu lại **không tính được từ Git**: lấy từ lượt thử có ghi chép, chưa có thì `UNKNOWN`.
+
 ## 8. Dùng tri thức, không ép dùng mã
 
 Với mỗi sợi, agent chọn và ghi một quyết định vào CAPABILITY-MAP: **INVOKE** (gọi), **COMPOSE** (ghép), **ADAPT** (chỉnh), **REGENERATE** (sinh lại mã từ quy tắc + hợp đồng + test), **BUILD** (viết mới). Sinh lại mã mà giữ quy tắc và test vẫn là khai thác Silk. Kernel tiền và tồn: chỉ INVOKE / COMPOSE / ADAPT qua cổng có thẩm quyền.
@@ -169,5 +188,6 @@ Chưa có số nào. Thiết kế so sánh bốn nhóm (từ đầu · lõi · l
 
 ## 11. Lịch sử
 
+- **Bổ sung thí điểm (2026-12-14):** §5c tiếp nhận trước khi code, cổng `gate` mức nhắc, `kpi` thêm `intake` và `quality`. Không đổi frontmatter, sợi cũ không phải sửa.
 - **0.2.0-draft (2026-12-13):** Silk ID, loại quy tắc, nạp dần `show`, `impact`, khối README, delta `daily`, SILK-10, Native trong khối chung và starter.
 - **0.1.0-draft (2026-12-13):** bản đầu, MAT-11. Golden Case: mười sợi trích từ open-ketoan.

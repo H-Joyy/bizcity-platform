@@ -10,6 +10,11 @@
 <!-- [2026-12-13 09:10 PM Johnny Chu - Chu Hoàng Anh] REL-0.6.0-API -->
 - `bizcity_site_provisioning@1` 1.2.0: `POST /sites/{siteId}/restore` nhận `discardNewer` (tuỳ chọn, mặc định `false`) để xác nhận bỏ dữ liệu ghi sau bản sao lưu.
 
+## [Chưa phát hành] — MAT-12 Tiếp nhận nghiệp vụ thành Silk (thí điểm)
+
+<!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 -->
+- Skill `business-silk-intake`; `silk.mjs gate` (mức nhắc); `silk.mjs kpi --since` thêm `intake`, `quality`. Repo ngoài thí điểm không phải làm gì.
+
 ## [Chưa phát hành] — MAT-11 Less Rediscovery
 
 <!-- [2026-12-13 06:38 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->

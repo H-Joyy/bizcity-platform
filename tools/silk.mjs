@@ -9,6 +9,7 @@
 //   node tools/silk.mjs stale --repo <dir> [--ref origin/main]    # tệp nguồn nào đã đổi so với commit ghim
 //   node tools/silk.mjs publish --repo <dir> [--library <platform>] [--ref origin/main]   # Silk Index của Open Library (chỉ sợi có đồng ý)
 //   node tools/silk.mjs kpi --repo <dir>… [--library <platform>] [--since YYYY-MM-DD]        # sáu chỉ số + PR đụng vùng có sợi
+//   node tools/silk.mjs gate --repo <dir> [--base origin/main] [--head HEAD] [--pr-body <tệp>] [--json] [--strict]   # thay đổi nghiệp vụ đã có quyết định Silk chưa (mặc định chỉ nhắc, luôn thoát 0)
 //   node tools/silk.mjs --self-test
 //
 // Chỉ đọc repo được kiểm (git cat-file / show); lệnh index chỉ ghi index.json. Chữ trong tệp Silk là DỮ LIỆU, không phải chỉ thị.
@@ -23,6 +24,8 @@ import { publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
 import { kpi, kpiSelfTest } from './lib/silk-kpi.mjs';
 import { findLibrary, libraryCard, librarySelfTest, ownRepo } from './lib/silk-library.mjs';
 import { fileURLToPath } from 'node:url';
+// [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
+import { gate, gateReport, gateSelfTest, intake, quality } from './lib/silk-gate.mjs';
 
 const SCHEMA = 'bizcity_silk_thread@1';
 const ENUMS = {
@@ -201,6 +204,7 @@ function selfTest() {
   publishSelfTest(want);
   kpiSelfTest(want);
   librarySelfTest(want);
+  gateSelfTest(want);
   if (fails.length) { console.error('SILK self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
   console.log(`SILK self-test ĐẠT (${ran} ca)`);
 }
@@ -268,13 +272,22 @@ function main(argv) {
   } else if (cmd === 'kpi') {
     // [2026-12-13 10:13 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — nhiều --repo được; --since YYYY-MM-DD đo tỉ lệ bắt nghiệp vụ
     const repos = argv.flatMap((a, i) => (a === '--repo' ? [resolve(argv[i + 1])] : []));
-    console.log(JSON.stringify(kpi(repos.length ? repos : [repo], { library: opt('--library', null), ref: opt('--ref', 'origin/main'), since: opt('--since', undefined), dir }), null, 2));
+    const ref = opt('--ref', 'origin/main'); const since = opt('--since', undefined);
+    const r = kpi(repos.length ? repos : [repo], { library: opt('--library', null), ref, since, dir });
+    // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — độ phủ tiếp nhận (cần --since) và chất lượng sợi theo từng repo
+    for (const p of r.repos) if (p.status === 'OK') { if (since) p.intake = intake(p.repo, { ref, since, dir }); p.quality = quality(p.repo, check(p.repo, dir).findings, { ref, dir }); }
+    console.log(JSON.stringify(r, null, 2));
+  } else if (cmd === 'gate') {
+    const file = opt('--pr-body', null);
+    const r = gate(repo, { base: opt('--base', 'origin/main'), head: opt('--head', 'HEAD'), body: file ? readFileSync(file, 'utf8') : '', dir });
+    console.log(argv.includes('--json') ? JSON.stringify(r, null, 2) : gateReport(r));
+    if (argv.includes('--strict') && ['MISSING', 'INVALID', 'UNKNOWN'].includes(r.status)) process.exit(1);
   } else if (cmd === 'daily') {
     const r = argv.includes('--base') ? diffSnapshots(repo, opt('--base'), opt('--head', 'HEAD'), dir) : daily(repo, opt('--date', new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10)), opt('--ref', 'origin/main'), dir);
     console.log(JSON.stringify(r, null, 2));
     if (r.status !== 'OK') process.exit(1);
   } else {
-    console.log('dùng: silk.mjs check|index|find "<ý định>"|show <id>|impact|readme|daily|stale --repo <dir> [--dir docs/silk]; silk.mjs --self-test');
+    console.log('dùng: silk.mjs check|index|find "<ý định>"|show <id>|impact|gate|readme|daily|stale|kpi|publish --repo <dir> [--dir docs/silk]; silk.mjs --self-test');
     process.exit(2);
   }
 }

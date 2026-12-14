@@ -8,6 +8,17 @@
 
 **Mục tiêu:** càng nhiều người vibe coding trên OpenSilk, hệ sinh thái càng giàu tri thức nghiệp vụ; AI càng ít phải nghiên cứu lại, làm lại và mắc lại lỗi đã giải. Đây là mục tiêu, chưa phải kết quả đo được.
 
+## Bốn mặc định của OpenSilk <!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 -->
+
+| Mặc định | Nghĩa |
+|---|---|
+| **Library First** | Không viết lại những gì đã có. |
+| **Silk by Default** | Không để thất thoát tri thức mới. |
+| **Evidence by Default** | Không tuyên bố đúng nếu chưa kiểm chứng. |
+| **Zero Friction** | Không tạo thêm gánh nặng cho contributor. |
+
+Khi hai điều kéo về hai phía thì **Zero Friction** quyết ai làm: việc thuộc về agent và công cụ, không đẩy sang contributor. **Evidence by Default** quyết được nói gì: thiếu bằng chứng thì ghi mức thấp, không bỏ qua.
+
 ## Ba tầng tài sản
 
 | Tầng | Là gì | Agent làm gì |
