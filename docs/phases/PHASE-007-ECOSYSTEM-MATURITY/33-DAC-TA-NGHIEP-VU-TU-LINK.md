@@ -68,11 +68,16 @@ Nhật ký cho thấy phiên thiếu mục vì **không hề thấy tên mục**
 | gốc repo | nguyên văn (công cụ mô phỏng) | 4/4 |
 | trang dẫn cho trợ lý AI | bản tóm tắt | 6/6 |
 
-- README giờ đưa trang dẫn làm link để dán. Dán link gốc thì chưa cam kết được.
 - Vòng 2 đẹp hơn thực tế: tên nhánh thử có chữ "bizspec", câu hỏi trùng ví dụ README.
 - Bài học dùng chung: tài liệu cho AI đọc qua web phải để danh sách bắt buộc trong bảng, và link đưa cho người dùng phải trỏ thẳng tới trang đó.
 
 Tổng 8,81 USD. Chi tiết: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/tree/main/experiments/business-specification).
+
+### Vòng 4: chỉ cần link gốc
+
+<!-- [2026-12-15 12:30 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC — chủ hỏi: chỉ dán link gốc được không -->
+
+Bản tóm tắt gần như luôn giữ danh sách thư mục gốc, nên trang dẫn thành thư mục ở gốc repo và đầu README có bảng "mở gì trước" ([#1748](https://github.com/hoanganh8389/open-ketoan/pull/1748)). Mười phiên, dán link gốc, AI đọc bản tóm tắt: **10/10 tự mở trang dẫn; 9/10 đủ 20 mục và khối bàn giao**; bản lời dặn cuối cùng 6/6, trong đó 2 phiên chạy trên `main`. Thêm 6,26 USD.
 
 **Vẫn chưa đo:** ChatGPT và claude.ai thật; nội dung đúng hay sai theo kế toán; phiên mới tự ra PDF; chặng developer.
 
@@ -80,7 +85,7 @@ Tổng 8,81 USD. Chi tiết: [opensilk-benchmarks](https://github.com/hoanganh83
 
 1. ✔ Đã merge mẫu, skill, công cụ PDF, trang dẫn.
 2. Kế toán trả lời câu hỏi chặn của mẫu hợp đồng thuê và chấm đúng / sai cả hai mẫu.
-3. Chạy tay trên ChatGPT và Claude theo `prompts.md`, dán link trang dẫn.
+3. Chạy tay trên ChatGPT và Claude theo `prompts.md`, dán link gốc.
 4. Một developer đưa PDF cho agent với câu "Triển khai nghiệp vụ này." và ghi lại agent có giữ mã, có hỏi câu chặn không.
 
 **Đưa vào chuẩn chung và Starter khi:** ít nhất 4/5 phiên mới mỗi nền tảng ra đủ khuôn, kế toán chấp nhận cả hai mẫu, và bước 4 đạt. Đây là ngưỡng đề nghị, chờ chủ duyệt.
