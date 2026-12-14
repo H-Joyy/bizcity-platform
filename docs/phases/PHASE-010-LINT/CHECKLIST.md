@@ -16,6 +16,6 @@ Ký hiệu: ☐ chưa · 🟡 đang · ✅ xong · ⛔ chờ. "Xong" = có mã h
 | LINT-07 | open-ketoan: giữ chỗ (#1761), chính sách và sổ nợ (#1762) <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-07 --> | ✅ |
 | LINT-08 | open-cake, open-kiot nhận chuẩn khi có người làm tiếp ở repo đó | ☐ |
 | LINT-09 | Đồng bộ khối AGENTS: open-silk, open-ketoan xong; open-cake, open-kiot chưa <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-09 --> | 🟡 |
-| LINT-12 | App dựng từ khuôn của open-silk có sẵn Lint: `paths: ["."]`, sổ nợ rỗng không bị chặn khi luật lên bản <!-- [2026-12-14 11:08 PM Johnny Chu - Chu Hoàng Anh] LINT-12 --> | 🟡 |
+| LINT-12 | App dựng từ khuôn của open-silk có sẵn Lint (open-silk #720): `paths: ["."]`, sổ nợ rỗng không bị chặn khi luật lên bản <!-- [2026-12-14 11:08 PM Johnny Chu - Chu Hoàng Anh] LINT-12 --> | ✅ |
 | LINT-10 | Lượt semantic thật đầu tiên: chủ chọn provider, cho phép gửi mã, đặt hạn mức | ⛔ |
 | LINT-11 | Người rà độc lập gán nhãn; đủ điều kiện mới đề nghị nâng nấc | ⛔ |
