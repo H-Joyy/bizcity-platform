@@ -69,6 +69,22 @@ export function contentOf(meta, body) {
 export const GH_RE = /^gh:([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))$/;
 const LOGIN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 
+// [2026-12-14 07:15 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — Gate E: tệp "ai dùng lại sợi nào, kèm phiếu test". Chung vector với bản PHP.
+const SILK_REF = /^[\w.-]+\/[\w.-]+:[a-z0-9][a-z0-9.-]{0,99}$/;
+export function checkReuse(d) {
+  const keys = (o, want) => o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).sort().join() === [...want].sort().join();
+  if (!keys(d, ['schema_version', 'source_sha', 'repo', 'edges']) || d.schema_version !== 'bizcity_silk_reuse@1') return ['schema_version'];
+  if (!/^[0-9a-f]{40}$/.test(d.source_sha) || !/^[\w.-]+\/[\w.-]+$/.test(d.repo) || !Array.isArray(d.edges) || d.edges.length > 500) return ['đầu tệp sai'];
+  const seen = new Set();
+  const pinned = (u) => typeof u === 'string' && u.startsWith(`https://github.com/${d.repo}/blob/`) && /\/blob\/[0-9a-f]{40}\/[\w./-]+$/.test(u) && !u.includes('..');
+  return d.edges.flatMap((x, n) => {
+    const ok = keys(x, ['source', 'consumer', 'run_id', 'run_url', 'silk_url']) && SILK_REF.test(x.source) && /^[a-z0-9][a-z0-9.-]{0,99}$/.test(x.consumer)
+      && x.source !== `${d.repo}:${x.consumer}` && /^[A-Za-z0-9-]{8,80}$/.test(x.run_id) && pinned(x.run_url) && pinned(x.silk_url) && !seen.has(`${x.source} ${x.consumer}`);
+    if (ok) seen.add(`${x.source} ${x.consumer}`);
+    return ok ? [] : [`cạnh ${n} sai khuôn`];
+  });
+}
+
 /** Kiểm khuôn tệp người ghi công (chung vector với bản PHP). */
 export function checkPeople(d) {
   const keys = (o, want) => o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).sort().join() === [...want].sort().join();

@@ -1489,5 +1489,114 @@
     ]
    }
   }
+ ],
+ "reuse_valid": {
+  "schema_version": "bizcity_silk_reuse@1",
+  "source_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "repo": "o/r",
+  "edges": [
+   {
+    "source": "other/app:demo.thing",
+    "consumer": "demo.copy",
+    "run_id": "20261214T000000000Z-abc",
+    "run_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/evidence/runs/20261214T000000000Z-abc.json",
+    "silk_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/demo.copy.silk.md"
+   }
+  ]
+ },
+ "reuse_invalid": [
+  {
+   "name": "tự dùng lại mình",
+   "file": {
+    "schema_version": "bizcity_silk_reuse@1",
+    "source_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "repo": "o/r",
+    "edges": [
+     {
+      "source": "o/r:demo.copy",
+      "consumer": "demo.copy",
+      "run_id": "20261214T000000000Z-abc",
+      "run_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/evidence/runs/20261214T000000000Z-abc.json",
+      "silk_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/demo.copy.silk.md"
+     }
+    ]
+   }
+  },
+  {
+   "name": "trùng cạnh",
+   "file": {
+    "schema_version": "bizcity_silk_reuse@1",
+    "source_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "repo": "o/r",
+    "edges": [
+     {
+      "source": "other/app:demo.thing",
+      "consumer": "demo.copy",
+      "run_id": "20261214T000000000Z-abc",
+      "run_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/evidence/runs/20261214T000000000Z-abc.json",
+      "silk_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/demo.copy.silk.md"
+     },
+     {
+      "source": "other/app:demo.thing",
+      "consumer": "demo.copy",
+      "run_id": "20261214T000000000Z-abc",
+      "run_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/evidence/runs/20261214T000000000Z-abc.json",
+      "silk_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/demo.copy.silk.md"
+     }
+    ]
+   }
+  },
+  {
+   "name": "phiếu ở repo khác",
+   "file": {
+    "schema_version": "bizcity_silk_reuse@1",
+    "source_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "repo": "o/r",
+    "edges": [
+     {
+      "source": "other/app:demo.thing",
+      "consumer": "demo.copy",
+      "run_id": "20261214T000000000Z-abc",
+      "run_url": "https://github.com/x/y/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/evidence/runs/a.json",
+      "silk_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/demo.copy.silk.md"
+     }
+    ]
+   }
+  },
+  {
+   "name": "phiếu không ghim commit",
+   "file": {
+    "schema_version": "bizcity_silk_reuse@1",
+    "source_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "repo": "o/r",
+    "edges": [
+     {
+      "source": "other/app:demo.thing",
+      "consumer": "demo.copy",
+      "run_id": "20261214T000000000Z-abc",
+      "run_url": "https://github.com/o/r/blob/main/evidence/runs/a.json",
+      "silk_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/demo.copy.silk.md"
+     }
+    ]
+   }
+  },
+  {
+   "name": "thừa trường điểm",
+   "file": {
+    "schema_version": "bizcity_silk_reuse@1",
+    "source_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "repo": "o/r",
+    "edges": [
+     {
+      "source": "other/app:demo.thing",
+      "consumer": "demo.copy",
+      "run_id": "20261214T000000000Z-abc",
+      "run_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/evidence/runs/20261214T000000000Z-abc.json",
+      "silk_url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/demo.copy.silk.md",
+      "score": 5
+     }
+    ]
+   }
+  }
  ]
 }
