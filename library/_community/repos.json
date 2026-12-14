@@ -8,7 +8,7 @@
    "slug": "hoanganh8389/opensilk-agent-kit",
    "state": "listed",
    "since": "2026-12-12T11:45:34Z",
-   "consent_sha": "09dde5b6f51aac8d65eefbd817e478f98deb8494",
+   "consent_sha": "7c152df2fab06839ac252e4dad3da5b46f4d0d91",
    "fork_of": null,
    "description": "Agent Skills + pinned registry so Claude Code, Cursor, Codex and Gemini CLI build business apps on OpenSilk instead of rebuilding infrastructure. Start with 90% done (target); just add your business…",
    "license": "MIT",
@@ -29,15 +29,15 @@
    ],
    "stars": 0,
    "forks": 0,
-   "pushed_at": "2026-12-12T15:01:46Z",
-   "observed_at": "2026-12-12T15:03:59Z"
+   "pushed_at": "2026-12-14T10:09:28Z",
+   "observed_at": "2026-12-14T11:38:11Z"
   },
   {
    "repo_id": 1476731030,
    "slug": "hoanganh8389/opensilk-crm-kit",
    "state": "listed",
    "since": "2026-12-12T11:46:04Z",
-   "consent_sha": "6a6d36493890140931a3135d8131d2ba8231126f",
+   "consent_sha": "d2dffe11e38ec76fdc0512b650df55e398a51298",
    "fork_of": null,
    "description": "Build a CRM with AI agents on open-silk + open-cake: one contact_id per person across channels, append-only touch log, omnichannel inbox.",
    "license": "MIT",
@@ -57,15 +57,15 @@
    ],
    "stars": 0,
    "forks": 0,
-   "pushed_at": "2026-12-12T15:02:30Z",
-   "observed_at": "2026-12-12T15:03:59Z"
+   "pushed_at": "2026-12-14T10:09:47Z",
+   "observed_at": "2026-12-14T11:38:11Z"
   },
   {
    "repo_id": 1476731143,
    "slug": "hoanganh8389/opensilk-accounting-kit",
    "state": "listed",
    "since": "2026-12-12T11:45:49Z",
-   "consent_sha": "69a7bbcb9c7deea621dd20e1fd50d2bfe710c5f7",
+   "consent_sha": "14f9259aa854c396eb7ae003b3d147b3f132902d",
    "fork_of": null,
    "description": "Build accounting software with AI, or post any POS, shop or CRM to a real double-entry ledger, on open-silk + open-ketoan.",
    "license": "MIT",
@@ -88,15 +88,15 @@
    ],
    "stars": 0,
    "forks": 0,
-   "pushed_at": "2026-12-12T15:02:10Z",
-   "observed_at": "2026-12-12T15:03:59Z"
+   "pushed_at": "2026-12-14T10:09:35Z",
+   "observed_at": "2026-12-14T11:38:11Z"
   },
   {
    "repo_id": 1476731274,
    "slug": "hoanganh8389/opensilk-erp-kit",
    "state": "listed",
    "since": "2026-12-12T11:46:19Z",
-   "consent_sha": "3c927b412b26b945c7131d4eee7556d184c7a418",
+   "consent_sha": "a15f9a285213397c591a4b9b2d4842ed697bdc3c",
    "fork_of": null,
    "description": "Build ERP with AI: sales, purchasing, inventory, accounting and customers as connected apps on open-silk, open-ketoan and open-cake. Multi-tenant ERP starter kit.",
    "license": "MIT",
@@ -118,33 +118,43 @@
    ],
    "stars": 0,
    "forks": 0,
-   "pushed_at": "2026-12-12T15:02:51Z",
-   "observed_at": "2026-12-12T15:03:59Z"
+   "pushed_at": "2026-12-14T10:09:41Z",
+   "observed_at": "2026-12-14T11:38:11Z"
   },
   {
    "repo_id": 1492820528,
    "slug": "hoanganh8389/opensilk-pilot",
    "state": "listed",
-   "since": "2026-12-12T11:43:49Z",
-   "consent_sha": "e8b9bf81382f8afcefce361df786adebc1a36436",
+   "since": "2026-12-14T11:37:53Z",
+   "consent_sha": "dc225e54dfec7acb84797b48f71da3f0a9ba516b",
    "fork_of": null,
    "description": "Pilot of the Business App Starter: stock transfer between two stores on the OpenSilk Universal App Runner. Describe the business with numbers, reuse the core, write only the business part, prove it w…",
    "license": "GPL-2.0",
    "language": "JavaScript",
    "topics": [
-    "opensilk"
+    "agent-skills",
+    "ai-agents",
+    "business-app",
+    "business-apps",
+    "claude-code",
+    "inventory-management",
+    "open-source",
+    "opensilk",
+    "stock-transfer",
+    "typescript",
+    "vibe-coding"
    ],
    "stars": 0,
    "forks": 0,
-   "pushed_at": "2026-12-12T15:03:12Z",
-   "observed_at": "2026-12-12T15:03:59Z"
+   "pushed_at": "2026-12-14T11:38:08Z",
+   "observed_at": "2026-12-14T11:38:11Z"
   },
   {
    "repo_id": 1494041188,
    "slug": "hoanganh8389/agentless-skill",
    "state": "listed",
    "since": "2026-12-12T15:14:49Z",
-   "consent_sha": "08bf0365e18f483f224e9af104ca0efe7bd62e43",
+   "consent_sha": "6a0d13242e3530487aaf351d29bf60bc7cdeb126",
    "fork_of": null,
    "description": "A tiny AI agent skill to prevent overengineering, reduce unnecessary tokens, reuse existing capabilities, and deliver quick wins before adding complexity.",
    "license": "MIT",
@@ -169,8 +179,8 @@
    ],
    "stars": 1,
    "forks": 0,
-   "pushed_at": "2026-12-12T16:59:58Z",
-   "observed_at": "2026-12-12T17:17:37Z"
+   "pushed_at": "2026-12-12T18:35:55Z",
+   "observed_at": "2026-12-14T11:38:11Z"
   }
  ]
 }

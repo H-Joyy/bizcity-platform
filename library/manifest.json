@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "ad2e6d4e302ee805c13b8d72cca185e10e848798",
+  "source_sha": "45c3026f749e1e1f380dcffc4bb21c6d1fa05b88",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "ad2e6d4e302ee805c13b8d72cca185e10e848798",
+    "sha": "45c3026f749e1e1f380dcffc4bb21c6d1fa05b88",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 27,
-  "scope_hash": "sha256:6094513f4d1750332b179021bde3cef7422408022edc207ed685ec3e149b1983",
+  "generation": 28,
+  "scope_hash": "sha256:3d027196eed38568ed5604ebeab30c72467b53bcb7c64d029faafc2ca6bc13b9",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -78,8 +78,8 @@
     },
     {
       "path": "library/_community/repos.json",
-      "size": 4929,
-      "sha256": "c8a0ba16edf7136d3fce576f2b4ab0914b9d15dced48089956aedb6765a070e2"
+      "size": 5132,
+      "sha256": "dfe41342a92f7a6207701f100aff4b897db1cd9a3df11c03ee73139001da40b6"
     },
     {
       "path": "library/_impact/IMPACT.md",
@@ -142,6 +142,11 @@
       "sha256": "52f181a5302a5ac1b8ac9bc4cb82afb9b5d8f64a4d3823bb24bcda4283ea1cec"
     },
     {
+      "path": "library/_silk_community/1492820528.json",
+      "size": 1306,
+      "sha256": "960909db93810f3b7d60447b68a7dd6e8c64398d01e7e48277bfa09435ca376a"
+    },
+    {
       "path": "library/_uses/open-cake/1611257d6359.json",
       "size": 496,
       "sha256": "2fc3f2274653f47062b708a8d2d299e0cf971597e4328be15ccb51277ce352e9"
@@ -188,10 +193,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-14T10:14:25Z",
+  "generated_at": "2026-12-14T11:39:10Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "uikXzkfVTjq4rSBTGAMypjjGwsxeSVl7xFGlExwk5W7Requ8T1IeumjDJWTYH88ktFn8dbLwloUZnMyEuZJqDQ=="
+    "value": "JiuAFyFzFkGy3CaS8YB58AdbW8RaRl9R5dpFW/PwcsQ68ZXcWZMuc/6j8KiImhp6aGf7aBgVvWYP8RmgfmSmCw=="
   }
 }
