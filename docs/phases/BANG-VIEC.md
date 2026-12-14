@@ -6,11 +6,11 @@
 
 | Cột | Số việc |
 |---|---|
-| Đang làm / có mã | 8 |
+| Đang làm / có mã | 7 |
 | Bị chặn | 8 |
 | Chưa làm | 42 |
 | Hoãn | 0 |
-| Xong | 41 |
+| Xong | 42 |
 | Huỷ | 0 |
 | Đã chuyển | 0 |
 | Theo dõi ở repo khác | 0 |
@@ -29,9 +29,9 @@
 | [PHASE-007-ECOSYSTEM-MATURITY](PHASE-007-ECOSYSTEM-MATURITY/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-008-ACCOUNTING-CONNECTED](PHASE-008-ACCOUNTING-CONNECTED/) | Đang làm / có mã | 11 | 2 | 1 | 5 | 19 |
 | [PHASE-009-I18N](PHASE-009-I18N/) | Đang làm / có mã | 7 | 2 | 5 | 4 | 18 |
-| [PHASE-010-LINT](PHASE-010-LINT/) | Đang làm / có mã | 8 | 2 | 2 | 1 | 13 |
+| [PHASE-010-LINT](PHASE-010-LINT/) | Đang làm / có mã | 9 | 1 | 2 | 1 | 13 |
 
-## Đang làm / có mã (8)
+## Đang làm / có mã (7)
 
 | Mã | Phase | Việc |
 |---|---|---|
@@ -42,7 +42,6 @@
 | [I18N-03](PHASE-009-I18N/CHECKLIST.md#L14) | PHASE-009-I18N | Chủ duyệt mockup (đã duyệt 2026-12-14); trả lời Q-I18N-1…6 (chưa) <!-- [2026-12-14 09:30 PM Johnny Chu - Chu Hoàng Anh] I18N-03 — chủ duyệt… |
 | [I18N-20](PHASE-009-I18N/CHECKLIST.md#L36) | PHASE-009-I18N | open-ketoan: S047-17…S047-22 trong PHASE-047 · 40 |
 | [LINT-09](PHASE-010-LINT/CHECKLIST.md#L18) | PHASE-010-LINT | Đồng bộ khối AGENTS: open-silk, open-ketoan xong; open-cake, open-kiot chưa <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-09 -… |
-| [LINT-12](PHASE-010-LINT/CHECKLIST.md#L19) | PHASE-010-LINT | App dựng từ khuôn của open-silk có sẵn Lint: paths: ["."], sổ nợ rỗng không bị chặn khi luật lên bản <!-- [2026-12-14 11:08 PM Johnny Chu -… |
 
 ## Bị chặn (8)
 

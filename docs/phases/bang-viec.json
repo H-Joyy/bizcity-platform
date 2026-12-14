@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-14T16:10:37.804Z",
+  "generated": "2026-12-14T16:47:07.429Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -739,8 +739,8 @@
         },
         {
           "id": "LINT-12",
-          "group": "Đang làm / có mã",
-          "text": "App dựng từ khuôn của open-silk có sẵn Lint: paths: [\".\"], sổ nợ rỗng không bị chặn khi luật lên bản <!-- [2026-12-14 11:08 PM Johnny Chu - Chu Hoàng Anh] LINT-12 -->",
+          "group": "Xong",
+          "text": "App dựng từ khuôn của open-silk có sẵn Lint (open-silk #720): paths: [\".\"], sổ nợ rỗng không bị chặn khi luật lên bản <!-- [2026-12-14 11:08 PM Johnny Chu - Chu Hoàng Anh] LINT-12 -->",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
           "line": 19
         },
