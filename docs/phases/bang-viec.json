@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-14T13:35:49.416Z",
+  "generated": "2026-12-14T14:30:47.328Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -557,8 +557,8 @@
         },
         {
           "id": "I18N-03",
-          "group": "Bị chặn",
-          "text": "Chủ trả lời Q-I18N-1…6 và duyệt mockup",
+          "group": "Đang làm / có mã",
+          "text": "Chủ duyệt mockup (đã duyệt 2026-12-14); trả lời Q-I18N-1…6 (chưa) <!-- [2026-12-14 09:30 PM Johnny Chu - Chu Hoàng Anh] I18N-03 — chủ duyệt mockup -->",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
           "line": 14
         },
@@ -593,7 +593,7 @@
         {
           "id": "I18N-10",
           "group": "Xong",
-          "text": "Test bất biến vi/en trên Postgres và web-shell; chính sách và sổ nợ; hướng dẫn docs/guides/I18N.md",
+          "text": "Test bất biến vi/en trên Postgres và web-shell; chính sách và sổ nợ; hướng dẫn docs/guides/I18N.md; sợi platform.i18n-locale-invariants",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
           "line": 24
         },

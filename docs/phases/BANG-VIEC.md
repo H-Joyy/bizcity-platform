@@ -6,8 +6,8 @@
 
 | Cột | Số việc |
 |---|---|
-| Đang làm / có mã | 5 |
-| Bị chặn | 7 |
+| Đang làm / có mã | 6 |
+| Bị chặn | 6 |
 | Chưa làm | 41 |
 | Hoãn | 0 |
 | Xong | 33 |
@@ -28,9 +28,9 @@
 | [PHASE-006-BUSINESS-APP-STARTER](PHASE-006-BUSINESS-APP-STARTER/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-007-ECOSYSTEM-MATURITY](PHASE-007-ECOSYSTEM-MATURITY/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-008-ACCOUNTING-CONNECTED](PHASE-008-ACCOUNTING-CONNECTED/) | Đang làm / có mã | 11 | 2 | 1 | 5 | 19 |
-| [PHASE-009-I18N](PHASE-009-I18N/) | Đang làm / có mã | 7 | 1 | 6 | 4 | 18 |
+| [PHASE-009-I18N](PHASE-009-I18N/) | Đang làm / có mã | 7 | 2 | 5 | 4 | 18 |
 
-## Đang làm / có mã (5)
+## Đang làm / có mã (6)
 
 | Mã | Phase | Việc |
 |---|---|---|
@@ -38,14 +38,14 @@
 | [UIF-P-4](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L26) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | bizcity-platform |
 | [POS-008](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L15) | PHASE-008-ACCOUNTING-CONNECTED | Chủ trả lời Q-POS-1…6 — Q-POS-1…3 theo bản đã merge; Q-POS-4…6 còn mở |
 | [POS-012](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L19) | PHASE-008-ACCOUNTING-CONNECTED | Trang tài sản Silk và hồ sơ người góp trên tracking-open-library; cập nhật README thiếu route Silk; kiểm thế hệ manifest đang chạy — route … |
+| [I18N-03](PHASE-009-I18N/CHECKLIST.md#L14) | PHASE-009-I18N | Chủ duyệt mockup (đã duyệt 2026-12-14); trả lời Q-I18N-1…6 (chưa) <!-- [2026-12-14 09:30 PM Johnny Chu - Chu Hoàng Anh] I18N-03 — chủ duyệt… |
 | [I18N-20](PHASE-009-I18N/CHECKLIST.md#L36) | PHASE-009-I18N | open-ketoan: S047-17…S047-22 trong PHASE-047 · 40 |
 
-## Bị chặn (7)
+## Bị chặn (6)
 
 | Mã | Phase | Việc |
 |---|---|---|
 | [POS-016](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L23) | PHASE-008-ACCOUNTING-CONNECTED | Lượt đo đầu tiên (chủ duyệt ngân sách) |
-| [I18N-03](PHASE-009-I18N/CHECKLIST.md#L14) | PHASE-009-I18N | Chủ trả lời Q-I18N-1…6 và duyệt mockup |
 | [I18N-11](PHASE-009-I18N/CHECKLIST.md#L25) | PHASE-009-I18N | VFER-013 ô số đọc theo ngôn ngữ; test todo chuyển xanh |
 | [I18N-12](PHASE-009-I18N/CHECKLIST.md#L26) | PHASE-009-I18N | VFER-015, 016, 017 đổi ngôn ngữ, danh mục công khai, formatter theo ngữ cảnh |
 | [I18N-13](PHASE-009-I18N/CHECKLIST.md#L27) | PHASE-009-I18N | VFER-014, 018, 020 metadata, lỗi, mẫu in |

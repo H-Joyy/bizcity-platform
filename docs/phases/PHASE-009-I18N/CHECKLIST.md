@@ -11,7 +11,7 @@ Ký hiệu: ☐ chưa · 🟡 đang · ✅ xong · ⛔ chờ. "Xong" = có mã h
 | I18N-00 | Kiểm toán năm repo, có commit và bằng chứng | ✅ |
 | I18N-01 | Chuẩn `bizcity_i18n@1` nháp, ma trận trách nhiệm, bất biến | ✅ |
 | I18N-02 | Bộ đo và bánh cóc `i18n-check`: SC-I18N-1…3 | ✅ |
-| I18N-03 | Chủ trả lời Q-I18N-1…6 và duyệt mockup | ⛔ |
+| I18N-03 | Chủ duyệt mockup (đã duyệt 2026-12-14); trả lời Q-I18N-1…6 (chưa) <!-- [2026-12-14 09:30 PM Johnny Chu - Chu Hoàng Anh] I18N-03 — chủ duyệt mockup --> | 🟡 |
 | I18N-04 | Baseline bốn repo (có vùng Mua hàng, Bán hàng) vào sổ bằng chứng, bảng điểm sinh | ✅ |
 | I18N-05 | Kế hoạch di trú | ✅ |
 | I18N-06 | Khối AGENTS dùng chung và starter có luật i18n | ✅ |

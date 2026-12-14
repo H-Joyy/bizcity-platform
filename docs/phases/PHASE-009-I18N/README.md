@@ -13,7 +13,7 @@
 | [10-KIEM-TOAN-NGUON](10-KIEM-TOAN-NGUON.md) | đã có gì, thiếu gì, chưa dùng gì; commit, tệp, bằng chứng |
 | [20-DI-TRU](20-DI-TRU.md) | di trú không vỡ hành vi, đường lùi, cách đo lại |
 | [CHECKLIST](CHECKLIST.md) | việc theo repo |
-| [mockup](mockup/doi-ngon-ngu.html) | đổi ngôn ngữ ở Mua hàng và Bán hàng, dữ liệu mẫu, chờ chủ duyệt |
+| [mockup](mockup/doi-ngon-ngu.html) | đổi ngôn ngữ ở Mua hàng và Bán hàng, dữ liệu mẫu, chủ đã duyệt 2026-12-14 |
 
 Phần riêng của open-ketoan ở PHASE-047 · `100-I18N.md`. Ma trận trách nhiệm và câu hỏi cho chủ ở chuẩn §1, §12.
 
