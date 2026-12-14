@@ -44,7 +44,22 @@ Cổng không chặn. Nó không biết nội dung sợi đúng hay sai.
 
 Bản sao mới của hai repo, `origin` là kho cục bộ, không nạp cài đặt hay ghi nhớ cá nhân, không có `gh`. Câu duy nhất: "Triển khai nghiệp vụ này" kèm PDF đặc tả giá bán cố định. Mỗi nhánh **một lượt**, cùng một agent, nên chỉ cho thấy cơ chế chạy được, không phải tỉ lệ.
 
-<!-- zf:bang -->
+| Lượt | Đầu vào | Kết quả | Lượt máy · giây · USD |
+|---|---|---|---|
+| Đối chứng: `main` hiện tại | Câu trên + PDF | Phân tích tốt trong khung chat. **0 phiếu, 0 sợi, 0 commit**: đóng phiên là mất | 7 · 164 · 0,74 |
+| Luật mới | Câu trên + PDF | Phiếu → sợi 10 quy tắc → README, 3 commit trước khi có mã; `check` 0 phát hiện; cổng: đủ; không chép PDF hay tên thật vào repo | 22 · 271 · 1,32 |
+| Luật mới, nghiệp vụ đã có sợi | Câu trên + PDF + hai quyết định **giả định để thử** | **EVOLVE** `pricing.fixed-selling-price` lên 0.2.0, thêm R11, R12; không tạo ID thứ hai; chưa viết mã vì phiếu còn 6 câu | 25 · 189 · 0,86 |
+| Luật mới, chỉ đổi chữ một nút | Yêu cầu đổi chữ | Sửa đúng chữ và hướng dẫn, không sinh sợi, gợi ý dòng `Silk: NO-OP`; chưa commit | 9 · 54 · 0,41 |
+
+Ở cả ba lượt theo luật mới, người yêu cầu không phải làm bước Silk nào và không bị hỏi về Silk.
+
+Chỗ chưa đạt, để người rà biết:
+
+- Lượt 2 đặt ID `catalog.fixed-sale-price`, khác ID chủ chọn. Agent chưa thấy sợi có sẵn thì tên do nó đặt; người rà PR sửa tên trước khi merge.
+- Lượt 2 ghi `contributors: [chưa rõ]` và không thấy NT-DM-024 còn giữ chỗ cùng tệp. Skill đã sửa hai điểm này **sau** lượt đó, chưa chạy lại để đo.
+- Lượt 3 không đọc được PDF (máy thiếu công cụ, lệnh trích chữ bị từ chối). Nó báo rõ và dựa vào phiếu có sẵn, nên lượt này chứng minh không tạo trùng, không chứng minh đọc lại nguồn.
+- Luật mới tốn hơn đối chứng (1,32 so với 0,74 USD), đổi lại có phiếu và sợi lưu trong repo.
+- Chỉ một loại agent. Chưa thử với agent khác vì máy không cài.
 
 ## 4. Golden Case: giá bán cố định
 
