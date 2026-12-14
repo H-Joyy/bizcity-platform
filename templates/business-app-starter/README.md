@@ -7,6 +7,7 @@ Bộ này **là tài liệu, chưa phải app chạy được**. Dùng cùng app
 | Tệp | Ai điền | Dùng để |
 |---|---|---|
 | `docs/BUSINESS-SPEC.md` | **người làm nghiệp vụ** (không cần biết kỹ thuật) | mô tả bài toán bằng ví dụ đầu vào / đầu ra tính tay |
+| `AI-DOC-TRUOC-KHI-VIET-TAI-LIEU-NGHIEP-VU/` | công cụ | lối vào cho ChatGPT / Claude khi có người dán link repo và xin tài liệu nghiệp vụ; README của app đặt một dòng dẫn tới đây ở gần đầu trang <!-- [2026-12-14 08:33 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC-CORE — mọi app cùng một khuôn --> |
 | `docs/00-CANON.md` | agent, người làm nghiệp vụ duyệt | mục đích app, ai là chủ dữ liệu, năm câu trục / sổ (APP-SKELETON §1), chuẩn đang ghim |
 | `docs/architecture/README.md` | agent | ranh giới lớp, tin cậy, dữ liệu; **bảng ánh xạ** khuôn → tài liệu đang có <!-- [2026-12-13 02:34 AM Johnny Chu - Chu Hoàng Anh] BAS-09 --> |
 | `docs/architecture/DOMAIN-MODEL.md` | agent, người làm nghiệp vụ duyệt | thực thể, trạng thái, bất biến |

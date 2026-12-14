@@ -107,6 +107,12 @@ function checkRepo(dir) {
   // [2026-11-25 01:16 PM Johnny Chu - Chu Hoàng Anh] STD-5 — R-STD-9: nợ chuẩn nền ghi ở repo
   // [2026-11-25 02:00 PM Johnny Chu - Chu Hoàng Anh] STD-7 — nhận cả tệp nợ ở gốc (repo để git bỏ qua docs/)
   if (!has(p('docs/NO-CHUAN-NEN.md')) && !has(p('NO-CHUAN-NEN.md'))) add('SC-STD-2', 'warn', 'docs/NO-CHUAN-NEN.md', 'chưa có tệp nợ chuẩn nền — sinh bằng node ../bizcity-platform/tools/no-chuan.mjs --repo . --write (R-STD-9)');
+  // [2026-12-14 08:48 PM Johnny Chu - Chu Hoàng Anh] BIZ-FACTORY — repo nghiệp vụ dựng trên lõi phải tích được Silk và nhận được tài liệu nghiệp vụ. Chỉ cảnh báo.
+  if (coreDeps(dir).any) {
+    const khuon = 'skills/business-specification/KHUON.md';
+    if (!['AI-DOC-TRUOC-KHI-VIET-TAI-LIEU-NGHIEP-VU/README.md', 'AI-READ-FIRST-BUSINESS-SPECIFICATION/README.md'].some((f) => has(p(f)) && read(p(f)).includes(khuon))) add('SC-STD-2', 'warn', 'AI-DOC-TRUOC-KHI-VIET-TAI-LIEU-NGHIEP-VU/README.md', 'chưa có trang dẫn viết tài liệu nghiệp vụ theo khuôn chung — chép từ templates/business-app-starter, thêm một dòng dẫn ở README');
+    if (!has(p('docs/silk/index.json'))) add('SC-STD-2', 'warn', 'docs/silk/index.json', 'chưa có chỗ giữ Silk Thread — chép docs/silk từ templates/business-app-starter');
+  }
   if (runtime === 'node-ts' && !has(p('docs/phases/CLAIMS.md'))) add('SC-STD-2', 'warn', 'docs/phases/CLAIMS.md', 'app Node chưa có bảng giữ chỗ (R-FLOW)');
 
   // SC-STD-3 — repo khai được lệnh kiểm của mình

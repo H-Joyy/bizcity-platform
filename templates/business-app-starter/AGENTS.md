@@ -11,6 +11,7 @@
 - Tiền, giá vốn, sổ kế toán: Open-Kế toán là chủ; app gửi chứng từ / sự kiện theo hợp đồng, **không ghi bảng sổ trực tiếp**.
 - Thiếu quyết định nghiệp vụ, tài chính, quyền hay dữ liệu: ghi `BLOCKED` đúng phạm vi trong `docs/ACCEPTANCE.md`, làm tiếp phần độc lập; không hỏi người làm nghiệp vụ về package hay kiến trúc.
 - Mỗi phân hệ có một tệp `messages.ts` khai chữ `vi` và `en`; màn không chứa chữ viết thẳng. Bản `en` do máy viết thì ghi "chưa soát" trong PR. <!-- [2026-12-14 08:35 PM Johnny Chu - Chu Hoàng Anh] I18N-06 -->
+- Người dùng xin tài liệu nghiệp vụ, flow, mockup: theo `AI-DOC-TRUOC-KHI-VIET-TAI-LIEU-NGHIEP-VU/`. Nhận lại tài liệu có khối `silk_handoff` và lời "triển khai": làm mã, test và Silk Thread trong cùng một PR (khối chung, mục Silk Thread). Nhờ vậy tài liệu sau viết tiếp từ Silk đã có. README của app có một dòng dẫn tới thư mục này. <!-- [2026-12-14 08:48 PM Johnny Chu - Chu Hoàng Anh] BIZ-FACTORY -->
 - Không tuyên bố xong khi chưa chạy được ví dụ trong `docs/ACCEPTANCE.md` và có bằng chứng.
 
 <!-- bizcity:loi-truoc@1 — khối chung do bizcity-platform phát (bizcity_core_first@1 1.3, bizcity_capability_learning@1, bizcity_code_quality@1 §10). Sửa ở bizcity-platform/templates/loi-truoc/AGENTS-khoi.md; đồng bộ vào repo bằng `node ../bizcity-platform/tools/agents-block.mjs --repo . --write` (không sửa tay trong khối); SC-STD-4 kiểm dấu này. -->
