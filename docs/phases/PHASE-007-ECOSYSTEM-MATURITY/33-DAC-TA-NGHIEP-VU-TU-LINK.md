@@ -1,0 +1,63 @@
+# 33 · MAT-13 — Đặc tả nghiệp vụ từ một đường dẫn và một câu nói
+
+<!-- [2026-12-14 10:30 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC — hiện trạng, phần đã dựng, kết quả đo, việc còn lại -->
+
+> **Skill:** [`business-specification`](https://github.com/hoanganh8389/open-ketoan/pull/1736) (open-ketoan) · **Tiếp nhận:** [`business-silk-intake`](../../../skills/business-silk-intake/SKILL.md) · **Trước đó:** [32 · MAT-12](32-NATIVE-BUSINESS-SILK-INTAKE.md)
+> **Trạng thái:** ◐ thí điểm ở open-ketoan. Chưa đưa vào khối chung, Starter hay repo khác.
+
+Kế toán dán đường dẫn open-ketoan và một câu vào ChatGPT hoặc Claude, nhận về tài liệu nghiệp vụ đã đối chiếu với mã và Silk có sẵn. Developer đưa tài liệu đó cho agent và đi tiếp, không phải phân tích lại.
+
+## 1. Hiện trạng và khoảng trống
+
+| Đã có | Thiếu | Lấp bằng |
+|---|---|---|
+| Silk Thread, Open Library, tài liệu phase của open-ketoan | AI chỉ có web không biết bắt đầu từ đâu | bốn nguồn có link ngay trong README |
+| Skill nhận PDF thành Silk (MAT-12) | Skill viết ra PDF đó | `business-specification`: `SKILL.md` một trang, `KHUON.md` chi tiết |
+| Phiếu, sợi, mã UAT | Chỗ nối giữa tài liệu và agent lập trình | khối `silk_handoff` cuối tài liệu |
+| — | Mẫu để kế toán và AI noi theo | hai tài liệu mẫu, có PDF |
+
+Không thêm framework, registry, database hay schema.
+
+## 2. Các PR
+
+| PR | Nội dung |
+|---|---|
+| [open-ketoan #1735](https://github.com/hoanganh8389/open-ketoan/pull/1735) | hai tài liệu mẫu: giá bán cố định; chi phí chờ phân bổ theo hợp đồng thuê |
+| [open-ketoan #1736](https://github.com/hoanganh8389/open-ketoan/pull/1736) | skill, khuôn, README, AGENTS, GEO; xếp trên #1735 |
+| open-ketoan, nhánh `feat/bizspec-xuat-pdf` (chưa đẩy) | công cụ xuất PDF, `llms.txt`; chờ #1735 vì cần dòng CLAIMS trên `main` |
+| PR này | skill tiếp nhận đọc tiếp `silk_handoff` |
+| [opensilk-benchmarks #35](https://github.com/hoanganh8389/opensilk-benchmarks/pull/35) | câu hỏi, bộ đếm, số đo |
+
+## 3. Hai tài liệu mẫu
+
+| Mẫu | Quyết định đề nghị | Sẵn sàng (tự chấm) | Câu hỏi chặn |
+|---|---|---|---|
+| Giá bán cố định | EVOLVE `pricing.fixed-selling-price` | 65/100 | 4 |
+| Chi phí chờ phân bổ theo hợp đồng | phần lớn đã chạy; bổ sung bảng theo hợp đồng, số tạm tính, hợp đồng chưa có kỳ | 69/100 | 1: số tiền kỳ có gồm VAT được khấu trừ và thuế nộp thay chủ nhà không |
+
+Điểm do người viết tự chấm. Chưa kế toán nào nghiệm thu.
+
+## 4. Đo bằng phiên mới
+
+Tám phiên Claude (Sonnet, chỉ có web và ghi file), 14/12/2026, tổng 2,77 USD.
+
+| Nhóm | Số phiên | Đọc skill | Tìm thấy tài liệu then chốt | Số mục trên 20 | Có `silk_handoff` |
+|---|---|---|---|---|---|
+| Không có skill | 2 | – | 2/2 | 5; 6 | 0/2 |
+| Skill vòng 1 (dài) | 2 | 2/2 | **0/2** | 9; 13 | 0/2 |
+| Skill vòng 2 (một trang) | 4 | 3/4 | 4/4 | 7; 7; 9; 20 | 2/4 |
+
+- **Vòng 1 làm kết quả tệ đi.** Công cụ web của AI tóm tắt trang dài, làm rơi danh sách mục và link nguồn. Tài liệu cho AI đọc qua web phải gọn trong một trang.
+- **Vòng 2 sửa được phần tìm nguồn**, chưa sửa được phần theo khuôn: chỉ 1/4 phiên ra đủ 20 mục, 1/4 phiên không mở skill.
+- Nền vốn đã khá. Mẫu quá nhỏ để kết luận hơn kém, và không có số nào về tiết kiệm token, thời gian hay chi phí. Cách đếm số mục nghiêng về phía nhóm có skill.
+
+**Chưa đo:** ChatGPT; nội dung đúng hay sai theo kế toán; phiên mới tự ra PDF (phiên đo không có shell); chặng developer từ tài liệu tới code.
+
+## 5. Việc tiếp
+
+1. Merge #1735, rồi #1736, rồi đẩy nhánh công cụ PDF.
+2. Kế toán trả lời câu hỏi chặn của mẫu hợp đồng thuê và chấm đúng / sai cả hai mẫu.
+3. Chạy tay trên ChatGPT và Claude theo `prompts.md`, lần này với mẫu đã có trên `main`.
+4. Một developer đưa PDF cho agent với câu "Triển khai nghiệp vụ này." và ghi lại agent có giữ mã, có hỏi câu chặn không.
+
+**Đưa vào chuẩn chung và Starter khi:** ít nhất 4/5 phiên mới mỗi nền tảng ra đủ khuôn, kế toán chấp nhận cả hai mẫu, và bước 4 đạt. Đây là ngưỡng đề nghị, chờ chủ duyệt.

@@ -40,6 +40,21 @@ Chuẩn: [`bizcity_silk_thread@1`](../../docs/standard/BIZCITY-SILK-THREAD-v1.md
 7. **Lập kế hoạch**: mỗi năng lực một dòng REUSE / ADAPT / A / B / C (bảng `CAPABILITY-MAP` hoặc mục kế hoạch của phiếu).
 8. **Còn điều chưa chốt thì hỏi gọn một lần**, kèm phương án đề xuất và hệ quả. Không tự chốt thay. Phần không phụ thuộc câu trả lời thì làm tiếp nếu luật của repo cho phép.
 
+## Nguồn đã có khối `silk_handoff`
+
+<!-- [2026-12-14 08:50 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC — nhận PDF do skill business-specification của open-ketoan viết -->
+
+PDF hoặc Markdown viết theo skill [`business-specification`](https://github.com/hoanganh8389/open-ketoan/blob/main/skills/business-specification/SKILL.md) kết thúc bằng khối này. Đi tiếp từ đó, đừng tách lại từ đầu:
+
+- **Tin sau khi đối chiếu.** Mở từng Silk ở `existing` bằng `silk show <id>`; so `base_commit` với `main` hiện tại (`git log <base_commit>..origin/main -- <sources>`). ID, phiên bản hay commit không thấy thật thì báo người dùng và coi như không có. Nguồn đã đổi sau commit đó thì đọc lại phần đổi.
+- **Giữ nguyên mã** BR, FR, UAT, EX, INV, Q trong phiếu, sợi, tên test và mô tả PR.
+- `decision` là đề nghị. Tìm lại ở bước 2 rồi mới quyết; `candidate` là tên gợi ý, chưa phải Silk đã có.
+- `open_decisions` là danh sách câu hỏi của bước 8. `blocking` còn mục nào thì chưa code phần phụ thuộc mục đó.
+- Bảng điểm trong tài liệu do người viết tự chấm. Không chép thành `verification` hay `acceptance` của sợi.
+- `sharing: private` thì làm sạch trước khi ghi vào repo công khai, như bước 5.
+
+Mỗi `UAT` tự động được thành một test mang mã đó trong tên.
+
 ## Viết gì vào đâu trong sợi
 
 | Loại | Chỗ ghi |
