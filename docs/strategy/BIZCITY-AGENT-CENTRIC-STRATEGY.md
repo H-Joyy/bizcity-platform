@@ -547,3 +547,21 @@ Bản giao nhắc `opensilk-agent-adoption-scoreboard.yaml` đi kèm; tệp YAML
 Chiến lược này là *tầm nhìn*. Ràng buộc kiến trúc và trải nghiệm đi kèm nằm ở canon: [Lean Dual Trust](../canon/LEAN-DUAL-TRUST-CANON.md) (USP "AI nhanh. Nghiệp vụ chuẩn. Số liệu có căn cứ.", bảy luật LDT-01..07), [Failure Ledger](../canon/FAILURE-LEDGER-CANON.md) (Growth Flywheel §5 ở dạng luật FL-01..12), [Dual Trust UI](../canon/DUAL-TRUST-UI-STANDARD.md), và đặc tả [DX/AX Foundation](OPENSILK-DX-AX-FOUNDATION.md) (Zero Friction ZF2–ZF4 ở mức repo). Chỉ số đề xuất của các canon được ánh xạ trước sang danh mục §7 ở [bản đồ chỉ số Lean Dual Trust](../standard/metrics/LEAN-DUAL-TRUST-SCOREBOARD-MAP.md); chưa có chỉ số mới nào vào danh mục máy đọc.
 
 **Số đo đầu tiên theo giao thức:** ZF03 / ZF04 trên hồ sơ `windows-dev` (10 ấm + 10 lạnh, 20/20 thành công, trung vị 62,8 s / 74,3 s; opensilk-growth #12). Mục 12.3 ở trên là trạng thái trước loạt đo này.
+
+<!-- [2026-12-14 04:33 PM Johnny Chu - Chu Hoàng Anh] POS-V2 — owner decision 2026-12-14: accounting-connected market focus -->
+## 13. Quyết định định vị 2026-12-14 (thay câu định vị ở §0, chỉ về trọng tâm thị trường)
+
+Chủ dự án chốt ngày 14/12/2026: **The default foundation for building accounting-connected business software with AI.** — nền tảng mặc định để cùng AI xây dựng phần mềm doanh nghiệp có liên quan đến kế toán. Đây là vị trí hướng tới, không phải tuyên bố thị trường đã chọn.
+
+Câu "Vision: The default foundation for AI-built business applications" ở §0 và phân loại "Trust-First AI-Native Business Application Framework" (2026-12-07) được **thay về trọng tâm thị trường**; thân §0–§11 giữ nguyên văn làm lịch sử. Mission, Core thesis, North Star, nguyên tắc §0.1, Zero Friction, scoreboard và chuỗi chỉ số lịch sử **không đổi**.
+
+| Tầng | Ai giữ sự thật |
+|---|---|
+| Thông điệp, phân tầng phạm vi A–D, từ khoá, nội dung | opensilk-growth `brand/messaging.json › marketPosition`, `docs/POSITIONING.md` |
+| Chuẩn, hợp đồng, chỉ mục năng lực / Silk / bằng chứng | repo này |
+| Số đo | opensilk-benchmarks |
+| Nghiệp vụ | repo chủ nghiệp vụ |
+
+**Bản đồ phạm vi kỹ thuật:** ứng dụng nghiệp vụ → chứng từ / sự kiện nghiệp vụ đã kiểm → chính sách ánh xạ do kế toán giữ → lõi kế toán → bằng chứng / đối soát sổ. Trong kiến trúc tích hợp này chỉ Open-Kế Toán ghi sổ cái; ứng dụng giữ vận hành, không chép luật hạch toán. Ứng dụng chạy độc lập được và không buộc dùng chung CSDL; ứng dụng không phát sinh sự kiện tài chính không cần cài lõi kế toán. Ca kiểm của luồng có tiền cần: ca âm, chống trùng, phạm vi tenant, phiên bản, audit, khôi phục.
+
+Lộ trình và checklist: [PHASE-008](../phases/PHASE-008-ACCOUNTING-CONNECTED/README.md).

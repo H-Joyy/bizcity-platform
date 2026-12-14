@@ -2,19 +2,19 @@
 
 <!-- Tệp sinh tự động bởi bizcity-platform tools/bang-viec.mjs (R-STD-DLV-6) — không sửa tay; đổi trạng thái ở checklist / README của phase rồi sinh lại. -->
 
-> **Tệp sinh tự động — không sửa tay.** Sinh lại: `node ../bizcity-platform/tools/bang-viec.mjs --repo . --write` · ngày sinh 2026-12-12
+> **Tệp sinh tự động — không sửa tay.** Sinh lại: `node ../bizcity-platform/tools/bang-viec.mjs --repo . --write` · ngày sinh 2026-12-14
 
 | Cột | Số việc |
 |---|---|
-| Đang làm / có mã | 2 |
-| Bị chặn | 0 |
-| Chưa làm | 32 |
+| Đang làm / có mã | 9 |
+| Bị chặn | 1 |
+| Chưa làm | 42 |
 | Hoãn | 0 |
-| Xong | 15 |
+| Xong | 16 |
 | Huỷ | 0 |
 | Đã chuyển | 0 |
 | Theo dõi ở repo khác | 0 |
-| **Tổng** | **49** |
+| **Tổng** | **68** |
 
 ## Theo phase
 
@@ -27,15 +27,29 @@
 | [PHASE-005-LEAN-CODE](PHASE-005-LEAN-CODE/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-006-BUSINESS-APP-STARTER](PHASE-006-BUSINESS-APP-STARTER/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-007-ECOSYSTEM-MATURITY](PHASE-007-ECOSYSTEM-MATURITY/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
+| [PHASE-008-ACCOUNTING-CONNECTED](PHASE-008-ACCOUNTING-CONNECTED/) | Đang làm / có mã | 1 | 7 | 1 | 10 | 19 |
 
-## Đang làm / có mã (2)
+## Đang làm / có mã (9)
 
 | Mã | Phase | Việc |
 |---|---|---|
 | [UIF-OS-6](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L25) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | template khai sáu hồ sơ; thử UIF-AT01 (0 mã, 0 DDL) |
 | [UIF-P-4](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L26) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | bizcity-platform |
+| [POS-002](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L8) | PHASE-008-ACCOUNTING-CONNECTED | Quyết định 14/12 vào chiến lược và canon, không sửa văn bản lịch sử |
+| [POS-003](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L9) | PHASE-008-ACCOUNTING-CONNECTED | Thông điệp, phân tầng A–D, trang chiến lược EN/VI trong growth (PR #55) |
+| [POS-004](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L10) | PHASE-008-ACCOUNTING-CONNECTED | Entity, từ khoá, mô tả repo, FAQ, skill, chuẩn README / GEO (PR #55) |
+| [POS-005](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L11) | PHASE-008-ACCOUNTING-CONNECTED | Drift gate: test chặn headline cũ, số thiếu trạng thái, so sánh chưa đo (PR #55) |
+| [POS-006](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L12) | PHASE-008-ACCOUNTING-CONNECTED | Cẩm nang thương hiệu, banner, sổ nội dung, bản nháp EN/VI (PR #55) |
+| [POS-007](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L13) | PHASE-008-ACCOUNTING-CONNECTED | Lan toả khối README và geo.json sang 18 repo (PR nháp, chờ #55) |
+| [POS-014](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L20) | PHASE-008-ACCOUNTING-CONNECTED | Kế hoạch so sánh Supabase (benchmarks #34) |
 
-## Chưa làm (32)
+## Bị chặn (1)
+
+| Mã | Phase | Việc |
+|---|---|---|
+| [POS-016](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L22) | PHASE-008-ACCOUNTING-CONNECTED | Lượt đo đầu tiên (chủ duyệt ngân sách) |
+
+## Chưa làm (42)
 
 | Mã | Phase | Việc |
 |---|---|---|
@@ -71,3 +85,13 @@
 | [UIF-KT-2](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L20) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | sáu test luồng vàng + ca âm + fixture (UIF-L1) |
 | [UIF-KT-3](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L21) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | keys + document_links trên bản ghi vòng đời; UIF-AT15 |
 | [UIF-KT-4](PHASE-002-UNIVERSAL-ITEM-FRAMEWORK/CHECKLIST.md#L22) | PHASE-002-UNIVERSAL-ITEM-FRAMEWORK | rà 0205 một dòng nhiều thẻ + giá vốn đổi sau ghi tăng |
+| [POS-008](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L14) | PHASE-008-ACCOUNTING-CONNECTED | Chủ trả lời Q-POS-1…6 |
+| [POS-009](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L15) | PHASE-008-ACCOUNTING-CONNECTED | Merge #55, sinh lại và merge các PR lan toả theo cổng của từng repo |
+| [POS-010](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L16) | PHASE-008-ACCOUNTING-CONNECTED | Đồng bộ mô tả / topic GitHub (cần chủ cho phép sync --apply) |
+| [POS-011](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L17) | PHASE-008-ACCOUNTING-CONNECTED | Trang open-hub /open-silk/, /vibe-anything/ và landing page theo content pack (cần đọc router, deploy do chủ) |
+| [POS-012](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L18) | PHASE-008-ACCOUNTING-CONNECTED | Trang tài sản Silk và hồ sơ người góp trên tracking-open-library; cập nhật README thiếu route Silk; kiểm thế hệ manifest đang chạy |
+| [POS-013](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L19) | PHASE-008-ACCOUNTING-CONNECTED | Cập nhật trạng thái Q-SILK-3 trong chuẩn Silk Thread theo đồng ý nội dung #1672 |
+| [POS-015](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L21) | PHASE-008-ACCOUNTING-CONNECTED | Harness cho arm C/D/E và nhánh Supabase, adapter sổ chung, kế toán duyệt acceptance |
+| [POS-017](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L23) | PHASE-008-ACCOUNTING-CONNECTED | Review và duyệt nội dung 6 tuần rồi mới đăng |
+| [POS-018](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L24) | PHASE-008-ACCOUNTING-CONNECTED | Baseline SEO / GEO (indexed, truy vấn, agent chọn đúng) trước khi đặt mục tiêu D30 / D90 |
+| [POS-019](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L25) | PHASE-008-ACCOUNTING-CONNECTED | Đề xuất chỉ số mới cho use case liên thông kế toán vào opensilk-agent-adoption.json (schema + test, giữ chuỗi cũ) |
