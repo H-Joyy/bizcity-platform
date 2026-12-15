@@ -67,7 +67,8 @@ export function projectFailureMap(text, { repo = null, path = null, docCommit = 
   if (errs.length) return { status: 'INVALID', errors: errs.map(String), ...env, semantics: null };
   const rows = m.rows;
   const by = (l) => rows.filter((r) => r.level === l).length;
-  const sem = { intent: `Lỗi người dùng có thể gặp ở ${one(m.screen.label)} và cách xử lý`, title: m.screen.label, language: null, concepts: [], aliases: [], keywords: [...new Set(rows.map((r) => r.code))], concepts_source: 'none', relations: m.codeSources?.length ? { code_sources: m.codeSources } : {} };
+  // [2026-12-15 05:40 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08b — hàng chưa gán mã (code null) không vào keywords (envelope chỉ nhận chuỗi)
+  const sem = { intent: `Lỗi người dùng có thể gặp ở ${one(m.screen.label)} và cách xử lý`, title: m.screen.label, language: null, concepts: [], aliases: [], keywords: [...new Set(rows.map((r) => r.code).filter(Boolean))], concepts_source: 'none', relations: m.codeSources?.length ? { code_sources: m.codeSources } : {} };
   const warnings = rows.filter((r) => !r.test).map((r) => `${r.id}: chưa có test`);
   const head = `# ${m.screen.code} — ${one(m.screen.label)} (bản đồ lỗi)\n${m.screen.file} · ${rows.length} lỗi: ${by('block')} chặn, ${by('warn')} cảnh báo, ${by('info')} thông tin · thao tác: ${m.actions.join(', ')}\n`;
   const essence = head + `## Lỗi\n${rows.map((r) => `${r.id} [${r.level}] ${r.action} · ${r.code} — khi: ${one(r.when)} ⟨bắt ở ${(r.catchAt ?? []).join(', ')}${r.target?.path ? `; ${r.target.kind} ${r.target.path}` : ''}⟩\n  gợi ý cho người dùng: ${one(r.hint)}${r.test ? `\n  test: ${r.test}` : ''}${r.approvedBy ? `\n  duyệt: ${r.approvedBy}` : ''}`).join('\n')}\n`
@@ -97,6 +98,7 @@ export function assetsSelfTest(want) {
   want('ON-F2 failure: mọi lỗi vào essence, hàng chặn là bất biến, hàng thiếu test là cảnh báo', f.status === 'OK' && f.constraints.rule_ids.length === 5 && ['MH05-01', 'MH05-05', 'PERIOD_LOCKED', 'Kỳ đã khoá'].every((x) => f.payload.includes(x)) && f.constraints.invariants.join() === 'MH05-01,MH05-02,MH05-03' && f.constraints.warnings.join() === 'MH05-04: chưa có test,MH05-05: chưa có test');
   want('ON-F3 failure: bản đồ sai khuôn ⇒ INVALID (schema sẵn có)', projectFailureMap(mapText.replace('"level": "block"', '"level": "nguy-hiem"'), opt).status === 'INVALID');
   want('ON-F4 failure: thẻ không đủ để làm, thiếu ngân sách không lộ gợi ý', projectFailureMap(mapText, { ...opt, level: 'card' }).delivery.sufficient_to_implement === false && !String(projectFailureMap(mapText, { ...opt, budget: f.delivery.minimum_required_budget - 1 }).payload).includes('Kỳ đã khoá'));
+  { const m2 = JSON.parse(mapText); m2.rows[0].code = null; const g = projectFailureMap(JSON.stringify(m2), opt); want('ON-F5 failure: hàng chưa có mã vẫn chiếu được, keywords chỉ là chuỗi', g.status === 'OK' && checkEnvelope(g).length === 0 && g.semantics.keywords.every((k) => typeof k === 'string')); }
   want('ON-A1 chọn adapter theo schema; loại lạ ⇒ null', projectFile(runText, opt)?.identity.asset_type === 'evidence' && projectFile(mapText, opt)?.identity.asset_type === 'failure-knowledge' && projectFile('{"schema":"x@1"}', opt) === null);
   want('ON-A2 tất định + CRLF không đổi digest', JSON.stringify(projectFile(mapText, opt)) === JSON.stringify(projectFile(mapText, opt)) && projectFile(mapText, opt).provenance.source_digest === projectFile(lf(mapText).replace(/\n/g, '\r\n'), opt).provenance.source_digest);
 }
