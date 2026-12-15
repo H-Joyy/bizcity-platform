@@ -1,0 +1,105 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "repo": "bizcity-platform",
+  "app_id": null,
+  "source": {
+    "commit": "3cc7206758ad6a9a3806d492fd3a6cb21253be7a",
+    "dirty": false,
+    "source_digest": "sha256:94cb386735fca839d16fb5bf82955484858c08def27ce09b560456ab15261967",
+    "lock_digest": null,
+    "artifact_digest": null,
+    "core_version": null,
+    "app_version": null
+  },
+  "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node 24.15.0",
+    "db_engine": null,
+    "db_version": null,
+    "profile": null,
+    "machine_class": null,
+    "workload": null
+  },
+  "relations": {
+    "parent_run_id": null,
+    "retry_of": null,
+    "comparison_run_id": null,
+    "supersedes": null,
+    "failure_refs": [],
+    "capability_refs": []
+  },
+  "provenance": {
+    "type": "machine",
+    "tool": "bizcity-platform/tools/lib/silk-neuralese.mjs",
+    "tool_version": "open_neuralese@1 0.1.0",
+    "ci_run_ref": null
+  },
+  "run_id": "20261215T140314959Z-a76441c8f82475cb",
+  "scope": {
+    "mode": "full",
+    "name": "ON-09/ON-10 kiểm nhanh site thật https://bizcity.vn (chạy từ máy local, chỉ GET): luồng của 3 sợi, 404 tol_no_workflow cho sợi không có luồng, BUDGET_TOO_SMALL, header @2, danh sách + từng khung framework, 404 bản không có, llms.txt",
+    "checks": [
+      "live.workflow_200",
+      "live.workflow_404",
+      "live.budget",
+      "live.header",
+      "live.frameworks_list",
+      "live.framework_item",
+      "live.llms"
+    ],
+    "filter": null
+  },
+  "kind": "smoke",
+  "runner": "node",
+  "runner_version": "24.15.0",
+  "recipe": {
+    "command": [
+      "node",
+      "record-on0910.mjs",
+      "<bizcity-platform>"
+    ],
+    "config_digest": null,
+    "test_digest": null,
+    "fixture_digest": "sha256:2c4e6ee02c3cc530d810c50fffae78c136cdb9298861153f72255b65609cad18",
+    "missing": [
+      "config_digest",
+      "test_digest"
+    ]
+  },
+  "started_at": "2026-12-15T14:03:14.959Z",
+  "finished_at": "2026-12-15T14:03:40.178Z",
+  "duration_ms": 25219,
+  "status": "PASS",
+  "exit_code": 0,
+  "reason": null,
+  "counts": {
+    "level": "case",
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0
+  },
+  "metrics": [
+    {
+      "key": "neuralese.live.checks",
+      "value": 16,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "live-bizcity-vn",
+      "sample_count": 16,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.live.frameworks_listed",
+      "value": 4,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "live-bizcity-vn",
+      "sample_count": 16,
+      "stats": {}
+    }
+  ],
+  "artifacts": []
+}

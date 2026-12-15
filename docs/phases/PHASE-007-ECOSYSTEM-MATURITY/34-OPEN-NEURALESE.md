@@ -100,6 +100,8 @@ Danh mục `docs/standard/metrics/opensilk-agent-adoption.json` giữ mục tiê
 | [`20261215T093015400Z-a7cee7eb62ac8377`](../../../ledger/neuralese/20261215T093015400Z-a7cee7eb62ac8377.json) | test: kit crm đầu-cuối (fetch, verify, find, project ngân sách 50 ⇒ mã 3 `BUDGET_TOO_SMALL`, project essence, verify) | `b7c2501` | PASS 6 / 6 |
 | [`20261215T093036187Z-834f65cf9f4123e0`](../../../ledger/neuralese/20261215T093036187Z-834f65cf9f4123e0.json) | test: kit erp đầu-cuối (fetch, verify, find, project ngân sách 50 ⇒ mã 3 `BUDGET_TOO_SMALL`, project essence, verify) | `b7c2501` | PASS 6 / 6 |
 | [`20261215T095340167Z-a8d13eba67b5cb13`](../../../ledger/neuralese/20261215T095340167Z-a8d13eba67b5cb13.json) | test: `projectSymbol` trên 3488 symbol open-silk `0.8.0-beta.22` (3 mức khớp schema + thiếu ngân sách không lộ chữ ký) | `e2ca144` | PASS 13952 / 13952; 1 symbol `partial` (mô tả withheld) |
+| [`20261215T140314954Z-bbc909c988c8e8ab`](../../../ledger/neuralese/20261215T140314954Z-bbc909c988c8e8ab.json) | checker: tệp thư viện — `_neuralese-open-ketoan.json` (@2; 3 sợi có workflow, thiếu ngân sách ⇒ `BUDGET_TOO_SMALL`) và `frameworks-open-silk.json` (4 bản ổn định, `trust.verification` null, context trỏ `release-manifest.json`); sha256 hai tệp khớp `library/manifest.json` thế hệ 32 | `3cc7206` | PASS 58 / 58 |
+| [`20261215T140314959Z-a76441c8f82475cb`](../../../ledger/neuralese/20261215T140314959Z-a76441c8f82475cb.json) | smoke: site thật `bizcity.vn` (chỉ GET, chạy từ máy local) — luồng 3 sợi 200, `tol_no_workflow` 404 cho 2 sợi không có luồng và sợi vẫn 200, `BUDGET_TOO_SMALL`, đầu Markdown @2, danh sách + từng khung framework, 404 bản không có, `llms.txt` | `3cc7206` | PASS 16 / 16 |
 
 **Ca vàng giá bán cố định** (`pricing.fixed-selling-price`): L1 giữ R01–R10, Q1–Q8 vẫn mở (`decided` rỗng), bốn mâu thuẫn (giá gồm thuế hay chưa với R02; hai công thức; R06 giữ giá cũ khác TU-DONG; một hay hai bảng tự động), trạng thái `proposed` · `spec-only` · `none` · `not-recorded` chép nguyên. Phép chiếu không chọn giải pháp cho câu nào.
 
@@ -118,6 +120,37 @@ Chủ trả lời 2026-12-15: "duyệt, merge và tiếp" ⇒ Q-ON-1 duyệt; Q-
 | Q-ON-3 | Ai duyệt `concepts` khi thêm khối `neuralese:` vào sợi open-ketoan? | nhóm nghiệp vụ open-ketoan, mỗi sợi một PR |
 | Q-ON-4 | Đưa ON-KR1…5 vào danh mục Scoreboard? | sau lượt đo đầu của ON-07 |
 | Q-ON-5 | Nguồn của `workflow` và `framework` (ON-08)? Đề xuất: `workflow` = khung nhìn trỏ vào mục `## Luồng` của sợi (`<sợi>#luong`, không tạo tệp mới); `framework` = `package.json` + CANON của gói lõi, chỉ làm khi có gói phát hành được ghim | **duyệt** 15/12/2026 — làm ở ON-08d <!-- [2026-12-15 05:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08c --> <!-- [2026-12-15 06:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d --> |
+| Q-ON-6 | Nơi xuất bản ba loại còn lại (`contract`, `evidence`, `failure-knowledge`)? | **§6b**: mỗi loại một tệp `library/_neuralese/<loại>-<repo>.json` do platform xuất bản và ký, như `framework`; làm theo thứ tự contract → evidence → failure-knowledge |
+
+## 6b. Đề xuất Q-ON-6 — nơi xuất bản `contract`, `evidence`, `failure-knowledge`
+<!-- [2026-12-15 09:06 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-10 — đề xuất theo hệ sinh thái repo hiện có; chờ chủ duyệt -->
+
+**Số liệu nguồn (đọc `origin/main` ngày 15/12/2026):**
+
+| Repo | Schema JSON (`*.schema.json`) | Bản đồ lỗi (`*.failure-map.json`) | Phiếu kiểm chứng (`ledger/*.json`) | Ghi chú |
+|---|---|---|---|---|
+| bizcity-platform | 23 | 3 (fixture) | 37 | của chủ, không có dữ liệu kế toán |
+| open-ketoan | 13 (`docs/contracts/`) | 30 — **18 sai schema** (open-ketoan#1865, Thuy2k) ⇒ 12 dùng được | 0 | dữ liệu nghiệp vụ của nhóm kế toán |
+| open-silk | 1 | 0 | 0 | |
+| open-cake · open-kiot | 0 | 0 | 0 | chưa có nguồn |
+
+**Quy ước đang chạy (dùng lại, không đổi):** thư viện công khai duy nhất là `library/` của platform, có chữ ký; mỗi nguồn một tệp theo tên (`_silk/…`, `_neuralese/frameworks-<repo>.json`); nguồn chỉ vào khi đồng ý rõ (`sharing: library`, hoặc `grant` ở `.bizcity/open-agent.json`); plugin cũ bỏ cả tệp có schema lạ nên thêm tệp mới không làm vỡ ai; `manifest.json` đã có chỗ `evidence_refs[]`.
+
+**Đề xuất — một tệp một loại, không gộp chung** (gộp thì một lỗi hỏng cả ba, và plugin cũ bỏ trọn tệp):
+
+| Loại | Tệp | Schema tệp | Nguồn | Id | Vào thư viện khi |
+|---|---|---|---|---|---|
+| `contract` | `library/_neuralese/contracts-<repo>.json` | `open_neuralese_contracts@1` | mọi `**/*.schema.json` hợp lệ ở commit ghim (`projectJsonSchema`) | đường dẫn trong `$id` | **platform + open-silk ngay** (repo của chủ); open-ketoan sau khi nhóm kế toán đồng ý (`grant`) |
+| `evidence` | `library/_neuralese/evidence-<repo>.json` | `open_neuralese_evidence@1` | phiếu `bizcity_verification_run@1` đã qua `verification-run-check`, **không** chép lại phiếu | `run_id` | platform ngay; repo khác khi có `ledger/`. Chỉ thẻ + tóm tắt (trạng thái, số ca, phạm vi, commit); mức context trỏ tệp phiếu ở commit ghim (`fetch_url`, như framework). Giữ **N phiếu gần nhất cho mỗi (kind, scope)** — đề xuất N = 5 — để tệp không phình |
+| `failure-knowledge` | `library/_neuralese/failure-<repo>.json` | `open_neuralese_failure@1` | chỉ bản đồ **qua `failure-map-check`**; bản sai khuôn bị bỏ và báo (như 14 bản phát hành thiếu manifest) | đường dẫn tệp màn | platform (3 fixture) ngay; open-ketoan khi nhóm kế toán đồng ý **và** open-ketoan#1865 xong (hiện chỉ 12/30 dùng được) |
+
+**Giữ nguyên các luật đã đặt:** `trust.declared_by = source-repo`, `trust.verification = null` (thư viện không chứng nhận); thiếu ngân sách ⇒ `BUDGET_TOO_SMALL`, không cắt; `evidence` chỉ chứa chuỗi qua R-VR-9 (không bí mật, không đường dẫn máy); một mục sai ⇒ bỏ cả tệp (cùng luật `frameworks`).
+
+**Công cụ và plugin (mỗi bước ≤ 4 việc):** (1) `tools/neuralese-publish.mjs <contracts|evidence|failure> --repo` — dựng từ `neuralese-releases.mjs`, kèm vector chung PHP/Node cho từng schema tệp; (2) ký lại `library/manifest.json` bằng `library-activity.mjs publish-library --write`; (3) tracking-open-library 0.20.0: `agent/contracts`, `agent/evidence`, `agent/failure-maps` và tuyến `{owner}/{repo}/{id}`, cùng `llms.txt`; **tuyến có `@`/`.` trong id phải thoát đúng và có test chạy qua bộ khớp WordPress** (bài học 0.19.0); (4) kiểm trên site thật, ghi phiếu bằng chứng. Thứ tự: `contract` → `evidence` → `failure-knowledge` (hai việc đầu không phụ thuộc ai).
+
+**Đã cân nhắc và bỏ:** (a) một tệp `assets-<repo>.json` chung — vỡ cả ba khi một loại lỗi; (b) mỗi repo nguồn tự xuất bản — CI đang bị khoá billing và nhiều nơi ký thì khó giữ một khoá; (c) đưa nguyên phiếu kiểm chứng vào thư viện — phiếu là bất biến (R-VR-5) và có thể dài, chỉ cần con trỏ + tóm tắt.
+
+**Cần chủ quyết:** (1) đồng ý hướng một tệp một loại; (2) N = 5 phiếu cho mỗi (kind, scope); (3) open-ketoan vào `contract` / `failure-knowledge` chỉ sau khi nhóm kế toán đồng ý — chủ hay Thuy2k hỏi nhóm?
 
 ## 7. Nhật ký
 
@@ -128,3 +161,4 @@ Chủ trả lời 2026-12-15: "duyệt, merge và tiếp" ⇒ Q-ON-1 duyệt; Q-
 - **15/12/2026 chiều:** ON-03 — PR #233 merge (`b7c2501`); bốn kit dời ghim, bốn phiếu bằng chứng chạy thật qua kit. <!-- [2026-12-15 04:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 -->
 - **15/12/2026 chiều:** ON-04 ĐẠT theo lời chủ "nghiệp vụ ok"; ON-05 mở tracking-open-library #33 và open-hub #41 (Markdown + llms.txt). <!-- [2026-12-15 04:39 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-04 ON-05 -->
 - **15/12/2026 chiều:** ON-05 chạy đúng trên bizcity.vn sau 0.17.1 (0.17.0 trả 500 ở `format=md`, sửa ở tracking-open-library #34); ON-08a `function` + `contract`. <!-- [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08a --> ON-08b `evidence` + `failure-knowledge`; 18/30 bản đồ lỗi open-ketoan chưa đúng schema (open-ketoan#1865, giao Thuy2k). ON-08c `contract` từ `schema/**` (23/23); ON-08d `workflow` + `framework` (Q-ON-5 duyệt) — đủ 7 loại adapter. <!-- [2026-12-15 06:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d --> <!-- [2026-12-15 05:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08c --> <!-- [2026-12-15 05:39 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08b -->
+- **15/12/2026 tối:** ghi phiếu bằng chứng ON-09/ON-10 (tệp thư viện PASS 58/58; site thật PASS 16/16; lần chạy đầu của phiếu site thật hỏng 3 ca vì script đọc `status` sai chỗ — nó nằm ở `data.delivery.status` — đã sửa script và chạy lại, site không sai); đề xuất Q-ON-6 (§6b). <!-- [2026-12-15 09:06 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-10 -->
