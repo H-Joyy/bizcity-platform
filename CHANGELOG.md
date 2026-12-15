@@ -1,5 +1,11 @@
 # Changelog
 
+## Chưa phát hành — MAT-15 Open Neuralese định vị (15/12/2026) <!-- [2026-12-15 05:52 PM Johnny Chu - Chu Hoàng Anh] MAT-15 ON-POS -->
+
+- `open_neuralese@1` 0.1.1-draft: §0b vị trí trong OpenSilk, §3b sổ cái chuẩn + chỉ mục dẫn xuất cho bảy loại, R-ON-8, R-ON-9, thứ tự tra của agent. Không đổi schema, envelope hay mã.
+- Khối chung `bizcity:loi-truoc@1`: một dòng "thứ tự tra trước khi nghiên cứu hay viết".
+- PHASE-007 · 35: kiểm kê, quyết định, kiểm kê thay đổi xuyên repo, bảng điểm độ chín, báo cáo nhất quán, nợ.
+
 ## [Chưa phát hành] — MAT-14 Open Neuralese
 
 <!-- [2026-12-15 04:23 PM Johnny Chu - Chu Hoàng Anh] MAT-14 -->
