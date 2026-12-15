@@ -44,7 +44,7 @@ Bắt buộc: `silk` (`bizcity_silk_thread@1`), `id`, `title`, `intent` (một c
 | `acceptance` | `not-recorded` · `pending` · `mixed` · `accepted` | `accepted` cần `acceptance_ref: [phiếu]` |
 | `sharing` | `repo` · `library` | `repo` = công khai đúng bằng repo chứa nó; `library` cần `consent_ref` |
 
-Tuỳ chọn: `keywords`, `requires`, `extends`, `related`, `supersedes`, `derived_from`, `composed_of` (id trong cùng repo, hoặc `repo:id`).
+Tuỳ chọn: `keywords`, `requires`, `extends`, `related`, `supersedes`, `derived_from`, `composed_of` (id trong cùng repo, hoặc `repo:id`). <!-- [2026-12-15 09:35 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL --> Khai **một chiều** ở sợi phụ thuộc; index tự tính chiều ngược (`inbound`: `required_by`, `extended_by`, `related_by`, `superseded_by`, `derived_by`, `composed_into`). Quan hệ có hướng (`requires`, `extends`, `composed_of`, `derived_from`) không được tạo vòng. Trước khi tạo sợi mới: `node tools/silk.mjs dupes "<ý định>" --repo <repo>` (thoát 3 nếu đã có sợi gần ý định đó).
 
 **Tương thích** và **tái sử dụng giữa repo** không khai tay: tính từ phiên bản ghim, `stale` (§6) và sổ adoption. Không tự khai thứ máy tính được.
 
@@ -147,6 +147,8 @@ Yêu cầu kế tiếp cùng ý định là EVOLVE trên cùng Silk ID: giữ m�
 | SILK-6, 7 | commit có thật; tệp và symbol có ở commit đó | `check` |
 | SILK-8 | index đúng với các tệp | `index --check` |
 | SILK-10 | thân sợi không chứa email | `check` |
+| SILK-12 | không có hai sợi trùng ý định (ý định + tiêu đề bỏ dấu, độ giống ≥ 0,6, hoặc trùng tiêu đề), trừ khi một sợi `supersedes` sợi kia <!-- [2026-12-15 09:35 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL --> | `check` |
+| SILK-13 | quan hệ không tự trỏ, không vòng ở quan hệ có hướng, không vừa `requires` vừa `supersedes` cùng một sợi, hai sợi không `supersedes` nhau <!-- [2026-12-15 09:35 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL --> | `check` |
 | SILK-11 | khối `neuralese:` (tuỳ chọn) đúng [`open_neuralese@1`](OPEN-NEURALESE-v1.md); không có khối thì không kiểm <!-- [2026-12-15 03:20 PM Johnny Chu - Chu Hoàng Anh] MAT-14 --> | `check` |
 | SILK-9 | nguồn đã đổi sau commit ghim ⇒ `STALE` (nhắc đọc lại, không tự sửa) | `stale` |
 

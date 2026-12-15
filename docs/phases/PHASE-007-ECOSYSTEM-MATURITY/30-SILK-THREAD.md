@@ -49,6 +49,9 @@ Kết luận: chỉ thêm **một loại tệp, một bộ kiểm, một index s
 | MAT-11h | Golden Case 3: A tạo → B dùng và sửa → C dùng bản sửa | §4 | ☐ sau 11g |
 | MAT-11i | Silk Index trong Open Library | chỉ sợi có đồng ý, qua bộ lọc nội dung | ✔ 8 sợi open-ketoan trong `library/_silk/`, hiện trên bizcity.vn từ 14/12/2026 ([31](31-Q-SILK-3-OPEN-LIBRARY.md)) |
 | MAT-11j | đo bốn nhóm | §6 | ☐ **nợ**: chủ hoãn ngân sách đo (13/12/2026) |
+| MAT-16a | Silk Ledger Index: index đủ sáu quan hệ + chiều ngược; chống trùng ý định (SILK-12, lệnh `dupes`); quản trị quan hệ (SILK-13) <!-- [2026-12-15 09:35 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL --> | `silk --self-test` 156 ca (SL-1…9, SL-C1…C3); 7/7 đột biến bị bắt; 11 sợi open-ketoan 0 phát hiện | ◐ platform xong; `docs/silk/index.json` của open-ketoan sinh lại ở MAT-16c |
+| MAT-16b | Silk Composition: phép chiếu tự nạp bất biến từ sợi được `requires` / `extends` / `composed_of` | ca kiểm + đột biến | ☐ |
+| MAT-16c | Silk Continuity: cập nhật sợi FEFO, giá bán, thêm sợi chính sách mua hàng theo nghiệp vụ đã lên `main` của open-ketoan | `silk check` + `stale` sạch cho các sợi này | ☐ |
 
 ## 4. Tiêu chí nghiệm thu ba Golden Case
 
