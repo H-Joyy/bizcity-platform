@@ -42,6 +42,9 @@ export function publishIndex(repo, { ref = 'origin/main', dir = 'docs/silk', gra
   errors.push(...check(repo, dir).findings.filter((f) => !(grant && f.code === 'SILK-2' && f.msg.startsWith('sharing: library cần consent_ref'))).map((f) => `${f.code} ${f.where}: ${f.msg}`));
   if (errors.length) return { ok: false, errors, index: null };
   const items = []; const neuralese = []; const people = new Map(); let repoName = null; const edges = [];
+  const fullOf = (mm) => (grant ? grant.scope === 'content' : list(mm.consent_ref).some((c) => { const t = tryShow(repo, sha, c.split('#')[0]); return t !== null && SCOPE_MARK.test(t.replace(/\r/g, '')) && t.includes(`\`${mm.id}\``); }));
+  // [2026-12-15 09:39 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC — chỉ nạp bất biến từ sợi cùng repo đã chia sẻ NỘI DUNG; sợi chưa chia sẻ ⇒ null (không lộ chữ của nó)
+  const related = (id) => { const t = tryShow(repo, sha, `${dir}/${id}.silk.md`); const mm = t === null ? null : parse(t)?.meta; return mm && mm.id === id && mm.sharing === 'library' && !(grant && mm.repo?.toLowerCase() !== grant.slug.toLowerCase()) && fullOf(mm) ? t : null; };
   for (const path of git(repo, ['ls-tree', '--name-only', sha, `${dir}/`]).split('\n').filter((p) => p.endsWith('.silk.md')).sort()) {
     const text = git(repo, ['show', `${sha}:${path}`]);
     const { meta: m, body } = parse(text);
@@ -50,7 +53,7 @@ export function publishIndex(repo, { ref = 'origin/main', dir = 'docs/silk', gra
     for (const c of grant ? [] : list(m.consent_ref)) { try { git(repo, ['cat-file', '-e', `${sha}:${c.split('#')[0]}`]); } catch { errors.push(`${path}: tệp đồng ý "${c}" không có ở ${ref}`); } }
     const credit = sections(body).find((s) => /^(Ghi công|Attribution|Credits)/.test(s.head));
     // [2026-12-14 12:30 AM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — nội dung chỉ đi khi tệp đồng ý ghi "silk-scope: content" VÀ nêu đúng Silk ID; thiếu một trong hai thì chỉ thẻ.
-    const full = grant ? grant.scope === 'content' : list(m.consent_ref).some((c) => { const t = tryShow(repo, sha, c.split('#')[0]); return t !== null && SCOPE_MARK.test(t.replace(/\r/g, '')) && t.includes(`\`${m.id}\``); });
+    const full = fullOf(m);
     // [2026-12-14 04:55 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — chỉ sợi đã chia sẻ mới góp vào danh sách người ghi công.
     repoName = m.repo;
     for (const c of list(m.contributors)) { const login = GH_RE.exec(c)?.[1]; if (login && !people.get(login)?.includes(m.id)) people.set(login, [...(people.get(login) ?? []), m.id]); }
@@ -58,7 +61,7 @@ export function publishIndex(repo, { ref = 'origin/main', dir = 'docs/silk', gra
     const run = m.verification === 'run' ? list(m.runs).find((x) => passingRun(repo, sha, x)) : undefined;
     if (run) for (const src of new Set(list(m.derived_from).filter((t) => /^[\w.-]+\/[\w.-]+:[a-z0-9][a-z0-9.-]*$/.test(t) && t !== `${m.repo}:${m.id}`))) edges.push({ source: src, consumer: m.id, run_id: run, run_url: `https://github.com/${m.repo}/blob/${sha}/evidence/runs/${run}.json`, silk_url: `https://github.com/${m.repo}/blob/${sha}/${path}` });
 // [2026-12-15 03:26 PM Johnny Chu - Chu Hoàng Anh] ON-05 — phép chiếu tính sẵn cho Open Library, cùng phạm vi đồng ý với index (thẻ-only không mang chữ quy tắc)
-    const ni = libraryItem(text, { path, sha, scope: full ? 'content' : 'card', schema: librarySchema });
+    const ni = libraryItem(text, { path, sha, scope: full ? 'content' : 'card', schema: librarySchema, related });
     if (ni.ok) neuralese.push(ni.item); else errors.push(...ni.errors.map((x) => `${path}: ${x}`));
     items.push({
       ...(full ? { content: contentOf(m, body) } : {}),
@@ -118,6 +121,15 @@ export function publishSelfTest(want) {
     put('docs/silk/CONSENT.md', 'silk-scope: content\n\n| `a.one` |\n'); commit();
     const full = publishIndex(dir, { ref: 'HEAD' });
     want('publish: đồng ý nội dung thì có quy tắc', full.ok && full.index.items[0].content?.rules.map((r) => r.id).join() === 'R01');
+    // [2026-12-15 09:40 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC — chỉ nạp bất biến từ sợi đã chia sẻ nội dung
+    const typed = (id, extra) => doc(id, extra).replace('| ID | Quy tắc | Nguồn |\n|---|---|---|\n| R01 | x | \`src/a.ts\` |', `| ID | Loại | Quy tắc | Nguồn |\n|---|---|---|---|\n| R01 | invariant | bất biến ${id} | \`src/a.ts\` |`);
+    put('docs/silk/a.one.silk.md', typed('a.one', `${shared}\nrequires: [a.two]`)); put('docs/silk/a.two.silk.md', typed('a.two', 'sharing: repo\nconsent_ref: [docs/silk/CONSENT.md]')); put('docs/silk/CONSENT.md', 'silk-scope: content\n\n| `a.one` |\n| `a.two` |\n'); commit();
+    const hid = publishIndex(dir, { ref: 'HEAD' }); // a.two có phiếu đồng ý nêu tên nhưng sharing: repo ⇒ vẫn không nạp
+    want('SC-P1 publish: không nạp bất biến từ sợi chưa chia sẻ', hid.ok && JSON.stringify(hid).includes('bất biến a.one') && !JSON.stringify(hid).includes('bất biến a.two'));
+    put('docs/silk/a.two.silk.md', typed('a.two', shared)); put('docs/silk/CONSENT.md', 'silk-scope: content\n\n| `a.one` |\n| `a.two` |\n'); commit();
+    const both = publishIndex(dir, { ref: 'HEAD' });
+    want('SC-P2 publish: sợi được dẫn đã chia sẻ nội dung ⇒ bất biến vào essence của sợi dẫn', both.ok && JSON.stringify(both.neuralese ?? both).includes('a.two R01: bất biến a.two'));
+    put('docs/silk/a.one.silk.md', doc('a.one', shared)); put('docs/silk/a.two.silk.md', doc('a.two', 'sharing: repo'));
     put('docs/silk/CONSENT.md', 'silk-scope: content\n\n| `a.two` |\n'); commit();
     want('publish: tệp đồng ý không nêu Silk ID thì chỉ thẻ', publishIndex(dir, { ref: 'HEAD' }).index.items[0].content === undefined);
     put('docs/silk/a.one.silk.md', doc('a.one', shared, 'gọi 0901234567')); commit();

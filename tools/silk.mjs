@@ -285,7 +285,9 @@ function main(argv) {
     const path = `${dir}/${arg}.silk.md`;
     const docCommit = (() => { try { return git(repo, ['log', '-1', '--format=%H', '--', path]).trim() || null; } catch { return null; } })();
     const st = argv.includes('--stale') ? stale(repo, opt('--ref', 'origin/main'), dir).find((x) => x.id === arg)?.changed ?? null : null;
-    const r = projectSilk(readFileSync(join(repo, path), 'utf8'), { path, level: opt('--level', 'essence'), budget: opt('--budget', null), docCommit, stale: st });
+    // [2026-12-15 09:39 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC — nạp bất biến từ sợi được dẫn trong cùng thư mục sợi
+    const related = (id) => { const f = join(repo, dir, `${id}.silk.md`); return /^[a-z][a-z0-9.-]*$/.test(id) && existsSync(f) ? readFileSync(f, 'utf8') : null; };
+    const r = projectSilk(readFileSync(join(repo, path), 'utf8'), { path, level: opt('--level', 'essence'), budget: opt('--budget', null), docCommit, stale: st, related });
     console.log(JSON.stringify(r, null, 2));
     if (r.status === 'INVALID') process.exit(1);
     if (r.status === 'BUDGET_TOO_SMALL') process.exit(3);
