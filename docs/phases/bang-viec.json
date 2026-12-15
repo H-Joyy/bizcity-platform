@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-14T16:47:07.429Z",
+  "generated": "2026-12-15T07:03:48.083Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -591,74 +591,81 @@
           "line": 18
         },
         {
+          "id": "I18N-08",
+          "group": "Xong",
+          "text": "Công cụ chuyển chữ tools/i18n-convert.mjs ([chuẩn §9b](../../standard/BIZCITY-I18N-v1.md)), SC-I18N-4; thử ở Bán hàng open-ketoan: chữ vi không đổi <!-- [2026-12-15 02:00 PM Johnny Chu - Chu Hoàng Anh] I18N-08 -->",
+          "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
+          "line": 19
+        },
+        {
           "id": "I18N-10",
           "group": "Xong",
           "text": "Test bất biến vi/en trên Postgres và web-shell; chính sách và sổ nợ; hướng dẫn docs/guides/I18N.md; sợi platform.i18n-locale-invariants",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
-          "line": 24
+          "line": 25
         },
         {
           "id": "I18N-11",
           "group": "Bị chặn",
           "text": "VFER-013 ô số đọc theo ngôn ngữ; test todo chuyển xanh",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
-          "line": 25
+          "line": 26
         },
         {
           "id": "I18N-12",
           "group": "Bị chặn",
           "text": "VFER-015, 016, 017 đổi ngôn ngữ, danh mục công khai, formatter theo ngữ cảnh",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
-          "line": 26
+          "line": 27
         },
         {
           "id": "I18N-13",
           "group": "Bị chặn",
           "text": "VFER-014, 018, 020 metadata, lỗi, mẫu in",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
-          "line": 27
+          "line": 28
         },
         {
           "id": "I18N-14",
           "group": "Bị chặn",
           "text": "VFER-019 Module SDK; template có danh mục mẫu chạy được",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
-          "line": 28
+          "line": 29
         },
         {
           "id": "I18N-15",
           "group": "Bị chặn",
           "text": "VFER-021 khoá trợ giúp không sinh từ tiêu đề",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
-          "line": 29
+          "line": 30
         },
         {
           "id": "I18N-16",
           "group": "Chưa làm",
           "text": "Lane I chuyển 733 chữ của màn lane I",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
-          "line": 30
+          "line": 31
         },
         {
           "id": "I18N-20",
           "group": "Đang làm / có mã",
           "text": "open-ketoan: S047-17…S047-22 trong PHASE-047 · 40",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
-          "line": 36
+          "line": 37
         },
         {
           "id": "I18N-21",
           "group": "Chưa làm",
           "text": "open-cake: bộ chữ riêng sang defineMessages",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
-          "line": 37
+          "line": 38
         },
         {
           "id": "I18N-22",
           "group": "Chưa làm",
           "text": "open-kiot: bộ chữ riêng sang defineMessages",
           "file": "docs/phases/PHASE-009-I18N/CHECKLIST.md",
-          "line": 38
+          "line": 39
         }
       ]
     },

@@ -16,6 +16,7 @@ Ký hiệu: ☐ chưa · 🟡 đang · ✅ xong · ⛔ chờ. "Xong" = có mã h
 | I18N-05 | Kế hoạch di trú | ✅ |
 | I18N-06 | Khối AGENTS dùng chung và starter có luật i18n | ✅ |
 | I18N-07 | Đồng bộ khối AGENTS sang các repo bằng `agents-block` sau khi merge | ☐ |
+| I18N-08 | Công cụ chuyển chữ `tools/i18n-convert.mjs` ([chuẩn §9b](../../standard/BIZCITY-I18N-v1.md)), SC-I18N-4; thử ở Bán hàng open-ketoan: chữ `vi` không đổi <!-- [2026-12-15 02:00 PM Johnny Chu - Chu Hoàng Anh] I18N-08 --> | ✅ 2026-12-15: thử ở Bán hàng 507 chỗ JSX — máy đổi 68 ở 9 tệp, 44 khoá; hàm dịch thật của lõi cho ra đúng chữ cũ 68 / 68; build web đạt, không lỗi kiểu mới; lượt thử không commit vào open-ketoan |
 
 ## Lõi: open-silk
 

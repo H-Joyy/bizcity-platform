@@ -1,0 +1,1 @@
+{ "cum": { "đóng": ["ui.close"], "chi nhánh": ["app:org.branch"], "có": ["app:ledger.credit", "common.yes"], "mã hàng": ["app:item.code"], "ghi chú": ["app:field.notes"] } }
