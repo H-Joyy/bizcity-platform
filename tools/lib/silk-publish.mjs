@@ -31,10 +31,30 @@ export function passingRun(repo, sha, id) {
   try { git(repo, ['merge-base', '--is-ancestor', r.source.commit, sha]); return true; } catch { return false; }
 }
 
+// [2026-12-15 11:14 PM Johnny Chu - Chu Hoàng Anh] MAT-16e — Cross-repo Composition: đọc sợi `owner/repo:id` từ bản sao repo khác,
+//   cùng luật đồng ý như trong repo: sharing: library + tệp đồng ý "silk-scope: content" nêu đúng Silk ID, ở `ref` của repo đó, và repo khai trong sợi khớp.
+//   withRepos: { 'owner/repo': '<thư mục bản sao>' }. Không có bản sao / không đồng ý ⇒ null (sợi dẫn chỉ ghi cảnh báo thiếu, không lộ chữ).
+export function foreignResolver(withRepos = {}, { ref = 'origin/main', dir = 'docs/silk' } = {}) {
+  const shas = new Map();
+  const shaOf = (p) => { if (!shas.has(p)) { try { shas.set(p, git(p, ['rev-parse', `${ref}^{commit}`]).trim()); } catch { shas.set(p, null); } } return shas.get(p); };
+  const map = new Map(Object.entries(withRepos).map(([k, v]) => [k.toLowerCase(), v]));
+  return (key) => {
+    const i = String(key).lastIndexOf(':'); if (i <= 0) return null;
+    const slug = key.slice(0, i).toLowerCase(); const id = key.slice(i + 1); const p = map.get(slug);
+    if (!p || !/^[a-z0-9][a-z0-9.-]*$/.test(id)) return null;
+    const sha = shaOf(p); if (!sha) return null;
+    const t = tryShow(p, sha, `${dir}/${id}.silk.md`); const mm = t === null ? null : parse(t)?.meta;
+    if (!mm || mm.id !== id || mm.sharing !== 'library' || String(mm.repo ?? '').toLowerCase() !== slug) return null;
+    return contentConsented(p, sha, mm) ? t : null;
+  };
+}
+
+const contentConsented = (repo, sha, mm) => list(mm.consent_ref).some((c) => { const t = tryShow(repo, sha, c.split('#')[0]); return t !== null && SCOPE_MARK.test(t.replace(/\r/g, '')) && t.includes(`\`${mm.id}\``); });
+
 /** Dựng index của một repo từ cây tại `ref`. Trả { ok, errors, index }; có lỗi thì không phát gì. */
 // [2026-12-15 07:00 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-09 — librarySchema: mặc định @1; đổi sang @2 (có workflow) khi plugin đọc @2 đã chạy trên bizcity.vn
 // [2026-12-15 07:28 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-09 bước 3 — tracking-open-library 0.18.0 đã chạy trên bizcity.vn (chủ cài 15/12, view=workflow trả 404 trước khi có dữ liệu) ⇒ mặc định @2
-export function publishIndex(repo, { ref = 'origin/main', dir = 'docs/silk', grant = null, librarySchema = LIBRARY_SCHEMA_2 } = {}) {
+export function publishIndex(repo, { ref = 'origin/main', dir = 'docs/silk', grant = null, librarySchema = LIBRARY_SCHEMA_2, withRepos = null } = {}) {
   // [2026-12-14 05:32 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — grant: repo ngoài đồng ý qua .bizcity/open-agent.json { slug, scope: 'card'|'content', url }; không cần consent_ref.
   const errors = [];
   const sha = git(repo, ['rev-parse', `${ref}^{commit}`]).trim();
@@ -42,9 +62,12 @@ export function publishIndex(repo, { ref = 'origin/main', dir = 'docs/silk', gra
   errors.push(...check(repo, dir).findings.filter((f) => !(grant && f.code === 'SILK-2' && f.msg.startsWith('sharing: library cần consent_ref'))).map((f) => `${f.code} ${f.where}: ${f.msg}`));
   if (errors.length) return { ok: false, errors, index: null };
   const items = []; const neuralese = []; const people = new Map(); let repoName = null; const edges = [];
-  const fullOf = (mm) => (grant ? grant.scope === 'content' : list(mm.consent_ref).some((c) => { const t = tryShow(repo, sha, c.split('#')[0]); return t !== null && SCOPE_MARK.test(t.replace(/\r/g, '')) && t.includes(`\`${mm.id}\``); }));
+  const fullOf = (mm) => (grant ? grant.scope === 'content' : contentConsented(repo, sha, mm));
   // [2026-12-15 09:39 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC — chỉ nạp bất biến từ sợi cùng repo đã chia sẻ NỘI DUNG; sợi chưa chia sẻ ⇒ null (không lộ chữ của nó)
-  const related = (id) => { const t = tryShow(repo, sha, `${dir}/${id}.silk.md`); const mm = t === null ? null : parse(t)?.meta; return mm && mm.id === id && mm.sharing === 'library' && !(grant && mm.repo?.toLowerCase() !== grant.slug.toLowerCase()) && fullOf(mm) ? t : null; };
+  const local = (id) => { const t = tryShow(repo, sha, `${dir}/${id}.silk.md`); const mm = t === null ? null : parse(t)?.meta; return mm && mm.id === id && mm.sharing === 'library' && !(grant && mm.repo?.toLowerCase() !== grant.slug.toLowerCase()) && fullOf(mm) ? t : null; };
+  // [2026-12-15 11:14 PM Johnny Chu - Chu Hoàng Anh] MAT-16e — có withRepos ⇒ nạp cả sợi repo khác qua foreignResolver (cùng luật đồng ý)
+  const foreign = withRepos ? foreignResolver(withRepos, { ref, dir }) : null;
+  const related = Object.assign((key) => (String(key).includes(':') ? (foreign ? foreign(key) : null) : local(key)), { crossRepo: Boolean(foreign) });
   for (const path of git(repo, ['ls-tree', '--name-only', sha, `${dir}/`]).split('\n').filter((p) => p.endsWith('.silk.md')).sort()) {
     const text = git(repo, ['show', `${sha}:${path}`]);
     const { meta: m, body } = parse(text);
@@ -131,6 +154,24 @@ export function publishSelfTest(want) {
     want('SC-P2 publish: sợi được dẫn đã chia sẻ nội dung ⇒ bất biến vào essence của sợi dẫn', both.ok && JSON.stringify(both.neuralese ?? both).includes('a.two R01: bất biến a.two'));
     put('docs/silk/a.one.silk.md', doc('a.one', shared)); put('docs/silk/a.two.silk.md', doc('a.two', 'sharing: repo'));
     put('docs/silk/CONSENT.md', 'silk-scope: content\n\n| `a.two` |\n'); commit();
+    // [2026-12-15 11:14 PM Johnny Chu - Chu Hoàng Anh] MAT-16e — repo thứ hai, chỉ nạp khi có bản sao + đồng ý nội dung
+    { const d2 = mkdtempSync(join(tmpdir(), 'silk-pub2-'));
+      try {
+        const run2 = (...a) => git(d2, a); const put2 = (f, x) => { mkdirSync(dirname(join(d2, f)), { recursive: true }); writeFileSync(join(d2, f), x); };
+        run2('init', '-q'); run2('config', 'user.email', 't@example.invalid'); run2('config', 'user.name', 't'); run2('config', 'core.autocrlf', 'false');
+        put2('src/a.ts', 'export const a = 1;\n');
+        put2('docs/silk/x.one.silk.md', typed('x.one', shared).replace('repo: o/r\n', 'repo: o/r2\n').split('bất biến x.one').join('bất biến ngoài x.one'));
+        put2('docs/silk/CONSENT.md', 'silk-scope: content\n\n| `x.one` |\n'); run2('add', '-A'); run2('commit', '-qm', 'x');
+        put('docs/silk/a.one.silk.md', typed('a.one', `${shared}\nrequires: [o/r2:x.one]`)); put('docs/silk/CONSENT.md', 'silk-scope: content\n\n| `a.one` |\n'); commit();
+        const no = publishIndex(dir, { ref: 'HEAD' });
+        const yes = publishIndex(dir, { ref: 'HEAD', withRepos: { 'O/R2': d2 } });
+        want('SC-P3 publish --with: sợi repo khác đã đồng ý nội dung ⇒ bất biến vào essence, khoá o/r2:x.one; không --with ⇒ không nạp', no.ok && yes.ok && !JSON.stringify(no).includes('bất biến ngoài') && JSON.stringify(yes).includes('o/r2:x.one R01: bất biến ngoài x.one'));
+        put2('docs/silk/CONSENT.md', 'silk-scope: content\n\n| `x.khac` |\n'); run2('add', '-A'); run2('commit', '-qm', 'y');
+        want('SC-P4 publish --with: repo khác không đồng ý nội dung cho sợi đó ⇒ không nạp', !JSON.stringify(publishIndex(dir, { ref: 'HEAD', withRepos: { 'o/r2': d2 } })).includes('bất biến ngoài'));
+        put2('docs/silk/CONSENT.md', 'silk-scope: content\n\n| `x.one` |\n'); put2('docs/silk/x.one.silk.md', typed('x.one', shared).split('bất biến x.one').join('bất biến ngoài x.one')); run2('add', '-A'); run2('commit', '-qm', 'z');
+        want('SC-P5 publish --with: sợi khai repo khác với khoá (o/r thay vì o/r2) ⇒ không nạp; resolver tự trả null', foreignResolver({ 'o/r2': d2 }, { ref: 'HEAD' })('o/r2:x.one') === null && !JSON.stringify(publishIndex(dir, { ref: 'HEAD', withRepos: { 'o/r2': d2 } })).includes('bất biến ngoài'));
+      } finally { rmSync(d2, { recursive: true, force: true }); } }
+    put('docs/silk/a.one.silk.md', doc('a.one', shared)); put('docs/silk/CONSENT.md', 'silk-scope: content\n\n| `a.two` |\n'); commit();
     want('publish: tệp đồng ý không nêu Silk ID thì chỉ thẻ', publishIndex(dir, { ref: 'HEAD' }).index.items[0].content === undefined);
     put('docs/silk/a.one.silk.md', doc('a.one', shared, 'gọi 0901234567')); commit();
     want('publish: chặn số điện thoại', !publishIndex(dir, { ref: 'HEAD' }).ok);

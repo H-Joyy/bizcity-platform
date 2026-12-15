@@ -100,19 +100,30 @@ const ruleRowCount = (sec) => (sec ? bodyOf(sec).split('\n').filter((l) => /^\|\
 //   Không có related ⇒ không nạp gì (phép chiếu giữ như cũ). Sợi không nạp được ghi vào warnings, không chép chữ của nó.
 export const COMPOSE = ['requires', 'extends', 'composed_of'];
 export const COMPOSE_DEPTH = 3;
+// [2026-12-15 11:12 PM Johnny Chu - Chu Hoàng Anh] MAT-16e — Cross-repo Composition: resolver có cờ `crossRepo` thì nạp cả sợi `owner/repo:id` của repo khác.
+//   Khoá nút: sợi cùng repo gốc = id; sợi repo khác = owner/repo:id; quan hệ không ghi repo của một sợi repo khác được hiểu trong repo của sợi đó.
+//   Sợi nạp được phải có đúng id VÀ đúng repo đã khai. Không cờ ⇒ quan hệ sang repo khác bỏ qua như trước (không cảnh báo).
 export function composeInvariants(meta, related) {
   const inherited = [], missing = [];
   if (typeof related !== 'function') return { inherited, missing };
+  const root = String(meta.repo ?? '').toLowerCase();
+  const node = (ref, base) => {
+    const s = String(ref); const i = s.lastIndexOf(':');
+    const repo = i > 0 ? s.slice(0, i) : String(base ?? ''); const id = i > 0 ? s.slice(i + 1) : s;
+    return { key: !repo || repo.toLowerCase() === root ? id : `${repo.toLowerCase()}:${id}`, repo, id };
+  };
   const seen = new Set([meta.id]);
-  let frontier = COMPOSE.flatMap((r) => list(meta[r]));
+  let frontier = COMPOSE.flatMap((r) => list(meta[r])).map((x) => node(x, meta.repo));
   for (let d = 0; d < COMPOSE_DEPTH && frontier.length; d++) {
     const next = [];
-    for (const id of [...new Set(frontier)].filter((x) => !String(x).includes(':')).sort()) {
-      if (seen.has(id)) continue; seen.add(id);
-      const text = related(id); const s = text ? parse(lf(text)) : null;
-      if (!s || s.meta.id !== id) { missing.push(id); continue; }
-      for (const r of contentOf(s.meta, s.body).rules) if (r.type === 'invariant') inherited.push({ from: id, id: r.id, text: r.text });
-      next.push(...COMPOSE.flatMap((k) => list(s.meta[k])));
+    const uniq = [...new Map(frontier.map((n) => [n.key, n])).values()].sort((x, y) => (x.key < y.key ? -1 : x.key > y.key ? 1 : 0));
+    for (const n of uniq) {
+      const foreign = n.key.includes(':');
+      if (seen.has(n.key) || (foreign && !related.crossRepo)) continue; seen.add(n.key);
+      const text = related(n.key); const s = text ? parse(lf(text)) : null;
+      if (!s || s.meta.id !== n.id || (foreign && String(s.meta.repo ?? '').toLowerCase() !== n.repo.toLowerCase())) { missing.push(n.key); continue; }
+      for (const r of contentOf(s.meta, s.body).rules) if (r.type === 'invariant') inherited.push({ from: n.key, id: r.id, text: r.text });
+      next.push(...COMPOSE.flatMap((k) => list(s.meta[k])).map((x) => node(x, s.meta.repo)));
     }
     frontier = next;
   }
@@ -338,6 +349,18 @@ export function neuraleseSelfTest(want) {
     const lc = libraryItem(bank['sc.a'], { path: 'docs/silk/sc.a.silk.md', sha, scope: 'card', schema: LIBRARY_SCHEMA_2, related: rel }).item;
     want('SC-6 thư viện: essence có bất biến kế thừa, constraints giữ mã của chính sợi, mục qua checkLibrary; thẻ-only không nạp', li.essence.includes('sc.b R02') && li.constraints.invariants.join() === 'R02'
       && checkLibrary({ schema_version: LIBRARY_SCHEMA_2, source_sha: sha, repo: 'o/r', items: [li] }).length === 0 && !JSON.stringify(lc).includes('sc.b R02')); }
+  // [2026-12-15 11:12 PM Johnny Chu - Chu Hoàng Anh] MAT-16e — Cross-repo Composition
+  { const mk = (id, repo, fm = '') => doc(fm).split('pricing.demo').join(id).replace('repo: o/r\n', `repo: ${repo}\n`);
+    const bank = { 'sc.a': mk('sc.a', 'o/r', 'requires: [O/R2:sc.x]\n'), 'o/r2:sc.x': mk('sc.x', 'o/r2', 'requires: [sc.y, o/r:sc.a]\n'), 'o/r2:sc.y': mk('sc.y', 'o/r2', 'extends: [o/r:sc.b]\n'), 'sc.b': mk('sc.b', 'o/r') };
+    const rel = Object.assign((k) => bank[k.toLowerCase()] ?? null, { crossRepo: true });
+    const pa = projectSilk(bank['sc.a'], { related: rel });
+    want('SC-7 nạp bất biến của sợi repo khác (owner/repo:id), quan hệ trong sợi đó hiểu theo repo của nó, quay về repo gốc thì là id thường; vòng dừng', pa.status === 'OK'
+      && pa.constraints.invariants.join() === 'R02,o/r2:sc.x#R02,o/r2:sc.y#R02,sc.b#R02' && pa.payload.includes('- o/r2:sc.x R02: ') && pa.constraints.warnings.length === 0 && checkEnvelope(pa).length === 0);
+    const wrongRepo = Object.assign((k) => (k.toLowerCase() === 'o/r2:sc.x' ? mk('sc.x', 'o/r3') : null), { crossRepo: true });
+    const pw = projectSilk(bank['sc.a'], { related: wrongRepo });
+    want('SC-8 sợi trả về khai repo khác với quan hệ, hoặc chưa được phép (null) ⇒ không nạp, cảnh báo', pw.constraints.invariants.join() === 'R02' && pw.constraints.warnings.some((w) => w.includes('"o/r2:sc.x"')));
+    const plain = (k) => bank[k.toLowerCase()] ?? null;
+    want('SC-9 resolver không bật crossRepo ⇒ quan hệ sang repo khác bỏ qua, không cảnh báo (giữ hành vi cũ)', JSON.stringify(projectSilk(bank['sc.a'], { related: plain })) === JSON.stringify(projectSilk(bank['sc.a']))); }
   want('ON-C01 sợi v1 không có khối neuralese vẫn chiếu', p.status === 'OK' && p.descriptor.present === false);
   want('ON-C01 parser v1 bỏ qua khối lồng', parse(doc('neuralese:\n  schema: open_neuralese@1\n  concepts: [a-b]\n')).meta.id === 'pricing.demo');
   want('ON-C02 khớp schema ở mọi mức và khi thiếu ngân sách', ['card', 'essence', 'context'].every((level) => checkEnvelope(projectSilk(v1, { path: 'docs/silk/pricing.demo.silk.md', level, docCommit: 'b'.repeat(40) })).length === 0) && checkEnvelope(projectSilk(v1, { budget: 10 })).length === 0);
