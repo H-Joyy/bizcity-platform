@@ -77,7 +77,7 @@ Cột `Loại` (tuỳ chọn) của bảng quy tắc: `invariant` · `policy` ·
 | L2 đủ | `show <id> --level context` | cả tệp |
 | L3 nguồn | mở tệp được dẫn | chỉ tệp việc đang làm cần |
 
-Các mức là phép cắt từ cùng một tệp, không sinh bản sao. Ngân sách token (50–150 / 300–800 / 1.000–3.000) chỉ để thử; không cắt bất biến cho vừa số.
+Các mức là phép cắt từ cùng một tệp, không sinh bản sao. Bản JSON có trạng thái tin cậy, mức đầy đủ và ngân sách: `silk.mjs project <id> [--level card|essence|context] [--budget N]` ([Open Neuralese](OPEN-NEURALESE-v1.md)); thiếu ngân sách thì trả `BUDGET_TOO_SMALL`, không cắt. <!-- [2026-12-15 03:20 PM Johnny Chu - Chu Hoàng Anh] MAT-14 --> Ngân sách token (50–150 / 300–800 / 1.000–3.000) chỉ để thử; không cắt bất biến cho vừa số.
 
 ## 5. Vòng đời là thao tác, không phải thang điểm mới
 
@@ -147,6 +147,7 @@ Yêu cầu kế tiếp cùng ý định là EVOLVE trên cùng Silk ID: giữ m�
 | SILK-6, 7 | commit có thật; tệp và symbol có ở commit đó | `check` |
 | SILK-8 | index đúng với các tệp | `index --check` |
 | SILK-10 | thân sợi không chứa email | `check` |
+| SILK-11 | khối `neuralese:` (tuỳ chọn) đúng [`open_neuralese@1`](OPEN-NEURALESE-v1.md); không có khối thì không kiểm <!-- [2026-12-15 03:20 PM Johnny Chu - Chu Hoàng Anh] MAT-14 --> | `check` |
 | SILK-9 | nguồn đã đổi sau commit ghim ⇒ `STALE` (nhắc đọc lại, không tự sửa) | `stale` |
 
 **Cổng Silk (`gate`, mức nhắc)** <!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 -->: `node tools/silk.mjs gate --repo <repo> --base origin/main` trả `COVERED`, `MISSING`, `INVALID`, `NOT_BUSINESS` hoặc `UNKNOWN` và luôn thoát 0 trừ khi thêm `--strict`. Dấu hiệu nghiệp vụ: phiếu hoặc BUSINESS-SPEC mới, tệp trong `domain/`, migration đổi cấu trúc, tệp mà một sợi đang dẫn. Giao diện, test, chú thích, sửa vài dòng trạng thái phiếu không bị nhắc. Cổng đoán theo đường dẫn: nó không biết nội dung đúng hay sai, và không được dùng để đòi sợi cho PR kỹ thuật hay nợ cũ.

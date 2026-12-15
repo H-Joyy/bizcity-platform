@@ -1,0 +1,89 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "repo": "bizcity-platform",
+  "app_id": null,
+  "source": {
+    "commit": "0f6190ac0b41249438213d5550096f69517e3d8f",
+    "dirty": false,
+    "source_digest": "sha256:d1cb8854610b7796fbe915710b53cfaf36df515a628956d7d0eeaa50072b4bcc",
+    "lock_digest": null,
+    "artifact_digest": null,
+    "core_version": null,
+    "app_version": null
+  },
+  "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node 24.15.0",
+    "db_engine": null,
+    "db_version": null,
+    "profile": null,
+    "machine_class": null,
+    "workload": null
+  },
+  "relations": {
+    "parent_run_id": null,
+    "retry_of": null,
+    "comparison_run_id": null,
+    "supersedes": null,
+    "failure_refs": [],
+    "capability_refs": []
+  },
+  "provenance": {
+    "type": "machine",
+    "tool": "bizcity-platform/tools/silk.mjs",
+    "tool_version": "open_neuralese@1 0.1.0",
+    "ci_run_ref": null
+  },
+  "run_id": "20261215T081820474Z-dc6cf65f234ab518",
+  "scope": {
+    "mode": "full",
+    "name": "npm test (từng lệnh)",
+    "checks": [],
+    "filter": null
+  },
+  "kind": "test",
+  "runner": "node",
+  "runner_version": "24.15.0",
+  "recipe": {
+    "command": [
+      "node",
+      "-e",
+      "for each command in package.json scripts.test split on \" && \": execSync"
+    ],
+    "config_digest": null,
+    "test_digest": null,
+    "fixture_digest": null,
+    "missing": [
+      "config_digest",
+      "test_digest",
+      "fixture_digest"
+    ]
+  },
+  "started_at": "2026-12-15T08:18:20.474Z",
+  "finished_at": "2026-12-15T08:19:00.700Z",
+  "duration_ms": 40226,
+  "status": "PASS",
+  "exit_code": 0,
+  "reason": null,
+  "counts": {
+    "level": "check",
+    "total": 50,
+    "passed": 50,
+    "failed": 0,
+    "skipped": 0
+  },
+  "metrics": [
+    {
+      "key": "silk.self_test.cases",
+      "value": 125,
+      "unit": "count",
+      "direction": "higher",
+      "profile": null,
+      "sample_count": null,
+      "stats": {}
+    }
+  ],
+  "artifacts": []
+}

@@ -1,0 +1,209 @@
+{
+  "schema": "bizcity_neuralese_bench@1",
+  "projection_version": "0.1.0",
+  "token_method": "utf8_bytes/4 — ước lượng, không phải tokenizer của model nào",
+  "note": "Đo tĩnh trên tệp, không phải benchmark agent: không nói gì về đúng / sai, chi phí hay thời gian của một việc.",
+  "head": "ccaeb6910edfc6627bde6ad0be4777555bddaa7c",
+  "status": "PASS",
+  "silks": 11,
+  "failed": [],
+  "totals": {
+    "card": 792,
+    "essence": 5775,
+    "show_essence": 6040,
+    "context": 11827
+  },
+  "ratios": {
+    "essence_vs_context": 0.512,
+    "essence_vs_show_essence": 0.044
+  },
+  "rows": [
+    {
+      "id": "accounting.debt-reconciliation",
+      "status": "OK",
+      "schema_errors": 0,
+      "rules": 6,
+      "rules_in_source": 6,
+      "lost": 0,
+      "open_decisions": 0,
+      "conflicts": 0,
+      "freshness": "stale",
+      "tokens": {
+        "card": 83,
+        "essence": 472,
+        "context": 1017,
+        "show_essence": 493
+      }
+    },
+    {
+      "id": "accounting.posting-traceability",
+      "status": "OK",
+      "schema_errors": 0,
+      "rules": 6,
+      "rules_in_source": 6,
+      "lost": 0,
+      "open_decisions": 0,
+      "conflicts": 1,
+      "freshness": "stale",
+      "tokens": {
+        "card": 80,
+        "essence": 483,
+        "context": 936,
+        "show_essence": 504
+      }
+    },
+    {
+      "id": "catalog.combo-identity",
+      "status": "OK",
+      "schema_errors": 0,
+      "rules": 5,
+      "rules_in_source": 5,
+      "lost": 0,
+      "open_decisions": 0,
+      "conflicts": 1,
+      "freshness": "stale",
+      "tokens": {
+        "card": 66,
+        "essence": 346,
+        "context": 769,
+        "show_essence": 366
+      }
+    },
+    {
+      "id": "catalog.item-identity",
+      "status": "OK",
+      "schema_errors": 0,
+      "rules": 5,
+      "rules_in_source": 5,
+      "lost": 0,
+      "open_decisions": 0,
+      "conflicts": 2,
+      "freshness": "stale",
+      "tokens": {
+        "card": 68,
+        "essence": 460,
+        "context": 922,
+        "show_essence": 486
+      }
+    },
+    {
+      "id": "inventory.fefo-picking",
+      "status": "OK",
+      "schema_errors": 0,
+      "rules": 5,
+      "rules_in_source": 5,
+      "lost": 0,
+      "open_decisions": 0,
+      "conflicts": 0,
+      "freshness": "stale",
+      "tokens": {
+        "card": 53,
+        "essence": 345,
+        "context": 1104,
+        "show_essence": 363
+      }
+    },
+    {
+      "id": "inventory.fifo-costing",
+      "status": "OK",
+      "schema_errors": 0,
+      "rules": 4,
+      "rules_in_source": 4,
+      "lost": 0,
+      "open_decisions": 0,
+      "conflicts": 0,
+      "freshness": "stale",
+      "tokens": {
+        "card": 66,
+        "essence": 351,
+        "context": 777,
+        "show_essence": 371
+      }
+    },
+    {
+      "id": "inventory.fifo-picking",
+      "status": "OK",
+      "schema_errors": 0,
+      "rules": 5,
+      "rules_in_source": 5,
+      "lost": 0,
+      "open_decisions": 0,
+      "conflicts": 1,
+      "freshness": "stale",
+      "tokens": {
+        "card": 69,
+        "essence": 451,
+        "context": 865,
+        "show_essence": 475
+      }
+    },
+    {
+      "id": "inventory.short-receipt-return",
+      "status": "OK",
+      "schema_errors": 0,
+      "rules": 5,
+      "rules_in_source": 5,
+      "lost": 0,
+      "open_decisions": 0,
+      "conflicts": 1,
+      "freshness": "stale",
+      "tokens": {
+        "card": 71,
+        "essence": 373,
+        "context": 847,
+        "show_essence": 392
+      }
+    },
+    {
+      "id": "inventory.stock-transfer",
+      "status": "OK",
+      "schema_errors": 0,
+      "rules": 6,
+      "rules_in_source": 6,
+      "lost": 0,
+      "open_decisions": 0,
+      "conflicts": 2,
+      "freshness": "stale",
+      "tokens": {
+        "card": 76,
+        "essence": 466,
+        "context": 1124,
+        "show_essence": 493
+      }
+    },
+    {
+      "id": "inventory.transfer-request",
+      "status": "OK",
+      "schema_errors": 0,
+      "rules": 7,
+      "rules_in_source": 7,
+      "lost": 0,
+      "open_decisions": 0,
+      "conflicts": 3,
+      "freshness": "stale",
+      "tokens": {
+        "card": 73,
+        "essence": 740,
+        "context": 1667,
+        "show_essence": 770
+      }
+    },
+    {
+      "id": "pricing.fixed-selling-price",
+      "status": "OK",
+      "schema_errors": 0,
+      "rules": 10,
+      "rules_in_source": 10,
+      "lost": 0,
+      "open_decisions": 8,
+      "conflicts": 4,
+      "freshness": "stale",
+      "tokens": {
+        "card": 87,
+        "essence": 1288,
+        "context": 1799,
+        "show_essence": 1327
+      }
+    }
+  ]
+}
