@@ -10,7 +10,7 @@ Một nhóm chỉ số của bảng điểm chất lượng, theo chuẩn [`bizc
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | open-cake | 2026-12-15 (3) | 7d079c1d | không có vi phạm bị chặn | 199 | 0 | 0 | 0 | 0 % | 0.6 s | 0 | 0 |
 | open-ketoan | 2026-12-15 (4) | 278e1d62 | không có vi phạm bị chặn | 2350 | 0 | 0 | 0 | 0 % | 7.1 s | 0 | 0 |
-| open-kiot | 2026-12-15 (3) | aa2b8d27 | không có vi phạm bị chặn | 50 | 0 | 0 | 0 | 0 % | 0.2 s | 0 | 0 |
+| open-kiot | 2026-12-15 (4) | 8328447e | không có vi phạm bị chặn | 50 | 0 | 0 | 0 | 0 % | 0.3 s | 0 | 0 |
 | open-silk | 2026-12-15 (3) | 23bd2ae0 | không có vi phạm bị chặn | 824 | 0 | 0 | 0 | 0 % | 2.7 s | 0 | 0 |
 
 ## Theo luật
