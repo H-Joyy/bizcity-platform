@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bizcity.vn/schema/open-neuralese/open-neuralese.schema.json",
+  "title": "open_neuralese@1 — phép chiếu một tài sản cho agent (envelope chung, payload theo loại)",
+  "$comment": "[2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-01 — hình JSON đầu ra của tools/lib/silk-neuralese.mjs#projectSilk (docs/standard/OPEN-NEURALESE-v1.md §4). Chỉ dùng từ khoá mà tools/lib/json-schema.mjs hỗ trợ. Trường null = chưa biết, không bao giờ suy thành 0 / PASS. Sáu loại khác business-silk mới có hồ sơ ở §3 của chuẩn; adapter là ON-08.",
+  "$ref": "#/$defs/projection",
+  "$defs": {
+    "assetType": { "enum": ["business-silk", "function", "framework", "contract", "workflow", "evidence", "failure-knowledge"] },
+    "strList": { "type": "array", "items": { "type": "string" } },
+    "nullStr": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+    "commitOrNull": { "anyOf": [{ "type": "string", "pattern": "^[0-9a-f]{40}$" }, { "type": "null" }] },
+    "projection": {
+      "type": "object",
+      "required": ["status", "errors", "schema_version", "projection_version", "identity", "provenance", "semantics", "trust", "constraints", "access", "descriptor", "delivery", "payload"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["OK", "INVALID", "BUDGET_TOO_SMALL"] },
+        "errors": { "$ref": "#/$defs/strList" },
+        "schema_version": { "const": "open_neuralese@1" },
+        "projection_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "identity": {
+          "type": "object", "required": ["asset_type", "asset_id", "ref", "version", "repo", "path"], "additionalProperties": false,
+          "properties": {
+            "asset_type": { "$ref": "#/$defs/assetType" }, "asset_id": { "$ref": "#/$defs/nullStr" }, "ref": { "$ref": "#/$defs/nullStr" },
+            "version": { "$ref": "#/$defs/nullStr" }, "repo": { "$ref": "#/$defs/nullStr" }, "path": { "$ref": "#/$defs/nullStr" }
+          }
+        },
+        "provenance": {
+          "type": "object", "required": ["doc_commit", "canonical_url", "sources_pinned_at", "source_digest"], "additionalProperties": false,
+          "properties": {
+            "doc_commit": { "$ref": "#/$defs/commitOrNull" },
+            "canonical_url": { "anyOf": [{ "type": "string", "pattern": "^https://github\\.com/[\\w.-]+/[\\w.-]+/blob/[0-9a-f]{40}/" }, { "type": "null" }] },
+            "sources_pinned_at": { "$ref": "#/$defs/nullStr" },
+            "source_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+          }
+        },
+        "semantics": {
+          "type": "object", "required": ["intent", "title", "language", "concepts", "aliases", "keywords", "concepts_source", "relations"], "additionalProperties": false,
+          "properties": {
+            "intent": { "$ref": "#/$defs/nullStr" }, "title": { "$ref": "#/$defs/nullStr" }, "language": { "$ref": "#/$defs/nullStr" },
+            "concepts": { "$ref": "#/$defs/strList" }, "aliases": { "$ref": "#/$defs/strList" }, "keywords": { "$ref": "#/$defs/strList" },
+            "concepts_source": { "enum": ["descriptor", "none"] }, "relations": { "type": "object" }
+          }
+        },
+        "trust": {
+          "type": "object",
+          "required": ["declared_by", "origin", "spec", "implementation", "verification", "acceptance", "runs", "acceptance_ref", "open_decisions", "decided", "unresolved_conflicts", "freshness", "stale_sources"],
+          "additionalProperties": false,
+          "properties": {
+            "declared_by": { "const": "source-repo" },
+            "origin": { "$ref": "#/$defs/nullStr" }, "spec": { "$ref": "#/$defs/nullStr" }, "implementation": { "$ref": "#/$defs/nullStr" },
+            "verification": { "$ref": "#/$defs/nullStr" }, "acceptance": { "$ref": "#/$defs/nullStr" },
+            "runs": { "$ref": "#/$defs/strList" }, "acceptance_ref": { "$ref": "#/$defs/strList" },
+            "open_decisions": { "$ref": "#/$defs/strList" }, "decided": { "$ref": "#/$defs/strList" }, "unresolved_conflicts": { "$ref": "#/$defs/strList" },
+            "freshness": { "enum": ["fresh", "stale", "unknown"] }, "stale_sources": { "type": "array" }
+          }
+        },
+        "constraints": {
+          "type": "object", "required": ["rule_ids", "invariants", "exceptions", "warnings"], "additionalProperties": false,
+          "properties": { "rule_ids": { "$ref": "#/$defs/strList" }, "invariants": { "$ref": "#/$defs/strList" }, "exceptions": { "$ref": "#/$defs/strList" }, "warnings": { "$ref": "#/$defs/strList" } }
+        },
+        "access": {
+          "type": "object", "required": ["sharing", "consent_ref"], "additionalProperties": false,
+          "properties": { "sharing": { "$ref": "#/$defs/nullStr" }, "consent_ref": { "$ref": "#/$defs/strList" } }
+        },
+        "descriptor": {
+          "type": "object", "required": ["present", "errors"], "additionalProperties": false,
+          "properties": { "present": { "type": "boolean" }, "errors": { "$ref": "#/$defs/strList" } }
+        },
+        "delivery": {
+          "type": "object",
+          "required": ["level", "requested_level", "token_budget", "estimated_tokens", "token_method", "minimum_required_budget", "tokens_by_level", "completeness", "sufficient_to_implement", "omitted_sections", "next"],
+          "additionalProperties": false,
+          "properties": {
+            "level": { "enum": ["L0", "L1", "L2"] }, "requested_level": { "enum": ["card", "essence", "context"] },
+            "token_budget": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+            "estimated_tokens": { "type": "number", "minimum": 0 }, "token_method": { "type": "string" },
+            "minimum_required_budget": { "type": "number", "minimum": 0 },
+            "tokens_by_level": { "type": "object", "required": ["card", "essence", "context"] },
+            "completeness": { "enum": ["none", "card-only", "essence", "full", "partial"] },
+            "sufficient_to_implement": { "type": "boolean" }, "omitted_sections": { "$ref": "#/$defs/strList" }, "next": { "type": "string" }
+          }
+        },
+        "payload": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+      }
+    }
+  }
+}

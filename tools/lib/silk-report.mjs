@@ -19,7 +19,8 @@ export function sections(body) {
 // L1 giữ TOÀN BỘ quy tắc: thà dài hơn ngân sách còn hơn mất bất biến.
 // [2026-12-14 07:40 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — câu chưa quyết cũng là cốt lõi: thiếu nó thì agent sau tưởng đã chốt
 // [2026-12-14 08:07 PM Johnny Chu - Chu Hoàng Anh] SILK-LOOP — màn và mockup: yêu cầu sau vẽ tiếp, không vẽ lại
-const ESSENCE = /^(Ý định|Intent|Quy tắc hiện hành|Current rules|Quyết định|Decisions|Ngoại lệ|Exceptions|Phạm vi áp dụng|Applicability|Mâu thuẫn chưa giải|Open conflicts|Chưa quyết|Open questions|Cảnh báo|Warnings|Dùng lại|Reuse|Màn và mockup|Screens)\b/;
+// [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-02 — xuất ESSENCE để Open Neuralese dùng đúng một định nghĩa L1
+export const ESSENCE = /^(Ý định|Intent|Quy tắc hiện hành|Current rules|Quyết định|Decisions|Ngoại lệ|Exceptions|Phạm vi áp dụng|Applicability|Mâu thuẫn chưa giải|Open conflicts|Chưa quyết|Open questions|Cảnh báo|Warnings|Dùng lại|Reuse|Màn và mockup|Screens)\b/;
 
 export function show(repo, id, level = 'essence', dir = 'docs/silk') {
   if (!/^[a-z0-9.-]+$/.test(id)) return null;
