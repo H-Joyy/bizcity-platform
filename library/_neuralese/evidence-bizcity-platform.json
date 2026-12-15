@@ -1,0 +1,482 @@
+{
+  "schema_version": "open_neuralese_evidence@1",
+  "repo": "hoanganh8389/bizcity-platform",
+  "source_sha": "b3c19eedfe72ea8a9e62de0038899b227013059b",
+  "items": [
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261210T150522606Z-1d0cda6fb85a2c66",
+      "id": "20261210T150522606Z-1d0cda6fb85a2c66",
+      "path": "ledger/code-quality/open-ketoan/20261210T150522606Z-1d0cda6fb85a2c66.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/code-quality/open-ketoan/20261210T150522606Z-1d0cda6fb85a2c66.json",
+      "source_digest": "sha256:d6d29412b5a02f9e9a0653b54466fa8cd5546404b87c4e951de95229e29cba0d",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 25,
+        "essence": 233,
+        "context": 878
+      },
+      "card": "# checker PASS — lean-code\nopen-ketoan@0ea3a3916e87 · 2026-12-10T15:05:22.606Z · ? / ?  đạt\n",
+      "essence": "# checker PASS — lean-code\nopen-ketoan@0ea3a3916e87 · 2026-12-10T15:05:22.606Z · ? / ?  đạt\n## Kiểm\n- eslint\n- jscpd\n- depcruise\n## Số đo\n- lcq.findings = 3356 count (lower)\n- lcq.debt.known = 3356 count (lower)\n- lcq.new = 0 count (lower)\n- lcq.worsened = 0 count (lower)\n- lcq.moved = 0 count (bounded)\n- lcq.retired = 0 count (higher)\n- lcq.excepted = 0 count (lower)\n- lcq.rule.depcruise:no-circular = 64 count (lower)\n- lcq.rule.eslint:complexity = 1486 count (lower)\n- lcq.rule.eslint:max-depth = 193 count (lower)\n- lcq.rule.eslint:max-lines-per-function = 571 count (lower)\n- lcq.rule.eslint:max-params = 277 count (lower)\n- lcq.rule.eslint:sonarjs.cognitive-complexity = 560 count (lower)\n- lcq.rule.jscpd:clone = 205 count (lower)\n## Cách chạy\nnode bizcity-platform/tools/code-quality-check.mjs check --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n- chạy trên cây bẩn\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261210T155506068Z-45c549cb65e29d23",
+      "id": "20261210T155506068Z-45c549cb65e29d23",
+      "path": "ledger/code-quality/open-silk/20261210T155506068Z-45c549cb65e29d23.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/code-quality/open-silk/20261210T155506068Z-45c549cb65e29d23.json",
+      "source_digest": "sha256:aa447e1c81051604213e0ad4d54b1474ffa945810abc8e77fd2c2ea14d169823",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 25,
+        "essence": 231,
+        "context": 876
+      },
+      "card": "# checker PASS — lean-code\nopen-silk@881696eca4c8 · 2026-12-10T15:55:06.068Z · ? / ?  đạt\n",
+      "essence": "# checker PASS — lean-code\nopen-silk@881696eca4c8 · 2026-12-10T15:55:06.068Z · ? / ?  đạt\n## Kiểm\n- eslint\n- jscpd\n- depcruise\n## Số đo\n- lcq.findings = 877 count (lower)\n- lcq.debt.known = 877 count (lower)\n- lcq.new = 0 count (lower)\n- lcq.worsened = 0 count (lower)\n- lcq.moved = 0 count (bounded)\n- lcq.retired = 0 count (higher)\n- lcq.excepted = 0 count (lower)\n- lcq.rule.depcruise:no-circular = 21 count (lower)\n- lcq.rule.eslint:complexity = 393 count (lower)\n- lcq.rule.eslint:max-depth = 65 count (lower)\n- lcq.rule.eslint:max-lines-per-function = 84 count (lower)\n- lcq.rule.eslint:max-params = 96 count (lower)\n- lcq.rule.eslint:sonarjs.cognitive-complexity = 181 count (lower)\n- lcq.rule.jscpd:clone = 37 count (lower)\n## Cách chạy\nnode bizcity-platform/tools/code-quality-check.mjs check --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n- chạy trên cây bẩn\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261210T171239001Z-6befb206997aa292",
+      "id": "20261210T171239001Z-6befb206997aa292",
+      "path": "ledger/code-quality/open-cake/20261210T171239001Z-6befb206997aa292.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/code-quality/open-cake/20261210T171239001Z-6befb206997aa292.json",
+      "source_digest": "sha256:50a8bbbe5325e7e4ca2a2271acfefa782ca482584ae9cd8f926465b6f05bb21c",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 25,
+        "essence": 223,
+        "context": 874
+      },
+      "card": "# checker PASS — lean-code\nopen-cake@2d322c80b749 · 2026-12-10T17:12:39.001Z · ? / ?  đạt\n",
+      "essence": "# checker PASS — lean-code\nopen-cake@2d322c80b749 · 2026-12-10T17:12:39.001Z · ? / ?  đạt\n## Kiểm\n- eslint\n- jscpd\n- depcruise\n## Số đo\n- lcq.findings = 98 count (lower)\n- lcq.debt.known = 98 count (lower)\n- lcq.new = 0 count (lower)\n- lcq.worsened = 0 count (lower)\n- lcq.moved = 0 count (bounded)\n- lcq.retired = 0 count (higher)\n- lcq.excepted = 0 count (lower)\n- lcq.rule.depcruise:no-circular = 2 count (lower)\n- lcq.rule.eslint:complexity = 62 count (lower)\n- lcq.rule.eslint:max-depth = 2 count (lower)\n- lcq.rule.eslint:max-lines-per-function = 10 count (lower)\n- lcq.rule.eslint:max-params = 12 count (lower)\n- lcq.rule.eslint:sonarjs.cognitive-complexity = 9 count (lower)\n- lcq.rule.jscpd:clone = 1 count (lower)\n## Cách chạy\nnode bizcity-platform/tools/code-quality-check.mjs check --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261210T171252529Z-4d640f7a2e5c175d",
+      "id": "20261210T171252529Z-4d640f7a2e5c175d",
+      "path": "ledger/code-quality/open-kiot/20261210T171252529Z-4d640f7a2e5c175d.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/code-quality/open-kiot/20261210T171252529Z-4d640f7a2e5c175d.json",
+      "source_digest": "sha256:5e2a18d085c8d21a7d0778b20c8168f8d2b9d75822ad953918d6a76662f27e7e",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 25,
+        "essence": 160,
+        "context": 715
+      },
+      "card": "# checker PASS — lean-code\nopen-kiot@192e3cd8e53e · 2026-12-10T17:12:52.529Z · ? / ?  đạt\n",
+      "essence": "# checker PASS — lean-code\nopen-kiot@192e3cd8e53e · 2026-12-10T17:12:52.529Z · ? / ?  đạt\n## Kiểm\n- eslint\n- jscpd\n- depcruise\n## Số đo\n- lcq.findings = 2 count (lower)\n- lcq.debt.known = 2 count (lower)\n- lcq.new = 0 count (lower)\n- lcq.worsened = 0 count (lower)\n- lcq.moved = 0 count (bounded)\n- lcq.retired = 0 count (higher)\n- lcq.excepted = 0 count (lower)\n- lcq.rule.eslint:complexity = 1 count (lower)\n- lcq.rule.eslint:sonarjs.cognitive-complexity = 1 count (lower)\n## Cách chạy\nnode bizcity-platform/tools/code-quality-check.mjs check --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261214T133608206Z-dbba3574860d2646",
+      "id": "20261214T133608206Z-dbba3574860d2646",
+      "path": "ledger/i18n/open-silk/20261214T133608206Z-dbba3574860d2646.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/i18n/open-silk/20261214T133608206Z-dbba3574860d2646.json",
+      "source_digest": "sha256:40d438a62a26586ca277990656b65ee6b9c612b39298755df503c1332ea97f47",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 24,
+        "essence": 868,
+        "context": 2625
+      },
+      "card": "# checker BLOCKED — i18n\nopen-silk@663f935f2498 · 2026-12-14T13:36:08.206Z · ? / ?  đạt\n",
+      "essence": "# checker BLOCKED — i18n\nopen-silk@663f935f2498 · 2026-12-14T13:36:08.206Z · ? / ?  đạt\n## Kiểm\n- I18N-TEXT-JSX\n- I18N-TEXT-META\n- I18N-TEXT-CODE\n- I18N-LOGIC\n- I18N-FORMAT\n- I18N-ENGINE\n- I18N-MISSING\n- I18N-PARAM\n- I18N-UNKNOWN\n## Lý do\nI18N_NO_BASELINE: R-STD-I18N-11: chưa có sổ nợ ban đầu (debt --init rồi mở PR)\n## Số đo\n- i18n.findings = 4110 count (lower)\n- i18n.new = 0 count (lower)\n- i18n.retired = 0 count (higher)\n- i18n.providers = 0 count (higher)\n- i18n.exempt = 0 count (lower)\n- i18n.catalog.keys = 1367 count (higher)\n- i18n.repo.uses = 1359 count (higher)\n- i18n.repo.jsx = 636 count (lower)\n- i18n.repo.meta = 613 count (lower)\n- i18n.repo.code = 2821 count (lower)\n- i18n.repo.logic = 6 count (lower)\n- i18n.repo.format = 34 count (lower)\n- i18n.repo.engine = 0 count (lower)\n- i18n.repo.catalog = 0 count (lower)\n- i18n.repo.coverage = 52.1 percent (higher)\n- i18n.repo.level = 2 count (higher)\n- i18n.repo.files = 321 count (bounded)\n- i18n.web-shell.uses = 1357 count (higher)\n- i18n.web-shell.jsx = 636 count (lower)\n- i18n.web-shell.meta = 98 count (lower)\n- i18n.web-shell.code = 292 count (lower)\n- i18n.web-shell.logic = 3 count (lower)\n- i18n.web-shell.format = 32 count (lower)\n- i18n.web-shell.engine = 0 count (lower)\n- i18n.web-shell.catalog = 0 count (lower)\n- i18n.web-shell.coverage = 64.9 percent (higher)\n- i18n.web-shell.level = 2 count (higher)\n- i18n.web-shell.files = 97 count (bounded)\n- i18n.platform.uses = 2 count (higher)\n- i18n.platform.jsx = 0 count (lower)\n- i18n.platform.meta = 364 count (lower)\n- i18n.platform.code = 1801 count (lower)\n- i18n.platform.logic = 3 count (lower)\n- i18n.platform.format = 1 count (lower)\n- i18n.platform.engine = 0 count (lower)\n- i18n.platform.catalog = 0 count (lower)\n- i18n.platform.coverage = 0.5 percent (higher)\n- i18n.platform.level = 2 count (higher)\n- i18n.platform.files = 167 count (bounded)\n- i18n.contracts.uses = 0 count (higher)\n- i18n.contracts.jsx = 0 count (lower)\n- i18n.contracts.meta = 88 count (lower)\n- i18n.contracts.code = 481 count (lower)\n- i18n.contracts.logic = 0 count (lower)\n- i18n.contracts.format = 1 count (lower)\n- i18n.contracts.engine = 0 count (lower)\n- i18n.contracts.catalog = 0 count (lower)\n- i18n.contracts.coverage = 0 percent (higher)\n- i18n.contracts.level = 0 count (higher)\n- i18n.contracts.files = 33 count (bounded)\n- i18n.catalog.uses = 0 count (higher)\n- i18n.catalog.jsx = 0 count (lower)\n- i18n.catalog.meta = 63 count (lower)\n- i18n.catalog.code = 157 count (lower)\n- i18n.catalog.logic = 0 count (lower)\n- i18n.catalog.format = 0 count (lower)\n- i18n.catalog.engine = 0 count (lower)\n- i18n.catalog.catalog = 0 count (lower)\n- i18n.catalog.coverage = 0 percent (higher)\n- i18n.catalog.level = 0 count (higher)\n- i18n.catalog.files = 9 count (bounded)\n- i18n.module-sdk.uses = 0 count (higher)\n- i18n.module-sdk.jsx = 0 count (lower)\n- i18n.module-sdk.meta = 0 count (lower)\n- i18n.module-sdk.code = 88 count (lower)\n- i18n.module-sdk.logic = 0 count (lower)\n- i18n.module-sdk.format = 0 count (lower)\n- i18n.module-sdk.engine = 0 count (lower)\n- i18n.module-sdk.catalog = 0 count (lower)\n- i18n.module-sdk.coverage = null percent (higher)\n- i18n.module-sdk.level = 0 count (higher)\n- i18n.module-sdk.files = 6 count (bounded)\n## Cách chạy\nnode bizcity-platform/tools/i18n-check.mjs record --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n- recipe thiếu lock_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261214T133612122Z-d29d498cd2eec2e5",
+      "id": "20261214T133612122Z-d29d498cd2eec2e5",
+      "path": "ledger/i18n/open-ketoan/20261214T133612122Z-d29d498cd2eec2e5.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/i18n/open-ketoan/20261214T133612122Z-d29d498cd2eec2e5.json",
+      "source_digest": "sha256:985f4139789d2e031b96e23a73f0cc3832becc5615a5c384c4bdf2fc96459d0d",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 25,
+        "essence": 630,
+        "context": 1964
+      },
+      "card": "# checker BLOCKED — i18n\nopen-ketoan@f92a8966af66 · 2026-12-14T13:36:12.122Z · ? / ?  đạt\n",
+      "essence": "# checker BLOCKED — i18n\nopen-ketoan@f92a8966af66 · 2026-12-14T13:36:12.122Z · ? / ?  đạt\n## Kiểm\n- I18N-TEXT-JSX\n- I18N-TEXT-META\n- I18N-TEXT-CODE\n- I18N-LOGIC\n- I18N-FORMAT\n- I18N-ENGINE\n- I18N-MISSING\n- I18N-PARAM\n- I18N-UNKNOWN\n## Lý do\nI18N_NO_BASELINE: R-STD-I18N-11: chưa có sổ nợ ban đầu (debt --init rồi mở PR)\n## Số đo\n- i18n.findings = 46663 count (lower)\n- i18n.new = 0 count (lower)\n- i18n.retired = 0 count (higher)\n- i18n.providers = 0 count (higher)\n- i18n.exempt = 0 count (lower)\n- i18n.catalog.keys = 0 count (higher)\n- i18n.repo.uses = 0 count (higher)\n- i18n.repo.jsx = 21949 count (lower)\n- i18n.repo.meta = 7435 count (lower)\n- i18n.repo.code = 16573 count (lower)\n- i18n.repo.logic = 52 count (lower)\n- i18n.repo.format = 654 count (lower)\n- i18n.repo.engine = 0 count (lower)\n- i18n.repo.catalog = 0 count (lower)\n- i18n.repo.coverage = 0 percent (higher)\n- i18n.repo.level = 0 count (higher)\n- i18n.repo.files = 1458 count (bounded)\n- i18n.mua-hang.uses = 0 count (higher)\n- i18n.mua-hang.jsx = 6584 count (lower)\n- i18n.mua-hang.meta = 1263 count (lower)\n- i18n.mua-hang.code = 2942 count (lower)\n- i18n.mua-hang.logic = 27 count (lower)\n- i18n.mua-hang.format = 297 count (lower)\n- i18n.mua-hang.engine = 0 count (lower)\n- i18n.mua-hang.catalog = 0 count (lower)\n- i18n.mua-hang.coverage = 0 percent (higher)\n- i18n.mua-hang.level = 0 count (higher)\n- i18n.mua-hang.files = 141 count (bounded)\n- i18n.ban-hang.uses = 0 count (higher)\n- i18n.ban-hang.jsx = 501 count (lower)\n- i18n.ban-hang.meta = 165 count (lower)\n- i18n.ban-hang.code = 570 count (lower)\n- i18n.ban-hang.logic = 1 count (lower)\n- i18n.ban-hang.format = 14 count (lower)\n- i18n.ban-hang.engine = 0 count (lower)\n- i18n.ban-hang.catalog = 0 count (lower)\n- i18n.ban-hang.coverage = 0 percent (higher)\n- i18n.ban-hang.level = 0 count (higher)\n- i18n.ban-hang.files = 62 count (bounded)\n- i18n.ui-kit.uses = 0 count (higher)\n- i18n.ui-kit.jsx = 1491 count (lower)\n- i18n.ui-kit.meta = 531 count (lower)\n- i18n.ui-kit.code = 380 count (lower)\n- i18n.ui-kit.logic = 3 count (lower)\n- i18n.ui-kit.format = 53 count (lower)\n- i18n.ui-kit.engine = 0 count (lower)\n- i18n.ui-kit.catalog = 0 count (lower)\n- i18n.ui-kit.coverage = 0 percent (higher)\n- i18n.ui-kit.level = 0 count (higher)\n- i18n.ui-kit.files = 137 count (bounded)\n## Cách chạy\nnode bizcity-platform/tools/i18n-check.mjs record --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n- recipe thiếu lock_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261214T133625057Z-270c02fd5845a4e3",
+      "id": "20261214T133625057Z-270c02fd5845a4e3",
+      "path": "ledger/i18n/open-cake/20261214T133625057Z-270c02fd5845a4e3.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/i18n/open-cake/20261214T133625057Z-270c02fd5845a4e3.json",
+      "source_digest": "sha256:5a3c995418f7a761adf19133f506454c503e563bdc0405876fa832f1d2afc17d",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 24,
+        "essence": 386,
+        "context": 1296
+      },
+      "card": "# checker BLOCKED — i18n\nopen-cake@07fe0dfd6af2 · 2026-12-14T13:36:25.057Z · ? / ?  đạt\n",
+      "essence": "# checker BLOCKED — i18n\nopen-cake@07fe0dfd6af2 · 2026-12-14T13:36:25.057Z · ? / ?  đạt\n## Kiểm\n- I18N-TEXT-JSX\n- I18N-TEXT-META\n- I18N-TEXT-CODE\n- I18N-LOGIC\n- I18N-FORMAT\n- I18N-ENGINE\n- I18N-MISSING\n- I18N-PARAM\n- I18N-UNKNOWN\n## Lý do\nI18N_NO_BASELINE: R-STD-I18N-11: chưa có sổ nợ ban đầu (debt --init rồi mở PR)\n## Số đo\n- i18n.findings = 597 count (lower)\n- i18n.new = 0 count (lower)\n- i18n.retired = 0 count (higher)\n- i18n.providers = 0 count (higher)\n- i18n.exempt = 0 count (lower)\n- i18n.catalog.keys = 0 count (higher)\n- i18n.repo.uses = 0 count (higher)\n- i18n.repo.jsx = 15 count (lower)\n- i18n.repo.meta = 145 count (lower)\n- i18n.repo.code = 433 count (lower)\n- i18n.repo.logic = 0 count (lower)\n- i18n.repo.format = 3 count (lower)\n- i18n.repo.engine = 1 count (lower)\n- i18n.repo.catalog = 0 count (lower)\n- i18n.repo.coverage = 0 percent (higher)\n- i18n.repo.level = 0 count (higher)\n- i18n.repo.files = 148 count (bounded)\n- i18n.web.uses = 0 count (higher)\n- i18n.web.jsx = 15 count (lower)\n- i18n.web.meta = 0 count (lower)\n- i18n.web.code = 0 count (lower)\n- i18n.web.logic = 0 count (lower)\n- i18n.web.format = 3 count (lower)\n- i18n.web.engine = 1 count (lower)\n- i18n.web.catalog = 0 count (lower)\n- i18n.web.coverage = 0 percent (higher)\n- i18n.web.level = 0 count (higher)\n- i18n.web.files = 57 count (bounded)\n## Cách chạy\nnode bizcity-platform/tools/i18n-check.mjs record --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n- recipe thiếu lock_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261214T133629394Z-ecbc4749d68efde3",
+      "id": "20261214T133629394Z-ecbc4749d68efde3",
+      "path": "ledger/i18n/open-kiot/20261214T133629394Z-ecbc4749d68efde3.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/i18n/open-kiot/20261214T133629394Z-ecbc4749d68efde3.json",
+      "source_digest": "sha256:3cf38cb309fe5afdf9508299fd53708934abb282a53c942dae4e43d83d654572",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 24,
+        "essence": 385,
+        "context": 1295
+      },
+      "card": "# checker BLOCKED — i18n\nopen-kiot@f6fb171e6f7b · 2026-12-14T13:36:29.394Z · ? / ?  đạt\n",
+      "essence": "# checker BLOCKED — i18n\nopen-kiot@f6fb171e6f7b · 2026-12-14T13:36:29.394Z · ? / ?  đạt\n## Kiểm\n- I18N-TEXT-JSX\n- I18N-TEXT-META\n- I18N-TEXT-CODE\n- I18N-LOGIC\n- I18N-FORMAT\n- I18N-ENGINE\n- I18N-MISSING\n- I18N-PARAM\n- I18N-UNKNOWN\n## Lý do\nI18N_NO_BASELINE: R-STD-I18N-11: chưa có sổ nợ ban đầu (debt --init rồi mở PR)\n## Số đo\n- i18n.findings = 46 count (lower)\n- i18n.new = 0 count (lower)\n- i18n.retired = 0 count (higher)\n- i18n.providers = 0 count (higher)\n- i18n.exempt = 0 count (lower)\n- i18n.catalog.keys = 0 count (higher)\n- i18n.repo.uses = 0 count (higher)\n- i18n.repo.jsx = 0 count (lower)\n- i18n.repo.meta = 20 count (lower)\n- i18n.repo.code = 26 count (lower)\n- i18n.repo.logic = 0 count (lower)\n- i18n.repo.format = 0 count (lower)\n- i18n.repo.engine = 0 count (lower)\n- i18n.repo.catalog = 0 count (lower)\n- i18n.repo.coverage = 0 percent (higher)\n- i18n.repo.level = 0 count (higher)\n- i18n.repo.files = 20 count (bounded)\n- i18n.web.uses = 0 count (higher)\n- i18n.web.jsx = 0 count (lower)\n- i18n.web.meta = 0 count (lower)\n- i18n.web.code = 0 count (lower)\n- i18n.web.logic = 0 count (lower)\n- i18n.web.format = 0 count (lower)\n- i18n.web.engine = 0 count (lower)\n- i18n.web.catalog = 0 count (lower)\n- i18n.web.coverage = null percent (higher)\n- i18n.web.level = 0 count (higher)\n- i18n.web.files = 5 count (bounded)\n## Cách chạy\nnode bizcity-platform/tools/i18n-check.mjs record --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n- recipe thiếu lock_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T081820474Z-dc6cf65f234ab518",
+      "id": "20261215T081820474Z-dc6cf65f234ab518",
+      "path": "ledger/neuralese/20261215T081820474Z-dc6cf65f234ab518.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T081820474Z-dc6cf65f234ab518.json",
+      "source_digest": "sha256:cd9591d134122034c937fc11de072531d2f2d8018a45ff86974e3887f6273253",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 31,
+        "essence": 102,
+        "context": 506
+      },
+      "card": "# test PASS — npm test (từng lệnh)\nbizcity-platform@0f6190ac0b41 · 2026-12-15T08:18:20.474Z · 50 / 50 check đạt\n",
+      "essence": "# test PASS — npm test (từng lệnh)\nbizcity-platform@0f6190ac0b41 · 2026-12-15T08:18:20.474Z · 50 / 50 check đạt\n## Số đo\n- silk.self_test.cases = 125 count (higher)\n## Cách chạy\nnode -e for each command in package.json scripts.test split on \" && \": execSync · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n- recipe thiếu fixture_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T081917092Z-592c70133f179fa1",
+      "id": "20261215T081917092Z-592c70133f179fa1",
+      "path": "ledger/neuralese/20261215T081917092Z-592c70133f179fa1.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T081917092Z-592c70133f179fa1.json",
+      "source_digest": "sha256:4616606559a11a9945295222f6e1b32b13fec3c39c09cf3ed5d263bcb737af73",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 36,
+        "essence": 256,
+        "context": 914
+      },
+      "card": "# benchmark PASS — neuralese-bench open-ketoan@ccaeb6910edf\nbizcity-platform@0f6190ac0b41 · 2026-12-15T08:19:17.092Z · 11 / 11 case đạt\n",
+      "essence": "# benchmark PASS — neuralese-bench open-ketoan@ccaeb6910edf\nbizcity-platform@0f6190ac0b41 · 2026-12-15T08:19:17.092Z · 11 / 11 case đạt\n## Số đo\n- neuralese.rules_lost = 0 count (lower; open-ketoan docs/silk)\n- neuralese.tokens_est.card = 792 tokens (lower; open-ketoan docs/silk)\n- neuralese.tokens_est.essence = 5775 tokens (lower; open-ketoan docs/silk)\n- silk.show.tokens_est.essence = 6040 tokens (lower; open-ketoan docs/silk)\n- silk.tokens_est.context = 11827 tokens (lower; open-ketoan docs/silk)\n- neuralese.essence_vs_context = 0.512 ratio (bounded; open-ketoan docs/silk)\n- neuralese.essence_vs_show_essence = 0.044 ratio (bounded; open-ketoan docs/silk)\n## Cách chạy\nnode tools/neuralese-bench.mjs --repo <open-ketoan> --json · node 24.15.0 · win32\n## Tệp kèm\n- ledger/neuralese/bench/open-ketoan-ccaeb6910edf.json sha256:3f02cf2f4114356dcade27c3f88ec4d0e352f2e01523d93fbb4c212522880339\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n- recipe thiếu fixture_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T092946045Z-8ec80fe9da3a8c55",
+      "id": "20261215T092946045Z-8ec80fe9da3a8c55",
+      "path": "ledger/neuralese/20261215T092946045Z-8ec80fe9da3a8c55.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T092946045Z-8ec80fe9da3a8c55.json",
+      "source_digest": "sha256:b8b178ed3580621f77f9ac676c0e162c84fd35a9be0803f3e289d009b35ac0b8",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 57,
+        "essence": 210,
+        "context": 696
+      },
+      "card": "# test PASS — kit e2e opensilk-accounting-kit@0b62be59fad3 (pin moved to b7c25019d91b): fetch, verify, find, project pricing.fixed-selling-price\nbizcity-platform@b7c25019d91b · 2026-12-15T09:29:46.045Z · 6 / 6 check đạt\n",
+      "essence": "# test PASS — kit e2e opensilk-accounting-kit@0b62be59fad3 (pin moved to b7c25019d91b): fetch, verify, find, project pricing.fixed-selling-price\nbizcity-platform@b7c25019d91b · 2026-12-15T09:29:46.045Z · 6 / 6 check đạt\n## Kiểm\n- kit.fetch\n- kit.verify.platform_pin\n- silk.find\n- project.budget_50.BUDGET_TOO_SMALL_exit3\n- project.essence.OK\n- kit.verify.after_no_edits\n## Số đo\n- neuralese.minimum_required_budget = 1288 tokens (bounded; pricing.fixed-selling-price)\n- neuralese.open_decisions = 8 count (bounded; pricing.fixed-selling-price)\n- neuralese.unresolved_conflicts = 4 count (bounded; pricing.fixed-selling-price)\n## Cách chạy\nnode record-on03.mjs <bizcity-platform> <kit> <sợi> · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n- recipe thiếu fixture_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T093005531Z-39873d5e2c652987",
+      "id": "20261215T093005531Z-39873d5e2c652987",
+      "path": "ledger/neuralese/20261215T093005531Z-39873d5e2c652987.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T093005531Z-39873d5e2c652987.json",
+      "source_digest": "sha256:5188745c3ea310b33f0185f57e5fbf3517c3c7c323fa1e0599aafa679c1e1fbb",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 56,
+        "essence": 209,
+        "context": 694
+      },
+      "card": "# test PASS — kit e2e opensilk-agent-kit@d8b50ed71887 (pin moved to b7c25019d91b): fetch, verify, find, project pricing.fixed-selling-price\nbizcity-platform@b7c25019d91b · 2026-12-15T09:30:05.531Z · 6 / 6 check đạt\n",
+      "essence": "# test PASS — kit e2e opensilk-agent-kit@d8b50ed71887 (pin moved to b7c25019d91b): fetch, verify, find, project pricing.fixed-selling-price\nbizcity-platform@b7c25019d91b · 2026-12-15T09:30:05.531Z · 6 / 6 check đạt\n## Kiểm\n- kit.fetch\n- kit.verify.platform_pin\n- silk.find\n- project.budget_50.BUDGET_TOO_SMALL_exit3\n- project.essence.OK\n- kit.verify.after_no_edits\n## Số đo\n- neuralese.minimum_required_budget = 1288 tokens (bounded; pricing.fixed-selling-price)\n- neuralese.open_decisions = 8 count (bounded; pricing.fixed-selling-price)\n- neuralese.unresolved_conflicts = 4 count (bounded; pricing.fixed-selling-price)\n## Cách chạy\nnode record-on03.mjs <bizcity-platform> <kit> <sợi> · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n- recipe thiếu fixture_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T093015400Z-a7cee7eb62ac8377",
+      "id": "20261215T093015400Z-a7cee7eb62ac8377",
+      "path": "ledger/neuralese/20261215T093015400Z-a7cee7eb62ac8377.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T093015400Z-a7cee7eb62ac8377.json",
+      "source_digest": "sha256:17e5a9a942f3e0ec07f444b1e97049dbe486a1bcfc4bf1762006d53157ed8aa1",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 55,
+        "essence": 209,
+        "context": 694
+      },
+      "card": "# test PASS — kit e2e opensilk-crm-kit@01e7461bd178 (pin moved to b7c25019d91b): fetch, verify, find, project pricing.fixed-selling-price\nbizcity-platform@b7c25019d91b · 2026-12-15T09:30:15.400Z · 6 / 6 check đạt\n",
+      "essence": "# test PASS — kit e2e opensilk-crm-kit@01e7461bd178 (pin moved to b7c25019d91b): fetch, verify, find, project pricing.fixed-selling-price\nbizcity-platform@b7c25019d91b · 2026-12-15T09:30:15.400Z · 6 / 6 check đạt\n## Kiểm\n- kit.fetch\n- kit.verify.platform_pin\n- silk.find\n- project.budget_50.BUDGET_TOO_SMALL_exit3\n- project.essence.OK\n- kit.verify.after_no_edits\n## Số đo\n- neuralese.minimum_required_budget = 1288 tokens (bounded; pricing.fixed-selling-price)\n- neuralese.open_decisions = 8 count (bounded; pricing.fixed-selling-price)\n- neuralese.unresolved_conflicts = 4 count (bounded; pricing.fixed-selling-price)\n## Cách chạy\nnode record-on03.mjs <bizcity-platform> <kit> <sợi> · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n- recipe thiếu fixture_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T093036187Z-834f65cf9f4123e0",
+      "id": "20261215T093036187Z-834f65cf9f4123e0",
+      "path": "ledger/neuralese/20261215T093036187Z-834f65cf9f4123e0.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T093036187Z-834f65cf9f4123e0.json",
+      "source_digest": "sha256:08f01d12200d8b588cc9d3c8a58bda5efd01210ec6a43e49988613c828295411",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 55,
+        "essence": 209,
+        "context": 694
+      },
+      "card": "# test PASS — kit e2e opensilk-erp-kit@5863a39c3106 (pin moved to b7c25019d91b): fetch, verify, find, project pricing.fixed-selling-price\nbizcity-platform@b7c25019d91b · 2026-12-15T09:30:36.187Z · 6 / 6 check đạt\n",
+      "essence": "# test PASS — kit e2e opensilk-erp-kit@5863a39c3106 (pin moved to b7c25019d91b): fetch, verify, find, project pricing.fixed-selling-price\nbizcity-platform@b7c25019d91b · 2026-12-15T09:30:36.187Z · 6 / 6 check đạt\n## Kiểm\n- kit.fetch\n- kit.verify.platform_pin\n- silk.find\n- project.budget_50.BUDGET_TOO_SMALL_exit3\n- project.essence.OK\n- kit.verify.after_no_edits\n## Số đo\n- neuralese.minimum_required_budget = 1288 tokens (bounded; pricing.fixed-selling-price)\n- neuralese.open_decisions = 8 count (bounded; pricing.fixed-selling-price)\n- neuralese.unresolved_conflicts = 4 count (bounded; pricing.fixed-selling-price)\n## Cách chạy\nnode record-on03.mjs <bizcity-platform> <kit> <sợi> · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n- recipe thiếu fixture_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T095340167Z-a8d13eba67b5cb13",
+      "id": "20261215T095340167Z-a8d13eba67b5cb13",
+      "path": "ledger/neuralese/20261215T095340167Z-a8d13eba67b5cb13.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T095340167Z-a8d13eba67b5cb13.json",
+      "source_digest": "sha256:ad20aeffdffb1da1bf254b742a1363c4ad578f5a858b60a31aa18010bbcb343a",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 57,
+        "essence": 261,
+        "context": 873
+      },
+      "card": "# test PASS — projectSymbol trên mọi symbol open-silk@0.8.0-beta.22: 3 mức khớp schema + thiếu ngân sách không lộ chữ ký\nbizcity-platform@e2ca1441193e · 2026-12-15T09:53:40.167Z · 13952 / 13952 case đạt\n",
+      "essence": "# test PASS — projectSymbol trên mọi symbol open-silk@0.8.0-beta.22: 3 mức khớp schema + thiếu ngân sách không lộ chữ ký\nbizcity-platform@e2ca1441193e · 2026-12-15T09:53:40.167Z · 13952 / 13952 case đạt\n## Kiểm\n- schema.card\n- schema.essence\n- schema.context\n- budget.no_leak\n## Số đo\n- neuralese.symbols.function = 2166 count (bounded; open-silk@0.8.0-beta.22 library/_agent)\n- neuralese.symbols.contract = 1322 count (bounded; open-silk@0.8.0-beta.22 library/_agent)\n- neuralese.symbols.partial = 1 count (lower; open-silk@0.8.0-beta.22 library/_agent)\n- neuralese.tokens_est.card.total = 190457 tokens (lower; open-silk@0.8.0-beta.22 library/_agent)\n- neuralese.tokens_est.essence.total = 383646 tokens (lower; open-silk@0.8.0-beta.22 library/_agent)\n- neuralese.tokens_est.context.total = 523524 tokens (lower; open-silk@0.8.0-beta.22 library/_agent)\n## Cách chạy\nnode record-on08a.mjs <bizcity-platform> · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T104041908Z-4b63acb40e8c5e3c",
+      "id": "20261215T104041908Z-4b63acb40e8c5e3c",
+      "path": "ledger/neuralese/20261215T104041908Z-4b63acb40e8c5e3c.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T104041908Z-4b63acb40e8c5e3c.json",
+      "source_digest": "sha256:fe8360846050c49e360c9f04e299f0b120138b03db5da984bb5108a562022189",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 74,
+        "essence": 299,
+        "context": 908
+      },
+      "card": "# test PASS — projectFile trên mọi phiếu chạy trong ledger/ và fixture bản đồ lỗi: 3 mức khớp schema, thiếu ngân sách ⇒ BUDGET_TOO_SMALL, bản đồ lỗi không tự chứng nhận\nbizcity-platform@96e430e7d970 · 2026-12-15T10:40:41.908Z · 104 / 104 case đạt\n",
+      "essence": "# test PASS — projectFile trên mọi phiếu chạy trong ledger/ và fixture bản đồ lỗi: 3 mức khớp schema, thiếu ngân sách ⇒ BUDGET_TOO_SMALL, bản đồ lỗi không tự chứng nhận\nbizcity-platform@96e430e7d970 · 2026-12-15T10:40:41.908Z · 104 / 104 case đạt\n## Kiểm\n- schema.card\n- schema.essence\n- schema.context\n- budget.too_small\n- failure.trust_null\n## Số đo\n- neuralese.assets.evidence = 24 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure)\n- neuralese.assets.failure_knowledge = 2 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure)\n- neuralese.files.unsupported = 7 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure)\n- neuralese.tokens_est.card.total = 839 tokens (lower; bizcity-platform ledger/ + tools/fixtures/failure)\n- neuralese.tokens_est.essence.total = 8121 tokens (lower; bizcity-platform ledger/ + tools/fixtures/failure)\n- neuralese.tokens_est.context.total = 26418 tokens (lower; bizcity-platform ledger/ + tools/fixtures/failure)\n## Cách chạy\nnode record-on08b.mjs <bizcity-platform> · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T105138700Z-c9208d1fd26b66a0",
+      "id": "20261215T105138700Z-c9208d1fd26b66a0",
+      "path": "ledger/neuralese/20261215T105138700Z-c9208d1fd26b66a0.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T105138700Z-c9208d1fd26b66a0.json",
+      "source_digest": "sha256:c83e6ed037e3e7ba2161a118c93df3045dae925c275e7d9d882b3f97edef0c09",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 81,
+        "essence": 352,
+        "context": 995
+      },
+      "card": "# test PASS — projectFile trên mọi phiếu chạy trong ledger/, fixture bản đồ lỗi và mọi schema/**/*.schema.json: 3 mức khớp schema, thiếu ngân sách ⇒ BUDGET_TOO_SMALL, bản đồ lỗi không tự chứng nhận\nbizcity-platform@e2f8e9e7c9b2 · 2026-12-15T10:51:38.700Z · 200 / 200 case đạt\n",
+      "essence": "# test PASS — projectFile trên mọi phiếu chạy trong ledger/, fixture bản đồ lỗi và mọi schema/**/*.schema.json: 3 mức khớp schema, thiếu ngân sách ⇒ BUDGET_TOO_SMALL, bản đồ lỗi không tự chứng nhận\nbizcity-platform@e2f8e9e7c9b2 · 2026-12-15T10:51:38.700Z · 200 / 200 case đạt\n## Kiểm\n- schema.card\n- schema.essence\n- schema.context\n- budget.too_small\n- failure.trust_null\n## Số đo\n- neuralese.assets.evidence = 25 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.assets.failure_knowledge = 2 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.assets.contract_schema = 23 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.files.unsupported = 7 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.tokens_est.card.total = 2484 tokens (lower; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.tokens_est.essence.total = 21928 tokens (lower; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.tokens_est.context.total = 71341 tokens (lower; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n## Cách chạy\nnode record-on08c.mjs <bizcity-platform> · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T110026531Z-17fc5da6339a9df5",
+      "id": "20261215T110026531Z-17fc5da6339a9df5",
+      "path": "ledger/lint/open-ketoan/20261215T110026531Z-17fc5da6339a9df5.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/lint/open-ketoan/20261215T110026531Z-17fc5da6339a9df5.json",
+      "source_digest": "sha256:7bc6b72f8e4aca2282b242dad5cf393ce64f8b44360a1c81083dfe8e51448fce",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 24,
+        "essence": 323,
+        "context": 1122
+      },
+      "card": "# checker PASS — lint\nopen-ketoan@278e1d629c32 · 2026-12-15T11:00:26.531Z · ? / ?  đạt\n",
+      "essence": "# checker PASS — lint\nopen-ketoan@278e1d629c32 · 2026-12-15T11:00:26.531Z · ? / ?  đạt\n## Kiểm\n- LINT-001@0.2.0\n- LINT-002@0.1.0\n- LINT-003@0.1.0\n- LINT-004@0.2.0\n- LINT-005@0.1.0\n## Số đo\n- lint.files = 2350 count (higher)\n- lint.findings = 0 count (lower)\n- lint.new = 0 count (lower)\n- lint.retired = 0 count (higher)\n- lint.excepted = 0 count (lower)\n- lint.cache.hit = 0 count (higher)\n- lint.cache.miss = 7333 count (lower)\n- lint.semantic.calls = 0 count (lower)\n- lint.semantic.tokens = 0 count (lower)\n- lint.LINT-001.findings = 0 count (lower)\n- lint.LINT-001.new = 0 count (lower)\n- lint.LINT-002.findings = 0 count (lower)\n- lint.LINT-002.new = 0 count (lower)\n- lint.LINT-003.findings = 0 count (lower)\n- lint.LINT-003.new = 0 count (lower)\n- lint.LINT-004.findings = 0 count (lower)\n- lint.LINT-004.new = 0 count (lower)\n- lint.LINT-005.findings = 0 count (lower)\n- lint.LINT-005.new = 0 count (lower)\n- lint.LINT-004.global_table = 16 count (bounded)\n- lint.LINT-004.predicate = 185 count (bounded)\n- lint.LINT-004.rls_only = 207 count (bounded)\n- lint.LINT-004.unknown_table = 1 count (bounded)\n## Cách chạy\nnode bizcity-platform/tools/lint.mjs record --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n- recipe thiếu lock_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T110034068Z-2e06bf5129bbb03c",
+      "id": "20261215T110034068Z-2e06bf5129bbb03c",
+      "path": "ledger/lint/open-cake/20261215T110034068Z-2e06bf5129bbb03c.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/lint/open-cake/20261215T110034068Z-2e06bf5129bbb03c.json",
+      "source_digest": "sha256:048bd06cd7039e679d416730865e07c51be3a9ff8507fec3292742f8b10efd8a",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 23,
+        "essence": 322,
+        "context": 1120
+      },
+      "card": "# checker PASS — lint\nopen-cake@7d079c1d78c4 · 2026-12-15T11:00:34.068Z · ? / ?  đạt\n",
+      "essence": "# checker PASS — lint\nopen-cake@7d079c1d78c4 · 2026-12-15T11:00:34.068Z · ? / ?  đạt\n## Kiểm\n- LINT-001@0.2.0\n- LINT-002@0.1.0\n- LINT-003@0.1.0\n- LINT-004@0.2.0\n- LINT-005@0.1.0\n## Số đo\n- lint.files = 199 count (higher)\n- lint.findings = 0 count (lower)\n- lint.new = 0 count (lower)\n- lint.retired = 0 count (higher)\n- lint.excepted = 0 count (lower)\n- lint.cache.hit = 0 count (higher)\n- lint.cache.miss = 670 count (lower)\n- lint.semantic.calls = 0 count (lower)\n- lint.semantic.tokens = 0 count (lower)\n- lint.LINT-001.findings = 0 count (lower)\n- lint.LINT-001.new = 0 count (lower)\n- lint.LINT-002.findings = 0 count (lower)\n- lint.LINT-002.new = 0 count (lower)\n- lint.LINT-003.findings = 0 count (lower)\n- lint.LINT-003.new = 0 count (lower)\n- lint.LINT-004.findings = 0 count (lower)\n- lint.LINT-004.new = 0 count (lower)\n- lint.LINT-005.findings = 0 count (lower)\n- lint.LINT-005.new = 0 count (lower)\n- lint.LINT-004.global_table = 1 count (bounded)\n- lint.LINT-004.predicate = 25 count (bounded)\n- lint.LINT-004.rls_only = 13 count (bounded)\n- lint.LINT-004.unknown_table = 8 count (bounded)\n## Cách chạy\nnode bizcity-platform/tools/lint.mjs record --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n- recipe thiếu lock_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T110035119Z-891f3046826429ff",
+      "id": "20261215T110035119Z-891f3046826429ff",
+      "path": "ledger/lint/open-kiot/20261215T110035119Z-891f3046826429ff.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/lint/open-kiot/20261215T110035119Z-891f3046826429ff.json",
+      "source_digest": "sha256:3741f8619573d9458b5fc31bfdcd66c9d057adab5c3db1c3b0aa1ef09149839c",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 23,
+        "essence": 285,
+        "context": 1026
+      },
+      "card": "# checker PASS — lint\nopen-kiot@aa2b8d278308 · 2026-12-15T11:00:35.119Z · ? / ?  đạt\n",
+      "essence": "# checker PASS — lint\nopen-kiot@aa2b8d278308 · 2026-12-15T11:00:35.119Z · ? / ?  đạt\n## Kiểm\n- LINT-001@0.2.0\n- LINT-002@0.1.0\n- LINT-003@0.1.0\n- LINT-004@0.2.0\n- LINT-005@0.1.0\n## Số đo\n- lint.files = 50 count (higher)\n- lint.findings = 0 count (lower)\n- lint.new = 0 count (lower)\n- lint.retired = 0 count (higher)\n- lint.excepted = 0 count (lower)\n- lint.cache.hit = 0 count (higher)\n- lint.cache.miss = 155 count (lower)\n- lint.semantic.calls = 0 count (lower)\n- lint.semantic.tokens = 0 count (lower)\n- lint.LINT-001.findings = 0 count (lower)\n- lint.LINT-001.new = 0 count (lower)\n- lint.LINT-002.findings = 0 count (lower)\n- lint.LINT-002.new = 0 count (lower)\n- lint.LINT-003.findings = 0 count (lower)\n- lint.LINT-003.new = 0 count (lower)\n- lint.LINT-004.findings = 0 count (lower)\n- lint.LINT-004.new = 0 count (lower)\n- lint.LINT-005.findings = 0 count (lower)\n- lint.LINT-005.new = 0 count (lower)\n- lint.LINT-004.predicate = 2 count (bounded)\n## Cách chạy\nnode bizcity-platform/tools/lint.mjs record --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n- recipe thiếu lock_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T110041341Z-f0a2d0062b848dd5",
+      "id": "20261215T110041341Z-f0a2d0062b848dd5",
+      "path": "ledger/lint/open-silk/20261215T110041341Z-f0a2d0062b848dd5.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/lint/open-silk/20261215T110041341Z-f0a2d0062b848dd5.json",
+      "source_digest": "sha256:eddccccb8617e5f676881dacdd9ace3a869e879934f16df90d64b3d3eb3705bf",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 23,
+        "essence": 322,
+        "context": 1121
+      },
+      "card": "# checker PASS — lint\nopen-silk@23bd2ae0c8d3 · 2026-12-15T11:00:41.341Z · ? / ?  đạt\n",
+      "essence": "# checker PASS — lint\nopen-silk@23bd2ae0c8d3 · 2026-12-15T11:00:41.341Z · ? / ?  đạt\n## Kiểm\n- LINT-001@0.2.0\n- LINT-002@0.1.0\n- LINT-003@0.1.0\n- LINT-004@0.2.0\n- LINT-005@0.1.0\n## Số đo\n- lint.files = 824 count (higher)\n- lint.findings = 0 count (lower)\n- lint.new = 0 count (lower)\n- lint.retired = 0 count (higher)\n- lint.excepted = 0 count (lower)\n- lint.cache.hit = 0 count (higher)\n- lint.cache.miss = 2201 count (lower)\n- lint.semantic.calls = 0 count (lower)\n- lint.semantic.tokens = 0 count (lower)\n- lint.LINT-001.findings = 0 count (lower)\n- lint.LINT-001.new = 0 count (lower)\n- lint.LINT-002.findings = 0 count (lower)\n- lint.LINT-002.new = 0 count (lower)\n- lint.LINT-003.findings = 0 count (lower)\n- lint.LINT-003.new = 0 count (lower)\n- lint.LINT-004.findings = 0 count (lower)\n- lint.LINT-004.new = 0 count (lower)\n- lint.LINT-005.findings = 0 count (lower)\n- lint.LINT-005.new = 0 count (lower)\n- lint.LINT-004.global_table = 39 count (bounded)\n- lint.LINT-004.predicate = 60 count (bounded)\n- lint.LINT-004.rls_only = 43 count (bounded)\n- lint.LINT-004.unknown_table = 2 count (bounded)\n## Cách chạy\nnode bizcity-platform/tools/lint.mjs record --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n- recipe thiếu lock_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T110245650Z-c05f8e8ebaccecb0",
+      "id": "20261215T110245650Z-c05f8e8ebaccecb0",
+      "path": "ledger/neuralese/20261215T110245650Z-c05f8e8ebaccecb0.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T110245650Z-c05f8e8ebaccecb0.json",
+      "source_digest": "sha256:5eb2ccbc1c2c8e43bf126ccf5783b842906e0a01412986ee1c9b1483c0989d6f",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 111,
+        "essence": 436,
+        "context": 1150
+      },
+      "card": "# test PASS — projectFile trên mọi phiếu chạy trong ledger/, fixture bản đồ lỗi, mọi schema/**/*.schema.json, fixture bản phát hành open-silk 0.9.0 (framework) và mục Luồng của 3 sợi open-ketoan origin/main (workflow): 3 mức khớp schema, thiếu ngân sách ⇒ BUDGET_TOO_SMALL, bản đồ lỗi không tự chứng nhận\nbizcity-platform@96384c2bcdda · 2026-12-15T11:02:45.650Z · 220 / 220 case đạt\n",
+      "essence": "# test PASS — projectFile trên mọi phiếu chạy trong ledger/, fixture bản đồ lỗi, mọi schema/**/*.schema.json, fixture bản phát hành open-silk 0.9.0 (framework) và mục Luồng của 3 sợi open-ketoan origin/main (workflow): 3 mức khớp schema, thiếu ngân sách ⇒ BUDGET_TOO_SMALL, bản đồ lỗi không tự chứng nhận\nbizcity-platform@96384c2bcdda · 2026-12-15T11:02:45.650Z · 220 / 220 case đạt\n## Kiểm\n- schema.card\n- schema.essence\n- schema.context\n- budget.too_small\n- failure.trust_null\n## Số đo\n- neuralese.assets.evidence = 26 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.assets.failure_knowledge = 2 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.assets.contract_schema = 23 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.assets.framework = 1 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.assets.workflow = 3 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.files.unsupported = 7 count (bounded; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.tokens_est.card.total = 2696 tokens (lower; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.tokens_est.essence.total = 23321 tokens (lower; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n- neuralese.tokens_est.context.total = 78263 tokens (lower; bizcity-platform ledger/ + tools/fixtures/failure + schema/)\n## Cách chạy\nnode record-on08d.mjs <bizcity-platform> · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T112946904Z-df58c1081e81dafc",
+      "id": "20261215T112946904Z-df58c1081e81dafc",
+      "path": "ledger/lint/open-kiot/20261215T112946904Z-df58c1081e81dafc.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/lint/open-kiot/20261215T112946904Z-df58c1081e81dafc.json",
+      "source_digest": "sha256:0d78ad3784fcf441b7036d69ad63b234b752e5d26b13bf8a86968d1c6c4c01ab",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 23,
+        "essence": 285,
+        "context": 1026
+      },
+      "card": "# checker PASS — lint\nopen-kiot@8328447e713e · 2026-12-15T11:29:46.904Z · ? / ?  đạt\n",
+      "essence": "# checker PASS — lint\nopen-kiot@8328447e713e · 2026-12-15T11:29:46.904Z · ? / ?  đạt\n## Kiểm\n- LINT-001@0.2.0\n- LINT-002@0.1.0\n- LINT-003@0.1.0\n- LINT-004@0.2.0\n- LINT-005@0.1.0\n## Số đo\n- lint.files = 50 count (higher)\n- lint.findings = 0 count (lower)\n- lint.new = 0 count (lower)\n- lint.retired = 0 count (higher)\n- lint.excepted = 0 count (lower)\n- lint.cache.hit = 0 count (higher)\n- lint.cache.miss = 155 count (lower)\n- lint.semantic.calls = 0 count (lower)\n- lint.semantic.tokens = 0 count (lower)\n- lint.LINT-001.findings = 0 count (lower)\n- lint.LINT-001.new = 0 count (lower)\n- lint.LINT-002.findings = 0 count (lower)\n- lint.LINT-002.new = 0 count (lower)\n- lint.LINT-003.findings = 0 count (lower)\n- lint.LINT-003.new = 0 count (lower)\n- lint.LINT-004.findings = 0 count (lower)\n- lint.LINT-004.new = 0 count (lower)\n- lint.LINT-005.findings = 0 count (lower)\n- lint.LINT-005.new = 0 count (lower)\n- lint.LINT-004.predicate = 2 count (bounded)\n## Cách chạy\nnode bizcity-platform/tools/lint.mjs record --repo . · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu source_digest\n- recipe thiếu lock_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T140314954Z-bbc909c988c8e8ab",
+      "id": "20261215T140314954Z-bbc909c988c8e8ab",
+      "path": "ledger/neuralese/20261215T140314954Z-bbc909c988c8e8ab.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T140314954Z-bbc909c988c8e8ab.json",
+      "source_digest": "sha256:5edf9584d1c2c3162f59e5479899c8fcf3d2fac7d3d1fdb2ebc8a10badde27e6",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 102,
+        "essence": 274,
+        "context": 851
+      },
+      "card": "# checker PASS — ON-09/ON-10 tệp thư viện: _neuralese-open-ketoan.json (@2, workflow cùng phạm vi đồng ý, thiếu ngân sách ⇒ BUDGET_TOO_SMALL), frameworks-open-silk.json (4 bản ổn định, trust.verification null, context trỏ release-manifest.json), sha256 khớp library/manifest.json (thế hệ 32)\nbizcity-platform@3cc7206758ad · 2026-12-15T14:03:14.954Z · 58 / 58 case đạt\n",
+      "essence": "# checker PASS — ON-09/ON-10 tệp thư viện: _neuralese-open-ketoan.json (@2, workflow cùng phạm vi đồng ý, thiếu ngân sách ⇒ BUDGET_TOO_SMALL), frameworks-open-silk.json (4 bản ổn định, trust.verification null, context trỏ release-manifest.json), sha256 khớp library/manifest.json (thế hệ 32)\nbizcity-platform@3cc7206758ad · 2026-12-15T14:03:14.954Z · 58 / 58 case đạt\n## Kiểm\n- library.manifest_sha\n- library.check\n- workflow.levels\n- workflow.budget\n- framework.check\n- framework.levels\n- framework.budget\n- framework.not_certified\n## Số đo\n- neuralese.library.items = 11 count (bounded; library-files)\n- neuralese.library.workflow_items = 3 count (bounded; library-files)\n- neuralese.library.workflow_card_only = 0 count (bounded; library-files)\n- neuralese.library.frameworks = 4 count (bounded; library-files)\n- neuralese.library.manifest_generation = 32 count (bounded; library-files)\n## Cách chạy\nnode record-on0910.mjs <bizcity-platform> · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:20261215T140314959Z-a76441c8f82475cb",
+      "id": "20261215T140314959Z-a76441c8f82475cb",
+      "path": "ledger/neuralese/20261215T140314959Z-a76441c8f82475cb.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/ledger/neuralese/20261215T140314959Z-a76441c8f82475cb.json",
+      "source_digest": "sha256:9f8afc70cfcfced1e8dd67f6e4a94328f315a8b20ade717d3e2d5a0fc8865aa2",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 91,
+        "essence": 200,
+        "context": 671
+      },
+      "card": "# smoke PASS — ON-09/ON-10 kiểm nhanh site thật https://bizcity.vn (chạy từ máy local, chỉ GET): luồng của 3 sợi, 404 tol_no_workflow cho sợi không có luồng, BUDGET_TOO_SMALL, header @2, danh sách + từng khung framework, 404 bản không có, llms.txt\nbizcity-platform@3cc7206758ad · 2026-12-15T14:03:14.959Z · 16 / 16 case đạt\n",
+      "essence": "# smoke PASS — ON-09/ON-10 kiểm nhanh site thật https://bizcity.vn (chạy từ máy local, chỉ GET): luồng của 3 sợi, 404 tol_no_workflow cho sợi không có luồng, BUDGET_TOO_SMALL, header @2, danh sách + từng khung framework, 404 bản không có, llms.txt\nbizcity-platform@3cc7206758ad · 2026-12-15T14:03:14.959Z · 16 / 16 case đạt\n## Kiểm\n- live.workflow_200\n- live.workflow_404\n- live.budget\n- live.header\n- live.frameworks_list\n- live.framework_item\n- live.llms\n## Số đo\n- neuralese.live.checks = 16 count (bounded; live-bizcity-vn)\n- neuralese.live.frameworks_listed = 4 count (bounded; live-bizcity-vn)\n## Cách chạy\nnode record-on0910.mjs <bizcity-platform> · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n"
+    }
+  ]
+}

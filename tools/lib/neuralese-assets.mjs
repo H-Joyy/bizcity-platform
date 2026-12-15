@@ -215,41 +215,74 @@ export function checkFrameworks(d) {
 export const CONTRACTS_SCHEMA = 'open_neuralese_contracts@1';
 const CT_ID = /^[a-z0-9][a-z0-9-]{0,48}(\/[a-z0-9][a-z0-9-]{0,48}){0,3}$/;
 const CT_PATH = /^(?!.*\.\.)(?!\/)[\w./-]{1,200}\.schema\.json$/;
-/** Một mục thư viện từ schema JSON ở commit `sha` của `repo`. Schema sai khuôn ⇒ { ok: false } (người dựng báo và bỏ qua). */
-export function contractItem(text, { repo, sha, path }) {
-  if (!/^[0-9a-f]{40}$/.test(sha ?? '') || !CT_PATH.test(path ?? '')) return { ok: false, errors: ['sha / path sai'] };
-  const r = projectJsonSchema(text, { repo, path, docCommit: sha, level: 'context' });
+// [2026-12-15 10:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 — evidence + failure-knowledge vào thư viện (Q-ON-6 bước 2–3): CÙNG khuôn mục và CÙNG bộ kiểm với contract,
+//   chỉ khác schema tệp, mã, đường dẫn và hàm chiếu. Một bảng loại thay vì ba bản chép (PHP TOL_Neuralese giữ cùng bảng).
+export const EVIDENCE_SCHEMA = 'open_neuralese_evidence@1';
+export const FAILURE_LIB_SCHEMA = 'open_neuralese_failure@1';
+export const EVIDENCE_KEEP = 5; // Q-ON-6: N phiếu gần nhất cho mỗi (kind, scope)
+const FM_SUFFIX = '.failure-map.json';
+export const ASSET_KINDS = {
+  contract: { schema: CONTRACTS_SCHEMA, id: CT_ID, path: CT_PATH, project: (t, o) => projectJsonSchema(t, o), idOf: (r) => r.identity.asset_id },
+  evidence: { schema: EVIDENCE_SCHEMA, id: /^[0-9]{8}T[0-9]{9}Z-[0-9a-f]{16}$/, path: /^(?!.*\.\.)ledger\/[\w./-]{1,200}\.json$/, project: (t, o) => projectEvidence(t, o), idOf: (r) => r.identity.asset_id },
+  failure: { schema: FAILURE_LIB_SCHEMA, id: /^[A-Za-z0-9][\w-]{0,63}(\/[A-Za-z0-9][\w-]{0,63}){0,7}$/, path: /^(?!.*\.\.)(?!\/)[\w./-]{1,200}\.failure-map\.json$/,
+    project: (t, o) => projectFailureMap(t, o), idOf: (r, path) => path.slice(0, -FM_SUFFIX.length) },
+};
+/** Một mục thư viện loại `kind` từ tệp nguồn ở commit `sha` của `repo`. Tệp sai khuôn ⇒ { ok: false } (người dựng báo và bỏ qua). */
+export function assetItem(kind, text, { repo, sha, path }) {
+  const K = ASSET_KINDS[kind]; if (!K) return { ok: false, errors: [`loại ${kind} lạ`] };
+  if (!/^[0-9a-f]{40}$/.test(sha ?? '') || !K.path.test(path ?? '')) return { ok: false, errors: ['sha / path sai'] };
+  const at = (level) => K.project(text, { repo, path, docCommit: sha, level });
+  const r = at('context');
   if (r.status !== 'OK') return { ok: false, errors: r.errors ?? [r.status] };
-  const id = r.identity.asset_id; if (!CT_ID.test(id)) return { ok: false, errors: [`mã ${id} không hợp lệ`] };
+  const id = K.idOf(r, path); if (!K.id.test(id ?? '')) return { ok: false, errors: [`mã ${id} không hợp lệ`] };
   const t3 = r.delivery.tokens_by_level;
   return { ok: true, item: {
     ref: `${repo}:${id}`, id, path, scope: 'content', url: `https://github.com/${repo}/blob/${sha}/${path}`, source_digest: r.provenance.source_digest,
     trust: { declared_by: 'source-repo', verification: null }, tokens: { card: t3.card, essence: t3.essence, context: t3.context },
-    card: projectJsonSchema(text, { repo, path, docCommit: sha, level: 'card' }).payload, essence: projectJsonSchema(text, { repo, path, docCommit: sha, level: 'essence' }).payload,
+    card: at('card').payload, essence: at('essence').payload,
   } };
 }
-/** Kiểm khuôn tệp contract. Cùng kết luận với TOL_Neuralese::parse_contracts (vector chung schema/open-neuralese/contracts.vectors.json). */
-export function checkContracts(d) {
+/** Kiểm khuôn tệp thư viện loại `kind`. Cùng kết luận với TOL_Neuralese::parse_assets (vector chung schema/open-neuralese/*.vectors.json). */
+export function checkAssetFile(kind, d) {
+  const K = ASSET_KINDS[kind]; if (!K) return [`loại ${kind} lạ`];
   const e = [];
   const keys = (o, want) => o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).sort().join() === [...want].sort().join();
   const str = (v, max) => typeof v === 'string' && v.length > 0 && v.length <= max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(v);
   const nat = (v) => Number.isInteger(v) && v >= 0 && v <= 1e6;
-  if (!keys(d, ['schema_version', 'repo', 'source_sha', 'items']) || d.schema_version !== CONTRACTS_SCHEMA) return ['schema_version'];
+  if (!keys(d, ['schema_version', 'repo', 'source_sha', 'items']) || d.schema_version !== K.schema) return ['schema_version'];
   if (!/^[\w.-]+\/[\w.-]+$/.test(d.repo) || !/^[0-9a-f]{40}$/.test(d.source_sha) || !Array.isArray(d.items) || d.items.length > 500) return ['đầu tệp sai'];
   const seen = new Set();
   d.items.forEach((it, n) => {
     const bad = (m) => e.push(`item ${n}: ${m}`);
     if (!keys(it, ['ref', 'id', 'path', 'scope', 'url', 'source_digest', 'trust', 'tokens', 'card', 'essence'])) return bad('thiếu hoặc thừa trường');
-    if (!CT_ID.test(it.id ?? '') || it.ref !== `${d.repo}:${it.id}`) bad('ref / id sai');
+    if (!K.id.test(it.id ?? '') || it.ref !== `${d.repo}:${it.id}`) bad('ref / id sai');
     else if (seen.has(it.id)) bad('trùng'); else seen.add(it.id);
     if (it.scope !== 'content') bad('scope sai');
-    if (!CT_PATH.test(it.path ?? '') || it.url !== `https://github.com/${d.repo}/blob/${d.source_sha}/${it.path}`) bad('url không ghim đúng commit / repo / đường dẫn');
+    if (!K.path.test(it.path ?? '') || it.url !== `https://github.com/${d.repo}/blob/${d.source_sha}/${it.path}`) bad('url không ghim đúng commit / repo / đường dẫn');
+    if (kind === 'failure' && it.path !== it.id + FM_SUFFIX) bad('mã phải là đường dẫn bỏ đuôi .failure-map.json');
     if (!/^sha256:[0-9a-f]{64}$/.test(it.source_digest ?? '')) bad('digest sai');
     if (!keys(it.trust, ['declared_by', 'verification']) || it.trust.declared_by !== 'source-repo' || it.trust.verification !== null) bad('trust sai (thư viện không chứng nhận)');
     const k = it.tokens; if (!keys(k, ['card', 'essence', 'context']) || !nat(k.card) || !nat(k.essence) || !nat(k.context)) bad('tokens sai');
     if (!str(it.card, 2000) || !str(it.essence, 60000)) bad('card / essence sai');
   });
   return e;
+}
+/** Một mục contract (giữ tên cũ cho người gọi ON-11 bước 1). */
+export const contractItem = (text, o) => assetItem('contract', text, o);
+/** Kiểm khuôn tệp contract (giữ tên cũ). */
+export const checkContracts = (d) => checkAssetFile('contract', d);
+/** Tên tệp thư viện ⇒ loại (frameworks- có bộ kiểm riêng). */
+export const libraryKindOf = (name) => (name.startsWith('contracts-') ? 'contract' : name.startsWith('evidence-') ? 'evidence' : name.startsWith('failure-') ? 'failure' : null);
+
+const runOf = (text) => { try { const j = JSON.parse(text); return j?.schema === 'bizcity_verification_run@1' ? j : null; } catch { return null; } };
+/** Chọn nguồn theo loại từ danh sách {path, text}: evidence giữ EVIDENCE_KEEP phiếu mới nhất mỗi (kind, scope.name); failure bỏ dữ liệu thử. */
+export function pickSources(kind, files) {
+  if (kind === 'contract') return files.filter((f) => f.path.endsWith('.schema.json'));
+  if (kind === 'failure') return files.filter((f) => f.path.endsWith('.failure-map.json') && !/(^|\/)(fixtures?|tests?|__tests__)\//.test(f.path));
+  const groups = new Map();
+  for (const f of files) { if (!f.path.startsWith('ledger/') || !f.path.endsWith('.json')) continue; const r = runOf(f.text); if (!r) continue;
+    const k = `${r.kind}\u0000${r.scope?.name ?? ''}`; (groups.get(k) ?? groups.set(k, []).get(k)).push({ f, at: `${r.started_at ?? ''}\u0000${r.run_id ?? ''}` }); }
+  return [...groups.values()].flatMap((g) => g.sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0)).slice(0, EVIDENCE_KEEP).map((x) => x.f));
 }
 
 /** Chọn adapter theo trường `schema` của tệp. Không nhận ra ⇒ null (người gọi báo UNSUPPORTED). */
@@ -317,7 +350,25 @@ export function assetsSelfTest(want) {
   // [2026-12-15 09:18 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 — tệp thư viện đã commit phải qua đúng bộ kiểm của loại (trước đây chỉ vector, tệp thật không được kiểm)
   { const dir = join(ROOT, 'library/_neuralese'); const names = existsSync(dir) ? readdirSync(dir).sort() : [];
     const bad = []; let n = 0;
-    for (const nm of names) { const d = JSON.parse(readFileSync(join(dir, nm), 'utf8')); n++; const e = nm.startsWith('frameworks-') ? checkFrameworks(d) : nm.startsWith('contracts-') ? checkContracts(d) : null; if (e === null) bad.push(`${nm}: tên tệp lạ`); else if (e.length) bad.push(`${nm}: ${e[0]}`); else if (nm !== `${nm.split('-')[0]}-${d.repo.split('/')[1].toLowerCase()}.json`) bad.push(`${nm}: tên không theo repo`); }
+    for (const nm of names) { const d = JSON.parse(readFileSync(join(dir, nm), 'utf8')); n++; const e = nm.startsWith('frameworks-') ? checkFrameworks(d) : libraryKindOf(nm) ? checkAssetFile(libraryKindOf(nm), d) : null; if (e === null) bad.push(`${nm}: tên tệp lạ`); else if (e.length) bad.push(`${nm}: ${e[0]}`); else if (nm !== `${nm.split('-')[0]}-${d.repo.split('/')[1].toLowerCase()}.json`) bad.push(`${nm}: tên không theo repo`); }
     want('ON-C9 thư viện thật: mọi tệp library/_neuralese/ qua bộ kiểm của loại, tên theo repo' + (bad.length ? ' — ' + bad.join('; ') : ''), n >= 1 && bad.length === 0); }
+  // [2026-12-15 10:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 — evidence + failure trong thư viện: vector chung với PHP, chọn nguồn
+  for (const [kind, tag] of [['evidence', 'EV'], ['failure', 'FK']]) {
+    const V = JSON.parse(readFileSync(join(ROOT, `schema/open-neuralese/${kind}.vectors.json`), 'utf8'));
+    const regen = V.sources.map((s) => assetItem(kind, s.text, { repo: V.base.repo, sha: V.base.source_sha, path: s.path }).item);
+    want(`ON-${tag}1 ${kind}: vector khớp mã (sinh lại vector khi đổi phép chiếu)`, JSON.stringify(regen) === JSON.stringify(V.base.items) && checkAssetFile(kind, V.base).length === 0);
+    const setp = (o, p, v) => { const k = p.split('.'); let y = o; for (const s of k.slice(0, -1)) y = y[s]; y[k.at(-1)] = v; };
+    want(`ON-${tag}2 ${kind}: mọi vector kiểm đúng kết luận`, V.cases.length >= 15 && V.cases.every((c) => { const d = structuredClone(V.base); for (const [p, v] of c.patch) setp(d, p, v); return (checkAssetFile(kind, d).length === 0) === c.valid; }));
+    want(`ON-${tag}3 ${kind}: chọn mức đúng vector; context trỏ blob ghim`, V.select.every((s) => { const it = V.base.items[s.item]; const r = selectLevel(it, { level: s.level, budget: s.budget }); const e = s.expect;
+      const pi = r.payload === it.essence ? 'essence' : r.payload === it.card ? 'card' : r.payload === null ? null : 'other';
+      return r.status === e.status && r.level === e.level && r.completeness === e.completeness && r.minimum_required_budget === e.minimum_required_budget && r.fetch === e.fetch && pi === e.payload_is; }));
+    want(`ON-${tag}4 ${kind}: tệp loại khác không lọt (schema_version của loại)`, checkAssetFile(kind, { ...V.base, schema_version: 'open_neuralese_contracts@1' }).length > 0 && checkAssetFile('contract', V.base).length > 0);
+  }
+  { const run = (kind, at, name, id) => ({ path: `ledger/x/${id}.json`, text: JSON.stringify({ schema: 'bizcity_verification_run@1', kind, run_id: id, started_at: at, scope: { name } }) });
+    const files = [...Array.from({ length: 7 }, (_, i) => run('checker', `2026-12-1${i}T00:00:00Z`, 'lint', `a${i}`)), run('test', '2026-12-01T00:00:00Z', 'lint', 'b0'), { path: 'ledger/x/note.json', text: '{"x":1}' }];
+    const got = pickSources('evidence', files).map((f) => f.path.slice(9, -5)).sort().join();
+    want('ON-EV5 evidence: giữ EVIDENCE_KEEP phiếu mới nhất mỗi (kind, scope), nhóm khác không bị cắt, tệp không phải phiếu bị bỏ', got === 'a2,a3,a4,a5,a6,b0');
+    const fm = pickSources('failure', ['web/A.failure-map.json', 'tools/fixtures/web/B.failure-map.json', 'x/test/C.failure-map.json', 'web/D.json'].map((path) => ({ path, text: '' }))).map((f) => f.path);
+    want('ON-FK5 failure: bỏ dữ liệu thử (fixtures/, test/) và tệp không phải bản đồ lỗi', fm.join() === 'web/A.failure-map.json'); }
   want('ON-A2 tất định + CRLF không đổi digest', JSON.stringify(projectFile(mapText, opt)) === JSON.stringify(projectFile(mapText, opt)) && projectFile(mapText, opt).provenance.source_digest === projectFile(lf(mapText).replace(/\n/g, '\r\n'), opt).provenance.source_digest);
 }

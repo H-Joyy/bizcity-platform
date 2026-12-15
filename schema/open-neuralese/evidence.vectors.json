@@ -1,0 +1,301 @@
+{
+  "$comment": "[2026-12-15 10:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 — vector chung Node (neuralese-assets.mjs#checkAssetFile('evidence'), silk-neuralese.mjs#selectLevel) ↔ PHP (TOL_Neuralese::parse_assets). Dữ liệu giả định, sha 1…1. Sinh lại khi đổi phép chiếu.",
+  "sources": [
+    {
+      "path": "ledger/neuralese/20261215T081917092Z-592c70133f179fa1.json",
+      "text": "{\n  \"schema\": \"bizcity_verification_run@1\",\n  \"repo\": \"bizcity-platform\",\n  \"app_id\": null,\n  \"source\": {\n    \"commit\": \"0f6190ac0b41249438213d5550096f69517e3d8f\",\n    \"dirty\": false,\n    \"source_digest\": \"sha256:d1cb8854610b7796fbe915710b53cfaf36df515a628956d7d0eeaa50072b4bcc\",\n    \"lock_digest\": null,\n    \"artifact_digest\": null,\n    \"core_version\": null,\n    \"app_version\": null\n  },\n  \"environment\": {\n    \"type\": \"local\",\n    \"os\": \"win32\",\n    \"arch\": \"x64\",\n    \"runtime\": \"node 24.15.0\",\n    \"db_engine\": null,\n    \"db_version\": null,\n    \"profile\": null,\n    \"machine_class\": null,\n    \"workload\": null\n  },\n  \"relations\": {\n    \"parent_run_id\": null,\n    \"retry_of\": null,\n    \"comparison_run_id\": null,\n    \"supersedes\": null,\n    \"failure_refs\": [],\n    \"capability_refs\": []\n  },\n  \"provenance\": {\n    \"type\": \"machine\",\n    \"tool\": \"bizcity-platform/tools/silk.mjs\",\n    \"tool_version\": \"open_neuralese@1 0.1.0\",\n    \"ci_run_ref\": null\n  },\n  \"run_id\": \"20261215T081917092Z-592c70133f179fa1\",\n  \"scope\": {\n    \"mode\": \"full\",\n    \"name\": \"neuralese-bench open-ketoan@ccaeb6910edf\",\n    \"checks\": [],\n    \"filter\": null\n  },\n  \"kind\": \"benchmark\",\n  \"runner\": \"node\",\n  \"runner_version\": \"24.15.0\",\n  \"recipe\": {\n    \"command\": [\n      \"node\",\n      \"tools/neuralese-bench.mjs\",\n      \"--repo\",\n      \"<open-ketoan>\",\n      \"--json\"\n    ],\n    \"config_digest\": null,\n    \"test_digest\": null,\n    \"fixture_digest\": null,\n    \"missing\": [\n      \"config_digest\",\n      \"test_digest\",\n      \"fixture_digest\"\n    ]\n  },\n  \"started_at\": \"2026-12-15T08:19:17.092Z\",\n  \"finished_at\": \"2026-12-15T08:19:24.441Z\",\n  \"duration_ms\": 7349,\n  \"status\": \"PASS\",\n  \"exit_code\": 0,\n  \"reason\": null,\n  \"counts\": {\n    \"level\": \"case\",\n    \"total\": 11,\n    \"passed\": 11,\n    \"failed\": 0,\n    \"skipped\": 0\n  },\n  \"metrics\": [\n    {\n      \"key\": \"neuralese.rules_lost\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"direction\": \"lower\",\n      \"profile\": \"open-ketoan docs/silk\",\n      \"sample_count\": 11,\n      \"stats\": {}\n    },\n    {\n      \"key\": \"neuralese.tokens_est.card\",\n      \"value\": 792,\n      \"unit\": \"tokens\",\n      \"direction\": \"lower\",\n      \"profile\": \"open-ketoan docs/silk\",\n      \"sample_count\": 11,\n      \"stats\": {}\n    },\n    {\n      \"key\": \"neuralese.tokens_est.essence\",\n      \"value\": 5775,\n      \"unit\": \"tokens\",\n      \"direction\": \"lower\",\n      \"profile\": \"open-ketoan docs/silk\",\n      \"sample_count\": 11,\n      \"stats\": {}\n    },\n    {\n      \"key\": \"silk.show.tokens_est.essence\",\n      \"value\": 6040,\n      \"unit\": \"tokens\",\n      \"direction\": \"lower\",\n      \"profile\": \"open-ketoan docs/silk\",\n      \"sample_count\": 11,\n      \"stats\": {}\n    },\n    {\n      \"key\": \"silk.tokens_est.context\",\n      \"value\": 11827,\n      \"unit\": \"tokens\",\n      \"direction\": \"lower\",\n      \"profile\": \"open-ketoan docs/silk\",\n      \"sample_count\": 11,\n      \"stats\": {}\n    },\n    {\n      \"key\": \"neuralese.essence_vs_context\",\n      \"value\": 0.512,\n      \"unit\": \"ratio\",\n      \"direction\": \"bounded\",\n      \"profile\": \"open-ketoan docs/silk\",\n      \"sample_count\": 11,\n      \"stats\": {}\n    },\n    {\n      \"key\": \"neuralese.essence_vs_show_essence\",\n      \"value\": 0.044,\n      \"unit\": \"ratio\",\n      \"direction\": \"bounded\",\n      \"profile\": \"open-ketoan docs/silk\",\n      \"sample_count\": 11,\n      \"stats\": {}\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"path\": \"ledger/neuralese/bench/open-ketoan-ccaeb6910edf.json\",\n      \"media_type\": \"application/json\",\n      \"sha256\": \"sha256:3f02cf2f4114356dcade27c3f88ec4d0e352f2e01523d93fbb4c212522880339\",\n      \"bytes\": 4649,\n      \"visibility\": \"public\",\n      \"availability\": \"present\"\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "ledger/neuralese/20261215T140314954Z-bbc909c988c8e8ab.json",
+      "text": "{\n  \"schema\": \"bizcity_verification_run@1\",\n  \"repo\": \"bizcity-platform\",\n  \"app_id\": null,\n  \"source\": {\n    \"commit\": \"3cc7206758ad6a9a3806d492fd3a6cb21253be7a\",\n    \"dirty\": false,\n    \"source_digest\": \"sha256:94cb386735fca839d16fb5bf82955484858c08def27ce09b560456ab15261967\",\n    \"lock_digest\": null,\n    \"artifact_digest\": null,\n    \"core_version\": null,\n    \"app_version\": null\n  },\n  \"environment\": {\n    \"type\": \"local\",\n    \"os\": \"win32\",\n    \"arch\": \"x64\",\n    \"runtime\": \"node 24.15.0\",\n    \"db_engine\": null,\n    \"db_version\": null,\n    \"profile\": null,\n    \"machine_class\": null,\n    \"workload\": null\n  },\n  \"relations\": {\n    \"parent_run_id\": null,\n    \"retry_of\": null,\n    \"comparison_run_id\": null,\n    \"supersedes\": null,\n    \"failure_refs\": [],\n    \"capability_refs\": []\n  },\n  \"provenance\": {\n    \"type\": \"machine\",\n    \"tool\": \"bizcity-platform/tools/lib/silk-neuralese.mjs\",\n    \"tool_version\": \"open_neuralese@1 0.1.0\",\n    \"ci_run_ref\": null\n  },\n  \"run_id\": \"20261215T140314954Z-bbc909c988c8e8ab\",\n  \"scope\": {\n    \"mode\": \"full\",\n    \"name\": \"ON-09/ON-10 tệp thư viện: _neuralese-open-ketoan.json (@2, workflow cùng phạm vi đồng ý, thiếu ngân sách ⇒ BUDGET_TOO_SMALL), frameworks-open-silk.json (4 bản ổn định, trust.verification null, context trỏ release-manifest.json), sha256 khớp library/manifest.json (thế hệ 32)\",\n    \"checks\": [\n      \"library.manifest_sha\",\n      \"library.check\",\n      \"workflow.levels\",\n      \"workflow.budget\",\n      \"framework.check\",\n      \"framework.levels\",\n      \"framework.budget\",\n      \"framework.not_certified\"\n    ],\n    \"filter\": null\n  },\n  \"kind\": \"checker\",\n  \"runner\": \"node\",\n  \"runner_version\": \"24.15.0\",\n  \"recipe\": {\n    \"command\": [\n      \"node\",\n      \"record-on0910.mjs\",\n      \"<bizcity-platform>\"\n    ],\n    \"config_digest\": null,\n    \"test_digest\": null,\n    \"fixture_digest\": \"sha256:ab34d87154eec157dd8d59aca3d6cc04c97a8b9b60a34950c643f325edf275d1\",\n    \"missing\": [\n      \"config_digest\",\n      \"test_digest\"\n    ]\n  },\n  \"started_at\": \"2026-12-15T14:03:14.954Z\",\n  \"finished_at\": \"2026-12-15T14:03:14.959Z\",\n  \"duration_ms\": 5,\n  \"status\": \"PASS\",\n  \"exit_code\": 0,\n  \"reason\": null,\n  \"counts\": {\n    \"level\": \"case\",\n    \"total\": 58,\n    \"passed\": 58,\n    \"failed\": 0,\n    \"skipped\": 0\n  },\n  \"metrics\": [\n    {\n      \"key\": \"neuralese.library.items\",\n      \"value\": 11,\n      \"unit\": \"count\",\n      \"direction\": \"bounded\",\n      \"profile\": \"library-files\",\n      \"sample_count\": 58,\n      \"stats\": {}\n    },\n    {\n      \"key\": \"neuralese.library.workflow_items\",\n      \"value\": 3,\n      \"unit\": \"count\",\n      \"direction\": \"bounded\",\n      \"profile\": \"library-files\",\n      \"sample_count\": 58,\n      \"stats\": {}\n    },\n    {\n      \"key\": \"neuralese.library.workflow_card_only\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"direction\": \"bounded\",\n      \"profile\": \"library-files\",\n      \"sample_count\": 58,\n      \"stats\": {}\n    },\n    {\n      \"key\": \"neuralese.library.frameworks\",\n      \"value\": 4,\n      \"unit\": \"count\",\n      \"direction\": \"bounded\",\n      \"profile\": \"library-files\",\n      \"sample_count\": 58,\n      \"stats\": {}\n    },\n    {\n      \"key\": \"neuralese.library.manifest_generation\",\n      \"value\": 32,\n      \"unit\": \"count\",\n      \"direction\": \"bounded\",\n      \"profile\": \"library-files\",\n      \"sample_count\": 58,\n      \"stats\": {}\n    }\n  ],\n  \"artifacts\": []\n}\n"
+    }
+  ],
+  "base": {
+    "schema_version": "open_neuralese_evidence@1",
+    "repo": "hoanganh8389/bizcity-platform",
+    "source_sha": "1111111111111111111111111111111111111111",
+    "items": [
+      {
+        "ref": "hoanganh8389/bizcity-platform:20261215T081917092Z-592c70133f179fa1",
+        "id": "20261215T081917092Z-592c70133f179fa1",
+        "path": "ledger/neuralese/20261215T081917092Z-592c70133f179fa1.json",
+        "scope": "content",
+        "url": "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/ledger/neuralese/20261215T081917092Z-592c70133f179fa1.json",
+        "source_digest": "sha256:4616606559a11a9945295222f6e1b32b13fec3c39c09cf3ed5d263bcb737af73",
+        "trust": {
+          "declared_by": "source-repo",
+          "verification": null
+        },
+        "tokens": {
+          "card": 36,
+          "essence": 256,
+          "context": 914
+        },
+        "card": "# benchmark PASS — neuralese-bench open-ketoan@ccaeb6910edf\nbizcity-platform@0f6190ac0b41 · 2026-12-15T08:19:17.092Z · 11 / 11 case đạt\n",
+        "essence": "# benchmark PASS — neuralese-bench open-ketoan@ccaeb6910edf\nbizcity-platform@0f6190ac0b41 · 2026-12-15T08:19:17.092Z · 11 / 11 case đạt\n## Số đo\n- neuralese.rules_lost = 0 count (lower; open-ketoan docs/silk)\n- neuralese.tokens_est.card = 792 tokens (lower; open-ketoan docs/silk)\n- neuralese.tokens_est.essence = 5775 tokens (lower; open-ketoan docs/silk)\n- silk.show.tokens_est.essence = 6040 tokens (lower; open-ketoan docs/silk)\n- silk.tokens_est.context = 11827 tokens (lower; open-ketoan docs/silk)\n- neuralese.essence_vs_context = 0.512 ratio (bounded; open-ketoan docs/silk)\n- neuralese.essence_vs_show_essence = 0.044 ratio (bounded; open-ketoan docs/silk)\n## Cách chạy\nnode tools/neuralese-bench.mjs --repo <open-ketoan> --json · node 24.15.0 · win32\n## Tệp kèm\n- ledger/neuralese/bench/open-ketoan-ccaeb6910edf.json sha256:3f02cf2f4114356dcade27c3f88ec4d0e352f2e01523d93fbb4c212522880339\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n- recipe thiếu fixture_digest\n"
+      },
+      {
+        "ref": "hoanganh8389/bizcity-platform:20261215T140314954Z-bbc909c988c8e8ab",
+        "id": "20261215T140314954Z-bbc909c988c8e8ab",
+        "path": "ledger/neuralese/20261215T140314954Z-bbc909c988c8e8ab.json",
+        "scope": "content",
+        "url": "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/ledger/neuralese/20261215T140314954Z-bbc909c988c8e8ab.json",
+        "source_digest": "sha256:5edf9584d1c2c3162f59e5479899c8fcf3d2fac7d3d1fdb2ebc8a10badde27e6",
+        "trust": {
+          "declared_by": "source-repo",
+          "verification": null
+        },
+        "tokens": {
+          "card": 102,
+          "essence": 274,
+          "context": 851
+        },
+        "card": "# checker PASS — ON-09/ON-10 tệp thư viện: _neuralese-open-ketoan.json (@2, workflow cùng phạm vi đồng ý, thiếu ngân sách ⇒ BUDGET_TOO_SMALL), frameworks-open-silk.json (4 bản ổn định, trust.verification null, context trỏ release-manifest.json), sha256 khớp library/manifest.json (thế hệ 32)\nbizcity-platform@3cc7206758ad · 2026-12-15T14:03:14.954Z · 58 / 58 case đạt\n",
+        "essence": "# checker PASS — ON-09/ON-10 tệp thư viện: _neuralese-open-ketoan.json (@2, workflow cùng phạm vi đồng ý, thiếu ngân sách ⇒ BUDGET_TOO_SMALL), frameworks-open-silk.json (4 bản ổn định, trust.verification null, context trỏ release-manifest.json), sha256 khớp library/manifest.json (thế hệ 32)\nbizcity-platform@3cc7206758ad · 2026-12-15T14:03:14.954Z · 58 / 58 case đạt\n## Kiểm\n- library.manifest_sha\n- library.check\n- workflow.levels\n- workflow.budget\n- framework.check\n- framework.levels\n- framework.budget\n- framework.not_certified\n## Số đo\n- neuralese.library.items = 11 count (bounded; library-files)\n- neuralese.library.workflow_items = 3 count (bounded; library-files)\n- neuralese.library.workflow_card_only = 0 count (bounded; library-files)\n- neuralese.library.frameworks = 4 count (bounded; library-files)\n- neuralese.library.manifest_generation = 32 count (bounded; library-files)\n## Cách chạy\nnode record-on0910.mjs <bizcity-platform> · node 24.15.0 · win32\n## Cảnh báo\n- recipe thiếu config_digest\n- recipe thiếu test_digest\n"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "đúng",
+      "patch": [],
+      "valid": true
+    },
+    {
+      "name": "schema lạ",
+      "patch": [
+        [
+          "schema_version",
+          "open_neuralese_contracts@1"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "thừa trường",
+      "patch": [
+        [
+          "items.0.extra",
+          1
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "ref không khớp",
+      "patch": [
+        [
+          "items.0.ref",
+          "o/r:20261215T081917092Z-592c70133f179fa1"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "trùng id",
+      "patch": [
+        [
+          "items.1.id",
+          "20261215T081917092Z-592c70133f179fa1"
+        ],
+        [
+          "items.1.ref",
+          "hoanganh8389/bizcity-platform:20261215T081917092Z-592c70133f179fa1"
+        ],
+        [
+          "items.1.path",
+          "ledger/neuralese/20261215T081917092Z-592c70133f179fa1.json"
+        ],
+        [
+          "items.1.url",
+          "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/ledger/neuralese/20261215T081917092Z-592c70133f179fa1.json"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "scope card",
+      "patch": [
+        [
+          "items.0.scope",
+          "card"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "url sang commit khác",
+      "patch": [
+        [
+          "items.0.url",
+          "https://github.com/hoanganh8389/bizcity-platform/blob/2222222222222222222222222222222222222222/ledger/neuralese/20261215T081917092Z-592c70133f179fa1.json"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "đường dẫn có ..",
+      "patch": [
+        [
+          "items.0.path",
+          "ledger/../neuralese/20261215T081917092Z-592c70133f179fa1.json"
+        ],
+        [
+          "items.0.url",
+          "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/ledger/../neuralese/20261215T081917092Z-592c70133f179fa1.json"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "source_sha sai dạng",
+      "patch": [
+        [
+          "source_sha",
+          "abc"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "tự nhận chứng nhận",
+      "patch": [
+        [
+          "items.0.trust.verification",
+          "PASS"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "digest sai dạng",
+      "patch": [
+        [
+          "items.0.source_digest",
+          "sha256:xyz"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "token âm",
+      "patch": [
+        [
+          "items.0.tokens.card",
+          -1
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "thẻ rỗng",
+      "patch": [
+        [
+          "items.0.card",
+          ""
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "mã không phải run_id",
+      "patch": [
+        [
+          "items.0.id",
+          "abc"
+        ],
+        [
+          "items.0.ref",
+          "hoanganh8389/bizcity-platform:abc"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "đường dẫn ngoài ledger/",
+      "patch": [
+        [
+          "items.0.path",
+          "docs/x.json"
+        ],
+        [
+          "items.0.url",
+          "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/docs/x.json"
+        ]
+      ],
+      "valid": false
+    }
+  ],
+  "select": [
+    {
+      "name": "essence không ngân sách",
+      "item": 0,
+      "level": "essence",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L1",
+        "completeness": "essence",
+        "minimum_required_budget": 256,
+        "fetch": null,
+        "payload_is": "essence"
+      }
+    },
+    {
+      "name": "thiếu ngân sách ⇒ thẻ",
+      "item": 0,
+      "level": "essence",
+      "budget": 255,
+      "expect": {
+        "status": "BUDGET_TOO_SMALL",
+        "level": "L0",
+        "completeness": "card-only",
+        "minimum_required_budget": 256,
+        "fetch": null,
+        "payload_is": "card"
+      }
+    },
+    {
+      "name": "thiếu cả thẻ",
+      "item": 0,
+      "level": "essence",
+      "budget": 0,
+      "expect": {
+        "status": "BUDGET_TOO_SMALL",
+        "level": null,
+        "completeness": "none",
+        "minimum_required_budget": 256,
+        "fetch": null,
+        "payload_is": null
+      }
+    },
+    {
+      "name": "thẻ",
+      "item": 1,
+      "level": "card",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L0",
+        "completeness": "card-only",
+        "minimum_required_budget": 102,
+        "fetch": null,
+        "payload_is": "card"
+      }
+    },
+    {
+      "name": "context ⇒ tải blob ghim commit",
+      "item": 0,
+      "level": "context",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L2",
+        "completeness": "full",
+        "minimum_required_budget": 914,
+        "fetch": "https://raw.githubusercontent.com/hoanganh8389/bizcity-platform/1111111111111111111111111111111111111111/ledger/neuralese/20261215T081917092Z-592c70133f179fa1.json",
+        "payload_is": null
+      }
+    }
+  ]
+}
