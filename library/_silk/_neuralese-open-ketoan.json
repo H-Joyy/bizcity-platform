@@ -1,12 +1,12 @@
 {
   "schema_version": "open_neuralese_library@2",
-  "source_sha": "322df45f1654e16765632bc83e969f5199861404",
+  "source_sha": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
   "repo": "hoanganh8389/open-ketoan",
   "items": [
     {
       "ref": "hoanganh8389/open-ketoan:accounting.debt-reconciliation",
       "id": "accounting.debt-reconciliation",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/accounting.debt-reconciliation.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/accounting.debt-reconciliation.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -48,7 +48,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:accounting.posting-traceability",
       "id": "accounting.posting-traceability",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/accounting.posting-traceability.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/accounting.posting-traceability.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -90,7 +90,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:catalog.combo-identity",
       "id": "catalog.combo-identity",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/catalog.combo-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/catalog.combo-identity.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -131,7 +131,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:catalog.item-identity",
       "id": "catalog.item-identity",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/catalog.item-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/catalog.item-identity.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -176,7 +176,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fefo-picking",
       "id": "inventory.fefo-picking",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.fefo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.fefo-picking.silk.md",
       "scope": "content",
       "version": "0.3.0",
       "language": "vi",
@@ -232,7 +232,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fifo-costing",
       "id": "inventory.fifo-costing",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.fifo-costing.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.fifo-costing.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -272,7 +272,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fifo-picking",
       "id": "inventory.fifo-picking",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.fifo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.fifo-picking.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -318,7 +318,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.short-receipt-return",
       "id": "inventory.short-receipt-return",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.short-receipt-return.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.short-receipt-return.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -359,7 +359,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
       "id": "inventory.stock-transfer",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.stock-transfer.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.stock-transfer.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -415,7 +415,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.transfer-request",
       "id": "inventory.transfer-request",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.transfer-request.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.transfer-request.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -470,14 +470,14 @@
     {
       "ref": "hoanganh8389/open-ketoan:pricing.fixed-selling-price",
       "id": "pricing.fixed-selling-price",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/pricing.fixed-selling-price.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/pricing.fixed-selling-price.silk.md",
       "scope": "content",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "language": "vi",
       "intent": "Khai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:84773ed4edc6dd3c211509a78980098465eff4136bd580db9a904191711328ca",
+      "source_digest": "sha256:dd7ae20f4a6625d74556c8c0e1d21bcc04ca57535f05ee3013e2152bc2bce872",
       "sources_pinned_at": "6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb",
       "trust": {
         "declared_by": "source-repo",
@@ -486,12 +486,9 @@
         "verification": "none",
         "acceptance": "pending",
         "open_decisions": [
-          "Q8",
-          "Q1",
-          "Q7",
-          "Q2"
+          "Q8"
         ],
-        "unresolved_conflicts": 3
+        "unresolved_conflicts": 2
       },
       "constraints": {
         "rule_ids": [
@@ -521,11 +518,11 @@
       },
       "tokens": {
         "card": 108,
-        "essence": 1742,
-        "context": 2528
+        "essence": 1725,
+        "context": 2595
       },
       "card": "# pricing.fixed-selling-price — Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)\nKhai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động.\nspec: decided · mã: partial · kiểm: none · nghiệm thu: pending · ghim 6c989f417\n",
-      "essence": "# pricing.fixed-selling-price — Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)\nKhai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động.\nspec: decided · mã: partial · kiểm: none · nghiệm thu: pending · ghim 6c989f417\n## Ý định\n- Biết ngay giá bán đạt tỷ lệ lãi yêu cầu cho từng đơn vị tính mà không tính tay, không đụng bảng giá công ty và chứng từ đã lập. Ngoài phạm vi: sổ cái, định khoản, cách tính giá vốn. Cảnh báo: giá làm gốc là giá mua NCC cao nhất, không phải giá vốn; mã có giá mua sẽ đổi giá bán khi cập nhật (giá mua cao hơn giá vốn thì giá bán tăng).\n## Quy tắc hiện hành\nR01 [policy] Giá = làm tròn (giá làm gốc × hệ số quy đổi × (1 + tỷ lệ lãi / 100) × (1 + thuế bán ra / 100)) đến 500 đ gần nhất, điểm giữa làm tròn lên. Giá làm gốc theo R11 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaCoDinh; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR02 [decision] Bỏ (chốt Q1 ngày 14/12): giá có nhân thuế bán ra, vì bảng giá bán là giá đã gồm thuế; xem R01 ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR03 [policy] Mỗi đơn vị tính tính và làm tròn riêng, nên giá thùng có thể khác số lon × giá lon ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaCoDinh⟩\nR04 [invariant] Không ghi đè bảng giá khác (công ty, chi nhánh), không hồi tố chứng từ đã lập; chỉ ghi bảng tự động ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR05 [invariant] Một ô giá cho mỗi bảng giá × mã hàng × đơn vị tính; ghi lại cùng dữ liệu không tạo dòng trùng ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR06 [exception] Thiếu cả giá mua NCC lẫn giá vốn, giá làm gốc bằng 0, thiếu tỷ lệ lãi, tỷ lệ âm hoặc hệ số sai: cảnh báo, giữ giá cũ ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR07 [policy] Tỷ lệ 0% được phép, tỷ lệ âm không. Mặt hàng ngừng theo dõi hoặc không bán bị gỡ khỏi bảng tự động ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR08 [policy] Tự tính lại khi lưu mặt hàng, khi sửa hay xoá giá mua (MH38, thẻ Giá mua ở DM10, nhập Excel giá mua) cùng giao dịch, khi tính giá vốn, và khi bấm Cập nhật giá tự động ⟨docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR09 [policy] Mỗi lần đổi ghi giá cũ, giá mới và trạng thái vào nhật ký thao tác. Xuất Excel lịch sử để đợt sau (Q8) ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR10 [invariant] Chạy lại bao nhiêu lần cũng ra cùng kết quả. Chưa thấy chặn lượt tính cũ ghi đè giá mới (FR13 cũ) ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR11 [policy] Giá làm gốc = giá mua NCC cao nhất còn hiệu lực hôm nay, trên mọi NCC, mọi chi nhánh và cả dòng giá chung; quy về chưa thuế và về ĐVT gốc. Mã chưa khai giá mua thì lấy giá vốn bình quân kỳ đã tính gần nhất ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaMuaNccCaoNhat; apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaVonApGia; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR12 [decision] Một bảng tự động duy nhất, giữ mã TU-DONG (không thêm CO-DINH), chung toàn công ty; thứ tự lấy giá ở máy bán theo NT-DM-024 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#bangGiaTuDong; db/migrations/0242_gia_ban_tu_dong.sql; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR13 [policy] Tỷ lệ lãi kế thừa theo thứ tự mặt hàng → nhóm → nhãn → ngành ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR14 [policy] Màn gợi ý giá ghi nguồn giá làm gốc (NCC, chi nhánh, giá, số giá mua đã so) và nút mở MH38 lọc sẵn dòng cao nhất; nguồn là giá vốn thì mở ACC49 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#tenNguon; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\n## Chưa quyết\n- Chỉ còn xuất Excel lịch sử giá (Q8, để đợt sau). Q1–Q7 đã chốt ở NT-DM-025; Q2 bị NT-DM-027 thay.\n## Quyết định\nNgày · Câu · Chốt · Nguồn\n14/12/2026 · Q1 thuế · Nhân (1 + thuế bán ra) ngay trong giá · NT-DM-025 §4\n14/12/2026 · Q3, Q4, Q6 bảng giá · Một bảng TU-DONG chung, đổi sang công thức này · NT-DM-025 §4\n14/12/2026 · Q5, Q7, Q8 · Kế thừa tỷ lệ; giữ quyền DM10, DM14; lịch sử ở nhật ký thao tác · NT-DM-025 §4\n15/12/2026 · Q2 giá làm gốc · Giá mua NCC cao nhất, không có thì giá vốn bình quân (thay \"không lấy giá mua NCC\" của 14/12) · NT-DM-027 §2\n## Mâu thuẫn chưa giải\n- Ghi chú trong mã còn chữ cũ. Dấu thay đổi đầu apps/api/src/modules/catalog/gia-ty-le-lai.ts còn ghi \"KHÔNG nhân thuế\"; ghi chú của bảng TU-DONG (#bangGiaTuDong) còn ghi \"giá vốn ×\" dù giá làm gốc nay là giá mua NCC. Hàm và test đã đúng chốt; chỉ chữ cũ.\n- NT-DM-025 chưa trỏ sang NT-DM-027. Ai đọc riêng phiếu 025 sẽ thấy Q2 \"không lấy giá mua NCC\".\n- Bốn mâu thuẫn của bản 0.1.x (gồm thuế hay chưa, hai công thức, thiếu giá vốn, một hay hai bảng) đã giải bằng chốt Q1, Q2, Q3.\n## Màn và mockup\nMàn · Đang có\nM01 · DM10 Mặt hàng, thẻ Giá bán · giá bảng TU-DONG từng ĐVT, ô tỷ lệ lãi, câu nguồn giá làm gốc và nút Xem mở MH38 / ACC49 (R14)\nM02 · DM14 Bảng giá bán · bảng tự động chỉ đọc; xem trước theo tỷ lệ lãi với cột \"Giá làm gốc\" và nguồn (R14)\nMH38 Bảng giá mua · nhận ?sku=&ncc=&cn= để mở bảng chi tiết lọc sẵn\n- Mockup của bản đề xuất: docs/dac-ta-nghiep-vu/gia-ban-co-dinh/mockup-m01.svg, mockup-m02.svg (vẽ trước chốt, cột CO-DINH riêng không còn). Đã dùng tới R14, FR13, UAT19, Q8; lần sau đánh số tiếp.\n## Dùng lại\n- Công thức, cách chọn giá làm gốc và cách xử lý thiếu dữ liệu dùng lại được. Trước khi dùng phải trả lời: bảng giá của mình gồm thuế hay chưa, và giá làm gốc là giá mua hay giá vốn.\n",
+      "essence": "# pricing.fixed-selling-price — Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)\nKhai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động.\nspec: decided · mã: partial · kiểm: none · nghiệm thu: pending · ghim 6c989f417\n## Ý định\n- Biết ngay giá bán đạt tỷ lệ lãi yêu cầu cho từng đơn vị tính mà không tính tay, không đụng bảng giá công ty và chứng từ đã lập. Ngoài phạm vi: sổ cái, định khoản, cách tính giá vốn. Cảnh báo: giá làm gốc là giá mua NCC cao nhất, không phải giá vốn; mã có giá mua sẽ đổi giá bán khi cập nhật (giá mua cao hơn giá vốn thì giá bán tăng).\n## Quy tắc hiện hành\nR01 [policy] Giá = làm tròn (giá làm gốc × hệ số quy đổi × (1 + tỷ lệ lãi / 100) × (1 + thuế bán ra / 100)) đến 500 đ gần nhất, điểm giữa làm tròn lên. Giá làm gốc theo R11 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaCoDinh; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR02 [decision] Bỏ (chốt Q1 ngày 14/12): giá có nhân thuế bán ra, vì bảng giá bán là giá đã gồm thuế; xem R01 ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR03 [policy] Mỗi đơn vị tính tính và làm tròn riêng, nên giá thùng có thể khác số lon × giá lon ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaCoDinh⟩\nR04 [invariant] Không ghi đè bảng giá khác (công ty, chi nhánh), không hồi tố chứng từ đã lập; chỉ ghi bảng tự động ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR05 [invariant] Một ô giá cho mỗi bảng giá × mã hàng × đơn vị tính; ghi lại cùng dữ liệu không tạo dòng trùng ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR06 [exception] Thiếu cả giá mua NCC lẫn giá vốn, giá làm gốc bằng 0, thiếu tỷ lệ lãi, tỷ lệ âm hoặc hệ số sai: cảnh báo, giữ giá cũ ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR07 [policy] Tỷ lệ 0% được phép, tỷ lệ âm không. Mặt hàng ngừng theo dõi hoặc không bán bị gỡ khỏi bảng tự động ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR08 [policy] Tự tính lại khi lưu mặt hàng, khi sửa hay xoá giá mua (MH38, thẻ Giá mua ở DM10, nhập Excel giá mua) cùng giao dịch, khi tính giá vốn, và khi bấm Cập nhật giá tự động ⟨docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR09 [policy] Mỗi lần đổi ghi giá cũ, giá mới và trạng thái vào nhật ký thao tác. Xuất Excel lịch sử để đợt sau (Q8) ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR10 [invariant] Chạy lại bao nhiêu lần cũng ra cùng kết quả. Chưa thấy chặn lượt tính cũ ghi đè giá mới (FR13 cũ) ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR11 [policy] Giá làm gốc = giá mua NCC cao nhất còn hiệu lực hôm nay, trên mọi NCC, mọi chi nhánh và cả dòng giá chung; quy về chưa thuế và về ĐVT gốc. Mã chưa khai giá mua thì lấy giá vốn bình quân kỳ đã tính gần nhất ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaMuaNccCaoNhat; apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaVonApGia; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR12 [decision] Một bảng tự động duy nhất, giữ mã TU-DONG (không thêm CO-DINH), chung toàn công ty; thứ tự lấy giá ở máy bán theo NT-DM-024 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#bangGiaTuDong; db/migrations/0242_gia_ban_tu_dong.sql; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR13 [policy] Tỷ lệ lãi kế thừa theo thứ tự mặt hàng → nhóm → nhãn → ngành ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR14 [policy] Màn gợi ý giá ghi nguồn giá làm gốc (NCC, chi nhánh, giá, số giá mua đã so) và nút mở MH38 lọc sẵn dòng cao nhất; nguồn là giá vốn thì mở ACC49 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#tenNguon; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\n## Chưa quyết\n- Q8: xuất Excel lịch sử giá, để đợt sau.\n## Quyết định\nNgày · Câu · Chốt · Nguồn\n14/12/2026 · Q1 thuế · Nhân (1 + thuế bán ra) ngay trong giá · NT-DM-025 §4\n14/12/2026 · Q3, Q4, Q6 bảng giá · Một bảng TU-DONG chung, đổi sang công thức này · NT-DM-025 §4\n14/12/2026 · Q5, Q7, Q8 · Kế thừa tỷ lệ; giữ quyền DM10, DM14; lịch sử ở nhật ký thao tác · NT-DM-025 §4\n15/12/2026 · Q2 giá làm gốc · Giá mua NCC cao nhất, không có thì giá vốn bình quân (thay \"không lấy giá mua NCC\" của 14/12) · NT-DM-027 §2\n- Bốn mâu thuẫn của bản 0.1.x (gồm thuế hay chưa, hai công thức, thiếu giá vốn, một hay hai bảng) đã giải bằng các chốt trên.\n## Mâu thuẫn chưa giải\n- Ghi chú trong mã còn chữ cũ. Dấu thay đổi đầu apps/api/src/modules/catalog/gia-ty-le-lai.ts còn ghi \"KHÔNG nhân thuế\"; ghi chú của bảng TU-DONG (#bangGiaTuDong) còn ghi \"giá vốn ×\" dù giá làm gốc nay là giá mua NCC. Hàm và test đã đúng chốt; chỉ chữ cũ.\n- NT-DM-025 chưa trỏ sang NT-DM-027. Ai đọc riêng phiếu 025 sẽ thấy Q2 \"không lấy giá mua NCC\".\n## Màn và mockup\nMàn · Đang có\nM01 · DM10 Mặt hàng, thẻ Giá bán · giá bảng TU-DONG từng ĐVT, ô tỷ lệ lãi, câu nguồn giá làm gốc và nút Xem mở MH38 / ACC49 (R14)\nM02 · DM14 Bảng giá bán · bảng tự động chỉ đọc; xem trước theo tỷ lệ lãi với cột \"Giá làm gốc\" và nguồn (R14)\nMH38 Bảng giá mua · nhận ?sku=&ncc=&cn= để mở bảng chi tiết lọc sẵn\n- Mockup của bản đề xuất: docs/dac-ta-nghiep-vu/gia-ban-co-dinh/mockup-m01.svg, mockup-m02.svg (vẽ trước chốt, cột CO-DINH riêng không còn). Đã dùng tới R14, FR13, UAT19, Q8; lần sau đánh số tiếp.\n## Dùng lại\n- Công thức, cách chọn giá làm gốc và cách xử lý thiếu dữ liệu dùng lại được. Trước khi dùng phải trả lời: bảng giá của mình gồm thuế hay chưa, và giá làm gốc là giá mua hay giá vốn.\n",
       "workflow": null
     }
   ]
