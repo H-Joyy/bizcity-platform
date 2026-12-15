@@ -1,0 +1,148 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "repo": "bizcity-platform",
+  "app_id": null,
+  "source": {
+    "commit": "e2f8e9e7c9b2e9b4241bf40b3bdacecd1e324466",
+    "dirty": false,
+    "source_digest": "sha256:20a87cc15f33ccadff858bcad4bed9cd97a47e1a369c6a8af3029a5e23787fc9",
+    "lock_digest": null,
+    "artifact_digest": null,
+    "core_version": null,
+    "app_version": null
+  },
+  "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node 24.15.0",
+    "db_engine": null,
+    "db_version": null,
+    "profile": null,
+    "machine_class": null,
+    "workload": null
+  },
+  "relations": {
+    "parent_run_id": null,
+    "retry_of": null,
+    "comparison_run_id": null,
+    "supersedes": null,
+    "failure_refs": [],
+    "capability_refs": []
+  },
+  "provenance": {
+    "type": "machine",
+    "tool": "bizcity-platform/tools/lib/neuralese-assets.mjs",
+    "tool_version": "open_neuralese@1 0.1.0",
+    "ci_run_ref": null
+  },
+  "run_id": "20261215T105138700Z-c9208d1fd26b66a0",
+  "scope": {
+    "mode": "full",
+    "name": "projectFile trên mọi phiếu chạy trong ledger/, fixture bản đồ lỗi và mọi schema/**/*.schema.json: 3 mức khớp schema, thiếu ngân sách ⇒ BUDGET_TOO_SMALL, bản đồ lỗi không tự chứng nhận",
+    "checks": [
+      "schema.card",
+      "schema.essence",
+      "schema.context",
+      "budget.too_small",
+      "failure.trust_null"
+    ],
+    "filter": null
+  },
+  "kind": "test",
+  "runner": "node",
+  "runner_version": "24.15.0",
+  "recipe": {
+    "command": [
+      "node",
+      "record-on08c.mjs",
+      "<bizcity-platform>"
+    ],
+    "config_digest": null,
+    "test_digest": null,
+    "fixture_digest": "sha256:6288345a46d260ef2817746001079732c01337ea0a2708a82de92d385a784656",
+    "missing": [
+      "config_digest",
+      "test_digest"
+    ]
+  },
+  "started_at": "2026-12-15T10:51:38.700Z",
+  "finished_at": "2026-12-15T10:51:38.816Z",
+  "duration_ms": 116,
+  "status": "PASS",
+  "exit_code": 0,
+  "reason": null,
+  "counts": {
+    "level": "case",
+    "total": 200,
+    "passed": 200,
+    "failed": 0,
+    "skipped": 0
+  },
+  "metrics": [
+    {
+      "key": "neuralese.assets.evidence",
+      "value": 25,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure + schema/",
+      "sample_count": 50,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.assets.failure_knowledge",
+      "value": 2,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure + schema/",
+      "sample_count": 50,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.assets.contract_schema",
+      "value": 23,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure + schema/",
+      "sample_count": 50,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.files.unsupported",
+      "value": 7,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure + schema/",
+      "sample_count": 50,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.tokens_est.card.total",
+      "value": 2484,
+      "unit": "tokens",
+      "direction": "lower",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure + schema/",
+      "sample_count": 50,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.tokens_est.essence.total",
+      "value": 21928,
+      "unit": "tokens",
+      "direction": "lower",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure + schema/",
+      "sample_count": 50,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.tokens_est.context.total",
+      "value": 71341,
+      "unit": "tokens",
+      "direction": "lower",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure + schema/",
+      "sample_count": 50,
+      "stats": {}
+    }
+  ],
+  "artifacts": []
+}
