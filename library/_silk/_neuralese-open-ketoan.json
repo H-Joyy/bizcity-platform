@@ -1,20 +1,20 @@
 {
   "schema_version": "open_neuralese_library@2",
-  "source_sha": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
+  "source_sha": "5e95e71ef022c1863bb01696449b91762f2f28d5",
   "repo": "hoanganh8389/open-ketoan",
   "items": [
     {
       "ref": "hoanganh8389/open-ketoan:accounting.debt-reconciliation",
       "id": "accounting.debt-reconciliation",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/accounting.debt-reconciliation.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/accounting.debt-reconciliation.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
       "intent": "Biết từng khoản nợ còn bao nhiêu, ghép tiền trả với chứng từ, in biên bản đối chiếu, sổ công nợ khớp sổ cái.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:7fbda81017868dc29a4eb9c303d05c172c8fa77c105e48f028aaed65835d9489",
-      "sources_pinned_at": "7157f5ccff761243c959603024c56bf2a55a5860",
+      "source_digest": "sha256:37e1e1001c23f3d3a5450f4e3c490e69410e7a52f5970f304ac39326a8b4b0cd",
+      "sources_pinned_at": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
       "trust": {
         "declared_by": "source-repo",
         "spec": "mixed",
@@ -39,24 +39,24 @@
       "tokens": {
         "card": 83,
         "essence": 472,
-        "context": 1017
+        "context": 1059
       },
-      "card": "# accounting.debt-reconciliation — Đối trừ, đối chiếu và khớp công nợ\nBiết từng khoản nợ còn bao nhiêu, ghép tiền trả với chứng từ, in biên bản đối chiếu, sổ công nợ khớp sổ cái.\nspec: mixed · mã: implemented · kiểm: none · nghiệm thu: not-recorded · ghim 7157f5ccf\n",
-      "essence": "# accounting.debt-reconciliation — Đối trừ, đối chiếu và khớp công nợ\nBiết từng khoản nợ còn bao nhiêu, ghép tiền trả với chứng từ, in biên bản đối chiếu, sổ công nợ khớp sổ cái.\nspec: mixed · mã: implemented · kiểm: none · nghiệm thu: not-recorded · ghim 7157f5ccf\n## Ý định\n- Ba việc khác nhau: đối trừ khoản trả với khoản nợ; biên bản đối chiếu hai bên ký; phép kiểm sổ chi tiết khớp sổ cái. Chữ ký đối chiếu của bên kia chưa được lưu trong phần mềm.\n## Quy tắc hiện hành\nR01 Tài khoản công nợ bắt buộc có đối tượng trên dòng ⟨docs/rules/RULE-LEDGER.md; packages/kernel/src/modules/ledger/ledger.service.ts#validateLines⟩\nR02 Khoản nợ là dữ liệu dẫn xuất, cập nhật trong giao dịch ghi sổ, dựng lại được ⟨docs/rules/RULE-LEDGER.md; packages/kernel/src/modules/debts/debt.service.ts#syncDebtItems⟩\nR03 Đối trừ ghép một khoản Nợ với một khoản Có cùng đối tượng, cùng tài khoản, không vượt số còn; khác tài khoản phải lập bút toán ⟨packages/kernel/src/modules/debts/debt.service.ts#allocate⟩\nR04 Tự đối trừ: khoản đến hạn cũ nhất trước ⟨packages/kernel/src/modules/debts/debt.service.ts#autoAllocate⟩\nR05 Biên bản: đầu kỳ, phát sinh, cuối kỳ theo tài khoản; số dương là đối tượng còn nợ ⟨docs/huong-dan/doi-chieu-cong-no.md; apps/api/src/phan-he/ke-toan/reports/debt-confirmation.ts#debtConfirmation⟩\nR06 Số còn lại của sổ chi tiết bằng số dư sổ cái theo đối tượng và tài khoản (cảnh báo) ⟨packages/kernel/src/modules/ledger/balance.diagnostics.ts⟩\n## Dùng lại\n- Đối trừ và khớp sổ đi qua kernel. Không dựng sổ công nợ song song.\n",
+      "card": "# accounting.debt-reconciliation — Đối trừ, đối chiếu và khớp công nợ\nBiết từng khoản nợ còn bao nhiêu, ghép tiền trả với chứng từ, in biên bản đối chiếu, sổ công nợ khớp sổ cái.\nspec: mixed · mã: implemented · kiểm: none · nghiệm thu: not-recorded · ghim b68e8fe61\n",
+      "essence": "# accounting.debt-reconciliation — Đối trừ, đối chiếu và khớp công nợ\nBiết từng khoản nợ còn bao nhiêu, ghép tiền trả với chứng từ, in biên bản đối chiếu, sổ công nợ khớp sổ cái.\nspec: mixed · mã: implemented · kiểm: none · nghiệm thu: not-recorded · ghim b68e8fe61\n## Ý định\n- Ba việc khác nhau: đối trừ khoản trả với khoản nợ; biên bản đối chiếu hai bên ký; phép kiểm sổ chi tiết khớp sổ cái. Chữ ký đối chiếu của bên kia chưa được lưu trong phần mềm.\n## Quy tắc hiện hành\nR01 Tài khoản công nợ bắt buộc có đối tượng trên dòng ⟨docs/rules/RULE-LEDGER.md; packages/kernel/src/modules/ledger/ledger.service.ts#validateLines⟩\nR02 Khoản nợ là dữ liệu dẫn xuất, cập nhật trong giao dịch ghi sổ, dựng lại được ⟨docs/rules/RULE-LEDGER.md; packages/kernel/src/modules/debts/debt.service.ts#syncDebtItems⟩\nR03 Đối trừ ghép một khoản Nợ với một khoản Có cùng đối tượng, cùng tài khoản, không vượt số còn; khác tài khoản phải lập bút toán ⟨packages/kernel/src/modules/debts/debt.service.ts#allocate⟩\nR04 Tự đối trừ: khoản đến hạn cũ nhất trước ⟨packages/kernel/src/modules/debts/debt.service.ts#autoAllocate⟩\nR05 Biên bản: đầu kỳ, phát sinh, cuối kỳ theo tài khoản; số dương là đối tượng còn nợ ⟨docs/huong-dan/doi-chieu-cong-no.md; apps/api/src/phan-he/ke-toan/reports/debt-confirmation.ts#debtConfirmation⟩\nR06 Số còn lại của sổ chi tiết bằng số dư sổ cái theo đối tượng và tài khoản (cảnh báo) ⟨packages/kernel/src/modules/ledger/balance.diagnostics.ts⟩\n## Dùng lại\n- Đối trừ và khớp sổ đi qua kernel. Không dựng sổ công nợ song song.\n",
       "workflow": null
     },
     {
       "ref": "hoanganh8389/open-ketoan:accounting.posting-traceability",
       "id": "accounting.posting-traceability",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/accounting.posting-traceability.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/accounting.posting-traceability.silk.md",
       "scope": "content",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "language": "vi",
       "intent": "Mọi bút toán đi qua một cửa, không sửa xoá, lần ngược được về chứng từ gốc và chuỗi liên quan.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:f5435fb1aa36de1a535457159ba73525ef266203094b9281681b70d0d84b2e60",
-      "sources_pinned_at": "7157f5ccff761243c959603024c56bf2a55a5860",
+      "source_digest": "sha256:53f8ba8c9014f7bf8a96b5892b1f574fc6dda64c20e3d49e520878b717b3e05e",
+      "sources_pinned_at": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
       "trust": {
         "declared_by": "source-repo",
         "spec": "decided",
@@ -80,25 +80,25 @@
       },
       "tokens": {
         "card": 80,
-        "essence": 483,
-        "context": 936
+        "essence": 504,
+        "context": 1056
       },
-      "card": "# accounting.posting-traceability — Hạch toán một cửa và truy vết chứng từ\nMọi bút toán đi qua một cửa, không sửa xoá, lần ngược được về chứng từ gốc và chuỗi liên quan.\nspec: decided · mã: partial · kiểm: reported · nghiệm thu: not-recorded · ghim 7157f5ccf\n",
-      "essence": "# accounting.posting-traceability — Hạch toán một cửa và truy vết chứng từ\nMọi bút toán đi qua một cửa, không sửa xoá, lần ngược được về chứng từ gốc và chuỗi liên quan.\nspec: decided · mã: partial · kiểm: reported · nghiệm thu: not-recorded · ghim 7157f5ccf\n## Ý định\n- Lõi ghi sổ đã có; liên tục chứng từ và chuẩn nguồn gốc còn đang làm. Đây là vùng có thẩm quyền: chỉ gọi, không viết lại.\n## Quy tắc hiện hành\nR01 Sổ cái chỉ thêm; sửa = bút toán đảo số âm, tối đa một lần ⟨docs/rules/RULE-LEDGER.md; packages/kernel/src/modules/ledger/ledger.service.ts#reverse⟩\nR02 Một cửa ghi: chứng từ ngoài qua postDocumentIn, việc kernel tự lập qua eventStore ⟨docs/rules/RULE-LEDGER.md; packages/kernel/src/modules/documents/document.service.ts#postDocumentIn⟩\nR03 Cân Nợ Có, mỗi dòng một bên; mỗi bút toán có sự việc nguồn; khoá kỳ thì từ chối ⟨packages/kernel/src/modules/ledger/ledger.service.ts#validateLines⟩\nR04 Không viết số tài khoản trong code; thiếu cấu hình thì báo đủ danh sách ⟨packages/kernel/src/modules/posting/account-resolver.ts⟩\nR05 Chứng từ vào sổ đăng ký chung kèm liên kết (một số phép kiểm còn ghi \"sẽ có\") ⟨docs/rules/RULE-DOCUMENT-CONTINUITY.md; db/migrations/0158_so_chung_tu_chung.sql#bizcity_doc_put⟩\nR06 Lineage mặt hàng chỉ đọc, dựng từ khoá thật, báo chỗ đứt ⟨docs/contracts/BIZCITY-LINEAGE-v1.md; packages/kernel/src/modules/lineage/⟩\n## Mâu thuẫn chưa giải\n- README PHASE-025 ghi \"chưa có code\" trong khi mã lineage và test đã có; đầu RULE-LEDGER trỏ đường dẫn mã cũ.\n## Dùng lại\n- Chỉ INVOKE / ADAPT qua cổng công khai của kernel. Không REGENERATE sổ cái hay hệ ghi nhận tài chính thứ hai.\n",
+      "card": "# accounting.posting-traceability — Hạch toán một cửa và truy vết chứng từ\nMọi bút toán đi qua một cửa, không sửa xoá, lần ngược được về chứng từ gốc và chuỗi liên quan.\nspec: decided · mã: partial · kiểm: reported · nghiệm thu: not-recorded · ghim b68e8fe61\n",
+      "essence": "# accounting.posting-traceability — Hạch toán một cửa và truy vết chứng từ\nMọi bút toán đi qua một cửa, không sửa xoá, lần ngược được về chứng từ gốc và chuỗi liên quan.\nspec: decided · mã: partial · kiểm: reported · nghiệm thu: not-recorded · ghim b68e8fe61\n## Ý định\n- Lõi ghi sổ đã có; liên tục chứng từ và chuẩn nguồn gốc còn đang làm. Đây là vùng có thẩm quyền: chỉ gọi, không viết lại.\n## Quy tắc hiện hành\nR01 Sổ cái chỉ thêm; sửa = bút toán đảo số âm, tối đa một lần; dòng đảo giữ chiều phân tích (nhân viên, phòng ban…) của dòng gốc ⟨docs/rules/RULE-LEDGER.md; packages/kernel/src/modules/ledger/ledger.service.ts#reverse⟩\nR02 Một cửa ghi: chứng từ ngoài qua postDocumentIn, việc kernel tự lập qua eventStore ⟨docs/rules/RULE-LEDGER.md; packages/kernel/src/modules/documents/document.service.ts#postDocumentIn⟩\nR03 Cân Nợ Có, mỗi dòng một bên; mỗi bút toán có sự việc nguồn; khoá kỳ thì từ chối ⟨packages/kernel/src/modules/ledger/ledger.service.ts#validateLines⟩\nR04 Không viết số tài khoản trong code; thiếu cấu hình thì báo đủ danh sách ⟨packages/kernel/src/modules/posting/account-resolver.ts⟩\nR05 Chứng từ vào sổ đăng ký chung kèm liên kết (một số phép kiểm còn ghi \"sẽ có\") ⟨docs/rules/RULE-DOCUMENT-CONTINUITY.md; db/migrations/0158_so_chung_tu_chung.sql#bizcity_doc_put⟩\nR06 Lineage mặt hàng chỉ đọc, dựng từ khoá thật, báo chỗ đứt ⟨docs/contracts/BIZCITY-LINEAGE-v1.md; packages/kernel/src/modules/lineage/⟩\n## Mâu thuẫn chưa giải\n- README PHASE-025 ghi \"chưa có code\" trong khi mã lineage và test đã có; đầu RULE-LEDGER trỏ đường dẫn mã cũ.\n## Dùng lại\n- Chỉ INVOKE / ADAPT qua cổng công khai của kernel. Không REGENERATE sổ cái hay hệ ghi nhận tài chính thứ hai.\n",
       "workflow": null
     },
     {
       "ref": "hoanganh8389/open-ketoan:catalog.combo-identity",
       "id": "catalog.combo-identity",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/catalog.combo-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/catalog.combo-identity.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
       "intent": "Định danh combo và quà theo phiên bản, giữ nguồn quà mà không tạo thêm mặt hàng.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:1dad6bd7bb5726ee2882517417437fb3b983495a80125632a90a9e883def93b3",
-      "sources_pinned_at": "7157f5ccff761243c959603024c56bf2a55a5860",
+      "source_digest": "sha256:6ac4da7ac4f98b69ec5ea0e586e804d67f28ddca574ff429c2f55984a2b8c691",
+      "sources_pinned_at": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
       "trust": {
         "declared_by": "source-repo",
         "spec": "decided",
@@ -122,24 +122,24 @@
       "tokens": {
         "card": 66,
         "essence": 452,
-        "context": 769
+        "context": 810
       },
-      "card": "# catalog.combo-identity — Định danh combo và quà tặng\nĐịnh danh combo và quà theo phiên bản, giữ nguồn quà mà không tạo thêm mặt hàng.\nspec: decided · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim 7157f5ccf\n",
-      "essence": "# catalog.combo-identity — Định danh combo và quà tặng\nĐịnh danh combo và quà theo phiên bản, giữ nguồn quà mà không tạo thêm mặt hàng.\nspec: decided · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim 7157f5ccf\n## Ý định\n- Mới có luật, ADR và hợp đồng nháp; chưa có mã cho bất kỳ quy tắc nào dưới đây.\n## Quy tắc hiện hành\nR01 combo_id không phải item_id; thành phần là mặt hàng có sẵn; không tạo mã cho bao bì hay tỷ lệ tặng — chưa có mã ⟨docs/rules/RULE-COMBO.md; docs/adr/ADR-0035-combo-identity-phan-kho-nguon-qua.md⟩\nR02 Phiên bản đã phát hành không sửa; dòng chứng từ giữ ảnh chụp combo_id@version#hash — chưa có mã ⟨docs/contracts/BIZCITY-COMBO-v1.md⟩\nR03 Ghép, tách, đổi mục đích giữ nguyên số lượng theo mặt hàng, lô, đơn vị — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\nR04 Mỗi dòng quà truy được về dòng nhập, chứng từ gốc, lô và phân bổ giá trị — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\nR05 Một sự thật kế toán: engine tồn giữ số lượng và giá trị, chỉ kernel ghi sổ — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\n## Mâu thuẫn chưa giải\n- README phase dẫn hợp đồng 0.1.0-draft; hợp đồng và luật ghi 0.2.0-draft.\n## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- catalog.item-identity R01: item_id, đơn vị, ngày tạo không đổi; không xoá mặt hàng, chỉ ngừng\n- catalog.item-identity R02: Mã chỉ thêm, có ngày hiệu lực; một mã tại một ngày trỏ đúng một mặt hàng\n- catalog.item-identity R04: Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối\n",
+      "card": "# catalog.combo-identity — Định danh combo và quà tặng\nĐịnh danh combo và quà theo phiên bản, giữ nguồn quà mà không tạo thêm mặt hàng.\nspec: decided · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim b68e8fe61\n",
+      "essence": "# catalog.combo-identity — Định danh combo và quà tặng\nĐịnh danh combo và quà theo phiên bản, giữ nguồn quà mà không tạo thêm mặt hàng.\nspec: decided · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim b68e8fe61\n## Ý định\n- Mới có luật, ADR và hợp đồng nháp; chưa có mã cho bất kỳ quy tắc nào dưới đây.\n## Quy tắc hiện hành\nR01 combo_id không phải item_id; thành phần là mặt hàng có sẵn; không tạo mã cho bao bì hay tỷ lệ tặng — chưa có mã ⟨docs/rules/RULE-COMBO.md; docs/adr/ADR-0035-combo-identity-phan-kho-nguon-qua.md⟩\nR02 Phiên bản đã phát hành không sửa; dòng chứng từ giữ ảnh chụp combo_id@version#hash — chưa có mã ⟨docs/contracts/BIZCITY-COMBO-v1.md⟩\nR03 Ghép, tách, đổi mục đích giữ nguyên số lượng theo mặt hàng, lô, đơn vị — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\nR04 Mỗi dòng quà truy được về dòng nhập, chứng từ gốc, lô và phân bổ giá trị — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\nR05 Một sự thật kế toán: engine tồn giữ số lượng và giá trị, chỉ kernel ghi sổ — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\n## Mâu thuẫn chưa giải\n- README phase dẫn hợp đồng 0.1.0-draft; hợp đồng và luật ghi 0.2.0-draft.\n## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- catalog.item-identity R01: item_id, đơn vị, ngày tạo không đổi; không xoá mặt hàng, chỉ ngừng\n- catalog.item-identity R02: Mã chỉ thêm, có ngày hiệu lực; một mã tại một ngày trỏ đúng một mặt hàng\n- catalog.item-identity R04: Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối\n",
       "workflow": null
     },
     {
       "ref": "hoanganh8389/open-ketoan:catalog.item-identity",
       "id": "catalog.item-identity",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/catalog.item-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/catalog.item-identity.silk.md",
       "scope": "content",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "language": "vi",
       "intent": "Mỗi mặt hàng có định danh bất biến; mã và tên đổi được, gộp được mà không đứt lịch sử.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:9a63f97ebb40003a20e3bd22d99477281c11948855f440571615d44d59047cdb",
-      "sources_pinned_at": "7157f5ccff761243c959603024c56bf2a55a5860",
+      "source_digest": "sha256:abc654bac36532c0fdbffcd163fad5a2562bb546f92e19bf340432a6278cf885",
+      "sources_pinned_at": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
       "trust": {
         "declared_by": "source-repo",
         "spec": "decided",
@@ -166,17 +166,17 @@
       },
       "tokens": {
         "card": 68,
-        "essence": 460,
-        "context": 922
+        "essence": 464,
+        "context": 1022
       },
-      "card": "# catalog.item-identity — Định danh mặt hàng\nMỗi mặt hàng có định danh bất biến; mã và tên đổi được, gộp được mà không đứt lịch sử.\nspec: decided · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim 7157f5ccf\n",
-      "essence": "# catalog.item-identity — Định danh mặt hàng\nMỗi mặt hàng có định danh bất biến; mã và tên đổi được, gộp được mà không đứt lịch sử.\nspec: decided · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim 7157f5ccf\n## Ý định\n- Nền cho mọi nghiệp vụ hàng hoá. Phần lớn đã có mã; một số việc của PHASE-024 còn mở.\n## Quy tắc hiện hành\nR01 [invariant] item_id, đơn vị, ngày tạo không đổi; không xoá mặt hàng, chỉ ngừng ⟨docs/rules/RULE-ITEM.md; db/migrations/0065_mat_hang_dinh_danh.sql#items_guard⟩\nR02 [invariant] Mã chỉ thêm, có ngày hiệu lực; một mã tại một ngày trỏ đúng một mặt hàng ⟨docs/adr/ADR-0017-dinh-danh-hang-hoa-bat-bien.md; db/migrations/0065_mat_hang_dinh_danh.sql#item_codes_guard⟩\nR03 [policy] Đổi mã, thêm mã, ngừng mã, phân loại, gộp đều qua action core.item.* ⟨apps/api/src/modules/catalog/item.actions.ts⟩\nR04 [invariant] Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối ⟨packages/kernel/src/modules/documents/document.service.ts; packages/kernel/src/modules/masterdata/item-resolver.ts⟩\nR05 [policy] Mã lạ: theo cấu hình đơn vị, tự tạo kèm nhắc hoặc giữ ở mặt hàng nháp ⟨docs/nghiep-vu/10-dinh-danh-mat-hang.md; packages/kernel/src/modules/intake/draft-items.ts#createDraftItemsFromLines⟩\n## Mâu thuẫn chưa giải\n- Đầu docs/rules/RULE-ITEM.md ghi \"chưa có mã\" trong khi trigger, resolver, action đã có.\n- ADR-0017 cho mặc định tự tạo mã, nhẹ hơn câu \"mã lạ vào tiền kiểm\" ở README phase.\n## Dùng lại\n- Lõi framework có UIF; ứng dụng mới dùng định danh bất biến, không lấy mã hàng làm khoá ngoại ở bảng sổ.\n",
+      "card": "# catalog.item-identity — Định danh mặt hàng\nMỗi mặt hàng có định danh bất biến; mã và tên đổi được, gộp được mà không đứt lịch sử.\nspec: decided · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim b68e8fe61\n",
+      "essence": "# catalog.item-identity — Định danh mặt hàng\nMỗi mặt hàng có định danh bất biến; mã và tên đổi được, gộp được mà không đứt lịch sử.\nspec: decided · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim b68e8fe61\n## Ý định\n- Nền cho mọi nghiệp vụ hàng hoá. Phần lớn đã có mã; một số việc của PHASE-024 còn mở.\n## Quy tắc hiện hành\nR01 [invariant] item_id, đơn vị, ngày tạo không đổi; không xoá mặt hàng, chỉ ngừng ⟨docs/rules/RULE-ITEM.md; db/migrations/0065_mat_hang_dinh_danh.sql#items_guard⟩\nR02 [invariant] Mã chỉ thêm, có ngày hiệu lực; một mã tại một ngày trỏ đúng một mặt hàng ⟨docs/adr/ADR-0017-dinh-danh-hang-hoa-bat-bien.md; db/migrations/0065_mat_hang_dinh_danh.sql#item_codes_guard⟩\nR03 [policy] Đổi mã, thêm mã, ngừng mã, phân loại, gộp đều qua action core.item.* ⟨apps/api/src/modules/catalog/item.actions.ts⟩\nR04 [invariant] Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối ⟨packages/kernel/src/modules/documents/document.service.ts#resolveLineItems; packages/kernel/src/modules/masterdata/item-resolver.ts⟩\nR05 [policy] Mã lạ: theo cấu hình đơn vị, tự tạo kèm nhắc hoặc giữ ở mặt hàng nháp ⟨docs/nghiep-vu/10-dinh-danh-mat-hang.md; packages/kernel/src/modules/intake/draft-items.ts#createDraftItemsFromLines⟩\n## Mâu thuẫn chưa giải\n- Đầu docs/rules/RULE-ITEM.md ghi \"chưa có mã\" trong khi trigger, resolver, action đã có.\n- ADR-0017 cho mặc định tự tạo mã, nhẹ hơn câu \"mã lạ vào tiền kiểm\" ở README phase.\n## Dùng lại\n- Lõi framework có UIF; ứng dụng mới dùng định danh bất biến, không lấy mã hàng làm khoá ngoại ở bảng sổ.\n",
       "workflow": null
     },
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fefo-picking",
       "id": "inventory.fefo-picking",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.fefo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.fefo-picking.silk.md",
       "scope": "content",
       "version": "0.3.0",
       "language": "vi",
@@ -232,15 +232,15 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fifo-costing",
       "id": "inventory.fifo-costing",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.fifo-costing.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.fifo-costing.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
       "intent": "Tính giá xuất kho theo lớp nhập trước; hiện phần mềm chạy bình quân gia quyền tháng, chưa có FIFO.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:acefd196efe86df0d2951472fa9a96f16d451cbc2ca4b46586e29287071163cf",
-      "sources_pinned_at": "b7dc4a392ae2634b507cd06c23b002ef04f4609f",
+      "source_digest": "sha256:8fc57a54f29dfe950e1a905f4e2dba4d8add7d8d57e18a9f2bde7eb7f08b9a2a",
+      "sources_pinned_at": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
       "trust": {
         "declared_by": "source-repo",
         "spec": "mixed",
@@ -263,24 +263,24 @@
       "tokens": {
         "card": 66,
         "essence": 351,
-        "context": 777
+        "context": 818
       },
-      "card": "# inventory.fifo-costing — Giá vốn FIFO\nTính giá xuất kho theo lớp nhập trước; hiện phần mềm chạy bình quân gia quyền tháng, chưa có FIFO.\nspec: mixed · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim b7dc4a392\n",
-      "essence": "# inventory.fifo-costing — Giá vốn FIFO\nTính giá xuất kho theo lớp nhập trước; hiện phần mềm chạy bình quân gia quyền tháng, chưa có FIFO.\nspec: mixed · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim b7dc4a392\n## Ý định\n- Sợi này ghi để người sau không tưởng FIFO giá vốn đã có. Cái đang chạy là bình quân gia quyền tháng. Chọn phương pháp bằng chính sách có phiên bản chưa hiện thực.\n## Quy tắc hiện hành\nR01 Đang áp dụng: bình quân gia quyền theo tháng và nhóm giá vốn ⟨docs/adr/ADR-0021-accounting-continuity-lien-tuc-ke-toan.md; docs/rules/RULE-INVENTORY.md; packages/kernel/src/modules/inventory/costing.service.ts⟩\nR02 Chưa biết giá lúc ghi sổ thì để dòng chờ, lượt tính giá tháng điền ⟨docs/rules/RULE-LEDGER.md; packages/kernel/src/modules/ledger/ledger.service.ts#overwriteCostPairs⟩\nR03 Hai công thức (nội bộ / thuế) ⟨packages/accounting-contracts/src/costing-formula.ts#COST_FORMULAS⟩\nR04 Chọn FIFO / bình quân / đích danh qua core.costing.method@1 — chưa có mã ⟨docs/rules/RULE-INVENTORY.md; docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/40-MASTER-CHECKLIST.md⟩\n## Dùng lại\n- Giá vốn là việc của kernel. Không REGENERATE một bộ tính giá hay sổ riêng trong module hoặc app khác.\n",
+      "card": "# inventory.fifo-costing — Giá vốn FIFO\nTính giá xuất kho theo lớp nhập trước; hiện phần mềm chạy bình quân gia quyền tháng, chưa có FIFO.\nspec: mixed · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim b68e8fe61\n",
+      "essence": "# inventory.fifo-costing — Giá vốn FIFO\nTính giá xuất kho theo lớp nhập trước; hiện phần mềm chạy bình quân gia quyền tháng, chưa có FIFO.\nspec: mixed · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim b68e8fe61\n## Ý định\n- Sợi này ghi để người sau không tưởng FIFO giá vốn đã có. Cái đang chạy là bình quân gia quyền tháng. Chọn phương pháp bằng chính sách có phiên bản chưa hiện thực.\n## Quy tắc hiện hành\nR01 Đang áp dụng: bình quân gia quyền theo tháng và nhóm giá vốn ⟨docs/adr/ADR-0021-accounting-continuity-lien-tuc-ke-toan.md; docs/rules/RULE-INVENTORY.md; packages/kernel/src/modules/inventory/costing.service.ts⟩\nR02 Chưa biết giá lúc ghi sổ thì để dòng chờ, lượt tính giá tháng điền ⟨docs/rules/RULE-LEDGER.md; packages/kernel/src/modules/ledger/ledger.service.ts#overwriteCostPairs⟩\nR03 Hai công thức (nội bộ / thuế) ⟨packages/accounting-contracts/src/costing-formula.ts#COST_FORMULAS⟩\nR04 Chọn FIFO / bình quân / đích danh qua core.costing.method@1 — chưa có mã ⟨docs/rules/RULE-INVENTORY.md; docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/40-MASTER-CHECKLIST.md⟩\n## Dùng lại\n- Giá vốn là việc của kernel. Không REGENERATE một bộ tính giá hay sổ riêng trong module hoặc app khác.\n",
       "workflow": null
     },
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fifo-picking",
       "id": "inventory.fifo-picking",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.fifo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.fifo-picking.silk.md",
       "scope": "content",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "language": "vi",
       "intent": "Dòng xuất không ghi lô thì tự lấy lô, nhập trước chỉ dùng cho lô không hạn hoặc cùng hạn.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:f58f9275c47e94a9d70c23fe1bc7888a73ed3e4878a98993e8f08fa01c4aabef",
-      "sources_pinned_at": "7157f5ccff761243c959603024c56bf2a55a5860",
+      "source_digest": "sha256:4d8e73939f77b3d13ba76eb17b7a96bce5e8b5c1dffebe813ef6554581d75761",
+      "sources_pinned_at": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
       "trust": {
         "declared_by": "source-repo",
         "spec": "mixed",
@@ -296,6 +296,7 @@
           "R02",
           "R03",
           "R04",
+          "R06",
           "R05"
         ],
         "invariants": [
@@ -308,25 +309,25 @@
       },
       "tokens": {
         "card": 69,
-        "essence": 451,
-        "context": 865
+        "essence": 546,
+        "context": 1070
       },
-      "card": "# inventory.fifo-picking — Chọn lô nhập trước (FIFO)\nDòng xuất không ghi lô thì tự lấy lô, nhập trước chỉ dùng cho lô không hạn hoặc cùng hạn.\nspec: mixed · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim 7157f5ccf\n",
-      "essence": "# inventory.fifo-picking — Chọn lô nhập trước (FIFO)\nDòng xuất không ghi lô thì tự lấy lô, nhập trước chỉ dùng cho lô không hạn hoặc cùng hạn.\nspec: mixed · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim 7157f5ccf\n## Ý định\n- Việc chọn lô (vật lý), khác với giá vốn (R-INV-5). Chưa có tuỳ chọn luật FIFO để chọn.\n## Quy tắc hiện hành\nR01 [exception] Lô ghi trên dòng chứng từ được ưu tiên ⟨docs/nghiep-vu/16-lo-hang.md; packages/kernel/src/modules/inventory/lot.service.ts#allocateLots⟩\nR02 [policy] Không ghi lô: xếp theo hạn dùng, rồi ngày nhập đầu, rồi id ⟨packages/kernel/src/modules/inventory/lot.service.ts#availableLots; apps/api/src/modules/lots/lots.service.ts#suggestLots⟩\nR03 [invariant] Phạm vi là chi nhánh và kho của dòng ⟨packages/kernel/src/modules/inventory/lot.service.ts#availableLots⟩\nR04 [exception] Thiếu lô thì vào lô không số ⟨packages/kernel/src/modules/inventory/lot.service.ts#allocateLots⟩\nR05 [policy] Tuỳ chọn luật FIFO qua core.inventory.lot_picking@1 — chưa có mã ⟨docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/30-FIFO-FEFO-VAN-HANH-KHO.md⟩\n## Cảnh báo\n- Chọn lô FIFO là việc vật lý; giá vốn đang là bình quân gia quyền tháng (inventory.fifo-costing). Đừng suy giá vốn từ thứ tự lô.\n- Hàm chọn lô chưa loại lô đã hết hạn; lô hết hạn có hạn sớm nhất nên được lấy trước (packages/kernel/src/modules/inventory/lot.service.ts#availableLots). Ngành dược, thực phẩm phải xử lý trước khi dùng lại.\n## Mâu thuẫn chưa giải\n- Nhãn lưu là how='fifo' trong khi thứ tự thực tế là hạn trước.\n",
+      "card": "# inventory.fifo-picking — Chọn lô nhập trước (FIFO)\nDòng xuất không ghi lô thì tự lấy lô, nhập trước chỉ dùng cho lô không hạn hoặc cùng hạn.\nspec: mixed · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim b68e8fe61\n",
+      "essence": "# inventory.fifo-picking — Chọn lô nhập trước (FIFO)\nDòng xuất không ghi lô thì tự lấy lô, nhập trước chỉ dùng cho lô không hạn hoặc cùng hạn.\nspec: mixed · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim b68e8fe61\n## Ý định\n- Việc chọn lô (vật lý), khác với giá vốn (R-INV-5). Chưa có tuỳ chọn luật FIFO để chọn.\n## Quy tắc hiện hành\nR01 [exception] Lô ghi trên dòng chứng từ được ưu tiên ⟨docs/nghiep-vu/16-lo-hang.md; packages/kernel/src/modules/inventory/lot.service.ts#allocateLots⟩\nR02 [policy] Không ghi lô: xếp theo hạn dùng, rồi ngày nhập đầu, rồi id ⟨packages/kernel/src/modules/inventory/lot.service.ts#availableLots; apps/api/src/modules/lots/lots.service.ts#suggestLots⟩\nR03 [invariant] Phạm vi là chi nhánh và kho của dòng ⟨packages/kernel/src/modules/inventory/lot.service.ts#availableLots⟩\nR04 [exception] Thiếu lô thì vào lô không số; với hàng bán, chỉ còn lô quá hạn cũng đi nhánh này (R06) ⟨packages/kernel/src/modules/inventory/lot.service.ts#allocateLots⟩\nR06 [policy] Hàng bán bỏ lô có hạn dùng trước ngày chứng từ; chuyển kho, điều chỉnh, huỷ vẫn lấy (xem inventory.fefo-picking R05) ⟨packages/kernel/src/modules/inventory/lot.service.ts#availableLots; docs/nghiem-thu/ban-hang/NT-BH-125-phieu-z-doanh-thu-lam-tron-lo-het-han.md⟩\nR05 [policy] Tuỳ chọn luật FIFO qua core.inventory.lot_picking@1 — chưa có mã ⟨docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/30-FIFO-FEFO-VAN-HANH-KHO.md⟩\n## Cảnh báo\n- Chọn lô FIFO là việc vật lý; giá vốn đang là bình quân gia quyền tháng (inventory.fifo-costing). Đừng suy giá vốn từ thứ tự lô.\n- Hàm chọn lô chưa loại lô đã hết hạn; lô hết hạn có hạn sớm nhất nên được lấy trước (packages/kernel/src/modules/inventory/lot.service.ts#availableLots). Ngành dược, thực phẩm phải xử lý trước khi dùng lại.\n## Mâu thuẫn chưa giải\n- Nhãn lưu là how='fifo' trong khi thứ tự thực tế là hạn trước.\n",
       "workflow": null
     },
     {
       "ref": "hoanganh8389/open-ketoan:inventory.short-receipt-return",
       "id": "inventory.short-receipt-return",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.short-receipt-return.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.short-receipt-return.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
       "intent": "Bên nhận ghi đủ số trên phiếu, phần thiếu lập thành phiếu chuyển trả nháp về bên gửi.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:5953da7b470553148c98efbeeb167eaec49448eb07576c1d0d8ebf7c760c49ab",
-      "sources_pinned_at": "7157f5ccff761243c959603024c56bf2a55a5860",
+      "source_digest": "sha256:a5531f7266af429c171d9cd7e3e17432d293180004e03debabfaa383fb914a04",
+      "sources_pinned_at": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
       "trust": {
         "declared_by": "source-repo",
         "spec": "decided",
@@ -350,24 +351,24 @@
       "tokens": {
         "card": 71,
         "essence": 571,
-        "context": 847
+        "context": 889
       },
-      "card": "# inventory.short-receipt-return — Nhận thiếu và chuyển trả\nBên nhận ghi đủ số trên phiếu, phần thiếu lập thành phiếu chuyển trả nháp về bên gửi.\nspec: decided · mã: implemented · kiểm: reported · nghiệm thu: pending · ghim 7157f5ccf\n",
-      "essence": "# inventory.short-receipt-return — Nhận thiếu và chuyển trả\nBên nhận ghi đủ số trên phiếu, phần thiếu lập thành phiếu chuyển trả nháp về bên gửi.\nspec: decided · mã: implemented · kiểm: reported · nghiệm thu: pending · ghim 7157f5ccf\n## Ý định\n- Thay cách cũ để chênh lệch treo trên tài khoản hàng đang chuyển.\n## Quy tắc hiện hành\nR01 Bên nhận ghi đủ số lượng; phần thiếu thành phiếu trả nháp B→A ⟨docs/nghiem-thu/kho/NT-KHO-014-tra-phan-nhan-thieu.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#receiveTransfer; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#lapPhieuTra⟩\nR02 Lô trả lấy lô xuất sau cùng trước ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#lapPhieuTra⟩\nR03 Thiếu thêm thì thêm phiếu nháp; nhận quá số đang giữ bị từ chối ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#receiveTransfer⟩\nR04 Bỏ nhận / huỷ: phiếu trả còn nháp thì huỷ theo; phiếu trả đã xuất thì chặn ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#huyPhieuTraNhap; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#unreceiveTransfer⟩\nR05 Danh sách lệch (nhận thiếu, từ chối, đang đi quá lâu) chỉ đọc ⟨docs/nghiem-thu/kho/NT-KHO-015-van-hanh-kho.md⟩\n## Mâu thuẫn chưa giải\n- Chú thích đầu tệp mã vẫn nói phần thiếu nằm lại tài khoản đang chuyển, cạnh chú thích mới theo NT-KHO-014.\n## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- inventory.stock-transfer R01: Hai vế sổ: xuất Nợ 1579 (13681 khi khác đơn vị hạch toán) / Có 1561; nhận Nợ 1561 / Có 1579\n- inventory.stock-transfer R02: Kho đi khác kho đến; cùng chi nhánh phải khác kho; mã tạm \"~\" không chuyển tới shop\n- inventory.stock-transfer R05: Đầu nhận kế thừa đúng lô đầu xuất đã ra\n- catalog.item-identity R01: item_id, đơn vị, ngày tạo không đổi; không xoá mặt hàng, chỉ ngừng\n- catalog.item-identity R02: Mã chỉ thêm, có ngày hiệu lực; một mã tại một ngày trỏ đúng một mặt hàng\n- catalog.item-identity R04: Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối\n",
+      "card": "# inventory.short-receipt-return — Nhận thiếu và chuyển trả\nBên nhận ghi đủ số trên phiếu, phần thiếu lập thành phiếu chuyển trả nháp về bên gửi.\nspec: decided · mã: implemented · kiểm: reported · nghiệm thu: pending · ghim b68e8fe61\n",
+      "essence": "# inventory.short-receipt-return — Nhận thiếu và chuyển trả\nBên nhận ghi đủ số trên phiếu, phần thiếu lập thành phiếu chuyển trả nháp về bên gửi.\nspec: decided · mã: implemented · kiểm: reported · nghiệm thu: pending · ghim b68e8fe61\n## Ý định\n- Thay cách cũ để chênh lệch treo trên tài khoản hàng đang chuyển.\n## Quy tắc hiện hành\nR01 Bên nhận ghi đủ số lượng; phần thiếu thành phiếu trả nháp B→A ⟨docs/nghiem-thu/kho/NT-KHO-014-tra-phan-nhan-thieu.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#receiveTransfer; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#lapPhieuTra⟩\nR02 Lô trả lấy lô xuất sau cùng trước ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#lapPhieuTra⟩\nR03 Thiếu thêm thì thêm phiếu nháp; nhận quá số đang giữ bị từ chối ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#receiveTransfer⟩\nR04 Bỏ nhận / huỷ: phiếu trả còn nháp thì huỷ theo; phiếu trả đã xuất thì chặn ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#huyPhieuTraNhap; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#unreceiveTransfer⟩\nR05 Danh sách lệch (nhận thiếu, từ chối, đang đi quá lâu) chỉ đọc ⟨docs/nghiem-thu/kho/NT-KHO-015-van-hanh-kho.md⟩\n## Mâu thuẫn chưa giải\n- Chú thích đầu tệp mã vẫn nói phần thiếu nằm lại tài khoản đang chuyển, cạnh chú thích mới theo NT-KHO-014.\n## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- inventory.stock-transfer R01: Hai vế sổ: xuất Nợ 1579 (13681 khi khác đơn vị hạch toán) / Có 1561; nhận Nợ 1561 / Có 1579\n- inventory.stock-transfer R02: Kho đi khác kho đến; cùng chi nhánh phải khác kho; mã tạm \"~\" không chuyển tới shop\n- inventory.stock-transfer R05: Đầu nhận kế thừa đúng lô đầu xuất đã ra\n- catalog.item-identity R01: item_id, đơn vị, ngày tạo không đổi; không xoá mặt hàng, chỉ ngừng\n- catalog.item-identity R02: Mã chỉ thêm, có ngày hiệu lực; một mã tại một ngày trỏ đúng một mặt hàng\n- catalog.item-identity R04: Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối\n",
       "workflow": null
     },
     {
       "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
       "id": "inventory.stock-transfer",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.stock-transfer.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.stock-transfer.silk.md",
       "scope": "content",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "language": "vi",
       "intent": "Chuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:d2f5dab3c8966bfc638015d0e3c8b4de6a4f30c451620f7159079ef10f21df8d",
-      "sources_pinned_at": "7157f5ccff761243c959603024c56bf2a55a5860",
+      "source_digest": "sha256:342a32b9905b0e95133ea5525ff8ed2c11d00118a6d8c15b8e0437910fac721d",
+      "sources_pinned_at": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
       "trust": {
         "declared_by": "source-repo",
         "spec": "mixed",
@@ -395,11 +396,11 @@
       },
       "tokens": {
         "card": 76,
-        "essence": 572,
-        "context": 1124
+        "essence": 667,
+        "context": 1310
       },
-      "card": "# inventory.stock-transfer — Chuyển kho (KHO01)\nChuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.\nspec: mixed · mã: partial · kiểm: reported · nghiệm thu: pending · ghim 7157f5ccf\n",
-      "essence": "# inventory.stock-transfer — Chuyển kho (KHO01)\nChuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.\nspec: mixed · mã: partial · kiểm: reported · nghiệm thu: pending · ghim 7157f5ccf\n## Ý định\n- Phiếu chuyển hai đầu. Đã có mã cho chuyển nội bộ; cặp mua bán giữa hai pháp nhân (R-INV-8) chưa có.\n## Quy tắc hiện hành\nR01 [invariant] Hai vế sổ: xuất Nợ 1579 (13681 khi khác đơn vị hạch toán) / Có 1561; nhận Nợ 1561 / Có 1579 ⟨docs/nghiep-vu/17-chuyen-kho.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postOut; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postIn⟩\nR02 [invariant] Kho đi khác kho đến; cùng chi nhánh phải khác kho; mã tạm \"~\" không chuyển tới shop ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#validate⟩\nR03 [policy] Âm kho theo chính sách bizcity.kho.negative_stock: mặc định cảnh báo, block thì chặn ⟨docs/nghiem-thu/kho/NT-KHO-003-chan-xuat-am.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#chanXuatAm⟩\nR04 [policy] Tách tồn có hoá đơn và tồn Z ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#tachZTransfer⟩\nR05 [invariant] Đầu nhận kế thừa đúng lô đầu xuất đã ra ⟨docs/nghiep-vu/16-lo-hang.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postIn⟩\nR06 [policy] Khác pháp nhân phải có cặp bán / mua nội bộ — chưa có mã ⟨docs/rules/RULE-INVENTORY.md⟩\n## Mâu thuẫn chưa giải\n- docs/nghiep-vu/17-chuyen-kho.md còn chữ cũ \"ghi phiếu = xuất\" cạnh luồng nháp mới.\n- R-INV-8 mô tả cặp nội bộ mà mã chưa có.\n## Dùng lại\n- Đi qua KHO01 và cửa ghi sổ có thẩm quyền. Không tự ghi bảng kho hay bút toán trong module khác.\n## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- catalog.item-identity R01: item_id, đơn vị, ngày tạo không đổi; không xoá mặt hàng, chỉ ngừng\n- catalog.item-identity R02: Mã chỉ thêm, có ngày hiệu lực; một mã tại một ngày trỏ đúng một mặt hàng\n- catalog.item-identity R04: Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối\n",
+      "card": "# inventory.stock-transfer — Chuyển kho (KHO01)\nChuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.\nspec: mixed · mã: partial · kiểm: reported · nghiệm thu: pending · ghim b68e8fe61\n",
+      "essence": "# inventory.stock-transfer — Chuyển kho (KHO01)\nChuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.\nspec: mixed · mã: partial · kiểm: reported · nghiệm thu: pending · ghim b68e8fe61\n## Ý định\n- Phiếu chuyển hai đầu. Đã có mã cho chuyển nội bộ; cặp mua bán giữa hai pháp nhân (R-INV-8) chưa có.\n## Quy tắc hiện hành\nR01 [invariant] Hai vế sổ: xuất Nợ 1579 (13681 khi khác đơn vị hạch toán) / Có 1561; nhận Nợ 1561 / Có 1579 ⟨docs/nghiep-vu/17-chuyen-kho.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postOut; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postIn⟩\nR02 [invariant] Kho đi khác kho đến; cùng chi nhánh phải khác kho; mã tạm \"~\" không chuyển tới shop ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#validate⟩\nR03 [policy] Âm kho theo chính sách bizcity.kho.negative_stock: mặc định cảnh báo, block thì chặn ⟨docs/nghiem-thu/kho/NT-KHO-003-chan-xuat-am.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#chanXuatAm⟩\nR04 [policy] Tách hàng không xuất VAT: dòng bỏ tích \"Xuất VAT\" (thay cột Z cũ) sang phiếu Z số = số phiếu + \"Z\", lý do KHONG-HD, là chứng từ con; mọi dòng không xuất thì chính phiếu thành phiếu Z; chỉ tách ở phiếu nháp; còn dòng chưa tách thì không duyệt xuất ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#tachZTransfer; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#chuaTachZ; docs/nghiem-thu/ban-hang/NT-BH-124-xuat-vat-tren-dong.md⟩\nR05 [invariant] Đầu nhận kế thừa đúng lô đầu xuất đã ra ⟨docs/nghiep-vu/16-lo-hang.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postIn⟩\nR06 [policy] Khác pháp nhân phải có cặp bán / mua nội bộ — chưa có mã ⟨docs/rules/RULE-INVENTORY.md⟩\n## Mâu thuẫn chưa giải\n- docs/nghiep-vu/17-chuyen-kho.md còn chữ cũ \"ghi phiếu = xuất\" cạnh luồng nháp mới.\n- R-INV-8 mô tả cặp nội bộ mà mã chưa có.\n## Dùng lại\n- Đi qua KHO01 và cửa ghi sổ có thẩm quyền. Không tự ghi bảng kho hay bút toán trong module khác.\n## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- catalog.item-identity R01: item_id, đơn vị, ngày tạo không đổi; không xoá mặt hàng, chỉ ngừng\n- catalog.item-identity R02: Mã chỉ thêm, có ngày hiệu lực; một mã tại một ngày trỏ đúng một mặt hàng\n- catalog.item-identity R04: Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối\n",
       "workflow": {
         "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer#luong",
         "card": "# Chuyển kho (KHO01) — luồng\ninventory.stock-transfer · không đánh số bước · trạng thái: draft, shipped, received, rejected, cancelled\n",
@@ -407,7 +408,7 @@
         "tokens": {
           "card": 39,
           "essence": 84,
-          "context": 1124
+          "context": 1310
         },
         "rule_ids": []
       }
@@ -415,15 +416,15 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.transfer-request",
       "id": "inventory.transfer-request",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/inventory.transfer-request.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.transfer-request.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
       "intent": "Cửa hàng đề nghị chuyển hàng giữa chi nhánh, được duyệt rồi mới lập phiếu chuyển kho.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:48959d990faff753107ce440283e36fe37b9ab9bcd03a1e45bb066b6d68ae932",
-      "sources_pinned_at": "7157f5ccff761243c959603024c56bf2a55a5860",
+      "source_digest": "sha256:b2e0068f9ecf467f72a2de8571d3c1e199c6ea055486b5ee3d13080a9db784e2",
+      "sources_pinned_at": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
       "trust": {
         "declared_by": "source-repo",
         "spec": "mixed",
@@ -451,10 +452,10 @@
       "tokens": {
         "card": 73,
         "essence": 740,
-        "context": 1667
+        "context": 1709
       },
-      "card": "# inventory.transfer-request — Đề nghị điều chuyển hàng hoá (KHO04)\nCửa hàng đề nghị chuyển hàng giữa chi nhánh, được duyệt rồi mới lập phiếu chuyển kho.\nspec: mixed · mã: implemented · kiểm: reported · nghiệm thu: mixed · ghim 7157f5ccf\n",
-      "essence": "# inventory.transfer-request — Đề nghị điều chuyển hàng hoá (KHO04)\nCửa hàng đề nghị chuyển hàng giữa chi nhánh, được duyệt rồi mới lập phiếu chuyển kho.\nspec: mixed · mã: implemented · kiểm: reported · nghiệm thu: mixed · ghim 7157f5ccf\n## Ý định\n- Cửa hàng thừa hoặc chậm bán lập đề nghị chuyển cho chi nhánh cấp trên hoặc cùng cấp. KHO04 giữ đề nghị; KHO01 giữ phiếu chuyển kho. Module KHO04 không tự ghi kho hay bút toán.\n## Quy tắc hiện hành\nR01 [policy] Chi nhánh nhận là cha và anh em theo cây tổ chức DM16, bỏ chính mình và đơn vị ngừng ⟨docs/nghiem-thu/ban-hang/NT-BH-080-chi-nhanh-nhan-theo-co-cau.md; modules/de-nghi-dieu-chuyen/api/domain/rules.ts#receiveCandidates⟩\nR02 [invariant] Bỏ dòng thiếu mã hoặc số lượng ≤ 0; chặn mã lạ / ngừng dùng, hạn sai, vượt tồn, không còn dòng ⟨docs/nghiem-thu/ban-hang/NT-BH-056-de-nghi-dieu-chuyen.md; modules/de-nghi-dieu-chuyen/api/domain/rules.ts#checkLines⟩\nR03 [policy] Chỉ sửa / huỷ khi Chờ duyệt; người không có quyền duyệt chỉ xử lý đề nghị chi nhánh mình trong ngày ⟨modules/de-nghi-dieu-chuyen/api/domain/rules.ts#canChange⟩\nR04 [decision] Duyệt tách khỏi xuất kho: phiếu KHO01 được tạo ở trạng thái nháp; cần quyền kho:chuyen-kho-lap ⟨docs/nghiem-thu/kho/NT-KHO-013-de-nghi-duyet-roi-lap-chuyen-kho.md; modules/de-nghi-dieu-chuyen/api/service.ts#duyetDeNghi⟩\nR05 [policy] Shop nhận có quyền riêng để duyệt hoặc từ chối ⟨docs/nghiem-thu/ban-hang/NT-BH-107-duyet-de-nghi-shop-nhan.md; modules/de-nghi-dieu-chuyen/api/actions/phieu-approve-nhan.ts; modules/de-nghi-dieu-chuyen/api/actions/phieu-reject-nhan.ts⟩\nR06 [policy] Từ chối cần lý do; được từ chối khi Chờ duyệt hoặc Đã duyệt ⟨docs/nghiem-thu/kho/NT-KHO-013-de-nghi-duyet-roi-lap-chuyen-kho.md; modules/de-nghi-dieu-chuyen/api/service.ts#reject⟩\nR07 [policy] Tồn của chi nhánh gửi chỉ trả cho người thuộc chi nhánh gửi hoặc không giới hạn phạm vi (phạm vi đã nêu: API đọc) ⟨docs/nghiem-thu/ban-hang/NT-BH-093-ton-kho-chua-phan-kho.md; modules/de-nghi-dieu-chuyen/api/domain/rules.ts#stripSenderStock⟩\n## Mâu thuẫn chưa giải\n- NT-BH-056 vẫn ghi \"Đã chốt\" với luật xuất ngay, trong khi NT-KHO-013 (chưa nghiệm thu) đã đổi mã.\n- NT-BH-056 không đưa đề nghị vào sổ chứng từ chung; docs/rules/RULE-DOCUMENT-CONTINUITY.md yêu cầu mọi chứng từ nghiệp vụ phải vào.\n- Theo NT-BH-107, màn KHO04 chưa có nút duyệt của shop nhận.\n## Dùng lại\n- Giữ R01–R07 và luồng trạng thái. Tạo phiếu chuyển kho qua KHO01 ở dạng nháp; không tự xuất. Kiểm lại quyền, phạm vi tồn, gửi lặp, và tồn không đổi ở giai đoạn nháp.\n",
+      "card": "# inventory.transfer-request — Đề nghị điều chuyển hàng hoá (KHO04)\nCửa hàng đề nghị chuyển hàng giữa chi nhánh, được duyệt rồi mới lập phiếu chuyển kho.\nspec: mixed · mã: implemented · kiểm: reported · nghiệm thu: mixed · ghim b68e8fe61\n",
+      "essence": "# inventory.transfer-request — Đề nghị điều chuyển hàng hoá (KHO04)\nCửa hàng đề nghị chuyển hàng giữa chi nhánh, được duyệt rồi mới lập phiếu chuyển kho.\nspec: mixed · mã: implemented · kiểm: reported · nghiệm thu: mixed · ghim b68e8fe61\n## Ý định\n- Cửa hàng thừa hoặc chậm bán lập đề nghị chuyển cho chi nhánh cấp trên hoặc cùng cấp. KHO04 giữ đề nghị; KHO01 giữ phiếu chuyển kho. Module KHO04 không tự ghi kho hay bút toán.\n## Quy tắc hiện hành\nR01 [policy] Chi nhánh nhận là cha và anh em theo cây tổ chức DM16, bỏ chính mình và đơn vị ngừng ⟨docs/nghiem-thu/ban-hang/NT-BH-080-chi-nhanh-nhan-theo-co-cau.md; modules/de-nghi-dieu-chuyen/api/domain/rules.ts#receiveCandidates⟩\nR02 [invariant] Bỏ dòng thiếu mã hoặc số lượng ≤ 0; chặn mã lạ / ngừng dùng, hạn sai, vượt tồn, không còn dòng ⟨docs/nghiem-thu/ban-hang/NT-BH-056-de-nghi-dieu-chuyen.md; modules/de-nghi-dieu-chuyen/api/domain/rules.ts#checkLines⟩\nR03 [policy] Chỉ sửa / huỷ khi Chờ duyệt; người không có quyền duyệt chỉ xử lý đề nghị chi nhánh mình trong ngày ⟨modules/de-nghi-dieu-chuyen/api/domain/rules.ts#canChange⟩\nR04 [decision] Duyệt tách khỏi xuất kho: phiếu KHO01 được tạo ở trạng thái nháp; cần quyền kho:chuyen-kho-lap ⟨docs/nghiem-thu/kho/NT-KHO-013-de-nghi-duyet-roi-lap-chuyen-kho.md; modules/de-nghi-dieu-chuyen/api/service.ts#duyetDeNghi⟩\nR05 [policy] Shop nhận có quyền riêng để duyệt hoặc từ chối ⟨docs/nghiem-thu/ban-hang/NT-BH-107-duyet-de-nghi-shop-nhan.md; modules/de-nghi-dieu-chuyen/api/actions/phieu-approve-nhan.ts; modules/de-nghi-dieu-chuyen/api/actions/phieu-reject-nhan.ts⟩\nR06 [policy] Từ chối cần lý do; được từ chối khi Chờ duyệt hoặc Đã duyệt ⟨docs/nghiem-thu/kho/NT-KHO-013-de-nghi-duyet-roi-lap-chuyen-kho.md; modules/de-nghi-dieu-chuyen/api/service.ts#reject⟩\nR07 [policy] Tồn của chi nhánh gửi chỉ trả cho người thuộc chi nhánh gửi hoặc không giới hạn phạm vi (phạm vi đã nêu: API đọc) ⟨docs/nghiem-thu/ban-hang/NT-BH-093-ton-kho-chua-phan-kho.md; modules/de-nghi-dieu-chuyen/api/domain/rules.ts#stripSenderStock⟩\n## Mâu thuẫn chưa giải\n- NT-BH-056 vẫn ghi \"Đã chốt\" với luật xuất ngay, trong khi NT-KHO-013 (chưa nghiệm thu) đã đổi mã.\n- NT-BH-056 không đưa đề nghị vào sổ chứng từ chung; docs/rules/RULE-DOCUMENT-CONTINUITY.md yêu cầu mọi chứng từ nghiệp vụ phải vào.\n- Theo NT-BH-107, màn KHO04 chưa có nút duyệt của shop nhận.\n## Dùng lại\n- Giữ R01–R07 và luồng trạng thái. Tạo phiếu chuyển kho qua KHO01 ở dạng nháp; không tự xuất. Kiểm lại quyền, phạm vi tồn, gửi lặp, và tồn không đổi ở giai đoạn nháp.\n",
       "workflow": {
         "ref": "hoanganh8389/open-ketoan:inventory.transfer-request#luong",
         "card": "# Đề nghị điều chuyển hàng hoá (KHO04) — luồng\ninventory.transfer-request · không đánh số bước · trạng thái: pending, approved, converted, cancelled, rejected\n",
@@ -462,7 +463,7 @@
         "tokens": {
           "card": 47,
           "essence": 118,
-          "context": 1667
+          "context": 1709
         },
         "rule_ids": []
       }
@@ -470,7 +471,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:pricing.fixed-selling-price",
       "id": "pricing.fixed-selling-price",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/silk/pricing.fixed-selling-price.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/pricing.fixed-selling-price.silk.md",
       "scope": "content",
       "version": "0.2.1",
       "language": "vi",
