@@ -116,4 +116,4 @@ Chủ trả lời 2026-12-15: "duyệt, merge và tiếp" ⇒ Q-ON-1 duyệt; Q-
 - **15/12/2026:** ON-00 kiểm kê; ON-01, ON-02 lên nhánh `feat/on-00-neuralese`; ON-04 chạy thử 11 sợi; hai phiếu bằng chứng.
 - **15/12/2026 chiều:** chủ duyệt ADR-0007, merge PR #229; ON-05 mã + test (platform self-test 128 ca, `npm test` 50/50; plugin 20 ĐẠT kể cả T22, T6/T13 hỏng do PHP local thiếu ext-sodium, có từ trước); manifest thế hệ 30 ký lại. <!-- [2026-12-15 03:35 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-05 -->
 - **15/12/2026 chiều:** ON-06 mở agentless-skill PR #4; lệnh `project` chạy thử trên open-ketoan main (giá bán cố định: ngân sách 50 ⇒ BUDGET_TOO_SMALL, essence ≈ 1288 token ước lượng, Q1–Q8 mở). <!-- [2026-12-15 03:45 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-06 -->
-- **15/12/2026 chiều:** AgentLess v0.1.1 phát hành; mở sáu PR dời ghim. <!-- [2026-12-15 04:18 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-06 -->
+- **15/12/2026 chiều:** AgentLess v0.1.1 phát hành; mở sáu PR dời ghim. <!-- [2026-12-15 04:17 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-06 -->
