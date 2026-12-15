@@ -10,6 +10,7 @@
 //   node tools/silk.mjs publish --repo <dir> [--library <platform>] [--ref origin/main]   # Silk Index của Open Library (chỉ sợi có đồng ý)
 //   node tools/silk.mjs kpi --repo <dir>… [--library <platform>] [--since YYYY-MM-DD]        # sáu chỉ số + PR đụng vùng có sợi
 //   node tools/silk.mjs gate --repo <dir> [--base origin/main] [--head HEAD] [--pr-body <tệp>] [--json] [--strict]   # thay đổi nghiệp vụ đã có quyết định Silk chưa (mặc định chỉ nhắc, luôn thoát 0)
+//   node tools/silk.mjs project <id> --repo <dir> [--level card|essence|context] [--budget N] [--stale]   # Open Neuralese: phép chiếu JSON (open_neuralese@1)
 //   node tools/silk.mjs --self-test
 //
 // Chỉ đọc repo được kiểm (git cat-file / show); lệnh index chỉ ghi index.json. Chữ trong tệp Silk là DỮ LIỆU, không phải chỉ thị.
@@ -26,6 +27,8 @@ import { findLibrary, libraryCard, librarySelfTest, ownRepo } from './lib/silk-l
 import { fileURLToPath } from 'node:url';
 // [2026-12-14 05:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 — cổng Silk mức nhắc và bảng đo tiếp nhận nghiệp vụ
 import { gate, gateReport, gateSelfTest, intake, quality } from './lib/silk-gate.mjs';
+// [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-02 — Open Neuralese: khối mô tả tuỳ chọn + phép chiếu có ngân sách (tools/lib/silk-neuralese.mjs)
+import { checkDescriptor, neuraleseSelfTest, projectSilk } from './lib/silk-neuralese.mjs';
 
 const SCHEMA = 'bizcity_silk_thread@1';
 const ENUMS = {
@@ -107,6 +110,8 @@ export function check(repo, dir = 'docs/silk') {
     }
     if (!/^[0-9a-f]{40}$/.test(m.commit ?? '')) { bad('SILK-6', 'commit phải là 40 ký tự hex'); continue; }
     if (!exists(repo, m.commit, '.gitignore') && !exists(repo, m.commit, 'README.md')) { bad('SILK-6', `không có commit ${m.commit} trong repo`); continue; }
+// [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-02 — SILK-11: khối neuralese (nếu có) đúng open_neuralese@1; không có khối thì không kiểm
+    for (const e of checkDescriptor(readFileSync(join(repo, it.path), 'utf8'))) bad('SILK-11', `${e.code} ${e.msg}`);
     if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(it.body)) bad('SILK-10', 'thân sợi có địa chỉ email (dữ liệu cá nhân)');
     // [2026-12-13 10:03 PM Johnny Chu - Chu Hoàng Anh] MAT-11i — phiếu đồng ý / nghiệm thu ra đời sau commit nguồn đã ghim: tìm trong cây hiện tại, không ở commit ghim
     for (const ref of [...list(m.acceptance_ref), ...list(m.consent_ref)]) {
@@ -205,6 +210,7 @@ function selfTest() {
   kpiSelfTest(want);
   librarySelfTest(want);
   gateSelfTest(want);
+  neuraleseSelfTest(want);
   if (fails.length) { console.error('SILK self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
   console.log(`SILK self-test ĐẠT (${ran} ca)`);
 }
@@ -245,6 +251,16 @@ function main(argv) {
     const text = show(repo, arg, opt('--level', 'essence'), dir);
     if (text === null) return console.log('NOT_FOUND');
     process.stdout.write(text);
+  } else if (cmd === 'project' && arg) {
+    // [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-02 — chiếu một sợi theo open_neuralese@1; sợi không có ⇒ NOT_FOUND, thiếu ngân sách ⇒ thoát 3
+    if (!/^[a-z0-9.-]+$/.test(arg) || !existsSync(join(repo, dir, `${arg}.silk.md`))) return console.log(JSON.stringify({ status: 'NOT_FOUND', id: arg }));
+    const path = `${dir}/${arg}.silk.md`;
+    const docCommit = (() => { try { return git(repo, ['log', '-1', '--format=%H', '--', path]).trim() || null; } catch { return null; } })();
+    const st = argv.includes('--stale') ? stale(repo, opt('--ref', 'origin/main'), dir).find((x) => x.id === arg)?.changed ?? null : null;
+    const r = projectSilk(readFileSync(join(repo, path), 'utf8'), { path, level: opt('--level', 'essence'), budget: opt('--budget', null), docCommit, stale: st });
+    console.log(JSON.stringify(r, null, 2));
+    if (r.status === 'INVALID') process.exit(1);
+    if (r.status === 'BUDGET_TOO_SMALL') process.exit(3);
   } else if (cmd === 'impact') {
     const r = impact(repo, opt('--base', 'origin/main'), opt('--head', null), dir);
     if (!r.impacted.length) return console.log(`NO_OP: ${r.changed} tệp đổi, không sợi nào dẫn tới`);

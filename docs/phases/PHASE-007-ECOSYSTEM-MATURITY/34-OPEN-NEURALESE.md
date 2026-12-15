@@ -1,0 +1,116 @@
+# 34 · MAT-14 — Open Neuralese: Native Silk Integration (kiểm kê, phase, bằng chứng)
+
+<!-- [2026-12-15 03:19 PM Johnny Chu - Chu Hoàng Anh] MAT-14 — mở theo đề bài "Open Neuralese — Native Silk Integration" của chủ (15/12/2026) -->
+
+> **Nguồn yêu cầu:** `OPEN-NEURALESE-NATIVE-SILK-INTEGRATION.md` (đề bài của chủ, 15/12/2026; không chép vào repo). Định hướng chủ đã đồng ý; chi tiết là đề xuất.
+> **Chuẩn:** [`open_neuralese@1`](../../standard/OPEN-NEURALESE-v1.md) (nháp) · **Nơi đặt mã:** [ADR-0007](../../adr/ADR-0007-open-neuralese-o-platform.md) (chấp nhận 2026-12-15) · **Bằng chứng:** [`ledger/neuralese/`](../../../ledger/neuralese/)
+> **Trạng thái:** ◐ — ON-00 xong; ON-01, ON-02 ĐẠT; ON-03, ON-04 PARTIAL; ON-05…ON-08 chưa làm hoặc bị chặn (§3).
+
+## 1. ON-00 — hiện trạng (đọc `origin/main` ngày 15/12/2026)
+
+| Repo | Commit | Ghi chú |
+|---|---|---|
+| bizcity-platform | `6b23649` | 0 PR mở. `npm test` (50 lệnh) đạt khi chạy từng lệnh; gọi qua npm trên máy dev Windows thoát 127 (lỗi shell của npm, không phải mã) |
+| open-silk | `dfeca6a` | 0.8.2; không có công cụ Silk; 0 chỗ "neuralese"; 4 PR mở, không PR nào đụng Silk |
+| open-ketoan | `ccaeb69` | 11 sợi (3 implemented, 5 partial, 3 spec-only; nghiệm thu: 8 not-recorded, 2 pending, 1 mixed, 0 accepted); `check` 0 phát hiện |
+| tracking-open-library | `8eff32a` | plugin 0.15.0; REST `bizcity-library/v1` (search, agent/search, assets); Silk chỉ có trang HTML |
+| agentless-skill | `6a0d132` | v0.1.0; tra Open Library ở `references/knowledge.md` qua `library-agent.mjs`; chưa nhắc Silk |
+| opensilk-benchmarks | `df70538` | harness có (`run.mjs`, `tokens.mjs`); 3 lượt thật (LI-0…2); nhánh D "lõi + thư viện + Silk" chưa có |
+
+Số 11 sợi khác số 8 của đợt công bố đầu ([30 §6g](30-SILK-THREAD.md)): `library/_silk/open-ketoan.json` nay có 11 mục, mọi mục có `content`.
+
+### 1b. Đã có — dùng lại, không xây lại
+
+| Năng lực đề bài cần | Đã có ở đâu | Quyết định |
+|---|---|---|
+| Parser, kiểm khuôn, index, `find`, `stale`, `impact` | `tools/silk.mjs` | REUSE |
+| Nạp dần L0 / L1 / L2 | `tools/lib/silk-report.mjs#show`, `ESSENCE` (tên mức: `card` / `essence` / `context`) | REUSE; xuất `ESSENCE` để Neuralese dùng cùng định nghĩa |
+| Trích quy tắc có nguồn ghim commit | `tools/lib/silk-content.mjs#contentOf` | REUSE |
+| Đồng ý, phạm vi nội dung, công bố | `silk-publish.mjs`, `CONSENT.md`, `silk-scope: content` | REUSE, không đổi |
+| Tra xuyên repo | `silk-library.mjs#findLibrary` | REUSE |
+| Tra symbol có bộ đánh giá | `tools/library-agent.mjs` (`bol_search@5`, hit@5 90 %, 46 ca) + bản PHP `TOL_Agent` | REUSE cho `function` / `contract` (ON-08) |
+| REST công khai | tracking-open-library `bizcity-library/v1` | ADAPT ở ON-05 |
+| Evidence Ledger | `bizcity_verification_run@1`, `verification-run-check.mjs` | REUSE (`ledger/neuralese/`) |
+| Failure Ledger | `FAILURE-LEDGER-CANON`, `bizcity_failure_map@1` | REUSE cho `failure-knowledge` (ON-08) |
+| Harness đo token / chi phí | opensilk-benchmarks `run.mjs`, `tokens.mjs`, `report.mjs` | REUSE ở ON-07 |
+| Khối mô tả, envelope có trạng thái tin cậy, ngân sách | **chưa có** | NEW (`silk-neuralese.mjs`) |
+| MCP / JSON / Markdown cho Silk, llms.txt | **chưa có** | NEW ở ON-05 |
+
+### 1c. Nơi đặt mã
+
+Đề bài muốn OpenSilk sở hữu engine. Mọi mã Silk đang ở bizcity-platform (không phụ thuộc npm); thêm package vào open-silk cần ADR, lockfile và chuỗi build do lane R giữ, và vẫn phải chép lại parser. Theo lối thoát §5.1 của đề bài: [ADR-0007](../../adr/ADR-0007-open-neuralese-o-platform.md) giữ **một bản** ở bizcity-platform, ghi điều kiện chuyển. **Chủ duyệt 2026-12-15.** <!-- [2026-12-15 03:25 PM Johnny Chu - Chu Hoàng Anh] MAT-14 — chủ duyệt 2026-12-15 -->
+
+## 2. Tiêu chí ON-C ↔ ca kiểm
+
+| ON-C | Nội dung | Ở đâu | Kết quả |
+|---|---|---|---|
+| C01 | v1 không đổi | ca ON-C01 + `check` open-ketoan cũ / mới cùng "11 tệp, 0 phát hiện" | ĐẠT |
+| C02 | tất định, digest, schema | ca ON-C02 (5 ca) | ĐẠT |
+| C03 | không mất quy tắc, ngoại lệ, mâu thuẫn, câu mở | ca ON-C03 + bench: 64 / 64 quy tắc, 0 mất | ĐẠT |
+| C04 | ngân sách | ca ON-C04 (3 ca) | ĐẠT |
+| C05 | stale, không tự nâng | ca ON-C05 (2 ca); cache Library chưa có | PARTIAL |
+| C06 | đồng ý, quyền, cache | dùng `publish` cũ; chiếu chưa đi qua Library | chưa |
+| C07 | đầu vào hỏng, chèn chỉ thị | ca ON-C07, ON-D0…D4 | ĐẠT (phần tệp); URL độc, payload lớn: chưa |
+| C08 | CLI cũ, ghim, rollback | 50 lệnh test cũ đạt; rollback = ghim commit cũ | PARTIAL (chưa thử ở kit) |
+| C09 | 7 loại | schema có enum 7 loại; adapter mới có `business-silk` | chưa |
+| C10 | tra vi/en, không khớp, mơ hồ | — | chưa (chưa có bộ câu có nhãn cho Silk) |
+| C11 | ca vàng open-ketoan | §5 | ĐẠT cho giá bán cố định; bốn ca còn lại chỉ có kiểm máy, chưa người chấm |
+| C12 | offline, Library lỗi | phép chiếu chạy cục bộ không mạng | PARTIAL |
+| C13 | REUSE / NO-OP không sinh tệp | phép chiếu không ghi tệp | ĐẠT |
+| C14 | biên nhận dùng lại | chưa đụng | chưa |
+| C15 | kích thước, phụ thuộc | +2 tệp mã, 0 phụ thuộc mới | ĐẠT |
+
+## 3. Phase
+
+| Phase | Kết quả | Trạng thái | Việc còn / chặn |
+|---|---|---|---|
+| ON-00 | §1, ADR-0007 | **ĐẠT** | ADR chủ duyệt 2026-12-15 |
+| ON-01 | chuẩn, schema, khối mô tả, hồ sơ 7 loại | **ĐẠT** | — |
+| ON-02 | `silk-neuralese.mjs`, `project`, SILK-11, 24 ca mới (101 → 125) | **ĐẠT** | — |
+| ON-03 | CLI trong `silk.mjs` | **PARTIAL** | dời ghim bizcity-platform ở bốn kit + skill: chờ cùng đợt dời ghim kế tiếp (luật "dời ghim thì dời cả năm skill") |
+| ON-04 | chạy thử 11 sợi, không sửa tệp nào | **PARTIAL** | người nghiệp vụ chưa chấm; chưa thêm khối `neuralese:` vào sợi nào (sửa sợi open-ketoan là việc của nhóm nghiệp vụ, cần người duyệt `concepts`) |
+| ON-05 | Library: JSON / Markdown theo ngân sách, `llms.txt` | chưa làm | cần mở `bizcity-library/v1` thêm route Silk ở tracking-open-library và bản PHP của phép chiếu (vector chung như `silk-library.vectors.json`); chủ triển khai lên bizcity.vn |
+| ON-06 | Agent Less Skill | chưa làm | thêm đoạn Silk / `project` vào `references/knowledge.md`; bản phát hành mới ⇒ dời ghim năm skill |
+| ON-07 | benchmark đối chứng B0–B3 | **BLOCKED** | ngân sách đo là nợ ([30 §6f](30-SILK-THREAD.md)); nhánh D chưa có trong harness |
+| ON-08 | adapter 6 loại còn lại | chưa làm | sau ON-05 |
+| ON-RD | latent adapter | không mở | ngoài MVP |
+
+## 4. Chỉ số (KR đề xuất, chưa vào danh mục Scoreboard)
+
+Danh mục `docs/standard/metrics/opensilk-agent-adoption.json` giữ mục tiêu do chủ đặt; các dòng dưới **chưa** được thêm vào đó.
+
+| KR | Định nghĩa | Hiện có |
+|---|---|---|
+| ON-KR1 Giữ cốt lõi | quy tắc, câu mở, mâu thuẫn có trong L1 / có trong tệp | 64 / 64 quy tắc, 0 mất (cổng cứng) |
+| ON-KR2 Token L1 / L2 | ước lượng, 11 sợi | 5 775 / 11 827 (giảm 51,2 %) |
+| ON-KR3 L1 Neuralese so với `show` | ước lượng | 5 775 / 6 040 (giảm 4,4 %) |
+| ON-KR4 Recall@5, Success@3 Silk | bộ câu có nhãn | UNKNOWN (chưa có bộ câu) |
+| ON-KR5 Đúng việc, chi phí mỗi việc đúng | benchmark agent | UNKNOWN (ON-07 bị chặn) |
+
+## 5. Bằng chứng
+
+| run_id | Loại | Commit | Kết quả |
+|---|---|---|---|
+| [`20261215T081820474Z-dc6cf65f234ab518`](../../../ledger/neuralese/20261215T081820474Z-dc6cf65f234ab518.json) | test: 50 lệnh của `npm test`, chạy từng lệnh | `0f6190a` | PASS 50 / 50; self-test Silk 125 ca |
+| [`20261215T081917092Z-592c70133f179fa1`](../../../ledger/neuralese/20261215T081917092Z-592c70133f179fa1.json) | benchmark tĩnh, open-ketoan `ccaeb69` | `0f6190a` | PASS 11 / 11 ([bảng](../../../ledger/neuralese/bench/open-ketoan-ccaeb6910edf.json)) |
+
+**Ca vàng giá bán cố định** (`pricing.fixed-selling-price`): L1 giữ R01–R10, Q1–Q8 vẫn mở (`decided` rỗng), bốn mâu thuẫn (giá gồm thuế hay chưa với R02; hai công thức; R06 giữ giá cũ khác TU-DONG; một hay hai bảng tự động), trạng thái `proposed` · `spec-only` · `none` · `not-recorded` chép nguyên. Phép chiếu không chọn giải pháp cho câu nào.
+
+**Đột biến:** bỏ kiểm ngân sách ⇒ ca ON-C04 hỏng; làm rơi một quy tắc ⇒ ON-C03, ON-C07 hỏng.
+
+**Đọc đúng số:** mức giảm 51 % so với cả tệp `show essence` đã đạt sẵn (49 %); Neuralese thêm khoảng 4 %. Đây là số token ước lượng trên tệp, không phải token của một phiên agent, và không nói gì về đúng / sai hay chi phí của việc.
+
+## 6. Câu hỏi cho chủ
+
+Chủ trả lời 2026-12-15: "duyệt, merge và tiếp" ⇒ Q-ON-1 duyệt; Q-ON-2…4 theo cột đề xuất. <!-- [2026-12-15 03:25 PM Johnny Chu - Chu Hoàng Anh] MAT-14 — chủ duyệt 2026-12-15 -->
+
+| Mã | Câu | Đề xuất |
+|---|---|---|
+| Q-ON-1 | Duyệt ADR-0007 (một bản ở bizcity-platform, chuyển sang open-silk khi có đường ghim package)? | duyệt |
+| Q-ON-2 | Chi ngân sách cho ON-07 (B0–B3, ≥ 5 lượt đạt mỗi nhánh)? | chưa, chờ ON-05 xong để nhánh B3 có Library thật |
+| Q-ON-3 | Ai duyệt `concepts` khi thêm khối `neuralese:` vào sợi open-ketoan? | nhóm nghiệp vụ open-ketoan, mỗi sợi một PR |
+| Q-ON-4 | Đưa ON-KR1…5 vào danh mục Scoreboard? | sau lượt đo đầu của ON-07 |
+
+## 7. Nhật ký
+
+- **15/12/2026:** ON-00 kiểm kê; ON-01, ON-02 lên nhánh `feat/on-00-neuralese`; ON-04 chạy thử 11 sợi; hai phiếu bằng chứng.
