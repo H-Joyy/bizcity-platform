@@ -55,8 +55,8 @@ neuralese:
 | `framework` | package, CANON của framework | chưa (ON-08) |
 | `contract` | symbol vai `CTR`, `schema/**` | **có** cho symbol vai `CTR` (cùng `projectSymbol`); `schema/**` chưa |
 | `workflow` | định nghĩa luồng, mục `## Luồng` của sợi | chưa (ON-08) |
-| `evidence` | `bizcity_verification_run@1`, `library/_impact/evidence/` | chưa (ON-08) |
-| `failure-knowledge` | Failure Ledger, `bizcity_failure_map@1` | chưa (ON-08) |
+| `evidence` | `bizcity_verification_run@1`, `library/_impact/evidence/` | có — `tools/neuralese.mjs project <tệp>`; status là lời khai của repo nguồn <!-- [2026-12-15 05:39 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08b --> |
+| `failure-knowledge` | Failure Ledger, `bizcity_failure_map@1` | có — cùng CLI; chỉ kiểm schema, `trust.verification` = null, kiểm sâu bằng `failure-check.mjs` <!-- [2026-12-15 05:39 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08b --> |
 
 Không ép sáu loại kia thành `.silk.md`. Nhiều sợi có thể dẫn tới cùng một function / evidence; không tạo bản sao. Khoá xuyên repo: `owner/repo:id` + version + commit.
 
