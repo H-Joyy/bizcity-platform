@@ -8,6 +8,9 @@
 
 ## [Chưa phát hành] — MAT-14 Open Neuralese
 
+<!-- [2026-12-15 11:04 PM Johnny Chu - Chu Hoàng Anh] MAT-16d -->
+- `silk.mjs reconcile [<id>] --repo <dir> [--json] [--write --author "<tên>"]` (`tools/lib/silk-reconcile.mjs`): đối chiếu từng quy tắc của sợi STALE; `FRESH` / `REPIN` / `REVIEW`; `--write` ghim lại sợi REPIN. Thoát 3 khi còn REVIEW.
+
 <!-- [2026-12-15 10:56 PM Johnny Chu - Chu Hoàng Anh] MAT-16c -->
 - Thư viện open-ketoan sinh lại từ `b68e8fe61`: giá bán cố định 0.2.1, thư viện nay báo đúng 1 câu mở (Q8) và 2 mâu thuẫn (0.2.0 báo nhầm Q1, Q2, Q7 và 3).
 
