@@ -1,0 +1,275 @@
+{
+  "$comment": "[2026-12-15 08:00 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-10 — vector chung Node (neuralese-assets.mjs#checkFrameworks, silk-neuralese.mjs#selectLevel) ↔ PHP (TOL_Neuralese::parse_frameworks). base dựng từ tools/fixtures/neuralese/open-silk-0.9.0.release-manifest.json (+ bản 0.9.1 giả); self-test kiểm base khớp frameworkItem().",
+  "source": "{\n  \"schema\": \"bizcity_release_manifest@1\",\n  \"version\": \"0.9.0\",\n  \"source\": {\n    \"repo\": \"hoanganh8389/open-silk\",\n    \"commit\": \"23bd2ae0c8d37bb1fbb6938172006fc01be89f8e\",\n    \"dirty\": false\n  },\n  \"install\": {\n    \"base\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/\"\n  },\n  \"packages\": [\n    {\n      \"name\": \"@bizcity/contracts\",\n      \"file\": \"bizcity-contracts-0.9.0.tgz\",\n      \"bytes\": 180461,\n      \"sha256\": \"8c9ca65b14002d535ad0112a4bdca073e83f08bb99e54a999ba0fa2311a28ba8\",\n      \"integrity\": \"sha512-naY02Kyyt11+C034Wab2jl0oRb2vlQqPtnK9fHr5QhVUR7rqdqBMuz4r3Ny89VBr8miiG8dOktsvi43i56BS0Q==\",\n      \"bizcityDeps\": []\n    },\n    {\n      \"name\": \"@bizcity/platform\",\n      \"file\": \"bizcity-platform-0.9.0.tgz\",\n      \"bytes\": 1820535,\n      \"sha256\": \"5c4aa9091ba233718a24262471174b45cef2ebe977c177e552dc066ea98d0f97\",\n      \"integrity\": \"sha512-xO5kcJKql/hLcyzFGhbrLGCCMPPos4sIaElPXNTbGIJ2aDnBaF1QTbp6Q/CSXmtfpQj79EvyyUi2Of1t2Fs4WA==\",\n      \"bizcityDeps\": [\n        \"@bizcity/contracts\"\n      ]\n    },\n    {\n      \"name\": \"@bizcity/module-sdk\",\n      \"file\": \"bizcity-module-sdk-0.9.0.tgz\",\n      \"bytes\": 41858,\n      \"sha256\": \"ed11ef10cfcec3935920f02ab531ba587cecb98d952047cc2517dfa02c7c4f00\",\n      \"integrity\": \"sha512-mumb+g8seElRUdE+cogTyqGoHW8VuUS7zJzOIlYUlLFUL7n8UrYdY1zUDNBb473QgywkCpeHFWDD3kKkP0CCAA==\",\n      \"bizcityDeps\": [\n        \"@bizcity/contracts\",\n        \"@bizcity/platform\"\n      ]\n    },\n    {\n      \"name\": \"@bizcity/server\",\n      \"file\": \"bizcity-server-0.9.0.tgz\",\n      \"bytes\": 50813,\n      \"sha256\": \"7a76bf691525c38ff968baacbbc0f7cf9c29eb3cdeec916adff4109b527105d9\",\n      \"integrity\": \"sha512-ppajPgJAQf2Ope0XHukN2Srk7nqlAyhVAT4v3FCHFQjSHqboE0nd2PF32Oi/l7rMV2maxUnzL0bPxjZgz1u5Hg==\",\n      \"bizcityDeps\": [\n        \"@bizcity/platform\"\n      ]\n    },\n    {\n      \"name\": \"@bizcity/testing\",\n      \"file\": \"bizcity-testing-0.9.0.tgz\",\n      \"bytes\": 97880,\n      \"sha256\": \"6719091ea2f4c84d344eb7a148e8aa60420c2b751c2d32f1f01596ec21544f84\",\n      \"integrity\": \"sha512-aPYNtgRDvVcwFRSo0Tr9X6WVFuGEmKzs5BWvrfft06HDCwJF649N8eQxV9v/0BnSGaW7d+nIl/UNrF/QpHOOFQ==\",\n      \"bizcityDeps\": [\n        \"@bizcity/platform\",\n        \"@bizcity/server\"\n      ]\n    },\n    {\n      \"name\": \"@bizcity/catalog\",\n      \"file\": \"bizcity-catalog-0.9.0.tgz\",\n      \"bytes\": 56360,\n      \"sha256\": \"20172682492d48eb5310d6ea77cd58e77a3fd81134f445df361e111e6b93ca8a\",\n      \"integrity\": \"sha512-nVxXY+gmQPK71CsBnk0cgKz90/8tdhz946+4QKwXH4yC0ZBOM+dMFubui8t9A0vlR7t4qTdHq4oS6iuav+Cx/g==\",\n      \"bizcityDeps\": [\n        \"@bizcity/contracts\",\n        \"@bizcity/module-sdk\",\n        \"@bizcity/platform\"\n      ]\n    },\n    {\n      \"name\": \"@bizcity/web-shell\",\n      \"file\": \"bizcity-web-shell-0.9.0.tgz\",\n      \"bytes\": 1326272,\n      \"sha256\": \"842f9c87e243e3ef9a817ee81b50e971cbae7f0635835bef643956c22e635ada\",\n      \"integrity\": \"sha512-cIEWWHpJeMGtddVW4Qm+4HW2dkp/smL7DkDRKKyzlviW/qbeUtNOdrLt+snL/Qi/wQdZL3TKSr0b4Fa0FlGKfQ==\",\n      \"bizcityDeps\": []\n    },\n    {\n      \"name\": \"@bizcity/cli\",\n      \"file\": \"bizcity-cli-0.9.0.tgz\",\n      \"bytes\": 39005,\n      \"sha256\": \"85c5b83788c9891d595ae17a9849f4ccf4a1959c5313ae8594ccc8529b38782a\",\n      \"integrity\": \"sha512-Ea9NC4jqVMGzdJ4J2vZS3o3UTXhgHnhq6PAnwc3Hyydn5iWMIcRj3QmszLpulHUMgi0bWKB0Qn7TDkegcNaShQ==\",\n      \"bizcityDeps\": [\n        \"@bizcity/server\"\n      ]\n    }\n  ],\n  \"apiSurface\": {\n    \"file\": \"docs/scoreboard/api-surface.json\",\n    \"sha256\": \"d978daf7f58dcc3407a445b792c0e36679808b2a21e121fe649eb2a1710630d6\"\n  },\n  \"migrations\": [\n    {\n      \"source\": \"core\",\n      \"file\": \"0001_platform_nen_tang.sql\",\n      \"sha256\": \"ef57dc146c7c018490cbe018fabf18e0d829ef5b56cf2235384c290ab183c2cf\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0002_platform_vai_theo_app.sql\",\n      \"sha256\": \"e38f4ac4eb4eb1a96197160b5f1c0366e7eebb526a4f374c99270c575406baf1\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0003_platform_external_sub.sql\",\n      \"sha256\": \"9ff828dd4933049c5537fd7e5b8cb9cb22f53811e10d5703fe4f2c66c2a2718a\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0004_platform_secrets.sql\",\n      \"sha256\": \"eabd3a79d72c3180258053d396080bd70024947066acc7f0764bd855a3137804\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0005_platform_truc_chung_tu.sql\",\n      \"sha256\": \"b6b69775cb8a9455ae6305f1a92ccaa54f6f136345c2b8856fdfab5afda44718\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0006_platform_bac_cai_dat_mo.sql\",\n      \"sha256\": \"c968ad772e533f8893bf15bbfece57b1c6a369ad6925dbf15a5b5c20565cc013\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0007_platform_danh_muc_co_che.sql\",\n      \"sha256\": \"c303aebaa3d6b31293eb7842fcc9291cb6f5158908ae9cf82e171165ee48e32b\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0008_platform_gia_tri_truong_mo_rong.sql\",\n      \"sha256\": \"4830e609f00c854840c0eaafa77973d9f5e8292b0c5c4b090d6b1a0b6af70557\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0009_platform_hoat_dong_thuc_the.sql\",\n      \"sha256\": \"931e953ac7b58cded9acc37cfe611db33f954a9b50442d171c1620e3be2106c0\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0010_platform_viec_co_han.sql\",\n      \"sha256\": \"2bbfa24d053c11a5b52ae172c9faf50cc6fbd5179b69b1ab186165baa97e6f45\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0011_platform_quy_tac_thong_bao.sql\",\n      \"sha256\": \"ff0c44abf3982b6af612415232af9933b5da3f495589b12c10906fa6dc8e2122\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0012_platform_giao_ban_cai_khac.sql\",\n      \"sha256\": \"3b8ca3df358c0c05d10bc8bb9cf18d7a4ae62d3c86866165c78d8da3893c0ab2\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0013_platform_so_nhan.sql\",\n      \"sha256\": \"daad0867abb5ec6610c26dba4f851bfe662776e298a3226ee34b5a368626d580\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0014_platform_so_nhan_dong_bo.sql\",\n      \"sha256\": \"71cde966f51f972cffefdd4f7ec332a5eb49fcc0cc27012eb71fa185cb49c3e6\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0015_platform_xu_ly_so_nhan.sql\",\n      \"sha256\": \"0178601b895e9c142d5dc5cd402c50fbb96e1bd922b961b1ab3045e4b4e87982\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0016_platform_loi_moi_chuyen_chu.sql\",\n      \"sha256\": \"e833c1648212f796b84785f1fd5fdf87e506af90de80892d6c18d4e6f284e24b\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0017_platform_tuy_chon_ca_nhan.sql\",\n      \"sha256\": \"a4b06b03405a6afeb47da534cf11f9b0d42d1869706ef641b5a78d746fff2542\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0018_platform_nhat_ky_thay_doi.sql\",\n      \"sha256\": \"86e30bf0fe0ffd47b84aa3780abe5d6ab25b1f5be32c91b5f8b4557b7b9afa74\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0019_platform_chi_muc_nhat_ky.sql\",\n      \"sha256\": \"033d79e151d3ca883fd1715f49696c35a32849d8d85710facdbb0ff91abd24e9\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0020_platform_viec_nhap.sql\",\n      \"sha256\": \"3a2206ef7c60012144339159fa1b66b24a162492d52422c7b4a6e06782180448\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0021_platform_nguoi_dung_phien.sql\",\n      \"sha256\": \"460de86df3efaf8b3a653dc16c774032553ff100c8c1a9b6489415cbd6332ac7\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0022_platform_ma_mot_lan_bo_ham.sql\",\n      \"sha256\": \"f0ef2bec71f5a34efde9c7a935499e03be02a682830b6b8e6a3fb84ca08d530d\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0023_platform_chi_muc_khoa_ngoai.sql\",\n      \"sha256\": \"4233e06a85d835824112609daa604bbec0fa1f531fbd8d15610674ad8fddba7e\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0024_platform_huong_dan_mau_in.sql\",\n      \"sha256\": \"97b23539175247c36300c0bf899411ad293cd44376df36c51444dd9b1cd17c48\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0025_platform_item_serials.sql\",\n      \"sha256\": \"9842e184e9b428b2b9235b24d445f77f5c3f8f9816ec077cc6d318b2c3a963fa\"\n    },\n    {\n      \"source\": \"core\",\n      \"file\": \"0026_platform_phien_quyen_cap_ngoai.sql\",\n      \"sha256\": \"0f3475a3a7f9f7611722383c48c5e8bc61941c9602a081b6bdd0e151a512b6e3\"\n    }\n  ],\n  \"sbom\": {\n    \"file\": \"sbom.cdx.json\",\n    \"format\": \"CycloneDX 1.5\",\n    \"sha256\": \"a3e56f25026e3b33b5ae6d5b6dc80308e26bac6fa4bc392aebc04fde7ddb8dac\"\n  }\n}\n",
+  "base": {
+    "schema_version": "open_neuralese_frameworks@1",
+    "repo": "hoanganh8389/open-silk",
+    "items": [
+      {
+        "ref": "hoanganh8389/open-silk:open-silk@0.9.1",
+        "id": "open-silk@0.9.1",
+        "version": "0.9.1",
+        "scope": "content",
+        "url": "https://github.com/hoanganh8389/open-silk/releases/tag/v0.9.1",
+        "fetch_url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.1/release-manifest.json",
+        "source_commit": "1111111111111111111111111111111111111111",
+        "source_digest": "sha256:ac6695d3a6a244c6d7a4ed819c140e81e45162750da089c568e42531d3a92487",
+        "trust": {
+          "declared_by": "source-repo",
+          "verification": null
+        },
+        "tokens": {
+          "card": 22,
+          "essence": 600,
+          "context": 1636
+        },
+        "card": "# open-silk 0.9.1 (framework)\nhoanganh8389/open-silk@1111111 · 8 gói · 26 migration\n",
+        "essence": "# open-silk 0.9.1 (framework)\nhoanganh8389/open-silk@1111111 · 8 gói · 26 migration\n## Gói (ghim bằng URL tệp phát hành)\n- @bizcity/contracts · bizcity-contracts-0.9.1.tgz · sha256 8c9ca65b1400…\n- @bizcity/platform · bizcity-platform-0.9.1.tgz · sha256 5c4aa9091ba2… · phụ thuộc: @bizcity/contracts\n- @bizcity/module-sdk · bizcity-module-sdk-0.9.1.tgz · sha256 ed11ef10cfce… · phụ thuộc: @bizcity/contracts, @bizcity/platform\n- @bizcity/server · bizcity-server-0.9.1.tgz · sha256 7a76bf691525… · phụ thuộc: @bizcity/platform\n- @bizcity/testing · bizcity-testing-0.9.1.tgz · sha256 6719091ea2f4… · phụ thuộc: @bizcity/platform, @bizcity/server\n- @bizcity/catalog · bizcity-catalog-0.9.1.tgz · sha256 20172682492d… · phụ thuộc: @bizcity/contracts, @bizcity/module-sdk, @bizcity/platform\n- @bizcity/web-shell · bizcity-web-shell-0.9.1.tgz · sha256 842f9c87e243…\n- @bizcity/cli · bizcity-cli-0.9.1.tgz · sha256 85c5b83788c9… · phụ thuộc: @bizcity/server\n## Cách ghim\n\"<tên gói>\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.9.1/<tệp>\" — ví dụ \"@bizcity/contracts\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.9.1/bizcity-contracts-0.9.1.tgz\"\n## Migration\n- core/0001_platform_nen_tang.sql\n- core/0002_platform_vai_theo_app.sql\n- core/0003_platform_external_sub.sql\n- core/0004_platform_secrets.sql\n- core/0005_platform_truc_chung_tu.sql\n- core/0006_platform_bac_cai_dat_mo.sql\n- core/0007_platform_danh_muc_co_che.sql\n- core/0008_platform_gia_tri_truong_mo_rong.sql\n- core/0009_platform_hoat_dong_thuc_the.sql\n- core/0010_platform_viec_co_han.sql\n- core/0011_platform_quy_tac_thong_bao.sql\n- core/0012_platform_giao_ban_cai_khac.sql\n- core/0013_platform_so_nhan.sql\n- core/0014_platform_so_nhan_dong_bo.sql\n- core/0015_platform_xu_ly_so_nhan.sql\n- core/0016_platform_loi_moi_chuyen_chu.sql\n- core/0017_platform_tuy_chon_ca_nhan.sql\n- core/0018_platform_nhat_ky_thay_doi.sql\n- core/0019_platform_chi_muc_nhat_ky.sql\n- core/0020_platform_viec_nhap.sql\n- core/0021_platform_nguoi_dung_phien.sql\n- core/0022_platform_ma_mot_lan_bo_ham.sql\n- core/0023_platform_chi_muc_khoa_ngoai.sql\n- core/0024_platform_huong_dan_mau_in.sql\n- core/0025_platform_item_serials.sql\n- core/0026_platform_phien_quyen_cap_ngoai.sql\n## API surface\ndocs/scoreboard/api-surface.json · sha256 d978daf7f58d…\n"
+      },
+      {
+        "ref": "hoanganh8389/open-silk:open-silk@0.9.0",
+        "id": "open-silk@0.9.0",
+        "version": "0.9.0",
+        "scope": "content",
+        "url": "https://github.com/hoanganh8389/open-silk/releases/tag/v0.9.0",
+        "fetch_url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/release-manifest.json",
+        "source_commit": "23bd2ae0c8d37bb1fbb6938172006fc01be89f8e",
+        "source_digest": "sha256:955db2ecdfd8d6749fc03bf5f1b21a29f06b36cd9323f690b4dbe28e954e9ac4",
+        "trust": {
+          "declared_by": "source-repo",
+          "verification": null
+        },
+        "tokens": {
+          "card": 22,
+          "essence": 600,
+          "context": 2032
+        },
+        "card": "# open-silk 0.9.0 (framework)\nhoanganh8389/open-silk@23bd2ae · 8 gói · 26 migration\n",
+        "essence": "# open-silk 0.9.0 (framework)\nhoanganh8389/open-silk@23bd2ae · 8 gói · 26 migration\n## Gói (ghim bằng URL tệp phát hành)\n- @bizcity/contracts · bizcity-contracts-0.9.0.tgz · sha256 8c9ca65b1400…\n- @bizcity/platform · bizcity-platform-0.9.0.tgz · sha256 5c4aa9091ba2… · phụ thuộc: @bizcity/contracts\n- @bizcity/module-sdk · bizcity-module-sdk-0.9.0.tgz · sha256 ed11ef10cfce… · phụ thuộc: @bizcity/contracts, @bizcity/platform\n- @bizcity/server · bizcity-server-0.9.0.tgz · sha256 7a76bf691525… · phụ thuộc: @bizcity/platform\n- @bizcity/testing · bizcity-testing-0.9.0.tgz · sha256 6719091ea2f4… · phụ thuộc: @bizcity/platform, @bizcity/server\n- @bizcity/catalog · bizcity-catalog-0.9.0.tgz · sha256 20172682492d… · phụ thuộc: @bizcity/contracts, @bizcity/module-sdk, @bizcity/platform\n- @bizcity/web-shell · bizcity-web-shell-0.9.0.tgz · sha256 842f9c87e243…\n- @bizcity/cli · bizcity-cli-0.9.0.tgz · sha256 85c5b83788c9… · phụ thuộc: @bizcity/server\n## Cách ghim\n\"<tên gói>\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/<tệp>\" — ví dụ \"@bizcity/contracts\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/bizcity-contracts-0.9.0.tgz\"\n## Migration\n- core/0001_platform_nen_tang.sql\n- core/0002_platform_vai_theo_app.sql\n- core/0003_platform_external_sub.sql\n- core/0004_platform_secrets.sql\n- core/0005_platform_truc_chung_tu.sql\n- core/0006_platform_bac_cai_dat_mo.sql\n- core/0007_platform_danh_muc_co_che.sql\n- core/0008_platform_gia_tri_truong_mo_rong.sql\n- core/0009_platform_hoat_dong_thuc_the.sql\n- core/0010_platform_viec_co_han.sql\n- core/0011_platform_quy_tac_thong_bao.sql\n- core/0012_platform_giao_ban_cai_khac.sql\n- core/0013_platform_so_nhan.sql\n- core/0014_platform_so_nhan_dong_bo.sql\n- core/0015_platform_xu_ly_so_nhan.sql\n- core/0016_platform_loi_moi_chuyen_chu.sql\n- core/0017_platform_tuy_chon_ca_nhan.sql\n- core/0018_platform_nhat_ky_thay_doi.sql\n- core/0019_platform_chi_muc_nhat_ky.sql\n- core/0020_platform_viec_nhap.sql\n- core/0021_platform_nguoi_dung_phien.sql\n- core/0022_platform_ma_mot_lan_bo_ham.sql\n- core/0023_platform_chi_muc_khoa_ngoai.sql\n- core/0024_platform_huong_dan_mau_in.sql\n- core/0025_platform_item_serials.sql\n- core/0026_platform_phien_quyen_cap_ngoai.sql\n## API surface\ndocs/scoreboard/api-surface.json · sha256 d978daf7f58d…\n"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "đúng",
+      "patch": [],
+      "valid": true
+    },
+    {
+      "name": "schema lạ",
+      "patch": [
+        [
+          "schema_version",
+          "x@1"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "thừa trường",
+      "patch": [
+        [
+          "items.0.extra",
+          1
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "ref không khớp",
+      "patch": [
+        [
+          "items.0.ref",
+          "o/r:open-silk@0.9.1"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "version không khớp id",
+      "patch": [
+        [
+          "items.0.version",
+          "0.9.2"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "bản beta không vào thư viện",
+      "patch": [
+        [
+          "items.0.id",
+          "open-silk@0.9.1-beta.1"
+        ],
+        [
+          "items.0.ref",
+          "hoanganh8389/open-silk:open-silk@0.9.1-beta.1"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "fetch_url sang repo khác",
+      "patch": [
+        [
+          "items.0.fetch_url",
+          "https://github.com/x/y/releases/download/v0.9.1/release-manifest.json"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "fetch_url không phải release-manifest",
+      "patch": [
+        [
+          "items.0.fetch_url",
+          "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.1/evil.js"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "tự nhận chứng nhận",
+      "patch": [
+        [
+          "items.0.trust.verification",
+          "PASS"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "declared_by thư viện",
+      "patch": [
+        [
+          "items.0.trust.declared_by",
+          "library"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "essence không nêu commit",
+      "patch": [
+        [
+          "items.0.essence",
+          "khong co commit"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "token âm",
+      "patch": [
+        [
+          "items.0.tokens.card",
+          -1
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "trùng id",
+      "patch": [
+        [
+          "items.1",
+          {
+            "ref": "hoanganh8389/open-silk:open-silk@0.9.1",
+            "id": "open-silk@0.9.1",
+            "version": "0.9.1",
+            "scope": "content",
+            "url": "https://github.com/hoanganh8389/open-silk/releases/tag/v0.9.1",
+            "fetch_url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.1/release-manifest.json",
+            "source_commit": "1111111111111111111111111111111111111111",
+            "source_digest": "sha256:ac6695d3a6a244c6d7a4ed819c140e81e45162750da089c568e42531d3a92487",
+            "trust": {
+              "declared_by": "source-repo",
+              "verification": null
+            },
+            "tokens": {
+              "card": 22,
+              "essence": 600,
+              "context": 1636
+            },
+            "card": "# open-silk 0.9.1 (framework)\nhoanganh8389/open-silk@1111111 · 8 gói · 26 migration\n",
+            "essence": "# open-silk 0.9.1 (framework)\nhoanganh8389/open-silk@1111111 · 8 gói · 26 migration\n## Gói (ghim bằng URL tệp phát hành)\n- @bizcity/contracts · bizcity-contracts-0.9.1.tgz · sha256 8c9ca65b1400…\n- @bizcity/platform · bizcity-platform-0.9.1.tgz · sha256 5c4aa9091ba2… · phụ thuộc: @bizcity/contracts\n- @bizcity/module-sdk · bizcity-module-sdk-0.9.1.tgz · sha256 ed11ef10cfce… · phụ thuộc: @bizcity/contracts, @bizcity/platform\n- @bizcity/server · bizcity-server-0.9.1.tgz · sha256 7a76bf691525… · phụ thuộc: @bizcity/platform\n- @bizcity/testing · bizcity-testing-0.9.1.tgz · sha256 6719091ea2f4… · phụ thuộc: @bizcity/platform, @bizcity/server\n- @bizcity/catalog · bizcity-catalog-0.9.1.tgz · sha256 20172682492d… · phụ thuộc: @bizcity/contracts, @bizcity/module-sdk, @bizcity/platform\n- @bizcity/web-shell · bizcity-web-shell-0.9.1.tgz · sha256 842f9c87e243…\n- @bizcity/cli · bizcity-cli-0.9.1.tgz · sha256 85c5b83788c9… · phụ thuộc: @bizcity/server\n## Cách ghim\n\"<tên gói>\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.9.1/<tệp>\" — ví dụ \"@bizcity/contracts\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.9.1/bizcity-contracts-0.9.1.tgz\"\n## Migration\n- core/0001_platform_nen_tang.sql\n- core/0002_platform_vai_theo_app.sql\n- core/0003_platform_external_sub.sql\n- core/0004_platform_secrets.sql\n- core/0005_platform_truc_chung_tu.sql\n- core/0006_platform_bac_cai_dat_mo.sql\n- core/0007_platform_danh_muc_co_che.sql\n- core/0008_platform_gia_tri_truong_mo_rong.sql\n- core/0009_platform_hoat_dong_thuc_the.sql\n- core/0010_platform_viec_co_han.sql\n- core/0011_platform_quy_tac_thong_bao.sql\n- core/0012_platform_giao_ban_cai_khac.sql\n- core/0013_platform_so_nhan.sql\n- core/0014_platform_so_nhan_dong_bo.sql\n- core/0015_platform_xu_ly_so_nhan.sql\n- core/0016_platform_loi_moi_chuyen_chu.sql\n- core/0017_platform_tuy_chon_ca_nhan.sql\n- core/0018_platform_nhat_ky_thay_doi.sql\n- core/0019_platform_chi_muc_nhat_ky.sql\n- core/0020_platform_viec_nhap.sql\n- core/0021_platform_nguoi_dung_phien.sql\n- core/0022_platform_ma_mot_lan_bo_ham.sql\n- core/0023_platform_chi_muc_khoa_ngoai.sql\n- core/0024_platform_huong_dan_mau_in.sql\n- core/0025_platform_item_serials.sql\n- core/0026_platform_phien_quyen_cap_ngoai.sql\n## API surface\ndocs/scoreboard/api-surface.json · sha256 d978daf7f58d…\n"
+          }
+        ]
+      ],
+      "valid": false
+    }
+  ],
+  "select": [
+    {
+      "name": "essence không ngân sách",
+      "item": 0,
+      "level": "essence",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L1",
+        "completeness": "essence",
+        "minimum_required_budget": 600,
+        "fetch": null,
+        "payload_is": "essence"
+      }
+    },
+    {
+      "name": "thiếu ngân sách ⇒ thẻ",
+      "item": 0,
+      "level": "essence",
+      "budget": 22,
+      "expect": {
+        "status": "BUDGET_TOO_SMALL",
+        "level": "L0",
+        "completeness": "card-only",
+        "minimum_required_budget": 600,
+        "fetch": null,
+        "payload_is": "card"
+      }
+    },
+    {
+      "name": "thiếu cả thẻ",
+      "item": 0,
+      "level": "essence",
+      "budget": 0,
+      "expect": {
+        "status": "BUDGET_TOO_SMALL",
+        "level": null,
+        "completeness": "none",
+        "minimum_required_budget": 600,
+        "fetch": null,
+        "payload_is": null
+      }
+    },
+    {
+      "name": "context ⇒ tải tệp phát hành",
+      "item": 0,
+      "level": "context",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L2",
+        "completeness": "full",
+        "minimum_required_budget": 1636,
+        "fetch": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.1/release-manifest.json",
+        "payload_is": null
+      }
+    },
+    {
+      "name": "thẻ",
+      "item": 1,
+      "level": "card",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L0",
+        "completeness": "card-only",
+        "minimum_required_budget": 22,
+        "fetch": null,
+        "payload_is": "card"
+      }
+    }
+  ]
+}
