@@ -308,7 +308,7 @@ function main(argv) {
     console.log(JSON.stringify(r, null, 2));
     if (r.status !== 'OK') process.exit(1);
   } else {
-    console.log('dùng: silk.mjs check|index|find "<ý định>"|show <id>|impact|gate|readme|daily|stale|kpi|publish --repo <dir> [--dir docs/silk]; silk.mjs --self-test');
+    console.log('dùng: silk.mjs check|index|find "<ý định>"|show <id>|project <id> [--level card|essence|context] [--budget N]|impact|gate|readme|daily|stale|kpi|publish --repo <dir> [--dir docs/silk]; silk.mjs --self-test'); // [2026-12-15 04:23 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 — câu dùng có project
     process.exit(2);
   }
 }
