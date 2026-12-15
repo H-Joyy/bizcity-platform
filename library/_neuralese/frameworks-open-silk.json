@@ -1,0 +1,90 @@
+{
+  "schema_version": "open_neuralese_frameworks@1",
+  "repo": "hoanganh8389/open-silk",
+  "items": [
+    {
+      "ref": "hoanganh8389/open-silk:open-silk@0.9.0",
+      "id": "open-silk@0.9.0",
+      "version": "0.9.0",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-silk/releases/tag/v0.9.0",
+      "fetch_url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/release-manifest.json",
+      "source_commit": "23bd2ae0c8d37bb1fbb6938172006fc01be89f8e",
+      "source_digest": "sha256:955db2ecdfd8d6749fc03bf5f1b21a29f06b36cd9323f690b4dbe28e954e9ac4",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 22,
+        "essence": 600,
+        "context": 2032
+      },
+      "card": "# open-silk 0.9.0 (framework)\nhoanganh8389/open-silk@23bd2ae · 8 gói · 26 migration\n",
+      "essence": "# open-silk 0.9.0 (framework)\nhoanganh8389/open-silk@23bd2ae · 8 gói · 26 migration\n## Gói (ghim bằng URL tệp phát hành)\n- @bizcity/contracts · bizcity-contracts-0.9.0.tgz · sha256 8c9ca65b1400…\n- @bizcity/platform · bizcity-platform-0.9.0.tgz · sha256 5c4aa9091ba2… · phụ thuộc: @bizcity/contracts\n- @bizcity/module-sdk · bizcity-module-sdk-0.9.0.tgz · sha256 ed11ef10cfce… · phụ thuộc: @bizcity/contracts, @bizcity/platform\n- @bizcity/server · bizcity-server-0.9.0.tgz · sha256 7a76bf691525… · phụ thuộc: @bizcity/platform\n- @bizcity/testing · bizcity-testing-0.9.0.tgz · sha256 6719091ea2f4… · phụ thuộc: @bizcity/platform, @bizcity/server\n- @bizcity/catalog · bizcity-catalog-0.9.0.tgz · sha256 20172682492d… · phụ thuộc: @bizcity/contracts, @bizcity/module-sdk, @bizcity/platform\n- @bizcity/web-shell · bizcity-web-shell-0.9.0.tgz · sha256 842f9c87e243…\n- @bizcity/cli · bizcity-cli-0.9.0.tgz · sha256 85c5b83788c9… · phụ thuộc: @bizcity/server\n## Cách ghim\n\"<tên gói>\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/<tệp>\" — ví dụ \"@bizcity/contracts\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/bizcity-contracts-0.9.0.tgz\"\n## Migration\n- core/0001_platform_nen_tang.sql\n- core/0002_platform_vai_theo_app.sql\n- core/0003_platform_external_sub.sql\n- core/0004_platform_secrets.sql\n- core/0005_platform_truc_chung_tu.sql\n- core/0006_platform_bac_cai_dat_mo.sql\n- core/0007_platform_danh_muc_co_che.sql\n- core/0008_platform_gia_tri_truong_mo_rong.sql\n- core/0009_platform_hoat_dong_thuc_the.sql\n- core/0010_platform_viec_co_han.sql\n- core/0011_platform_quy_tac_thong_bao.sql\n- core/0012_platform_giao_ban_cai_khac.sql\n- core/0013_platform_so_nhan.sql\n- core/0014_platform_so_nhan_dong_bo.sql\n- core/0015_platform_xu_ly_so_nhan.sql\n- core/0016_platform_loi_moi_chuyen_chu.sql\n- core/0017_platform_tuy_chon_ca_nhan.sql\n- core/0018_platform_nhat_ky_thay_doi.sql\n- core/0019_platform_chi_muc_nhat_ky.sql\n- core/0020_platform_viec_nhap.sql\n- core/0021_platform_nguoi_dung_phien.sql\n- core/0022_platform_ma_mot_lan_bo_ham.sql\n- core/0023_platform_chi_muc_khoa_ngoai.sql\n- core/0024_platform_huong_dan_mau_in.sql\n- core/0025_platform_item_serials.sql\n- core/0026_platform_phien_quyen_cap_ngoai.sql\n## API surface\ndocs/scoreboard/api-surface.json · sha256 d978daf7f58d…\n"
+    },
+    {
+      "ref": "hoanganh8389/open-silk:open-silk@0.8.2",
+      "id": "open-silk@0.8.2",
+      "version": "0.8.2",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.2",
+      "fetch_url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.2/release-manifest.json",
+      "source_commit": "eb4560de06d2853a27d911adeecb5faf780ad129",
+      "source_digest": "sha256:84a3e5eada2584e37888041d0d261bd4e6360e0c695ff294b844777a2f5db589",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 22,
+        "essence": 600,
+        "context": 2032
+      },
+      "card": "# open-silk 0.8.2 (framework)\nhoanganh8389/open-silk@eb4560d · 8 gói · 26 migration\n",
+      "essence": "# open-silk 0.8.2 (framework)\nhoanganh8389/open-silk@eb4560d · 8 gói · 26 migration\n## Gói (ghim bằng URL tệp phát hành)\n- @bizcity/contracts · bizcity-contracts-0.8.2.tgz · sha256 ea31eee36733…\n- @bizcity/platform · bizcity-platform-0.8.2.tgz · sha256 e5212fc203db… · phụ thuộc: @bizcity/contracts\n- @bizcity/module-sdk · bizcity-module-sdk-0.8.2.tgz · sha256 5698c6fe8b1a… · phụ thuộc: @bizcity/contracts, @bizcity/platform\n- @bizcity/server · bizcity-server-0.8.2.tgz · sha256 b7e4807da22f… · phụ thuộc: @bizcity/platform\n- @bizcity/testing · bizcity-testing-0.8.2.tgz · sha256 609a0ee83a2f… · phụ thuộc: @bizcity/platform, @bizcity/server\n- @bizcity/catalog · bizcity-catalog-0.8.2.tgz · sha256 122b604e7383… · phụ thuộc: @bizcity/contracts, @bizcity/module-sdk, @bizcity/platform\n- @bizcity/web-shell · bizcity-web-shell-0.8.2.tgz · sha256 24e483658f4f…\n- @bizcity/cli · bizcity-cli-0.8.2.tgz · sha256 847f2cef706a… · phụ thuộc: @bizcity/server\n## Cách ghim\n\"<tên gói>\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.8.2/<tệp>\" — ví dụ \"@bizcity/contracts\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.8.2/bizcity-contracts-0.8.2.tgz\"\n## Migration\n- core/0001_platform_nen_tang.sql\n- core/0002_platform_vai_theo_app.sql\n- core/0003_platform_external_sub.sql\n- core/0004_platform_secrets.sql\n- core/0005_platform_truc_chung_tu.sql\n- core/0006_platform_bac_cai_dat_mo.sql\n- core/0007_platform_danh_muc_co_che.sql\n- core/0008_platform_gia_tri_truong_mo_rong.sql\n- core/0009_platform_hoat_dong_thuc_the.sql\n- core/0010_platform_viec_co_han.sql\n- core/0011_platform_quy_tac_thong_bao.sql\n- core/0012_platform_giao_ban_cai_khac.sql\n- core/0013_platform_so_nhan.sql\n- core/0014_platform_so_nhan_dong_bo.sql\n- core/0015_platform_xu_ly_so_nhan.sql\n- core/0016_platform_loi_moi_chuyen_chu.sql\n- core/0017_platform_tuy_chon_ca_nhan.sql\n- core/0018_platform_nhat_ky_thay_doi.sql\n- core/0019_platform_chi_muc_nhat_ky.sql\n- core/0020_platform_viec_nhap.sql\n- core/0021_platform_nguoi_dung_phien.sql\n- core/0022_platform_ma_mot_lan_bo_ham.sql\n- core/0023_platform_chi_muc_khoa_ngoai.sql\n- core/0024_platform_huong_dan_mau_in.sql\n- core/0025_platform_item_serials.sql\n- core/0026_platform_phien_quyen_cap_ngoai.sql\n## API surface\ndocs/scoreboard/api-surface.json · sha256 e5a952329ab1…\n"
+    },
+    {
+      "ref": "hoanganh8389/open-silk:open-silk@0.8.1",
+      "id": "open-silk@0.8.1",
+      "version": "0.8.1",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.1",
+      "fetch_url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.1/release-manifest.json",
+      "source_commit": "d35d02f5362ac6d3c42962bfb7c5a23663db58a6",
+      "source_digest": "sha256:ced2634772ddb59ab2cf8724da077374d9b506d0935da6e6e3ecf5cdcb584013",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 22,
+        "essence": 600,
+        "context": 2032
+      },
+      "card": "# open-silk 0.8.1 (framework)\nhoanganh8389/open-silk@d35d02f · 8 gói · 26 migration\n",
+      "essence": "# open-silk 0.8.1 (framework)\nhoanganh8389/open-silk@d35d02f · 8 gói · 26 migration\n## Gói (ghim bằng URL tệp phát hành)\n- @bizcity/contracts · bizcity-contracts-0.8.1.tgz · sha256 176407587f8b…\n- @bizcity/platform · bizcity-platform-0.8.1.tgz · sha256 c2e038939a2a… · phụ thuộc: @bizcity/contracts\n- @bizcity/module-sdk · bizcity-module-sdk-0.8.1.tgz · sha256 29d003c66151… · phụ thuộc: @bizcity/contracts, @bizcity/platform\n- @bizcity/server · bizcity-server-0.8.1.tgz · sha256 820011a5d45a… · phụ thuộc: @bizcity/platform\n- @bizcity/testing · bizcity-testing-0.8.1.tgz · sha256 df2b672d45f2… · phụ thuộc: @bizcity/platform, @bizcity/server\n- @bizcity/catalog · bizcity-catalog-0.8.1.tgz · sha256 4483b477ef58… · phụ thuộc: @bizcity/contracts, @bizcity/module-sdk, @bizcity/platform\n- @bizcity/web-shell · bizcity-web-shell-0.8.1.tgz · sha256 f5d1b0f39b97…\n- @bizcity/cli · bizcity-cli-0.8.1.tgz · sha256 57cae32bee6c… · phụ thuộc: @bizcity/server\n## Cách ghim\n\"<tên gói>\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.8.1/<tệp>\" — ví dụ \"@bizcity/contracts\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.8.1/bizcity-contracts-0.8.1.tgz\"\n## Migration\n- core/0001_platform_nen_tang.sql\n- core/0002_platform_vai_theo_app.sql\n- core/0003_platform_external_sub.sql\n- core/0004_platform_secrets.sql\n- core/0005_platform_truc_chung_tu.sql\n- core/0006_platform_bac_cai_dat_mo.sql\n- core/0007_platform_danh_muc_co_che.sql\n- core/0008_platform_gia_tri_truong_mo_rong.sql\n- core/0009_platform_hoat_dong_thuc_the.sql\n- core/0010_platform_viec_co_han.sql\n- core/0011_platform_quy_tac_thong_bao.sql\n- core/0012_platform_giao_ban_cai_khac.sql\n- core/0013_platform_so_nhan.sql\n- core/0014_platform_so_nhan_dong_bo.sql\n- core/0015_platform_xu_ly_so_nhan.sql\n- core/0016_platform_loi_moi_chuyen_chu.sql\n- core/0017_platform_tuy_chon_ca_nhan.sql\n- core/0018_platform_nhat_ky_thay_doi.sql\n- core/0019_platform_chi_muc_nhat_ky.sql\n- core/0020_platform_viec_nhap.sql\n- core/0021_platform_nguoi_dung_phien.sql\n- core/0022_platform_ma_mot_lan_bo_ham.sql\n- core/0023_platform_chi_muc_khoa_ngoai.sql\n- core/0024_platform_huong_dan_mau_in.sql\n- core/0025_platform_item_serials.sql\n- core/0026_platform_phien_quyen_cap_ngoai.sql\n## API surface\ndocs/scoreboard/api-surface.json · sha256 9fcb398dcbe3…\n"
+    },
+    {
+      "ref": "hoanganh8389/open-silk:open-silk@0.8.0",
+      "id": "open-silk@0.8.0",
+      "version": "0.8.0",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.0",
+      "fetch_url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0/release-manifest.json",
+      "source_commit": "22463505dd581c5f2166127c7b42052e792f3a2f",
+      "source_digest": "sha256:43bc9b4e57ac60d6b88a8a6beb4f99d978ac1446448952fe89a3eb769e807029",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 22,
+        "essence": 600,
+        "context": 2032
+      },
+      "card": "# open-silk 0.8.0 (framework)\nhoanganh8389/open-silk@2246350 · 8 gói · 26 migration\n",
+      "essence": "# open-silk 0.8.0 (framework)\nhoanganh8389/open-silk@2246350 · 8 gói · 26 migration\n## Gói (ghim bằng URL tệp phát hành)\n- @bizcity/contracts · bizcity-contracts-0.8.0.tgz · sha256 53dc8c035c57…\n- @bizcity/platform · bizcity-platform-0.8.0.tgz · sha256 f2f5df12cf82… · phụ thuộc: @bizcity/contracts\n- @bizcity/module-sdk · bizcity-module-sdk-0.8.0.tgz · sha256 338793db1ad7… · phụ thuộc: @bizcity/contracts, @bizcity/platform\n- @bizcity/server · bizcity-server-0.8.0.tgz · sha256 ee034621d4db… · phụ thuộc: @bizcity/platform\n- @bizcity/testing · bizcity-testing-0.8.0.tgz · sha256 782d1e136adc… · phụ thuộc: @bizcity/platform, @bizcity/server\n- @bizcity/catalog · bizcity-catalog-0.8.0.tgz · sha256 dc0242188a48… · phụ thuộc: @bizcity/contracts, @bizcity/module-sdk, @bizcity/platform\n- @bizcity/web-shell · bizcity-web-shell-0.8.0.tgz · sha256 46fab9991087…\n- @bizcity/cli · bizcity-cli-0.8.0.tgz · sha256 13df44632c89… · phụ thuộc: @bizcity/server\n## Cách ghim\n\"<tên gói>\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0/<tệp>\" — ví dụ \"@bizcity/contracts\": \"https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0/bizcity-contracts-0.8.0.tgz\"\n## Migration\n- core/0001_platform_nen_tang.sql\n- core/0002_platform_vai_theo_app.sql\n- core/0003_platform_external_sub.sql\n- core/0004_platform_secrets.sql\n- core/0005_platform_truc_chung_tu.sql\n- core/0006_platform_bac_cai_dat_mo.sql\n- core/0007_platform_danh_muc_co_che.sql\n- core/0008_platform_gia_tri_truong_mo_rong.sql\n- core/0009_platform_hoat_dong_thuc_the.sql\n- core/0010_platform_viec_co_han.sql\n- core/0011_platform_quy_tac_thong_bao.sql\n- core/0012_platform_giao_ban_cai_khac.sql\n- core/0013_platform_so_nhan.sql\n- core/0014_platform_so_nhan_dong_bo.sql\n- core/0015_platform_xu_ly_so_nhan.sql\n- core/0016_platform_loi_moi_chuyen_chu.sql\n- core/0017_platform_tuy_chon_ca_nhan.sql\n- core/0018_platform_nhat_ky_thay_doi.sql\n- core/0019_platform_chi_muc_nhat_ky.sql\n- core/0020_platform_viec_nhap.sql\n- core/0021_platform_nguoi_dung_phien.sql\n- core/0022_platform_ma_mot_lan_bo_ham.sql\n- core/0023_platform_chi_muc_khoa_ngoai.sql\n- core/0024_platform_huong_dan_mau_in.sql\n- core/0025_platform_item_serials.sql\n- core/0026_platform_phien_quyen_cap_ngoai.sql\n## API surface\ndocs/scoreboard/api-surface.json · sha256 bdab6568ac1c…\n"
+    }
+  ]
+}

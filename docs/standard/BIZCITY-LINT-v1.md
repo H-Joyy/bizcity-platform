@@ -38,7 +38,7 @@ Nguồn duy nhất là [`schema/lint/registry.json`](../../schema/lint/registry.
 Bí danh `OSQ-001…005` trỏ về cùng số.
 
 ### 2a. Bản chép của lõi (LINT-006)
-<!-- [2026-12-15 03:40 PM Võ Hoàng] LINT-13 — luật thứ sáu: rào lệch bản chép (open-ketoan S047-44, open-silk PHASE-008 SUC-08a), nấc shadow (đóng góp) -->
+<!-- [2026-12-15 03:40 PM Võ Hoàng] LINT-19 — luật thứ sáu: rào lệch bản chép (open-ketoan S047-44, open-silk PHASE-008 SUC-08a), nấc shadow (đóng góp) -->
 
 Khi lõi đã chép một phần của app thành mảnh dùng chung, app khai tệp đó trong `copies` của `bizcity.lint.json`, mỗi tệp một mục:
 

@@ -1,0 +1,133 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "repo": "bizcity-platform",
+  "app_id": null,
+  "source": {
+    "commit": "3cc7206758ad6a9a3806d492fd3a6cb21253be7a",
+    "dirty": false,
+    "source_digest": "sha256:94cb386735fca839d16fb5bf82955484858c08def27ce09b560456ab15261967",
+    "lock_digest": null,
+    "artifact_digest": null,
+    "core_version": null,
+    "app_version": null
+  },
+  "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node 24.15.0",
+    "db_engine": null,
+    "db_version": null,
+    "profile": null,
+    "machine_class": null,
+    "workload": null
+  },
+  "relations": {
+    "parent_run_id": null,
+    "retry_of": null,
+    "comparison_run_id": null,
+    "supersedes": null,
+    "failure_refs": [],
+    "capability_refs": []
+  },
+  "provenance": {
+    "type": "machine",
+    "tool": "bizcity-platform/tools/lib/silk-neuralese.mjs",
+    "tool_version": "open_neuralese@1 0.1.0",
+    "ci_run_ref": null
+  },
+  "run_id": "20261215T140314954Z-bbc909c988c8e8ab",
+  "scope": {
+    "mode": "full",
+    "name": "ON-09/ON-10 tệp thư viện: _neuralese-open-ketoan.json (@2, workflow cùng phạm vi đồng ý, thiếu ngân sách ⇒ BUDGET_TOO_SMALL), frameworks-open-silk.json (4 bản ổn định, trust.verification null, context trỏ release-manifest.json), sha256 khớp library/manifest.json (thế hệ 32)",
+    "checks": [
+      "library.manifest_sha",
+      "library.check",
+      "workflow.levels",
+      "workflow.budget",
+      "framework.check",
+      "framework.levels",
+      "framework.budget",
+      "framework.not_certified"
+    ],
+    "filter": null
+  },
+  "kind": "checker",
+  "runner": "node",
+  "runner_version": "24.15.0",
+  "recipe": {
+    "command": [
+      "node",
+      "record-on0910.mjs",
+      "<bizcity-platform>"
+    ],
+    "config_digest": null,
+    "test_digest": null,
+    "fixture_digest": "sha256:ab34d87154eec157dd8d59aca3d6cc04c97a8b9b60a34950c643f325edf275d1",
+    "missing": [
+      "config_digest",
+      "test_digest"
+    ]
+  },
+  "started_at": "2026-12-15T14:03:14.954Z",
+  "finished_at": "2026-12-15T14:03:14.959Z",
+  "duration_ms": 5,
+  "status": "PASS",
+  "exit_code": 0,
+  "reason": null,
+  "counts": {
+    "level": "case",
+    "total": 58,
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0
+  },
+  "metrics": [
+    {
+      "key": "neuralese.library.items",
+      "value": 11,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "library-files",
+      "sample_count": 58,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.library.workflow_items",
+      "value": 3,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "library-files",
+      "sample_count": 58,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.library.workflow_card_only",
+      "value": 0,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "library-files",
+      "sample_count": 58,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.library.frameworks",
+      "value": 4,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "library-files",
+      "sample_count": 58,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.library.manifest_generation",
+      "value": 32,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "library-files",
+      "sample_count": 58,
+      "stats": {}
+    }
+  ],
+  "artifacts": []
+}

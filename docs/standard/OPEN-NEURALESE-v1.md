@@ -2,7 +2,7 @@
 
 <!-- [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-01 — chuẩn nháp theo đề bài "Open Neuralese — Native Silk Integration" của chủ (15/12/2026). -->
 
-> **Phiên bản:** 0.1.0-draft · 2026-12-15 · **Trạng thái:** **Nháp**, tuỳ chọn, mức nhắc. Không repo nào phải đổi gì.
+> **Phiên bản:** 0.1.1-draft · 2026-12-15 · **Trạng thái:** **Nháp**, tuỳ chọn, mức nhắc. Không repo nào phải đổi gì.
 > **Đứng dưới:** [Silk Thread Canon](../canon/SILK-THREAD-CANON.md) · [`bizcity_silk_thread@1`](BIZCITY-SILK-THREAD-v1.md). Không nới hai tài liệu đó.
 > **Mã:** [`tools/lib/silk-neuralese.mjs`](../../tools/lib/silk-neuralese.mjs) · schema [`schema/open-neuralese/`](../../schema/open-neuralese/open-neuralese.schema.json) · đo [`tools/neuralese-bench.mjs`](../../tools/neuralese-bench.mjs).
 > **Kiểm:** `node tools/silk.mjs --self-test` (ca ON-C*) · `node tools/silk.mjs check --repo <repo>` (SILK-11).
@@ -13,6 +13,20 @@
 **Một phép chiếu tất định, có version, từ tài sản gốc (trước hết là tệp `.silk.md`) sang JSON có cấu trúc, để agent biết tài sản là gì, tin được tới đâu, và cần bao nhiêu token để đọc đủ phần không được bỏ.**
 
 Open Neuralese v1 **không** phải latent communication, KV-cache, embedding hay một chuẩn quốc tế. Embedding (nếu có) chỉ là chỉ mục dẫn xuất. Chưa có số nào chứng minh tiết kiệm token, chi phí hay độ đúng (§7).
+
+## 0b. Vị trí trong OpenSilk <!-- [2026-12-15 05:43 PM Johnny Chu - Chu Hoàng Anh] MAT-15 ON-POS — vị trí trong OpenSilk; sổ cái chuẩn và chỉ mục dẫn xuất cho bảy loại -->
+
+Chủ chốt 2026-12-15: OpenSilk định vị là **framework Neuralese mã nguồn mở cho phần mềm doanh nghiệp liên thông kế toán do AI xây dựng**, và Open Neuralese là chuẩn ngữ nghĩa mở giúp agent **tìm, hiểu, dùng lại, kiểm chứng và phát triển** tri thức, năng lực nghiệp vụ. Câu chữ marketing (định nghĩa, câu giới thiệu, điều không được nói, trạng thái công bố) chỉ có một nguồn: opensilk-growth `brand/messaging.json › openNeuralese` và `docs/POSITIONING.md`. Tài liệu này giữ phần kỹ thuật; hai bên không chép câu của nhau.
+
+Câu định vị là **đích hướng tới**. Chuẩn này vẫn là **bản nháp**, tuỳ chọn, mức nhắc; trạng thái từng loại tài sản ở §3 và §3b là nguồn duy nhất cho cột "trạng thái" mà growth công bố.
+
+| Tên | Vai |
+|---|---|
+| OpenSilk | framework; dự án công bố Open Neuralese |
+| Open Neuralese | chuẩn này: phép chiếu có cấu trúc, trạng thái tin cậy, ngân sách |
+| Business Silk | loại tài sản đầu tiên (`business-silk`) |
+| Open Library | Thư viện tri thức và năng lực cho AI: đánh chỉ mục và phục vụ tài sản (dữ liệu ở `library/`, trang và API ở tracking-open-library) |
+| AgentLess Skill | skill độc lập chọn đường; trong dự án OpenSilk nó đưa agent tới thư viện trước khi viết |
 
 ## 1. Ba lớp, một nguồn
 
@@ -51,14 +65,44 @@ neuralese:
 | `asset_type` | Nguồn gốc | Phép chiếu v1 |
 |---|---|---|
 | `business-silk` | `docs/silk/<id>.silk.md` | **có** (`projectSilk`) |
-| `function` | symbol trong `library/<lib>/<ver>.json` (`symbol-inventory`) + view agent `library/_agent/` | chưa (ON-08) — `library-agent.mjs` đã có thẻ 11 trường |
-| `framework` | package, CANON của framework | chưa (ON-08) |
-| `contract` | symbol vai `CTR`, `schema/**` | chưa (ON-08) |
-| `workflow` | định nghĩa luồng, mục `## Luồng` của sợi | chưa (ON-08) |
-| `evidence` | `bizcity_verification_run@1`, `library/_impact/evidence/` | chưa (ON-08) |
-| `failure-knowledge` | Failure Ledger, `bizcity_failure_map@1` | chưa (ON-08) |
+| `function` | symbol trong `library/<lib>/<ver>.json` (`symbol-inventory`) + view agent `library/_agent/` | **có** (`projectSymbol`, `library-agent.mjs project <id> --release`) <!-- [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08a --> |
+| `framework` | bản phát hành được ghim: `release-manifest.json` (`bizcity_release_manifest@1`) | có — `neuralese.mjs project release-manifest.json`; mã `<repo>@<bản>` <!-- [2026-12-15 06:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d --> |
+| `contract` | symbol vai `CTR`, `schema/**` | **có** cho symbol vai `CTR` (cùng `projectSymbol`) và cho `schema/**` (`neuralese.mjs project <tệp schema>`; mã = đường dẫn trong `$id`, tên trên dây là alias) <!-- [2026-12-15 05:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08c --> |
+| `workflow` | mục `## Luồng` của sợi — khung nhìn, không có tệp riêng | có — `neuralese.mjs project <sợi> --as workflow`; mã `<sợi>#luong` <!-- [2026-12-15 06:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d --> |
+| `evidence` | `bizcity_verification_run@1`, `library/_impact/evidence/` | có — `tools/neuralese.mjs project <tệp>`; status là lời khai của repo nguồn <!-- [2026-12-15 05:39 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08b --> |
+| `failure-knowledge` | Failure Ledger, `bizcity_failure_map@1` | có — cùng CLI; chỉ kiểm schema, `trust.verification` = null, kiểm sâu bằng `failure-check.mjs` <!-- [2026-12-15 05:39 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08b --> |
 
 Không ép sáu loại kia thành `.silk.md`. Nhiều sợi có thể dẫn tới cùng một function / evidence; không tạo bản sao. Khoá xuyên repo: `owner/repo:id` + version + commit.
+
+## 3b. Sổ cái chuẩn và chỉ mục dẫn xuất <!-- [2026-12-15 05:43 PM Johnny Chu - Chu Hoàng Anh] MAT-15 ON-POS — vị trí trong OpenSilk; sổ cái chuẩn và chỉ mục dẫn xuất cho bảy loại -->
+
+Agent tìm tài sản qua **một** sổ cái chuẩn và các chỉ mục dẫn xuất từ nó. Không chỉ mục nào giữ tri thức có thẩm quyền: mỗi dòng mang `ref` (`owner/repo:id` hoặc id symbol) + phiên bản + commit trỏ về nguồn, và dựng lại được từ nguồn.
+
+| Lớp | Ở đâu | Vai |
+|---|---|---|
+| Nguồn có thẩm quyền | repo chủ: `docs/silk/*.silk.md`, mã đã phát hành, `schema/**`, Failure Ledger, phiếu `bizcity_verification_run@1` | người và agent sửa theo vòng đời của từng loại |
+| Sổ cái chuẩn | `library/manifest.json` (`bizcity_library_manifest@1`, có `generation`, digest từng tệp, chữ ký) | liệt kê mọi chỉ mục đã công bố; tệp không có trong manifest thì không được tin |
+| Chỉ mục dẫn xuất | các tệp `library/**` bên dưới | sinh bằng công cụ, không sửa tay, không chép nội dung ngoài phạm vi đồng ý |
+| Phục vụ | tracking-open-library `bizcity-library/v1` (JSON, Markdown, `llms.txt`) | chiếu từ dữ liệu đã ký; WordPress chỉ là projection (ADR-0004) |
+
+| `asset_type` | Chỉ mục dẫn xuất hôm nay | Lệnh dựng lại | Trạng thái |
+|---|---|---|---|
+| `business-silk` | `library/_silk/<repo>.json` (thẻ, nội dung có đồng ý) · `library/_silk/_neuralese-<repo>.json` (`open_neuralese_library@1`) · `library/_silk_community/` | `silk.mjs publish` · `silk-community.mjs refresh` | có |
+| `function` | `library/<lib>/<ver>.json` (`bizcity_symbol_inventory@1`) · `library/_agent/<lib>/<ver>.json` | `library-activity.mjs publish-library` | có |
+| `contract` | như `function`, symbol vai `CTR`; `schema/**` chiếu bằng `neuralese.mjs project`, `library/_neuralese/contracts-<repo>.json` (`open_neuralese_contracts@1`) | `neuralese-publish.mjs contracts` | có | <!-- [2026-12-15 09:19 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 — thêm `library/_neuralese/contracts-<repo>.json` (`open_neuralese_contracts@1`): mỗi `*.schema.json` hợp lệ ở commit ghim; id = đường dẫn trong `$id` (có thể chứa `/`); `trust.verification` null (Q-ON-6) -->
+| `framework` | `library/_neuralese/frameworks-<repo>.json` (`open_neuralese_frameworks@1`): mỗi bản phát hành ỔN ĐỊNH của repo lõi (không prerelease, có `release-manifest.json`) một mục; context trỏ tệp phát hành, không phải blob | `neuralese-releases.mjs publish --repo <owner/repo>` | có <!-- [2026-12-15 08:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-10 --> |
+| `workflow` | khoá `workflow` của mục trong `_neuralese-<repo>.json` `open_neuralese_library@2` (`null` khi sợi không có Luồng); đọc nhận `@1` và `@2`, GHI vẫn `@1` cho tới khi tracking-open-library đọc `@2` chạy trên bizcity.vn | `silk.mjs publish` (tuỳ chọn `librarySchema`) | một phần <!-- [2026-12-15 07:05 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-09 --> |
+| `evidence` | `library/_neuralese/evidence-<repo>.json` (`open_neuralese_evidence@1`): phiếu `bizcity_verification_run@1` trong `ledger/` qua `checkRun`, giữ 5 phiếu mới nhất mỗi (kind, scope), id = `run_id`, không chép phiếu (context trỏ blob ghim) · `library/_impact/evidence/<lib>/<ver>.json` | `neuralese-publish.mjs evidence --repo <owner/repo> --dir <clone>` | có <!-- [2026-12-15 10:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 --> |
+| `failure-knowledge` | `library/_neuralese/failure-<repo>.json` (`open_neuralese_failure@1`): `*.failure-map.json` qua schema, bỏ `fixtures/` và `test/`; id = đường dẫn bỏ đuôi `.failure-map.json`; 0 mục thì không ghi tệp | `neuralese-publish.mjs failure --repo <owner/repo> --dir <clone>` | công cụ có; chưa có dữ liệu (platform chỉ có fixture, open-ketoan chờ nhóm kế toán và open-ketoan#1865) <!-- [2026-12-15 10:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 --> |
+
+**Luật thêm (R-ON-8, R-ON-9):**
+
+| Mã | Luật |
+|---|---|
+| R-ON-8 | Một tài sản, một nguồn: chỉ mục dẫn xuất không giữ bản sao có thẩm quyền; sửa ở nguồn rồi dựng lại chỉ mục. Hai chỉ mục mâu thuẫn ⇒ tin nguồn ở commit ghim, báo lệch. |
+| R-ON-9 | Loại tài sản mới chỉ được gọi là "có" khi có (a) adapter chiếu khớp schema, (b) chỉ mục nằm trong `library/manifest.json`, (c) ca kiểm trong `npm test`. Thiếu một ⇒ "một phần" hoặc "kế hoạch". |
+
+**Thứ tự tra của agent** (trước khi nghiên cứu hay viết mới): (1) repo hiện tại `silk.mjs find` · (2) Open Library `library-agent.mjs search` / `GET /agent/search`, `/agent/silks` · (3) chiếu đúng mức cần (`project … --budget`) · (4) không thấy mới nghiên cứu, và ghi điều học được thành tài sản ở repo nguồn.
 
 ## 4. Envelope (`schema/open-neuralese/open-neuralese.schema.json`)
 
@@ -113,4 +157,5 @@ Benchmark agent có đối chứng (B0–B3 của đề bài) **chưa chạy**: 
 
 ## 8. Lịch sử
 
+- **0.1.1-draft (2026-12-15):** §0b vị trí trong OpenSilk (chủ chốt 2026-12-15), §3b sổ cái chuẩn và chỉ mục dẫn xuất cho bảy loại, R-ON-8, R-ON-9, thứ tự tra của agent. Không đổi schema, envelope hay mã. <!-- [2026-12-15 05:43 PM Johnny Chu - Chu Hoàng Anh] MAT-15 ON-POS — vị trí trong OpenSilk; sổ cái chuẩn và chỉ mục dẫn xuất cho bảy loại -->
 - **0.1.0-draft (2026-12-15):** khối mô tả, envelope, bảy loại (một loại có phép chiếu), ba mức + ngân sách, SILK-11, lệnh `project`, đo tĩnh.

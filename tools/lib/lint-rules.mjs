@@ -297,7 +297,7 @@ function redundantCopy(c) {
 }
 
 // ── LINT-006 — bản chép của lõi không lệch lặng lẽ ───────────────────────────────────────────
-// [2026-12-15 03:38 PM Võ Hoàng] LINT-13 — open-ketoan S047-44 (open-silk PHASE-008 SUC-08a): tệp app mà lõi đã chép có dấu băm bản đã duyệt trong `copies` của chính sách; khác dấu ⇒ cảnh báo, chỉ tới mảnh lõi (đóng góp)
+// [2026-12-15 03:38 PM Võ Hoàng] LINT-19 — open-ketoan S047-44 (open-silk PHASE-008 SUC-08a): tệp app mà lõi đã chép có dấu băm bản đã duyệt trong `copies` của chính sách; khác dấu ⇒ cảnh báo, chỉ tới mảnh lõi (đóng góp)
 /** Dấu băm của một bản chép: bỏ khác biệt xuống dòng CRLF / LF để đổi máy không thành "lệch". */
 export const copyDigest = (text) => `sha256:${createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex')}`;
 

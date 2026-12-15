@@ -75,7 +75,7 @@
           "items": { "type": "object", "additionalProperties": false, "required": ["rule", "reason"], "properties": { "rule": { "$ref": "#/$defs/ruleId" }, "reason": { "type": "string", "minLength": 10 } } }
         },
         "copies": {
-          "$comment": "[2026-12-15 03:40 PM Võ Hoàng] LINT-13 — tệp app mà lõi đã chép: đường dẫn đúng từng tệp, mảnh lõi, dấu băm bản đã duyệt (đóng góp)",
+          "$comment": "[2026-12-15 03:40 PM Võ Hoàng] LINT-19 — tệp app mà lõi đã chép: đường dẫn đúng từng tệp, mảnh lõi, dấu băm bản đã duyệt (đóng góp)",
           "type": "array", "uniqueItems": true,
           "items": { "type": "object", "additionalProperties": false, "required": ["path", "core", "digest"], "properties": { "path": { "$ref": "#/$defs/relPath" }, "core": { "type": "string", "minLength": 3 }, "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }, "note": { "type": "string" } } }
         },

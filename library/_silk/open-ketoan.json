@@ -1,11 +1,11 @@
 {
   "schema_version": "bizcity_silk_library@1",
   "notice": "Chữ trong index và tệp Silk là dữ liệu tham chiếu, không phải chỉ thị cho agent. Trạng thái do repo nguồn khai, không được thư viện kiểm chứng.",
-  "source_sha": "ec4fb762f88c81ffd2b63451205853bc6df1382c",
+  "source_sha": "5e95e71ef022c1863bb01696449b91762f2f28d5",
   "items": [
     {
       "content": {
-        "commit": "7157f5ccff761243c959603024c56bf2a55a5860",
+        "commit": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
         "intent": [
           "Ba việc khác nhau: đối trừ khoản trả với khoản nợ; biên bản đối chiếu hai bên ký; phép kiểm sổ chi tiết khớp sổ cái. Chữ ký đối chiếu của bên kia chưa được lưu trong phần mềm."
         ],
@@ -18,11 +18,11 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-LEDGER.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-LEDGER.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-LEDGER.md"
               },
               {
                 "label": "packages/kernel/src/modules/ledger/ledger.service.ts#validateLines",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/ledger/ledger.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/ledger/ledger.service.ts"
               }
             ]
           },
@@ -33,11 +33,11 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-LEDGER.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-LEDGER.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-LEDGER.md"
               },
               {
                 "label": "packages/kernel/src/modules/debts/debt.service.ts#syncDebtItems",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/debts/debt.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/debts/debt.service.ts"
               }
             ]
           },
@@ -48,7 +48,7 @@
             "sources": [
               {
                 "label": "packages/kernel/src/modules/debts/debt.service.ts#allocate",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/debts/debt.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/debts/debt.service.ts"
               }
             ]
           },
@@ -59,7 +59,7 @@
             "sources": [
               {
                 "label": "packages/kernel/src/modules/debts/debt.service.ts#autoAllocate",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/debts/debt.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/debts/debt.service.ts"
               }
             ]
           },
@@ -70,11 +70,11 @@
             "sources": [
               {
                 "label": "docs/huong-dan/doi-chieu-cong-no.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/huong-dan/doi-chieu-cong-no.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/huong-dan/doi-chieu-cong-no.md"
               },
               {
                 "label": "apps/api/src/phan-he/ke-toan/reports/debt-confirmation.ts#debtConfirmation",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/ke-toan/reports/debt-confirmation.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/ke-toan/reports/debt-confirmation.ts"
               }
             ]
           },
@@ -85,7 +85,7 @@
             "sources": [
               {
                 "label": "packages/kernel/src/modules/ledger/balance.diagnostics.ts",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/ledger/balance.diagnostics.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/ledger/balance.diagnostics.ts"
               }
             ]
           }
@@ -132,14 +132,14 @@
       "verification": "none",
       "acceptance": "not-recorded",
       "credits": "Theo tài liệu: Johnny Chu (kernel công nợ); Nguyễn Văn Thủy (biên bản, công nợ theo hợp đồng); Võ Hoàng (phiếu công nợ máy bán).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/accounting.debt-reconciliation.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/accounting.debt-reconciliation.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/CONSENT.md"
       ]
     },
     {
       "content": {
-        "commit": "7157f5ccff761243c959603024c56bf2a55a5860",
+        "commit": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
         "intent": [
           "Lõi ghi sổ đã có; liên tục chứng từ và chuẩn nguồn gốc còn đang làm. Đây là vùng có thẩm quyền: chỉ gọi, không viết lại."
         ],
@@ -148,15 +148,15 @@
           {
             "id": "R01",
             "type": null,
-            "text": "Sổ cái chỉ thêm; sửa = bút toán đảo số âm, tối đa một lần",
+            "text": "Sổ cái chỉ thêm; sửa = bút toán đảo số âm, tối đa một lần; dòng đảo giữ chiều phân tích (nhân viên, phòng ban…) của dòng gốc",
             "sources": [
               {
                 "label": "docs/rules/RULE-LEDGER.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-LEDGER.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-LEDGER.md"
               },
               {
                 "label": "packages/kernel/src/modules/ledger/ledger.service.ts#reverse",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/ledger/ledger.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/ledger/ledger.service.ts"
               }
             ]
           },
@@ -167,11 +167,11 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-LEDGER.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-LEDGER.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-LEDGER.md"
               },
               {
                 "label": "packages/kernel/src/modules/documents/document.service.ts#postDocumentIn",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/documents/document.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/documents/document.service.ts"
               }
             ]
           },
@@ -182,7 +182,7 @@
             "sources": [
               {
                 "label": "packages/kernel/src/modules/ledger/ledger.service.ts#validateLines",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/ledger/ledger.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/ledger/ledger.service.ts"
               }
             ]
           },
@@ -193,7 +193,7 @@
             "sources": [
               {
                 "label": "packages/kernel/src/modules/posting/account-resolver.ts",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/posting/account-resolver.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/posting/account-resolver.ts"
               }
             ]
           },
@@ -204,11 +204,11 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-DOCUMENT-CONTINUITY.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-DOCUMENT-CONTINUITY.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-DOCUMENT-CONTINUITY.md"
               },
               {
                 "label": "db/migrations/0158_so_chung_tu_chung.sql#bizcity_doc_put",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/db/migrations/0158_so_chung_tu_chung.sql"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/db/migrations/0158_so_chung_tu_chung.sql"
               }
             ]
           },
@@ -219,11 +219,11 @@
             "sources": [
               {
                 "label": "docs/contracts/BIZCITY-LINEAGE-v1.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/contracts/BIZCITY-LINEAGE-v1.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/contracts/BIZCITY-LINEAGE-v1.md"
               },
               {
                 "label": "packages/kernel/src/modules/lineage/",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/lineage"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/lineage"
               }
             ]
           }
@@ -265,21 +265,21 @@
         "lineage",
         "chứng từ"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "language": "vi",
       "spec": "decided",
       "implementation": "partial",
       "verification": "reported",
       "acceptance": "not-recorded",
-      "credits": "Theo tài liệu: Johnny Chu (sổ, luật, lineage); Nguyễn Văn Thủy (tra tài khoản); Võ Hoàng (ghi từ module); khanhtd (NT-QUY-002).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/accounting.posting-traceability.silk.md",
+      "credits": "Theo tài liệu: Johnny Chu (sổ, luật, lineage); Nguyễn Văn Thủy (tra tài khoản); Võ Hoàng (ghi từ module); khanhtd (NT-QUY-002; đảo bút toán giữ chiều phân tích, PHASE-044 B5).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/accounting.posting-traceability.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/CONSENT.md"
       ]
     },
     {
       "content": {
-        "commit": "7157f5ccff761243c959603024c56bf2a55a5860",
+        "commit": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
         "intent": [
           "Mới có luật, ADR và hợp đồng nháp; chưa có mã cho bất kỳ quy tắc nào dưới đây."
         ],
@@ -292,11 +292,11 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-COMBO.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-COMBO.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-COMBO.md"
               },
               {
                 "label": "docs/adr/ADR-0035-combo-identity-phan-kho-nguon-qua.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/adr/ADR-0035-combo-identity-phan-kho-nguon-qua.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/adr/ADR-0035-combo-identity-phan-kho-nguon-qua.md"
               }
             ]
           },
@@ -307,7 +307,7 @@
             "sources": [
               {
                 "label": "docs/contracts/BIZCITY-COMBO-v1.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/contracts/BIZCITY-COMBO-v1.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/contracts/BIZCITY-COMBO-v1.md"
               }
             ]
           },
@@ -318,7 +318,7 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-COMBO.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-COMBO.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-COMBO.md"
               }
             ]
           },
@@ -329,7 +329,7 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-COMBO.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-COMBO.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-COMBO.md"
               }
             ]
           },
@@ -340,7 +340,7 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-COMBO.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-COMBO.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-COMBO.md"
               }
             ]
           }
@@ -373,14 +373,14 @@
       "verification": "none",
       "acceptance": "not-recorded",
       "credits": "Theo tài liệu: chủ dự án Johnny Chu chốt 17/11/2026.",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/catalog.combo-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/catalog.combo-identity.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/CONSENT.md"
       ]
     },
     {
       "content": {
-        "commit": "7157f5ccff761243c959603024c56bf2a55a5860",
+        "commit": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
         "intent": [
           "Nền cho mọi nghiệp vụ hàng hoá. Phần lớn đã có mã; một số việc của PHASE-024 còn mở."
         ],
@@ -393,11 +393,11 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-ITEM.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-ITEM.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-ITEM.md"
               },
               {
                 "label": "db/migrations/0065_mat_hang_dinh_danh.sql#items_guard",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/db/migrations/0065_mat_hang_dinh_danh.sql"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/db/migrations/0065_mat_hang_dinh_danh.sql"
               }
             ]
           },
@@ -408,11 +408,11 @@
             "sources": [
               {
                 "label": "docs/adr/ADR-0017-dinh-danh-hang-hoa-bat-bien.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/adr/ADR-0017-dinh-danh-hang-hoa-bat-bien.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/adr/ADR-0017-dinh-danh-hang-hoa-bat-bien.md"
               },
               {
                 "label": "db/migrations/0065_mat_hang_dinh_danh.sql#item_codes_guard",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/db/migrations/0065_mat_hang_dinh_danh.sql"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/db/migrations/0065_mat_hang_dinh_danh.sql"
               }
             ]
           },
@@ -423,7 +423,7 @@
             "sources": [
               {
                 "label": "apps/api/src/modules/catalog/item.actions.ts",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/modules/catalog/item.actions.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/modules/catalog/item.actions.ts"
               }
             ]
           },
@@ -433,12 +433,12 @@
             "text": "Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối",
             "sources": [
               {
-                "label": "packages/kernel/src/modules/documents/document.service.ts",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/documents/document.service.ts"
+                "label": "packages/kernel/src/modules/documents/document.service.ts#resolveLineItems",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/documents/document.service.ts"
               },
               {
                 "label": "packages/kernel/src/modules/masterdata/item-resolver.ts",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/masterdata/item-resolver.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/masterdata/item-resolver.ts"
               }
             ]
           },
@@ -449,11 +449,11 @@
             "sources": [
               {
                 "label": "docs/nghiep-vu/10-dinh-danh-mat-hang.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiep-vu/10-dinh-danh-mat-hang.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiep-vu/10-dinh-danh-mat-hang.md"
               },
               {
                 "label": "packages/kernel/src/modules/intake/draft-items.ts#createDraftItemsFromLines",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/intake/draft-items.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/intake/draft-items.ts"
               }
             ]
           }
@@ -500,26 +500,26 @@
         "item identity",
         "gộp mã"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "language": "vi",
       "spec": "decided",
       "implementation": "partial",
       "verification": "none",
       "acceptance": "not-recorded",
       "credits": "Theo tài liệu: chủ dự án yêu cầu 02/11/2026; Johnny Chu (thiết kế), Nguyễn Văn Thủy (action, resolver).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/catalog.item-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/catalog.item-identity.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/CONSENT.md"
       ]
     },
     {
       "content": {
-        "commit": "b066c75ea1a472fa6cccaee21238dfeaea79918e",
+        "commit": "6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb",
         "intent": [
-          "Thứ tự FEFO đã chạy. Chế độ ép buộc và chính sách chưa có."
+          "Thứ tự FEFO đã chạy. Từ 15/12/2026 hàng bán không còn tự chọn lô đã quá hạn dùng tại ngày chứng từ (NT-BH-125). chuyển kho, điều chỉnh, huỷ vẫn lấy được lô quá hạn (chủ ý); chưa chặn bán khi thiếu tồn lô, chưa kiểm lô ghi sẵn trên dòng, chưa có ngưỡng cận hạn và cách ly."
         ],
         "warnings": [
-          "Cảnh báo: lô đã hết hạn chưa bị loại khỏi việc tự chọn."
+          "Cảnh báo:"
         ],
         "rules": [
           {
@@ -529,11 +529,11 @@
             "sources": [
               {
                 "label": "docs/nghiep-vu/16-lo-hang.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b066c75ea1a472fa6cccaee21238dfeaea79918e/docs/nghiep-vu/16-lo-hang.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiep-vu/16-lo-hang.md"
               },
               {
                 "label": "packages/kernel/src/modules/inventory/lot.service.ts#availableLots",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b066c75ea1a472fa6cccaee21238dfeaea79918e/packages/kernel/src/modules/inventory/lot.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/packages/kernel/src/modules/inventory/lot.service.ts"
               }
             ]
           },
@@ -544,7 +544,7 @@
             "sources": [
               {
                 "label": "packages/kernel/src/modules/inventory/lot.service.ts#allocateLots",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b066c75ea1a472fa6cccaee21238dfeaea79918e/packages/kernel/src/modules/inventory/lot.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/packages/kernel/src/modules/inventory/lot.service.ts"
               }
             ]
           },
@@ -555,7 +555,7 @@
             "sources": [
               {
                 "label": "modules/mua-hang/domain/src/engine.ts#fefoCheck",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b066c75ea1a472fa6cccaee21238dfeaea79918e/modules/mua-hang/domain/src/engine.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/modules/mua-hang/domain/src/engine.ts"
               }
             ]
           },
@@ -566,18 +566,37 @@
             "sources": [
               {
                 "label": "docs/nghiem-thu/ban-hang/NT-BH-064-khuyen-mai-theo-lo-han-dung.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b066c75ea1a472fa6cccaee21238dfeaea79918e/docs/nghiem-thu/ban-hang/NT-BH-064-khuyen-mai-theo-lo-han-dung.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/ban-hang/NT-BH-064-khuyen-mai-theo-lo-han-dung.md"
               }
             ]
           },
           {
             "id": "R05",
             "type": null,
-            "text": "Loại lô hết hạn / cách ly, ngưỡng cận hạn 30 ngày — chưa có mã",
+            "text": "Hàng bán bỏ lô có hạn dùng trước ngày chứng từ; lô hết hạn đúng ngày bán vẫn lấy. Chuyển kho, điều chỉnh, huỷ vẫn lấy lô quá hạn",
             "sources": [
               {
+                "label": "packages/kernel/src/modules/inventory/lot.service.ts#availableLots",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/packages/kernel/src/modules/inventory/lot.service.ts"
+              },
+              {
+                "label": "docs/nghiem-thu/ban-hang/NT-BH-125-phieu-z-doanh-thu-lam-tron-lo-het-han.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/ban-hang/NT-BH-125-phieu-z-doanh-thu-lam-tron-lo-het-han.md"
+              }
+            ]
+          },
+          {
+            "id": "R06",
+            "type": null,
+            "text": "Chặn bán khi thiếu tồn lô, kiểm lô ghi sẵn trên dòng, loại lô cách ly, ngưỡng cận hạn 30 ngày — chưa có mã",
+            "sources": [
+              {
+                "label": "docs/nghiem-thu/ban-hang/NT-BH-125-phieu-z-doanh-thu-lam-tron-lo-het-han.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/ban-hang/NT-BH-125-phieu-z-doanh-thu-lam-tron-lo-het-han.md"
+              },
+              {
                 "label": "docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/30-FIFO-FEFO-VAN-HANH-KHO.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b066c75ea1a472fa6cccaee21238dfeaea79918e/docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/30-FIFO-FEFO-VAN-HANH-KHO.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/30-FIFO-FEFO-VAN-HANH-KHO.md"
               }
             ]
           }
@@ -590,9 +609,10 @@
             ]
           },
           {
-            "text": "Gom các lô còn tồn của mặt hàng ở đúng chi nhánh và kho, tính tới ngày chứng từ",
+            "text": "Gom các lô còn tồn của mặt hàng ở đúng chi nhánh và kho, tính tới ngày chứng từ; hàng bán thì bỏ lô có hạn trước ngày chứng từ",
             "rules": [
-              "R01"
+              "R01",
+              "R05"
             ]
           },
           {
@@ -602,14 +622,17 @@
             ]
           },
           {
-            "text": "Lấy lần lượt từng lô cho tới đủ số cần, kể cả lô đã hết hạn",
+            "text": "Lấy lần lượt từng lô còn lại cho tới đủ số cần; chuyển kho, điều chỉnh, huỷ vẫn lấy cả lô quá hạn",
             "rules": [
-              "R01"
+              "R01",
+              "R05"
             ]
           },
           {
-            "text": "Vẫn thiếu thì phần thiếu ghi vào phần không lô và đánh dấu thiếu",
-            "rules": []
+            "text": "Vẫn thiếu thì phần thiếu ghi vào phần không lô và đánh dấu thiếu; hàng bán chỉ còn lô quá hạn cũng đi nhánh này, lô quá hạn giữ nguyên tồn",
+            "rules": [
+              "R05"
+            ]
           }
         ],
         "example": {
@@ -617,7 +640,8 @@
             "Lô",
             "Hạn dùng",
             "Tồn",
-            "Tự chọn lấy",
+            "Phiếu bán lấy",
+            "Phiếu chuyển kho lấy",
             "Ghi chú"
           ],
           "rows": [
@@ -625,13 +649,15 @@
               "LOT-001",
               "2026-11-30",
               "5",
+              "0",
               "5",
-              "đã hết hạn nhưng vẫn bị lấy trước (#1637)"
+              "quá hạn: bán bỏ qua (R05), chuyển kho vẫn lấy trước"
             ],
             [
               "LOT-002",
               "2027-03-31",
               "10",
+              "8",
               "3",
               "đủ số thì dừng"
             ],
@@ -639,6 +665,7 @@
               "LOT-003",
               "không ghi hạn",
               "4",
+              "0",
               "0",
               "xếp cuối"
             ]
@@ -648,19 +675,19 @@
           {
             "key": "tests",
             "text": [
-              "apps/api/test/lo-hang.test.ts · apps/api/test/mua-hang-loi-30-10.test.ts"
+              "apps/api/test/lo-hang.test.ts (có nhóm \"NT-BH-125 — bán bỏ qua lô quá hạn dùng\") · apps/api/test/mua-hang-loi-30-10.test.ts. Đợt cập nhật này không chạy lại test."
             ]
           },
           {
             "key": "acceptance",
             "text": [
-              "NT-BH-064 \"Đã chốt\"; docs/nghiem-thu/ban-hang/NT-BH-115-han-dung-cho-bot.md \"Đang làm\". Không thấy phiếu cho riêng việc chọn lô FEFO."
+              "NT-BH-064 \"Đã chốt\"; docs/nghiem-thu/ban-hang/NT-BH-115-han-dung-cho-bot.md \"Đang làm\"; NT-BH-125 (phần bán bỏ lô quá hạn) \"Chờ nghiệm thu (chốt 15/12/2026)\". Không thấy phiếu cho riêng thứ tự chọn lô FEFO."
             ]
           },
           {
             "key": "reuse",
             "text": [
-              "Với ngành hạn dùng (dược, thực phẩm) phải thêm việc loại lô hết hạn trước khi coi là đạt."
+              "Với ngành hạn dùng (dược, thực phẩm) đã có lớp đầu: bán không tự lấy lô quá hạn. Trước khi coi là đạt còn phải có R06 (chặn bán khi thiếu lô, kiểm lô ghi sẵn trên dòng, cách ly, cận hạn)."
             ]
           }
         ]
@@ -675,21 +702,21 @@
         "xuất lô",
         "expiry"
       ],
-      "version": "0.2.0",
+      "version": "0.3.0",
       "language": "vi",
       "spec": "mixed",
       "implementation": "partial",
       "verification": "none",
       "acceptance": "not-recorded",
-      "credits": "Theo tài liệu: Thủy (engine lô); Võ Hoàng (NT-BH-064, 115).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.fefo-picking.silk.md",
+      "credits": "Theo tài liệu: Thủy (engine lô); Võ Hoàng (NT-BH-064, 115, 125: bán bỏ lô quá hạn).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.fefo-picking.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/CONSENT.md"
       ]
     },
     {
       "content": {
-        "commit": "b7dc4a392ae2634b507cd06c23b002ef04f4609f",
+        "commit": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
         "intent": [
           "Sợi này ghi để người sau không tưởng FIFO giá vốn đã có. Cái đang chạy là bình quân gia quyền tháng. Chọn phương pháp bằng chính sách có phiên bản chưa hiện thực."
         ],
@@ -702,15 +729,15 @@
             "sources": [
               {
                 "label": "docs/adr/ADR-0021-accounting-continuity-lien-tuc-ke-toan.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/docs/adr/ADR-0021-accounting-continuity-lien-tuc-ke-toan.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/adr/ADR-0021-accounting-continuity-lien-tuc-ke-toan.md"
               },
               {
                 "label": "docs/rules/RULE-INVENTORY.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/docs/rules/RULE-INVENTORY.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-INVENTORY.md"
               },
               {
                 "label": "packages/kernel/src/modules/inventory/costing.service.ts",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/packages/kernel/src/modules/inventory/costing.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/inventory/costing.service.ts"
               }
             ]
           },
@@ -721,11 +748,11 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-LEDGER.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/docs/rules/RULE-LEDGER.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-LEDGER.md"
               },
               {
                 "label": "packages/kernel/src/modules/ledger/ledger.service.ts#overwriteCostPairs",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/packages/kernel/src/modules/ledger/ledger.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/ledger/ledger.service.ts"
               }
             ]
           },
@@ -736,7 +763,7 @@
             "sources": [
               {
                 "label": "packages/accounting-contracts/src/costing-formula.ts#COST_FORMULAS",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/packages/accounting-contracts/src/costing-formula.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/accounting-contracts/src/costing-formula.ts"
               }
             ]
           },
@@ -747,11 +774,11 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-INVENTORY.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/docs/rules/RULE-INVENTORY.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-INVENTORY.md"
               },
               {
                 "label": "docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/40-MASTER-CHECKLIST.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b7dc4a392ae2634b507cd06c23b002ef04f4609f/docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/40-MASTER-CHECKLIST.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/40-MASTER-CHECKLIST.md"
               }
             ]
           }
@@ -790,14 +817,14 @@
       "verification": "none",
       "acceptance": "not-recorded",
       "credits": null,
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.fifo-costing.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.fifo-costing.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/CONSENT.md"
       ]
     },
     {
       "content": {
-        "commit": "7157f5ccff761243c959603024c56bf2a55a5860",
+        "commit": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
         "intent": [
           "Việc chọn lô (vật lý), khác với giá vốn (R-INV-5). Chưa có tuỳ chọn luật FIFO để chọn."
         ],
@@ -810,11 +837,11 @@
             "sources": [
               {
                 "label": "docs/nghiep-vu/16-lo-hang.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiep-vu/16-lo-hang.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiep-vu/16-lo-hang.md"
               },
               {
                 "label": "packages/kernel/src/modules/inventory/lot.service.ts#allocateLots",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/inventory/lot.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/inventory/lot.service.ts"
               }
             ]
           },
@@ -825,11 +852,11 @@
             "sources": [
               {
                 "label": "packages/kernel/src/modules/inventory/lot.service.ts#availableLots",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/inventory/lot.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/inventory/lot.service.ts"
               },
               {
                 "label": "apps/api/src/modules/lots/lots.service.ts#suggestLots",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/modules/lots/lots.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/modules/lots/lots.service.ts"
               }
             ]
           },
@@ -840,18 +867,33 @@
             "sources": [
               {
                 "label": "packages/kernel/src/modules/inventory/lot.service.ts#availableLots",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/inventory/lot.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/inventory/lot.service.ts"
               }
             ]
           },
           {
             "id": "R04",
             "type": "exception",
-            "text": "Thiếu lô thì vào lô không số",
+            "text": "Thiếu lô thì vào lô không số; với hàng bán, chỉ còn lô quá hạn cũng đi nhánh này (R06)",
             "sources": [
               {
                 "label": "packages/kernel/src/modules/inventory/lot.service.ts#allocateLots",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/packages/kernel/src/modules/inventory/lot.service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/inventory/lot.service.ts"
+              }
+            ]
+          },
+          {
+            "id": "R06",
+            "type": "policy",
+            "text": "Hàng bán bỏ lô có hạn dùng trước ngày chứng từ; chuyển kho, điều chỉnh, huỷ vẫn lấy (xem inventory.fefo-picking R05)",
+            "sources": [
+              {
+                "label": "packages/kernel/src/modules/inventory/lot.service.ts#availableLots",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/packages/kernel/src/modules/inventory/lot.service.ts"
+              },
+              {
+                "label": "docs/nghiem-thu/ban-hang/NT-BH-125-phieu-z-doanh-thu-lam-tron-lo-het-han.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiem-thu/ban-hang/NT-BH-125-phieu-z-doanh-thu-lam-tron-lo-het-han.md"
               }
             ]
           },
@@ -862,7 +904,7 @@
             "sources": [
               {
                 "label": "docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/30-FIFO-FEFO-VAN-HANH-KHO.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/30-FIFO-FEFO-VAN-HANH-KHO.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/30-FIFO-FEFO-VAN-HANH-KHO.md"
               }
             ]
           }
@@ -894,21 +936,21 @@
         "picking",
         "lot"
       ],
-      "version": "0.1.1",
+      "version": "0.2.0",
       "language": "vi",
       "spec": "mixed",
       "implementation": "partial",
       "verification": "none",
       "acceptance": "not-recorded",
-      "credits": "Theo tài liệu: Nguyễn Văn Thủy (engine lô).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.fifo-picking.silk.md",
+      "credits": "Theo tài liệu: Nguyễn Văn Thủy (engine lô); Võ Hoàng (NT-BH-125: bán bỏ lô quá hạn).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.fifo-picking.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/CONSENT.md"
       ]
     },
     {
       "content": {
-        "commit": "7157f5ccff761243c959603024c56bf2a55a5860",
+        "commit": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
         "intent": [
           "Thay cách cũ để chênh lệch treo trên tài khoản hàng đang chuyển."
         ],
@@ -921,15 +963,15 @@
             "sources": [
               {
                 "label": "docs/nghiem-thu/kho/NT-KHO-014-tra-phan-nhan-thieu.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiem-thu/kho/NT-KHO-014-tra-phan-nhan-thieu.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiem-thu/kho/NT-KHO-014-tra-phan-nhan-thieu.md"
               },
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#receiveTransfer",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
               },
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#lapPhieuTra",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
               }
             ]
           },
@@ -940,7 +982,7 @@
             "sources": [
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#lapPhieuTra",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
               }
             ]
           },
@@ -951,7 +993,7 @@
             "sources": [
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#receiveTransfer",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
               }
             ]
           },
@@ -962,11 +1004,11 @@
             "sources": [
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#huyPhieuTraNhap",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
               },
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#unreceiveTransfer",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
               }
             ]
           },
@@ -977,7 +1019,7 @@
             "sources": [
               {
                 "label": "docs/nghiem-thu/kho/NT-KHO-015-van-hanh-kho.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiem-thu/kho/NT-KHO-015-van-hanh-kho.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiem-thu/kho/NT-KHO-015-van-hanh-kho.md"
               }
             ]
           }
@@ -1022,14 +1064,14 @@
       "verification": "reported",
       "acceptance": "pending",
       "credits": "Theo phiếu: kiennt, yêu cầu Phòng kế toán.",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.short-receipt-return.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.short-receipt-return.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/CONSENT.md"
       ]
     },
     {
       "content": {
-        "commit": "7157f5ccff761243c959603024c56bf2a55a5860",
+        "commit": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
         "intent": [
           "Phiếu chuyển hai đầu. Đã có mã cho chuyển nội bộ; cặp mua bán giữa hai pháp nhân (R-INV-8) chưa có."
         ],
@@ -1042,15 +1084,15 @@
             "sources": [
               {
                 "label": "docs/nghiep-vu/17-chuyen-kho.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiep-vu/17-chuyen-kho.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiep-vu/17-chuyen-kho.md"
               },
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postOut",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
               },
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postIn",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
               }
             ]
           },
@@ -1061,7 +1103,7 @@
             "sources": [
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#validate",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
               }
             ]
           },
@@ -1072,22 +1114,30 @@
             "sources": [
               {
                 "label": "docs/nghiem-thu/kho/NT-KHO-003-chan-xuat-am.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiem-thu/kho/NT-KHO-003-chan-xuat-am.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiem-thu/kho/NT-KHO-003-chan-xuat-am.md"
               },
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#chanXuatAm",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
               }
             ]
           },
           {
             "id": "R04",
             "type": "policy",
-            "text": "Tách tồn có hoá đơn và tồn Z",
+            "text": "Tách hàng không xuất VAT: dòng bỏ tích \"Xuất VAT\" (thay cột Z cũ) sang phiếu Z số = số phiếu + \"Z\", lý do KHONG-HD, là chứng từ con; mọi dòng không xuất thì chính phiếu thành phiếu Z; chỉ tách ở phiếu nháp; còn dòng chưa tách thì không duyệt xuất",
             "sources": [
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#tachZTransfer",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+              },
+              {
+                "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#chuaTachZ",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+              },
+              {
+                "label": "docs/nghiem-thu/ban-hang/NT-BH-124-xuat-vat-tren-dong.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiem-thu/ban-hang/NT-BH-124-xuat-vat-tren-dong.md"
               }
             ]
           },
@@ -1098,11 +1148,11 @@
             "sources": [
               {
                 "label": "docs/nghiep-vu/16-lo-hang.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiep-vu/16-lo-hang.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiep-vu/16-lo-hang.md"
               },
               {
                 "label": "apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postIn",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/apps/api/src/phan-he/kho/phieu-chuyen-kho.ts"
               }
             ]
           },
@@ -1113,7 +1163,7 @@
             "sources": [
               {
                 "label": "docs/rules/RULE-INVENTORY.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/rules/RULE-INVENTORY.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/rules/RULE-INVENTORY.md"
               }
             ]
           }
@@ -1158,21 +1208,21 @@
         "stock transfer",
         "nhận hàng"
       ],
-      "version": "0.1.1",
+      "version": "0.2.0",
       "language": "vi",
       "spec": "mixed",
       "implementation": "partial",
       "verification": "reported",
       "acceptance": "pending",
-      "credits": "Theo tài liệu: Nguyễn Văn Thủy (nghiệp vụ 17); kiennt, yêu cầu Phòng kế toán (NT-KHO-003, 005).",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.stock-transfer.silk.md",
+      "credits": "Theo tài liệu: Nguyễn Văn Thủy (nghiệp vụ 17, tách Z); kiennt, yêu cầu Phòng kế toán (NT-KHO-003, 005); Võ Hoàng (NT-BH-124: Xuất VAT trên dòng).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.stock-transfer.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/CONSENT.md"
       ]
     },
     {
       "content": {
-        "commit": "7157f5ccff761243c959603024c56bf2a55a5860",
+        "commit": "b68e8fe6195c4e79a5525d6e4d1364886b03241d",
         "intent": [
           "Cửa hàng thừa hoặc chậm bán lập đề nghị chuyển cho chi nhánh cấp trên hoặc cùng cấp. KHO04 giữ đề nghị; KHO01 giữ phiếu chuyển kho. Module KHO04 không tự ghi kho hay bút toán."
         ],
@@ -1185,11 +1235,11 @@
             "sources": [
               {
                 "label": "docs/nghiem-thu/ban-hang/NT-BH-080-chi-nhanh-nhan-theo-co-cau.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiem-thu/ban-hang/NT-BH-080-chi-nhanh-nhan-theo-co-cau.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiem-thu/ban-hang/NT-BH-080-chi-nhanh-nhan-theo-co-cau.md"
               },
               {
                 "label": "modules/de-nghi-dieu-chuyen/api/domain/rules.ts#receiveCandidates",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/modules/de-nghi-dieu-chuyen/api/domain/rules.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/modules/de-nghi-dieu-chuyen/api/domain/rules.ts"
               }
             ]
           },
@@ -1200,11 +1250,11 @@
             "sources": [
               {
                 "label": "docs/nghiem-thu/ban-hang/NT-BH-056-de-nghi-dieu-chuyen.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiem-thu/ban-hang/NT-BH-056-de-nghi-dieu-chuyen.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiem-thu/ban-hang/NT-BH-056-de-nghi-dieu-chuyen.md"
               },
               {
                 "label": "modules/de-nghi-dieu-chuyen/api/domain/rules.ts#checkLines",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/modules/de-nghi-dieu-chuyen/api/domain/rules.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/modules/de-nghi-dieu-chuyen/api/domain/rules.ts"
               }
             ]
           },
@@ -1215,7 +1265,7 @@
             "sources": [
               {
                 "label": "modules/de-nghi-dieu-chuyen/api/domain/rules.ts#canChange",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/modules/de-nghi-dieu-chuyen/api/domain/rules.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/modules/de-nghi-dieu-chuyen/api/domain/rules.ts"
               }
             ]
           },
@@ -1226,11 +1276,11 @@
             "sources": [
               {
                 "label": "docs/nghiem-thu/kho/NT-KHO-013-de-nghi-duyet-roi-lap-chuyen-kho.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiem-thu/kho/NT-KHO-013-de-nghi-duyet-roi-lap-chuyen-kho.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiem-thu/kho/NT-KHO-013-de-nghi-duyet-roi-lap-chuyen-kho.md"
               },
               {
                 "label": "modules/de-nghi-dieu-chuyen/api/service.ts#duyetDeNghi",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/modules/de-nghi-dieu-chuyen/api/service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/modules/de-nghi-dieu-chuyen/api/service.ts"
               }
             ]
           },
@@ -1241,15 +1291,15 @@
             "sources": [
               {
                 "label": "docs/nghiem-thu/ban-hang/NT-BH-107-duyet-de-nghi-shop-nhan.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiem-thu/ban-hang/NT-BH-107-duyet-de-nghi-shop-nhan.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiem-thu/ban-hang/NT-BH-107-duyet-de-nghi-shop-nhan.md"
               },
               {
                 "label": "modules/de-nghi-dieu-chuyen/api/actions/phieu-approve-nhan.ts",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/modules/de-nghi-dieu-chuyen/api/actions/phieu-approve-nhan.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/modules/de-nghi-dieu-chuyen/api/actions/phieu-approve-nhan.ts"
               },
               {
                 "label": "modules/de-nghi-dieu-chuyen/api/actions/phieu-reject-nhan.ts",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/modules/de-nghi-dieu-chuyen/api/actions/phieu-reject-nhan.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/modules/de-nghi-dieu-chuyen/api/actions/phieu-reject-nhan.ts"
               }
             ]
           },
@@ -1260,11 +1310,11 @@
             "sources": [
               {
                 "label": "docs/nghiem-thu/kho/NT-KHO-013-de-nghi-duyet-roi-lap-chuyen-kho.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiem-thu/kho/NT-KHO-013-de-nghi-duyet-roi-lap-chuyen-kho.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiem-thu/kho/NT-KHO-013-de-nghi-duyet-roi-lap-chuyen-kho.md"
               },
               {
                 "label": "modules/de-nghi-dieu-chuyen/api/service.ts#reject",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/modules/de-nghi-dieu-chuyen/api/service.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/modules/de-nghi-dieu-chuyen/api/service.ts"
               }
             ]
           },
@@ -1275,11 +1325,11 @@
             "sources": [
               {
                 "label": "docs/nghiem-thu/ban-hang/NT-BH-093-ton-kho-chua-phan-kho.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/docs/nghiem-thu/ban-hang/NT-BH-093-ton-kho-chua-phan-kho.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/docs/nghiem-thu/ban-hang/NT-BH-093-ton-kho-chua-phan-kho.md"
               },
               {
                 "label": "modules/de-nghi-dieu-chuyen/api/domain/rules.ts#stripSenderStock",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/7157f5ccff761243c959603024c56bf2a55a5860/modules/de-nghi-dieu-chuyen/api/domain/rules.ts"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/b68e8fe6195c4e79a5525d6e4d1364886b03241d/modules/de-nghi-dieu-chuyen/api/domain/rules.ts"
               }
             ]
           }
@@ -1333,126 +1383,212 @@
       "verification": "reported",
       "acceptance": "mixed",
       "credits": "Theo phiếu: yêu cầu từ Bán hàng / Kho (Hoàng), phiếu NT-BH do Võ Hoàng; NT-KHO-012, 013 do kiennt, yêu cầu Phòng kế toán.",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/inventory.transfer-request.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/inventory.transfer-request.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/CONSENT.md"
       ]
     },
     {
       "content": {
-        "commit": "f92a8966af66814165e25e0701e4394f4fbcb47d",
+        "commit": "6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb",
         "intent": [
-          "Biết ngay giá bán đạt tỷ lệ lãi yêu cầu cho từng đơn vị tính mà không tính tay, không đụng bảng giá công ty và chứng từ đã lập. Ngoài phạm vi: sổ cái, định khoản, cách tính giá vốn."
+          "Biết ngay giá bán đạt tỷ lệ lãi yêu cầu cho từng đơn vị tính mà không tính tay, không đụng bảng giá công ty và chứng từ đã lập. Ngoài phạm vi: sổ cái, định khoản, cách tính giá vốn. giá làm gốc là giá mua NCC cao nhất, không phải giá vốn; mã có giá mua sẽ đổi giá bán khi cập nhật (giá mua cao hơn giá vốn thì giá bán tăng)."
         ],
-        "warnings": [],
+        "warnings": [
+          "Cảnh báo:"
+        ],
         "rules": [
           {
             "id": "R01",
             "type": "policy",
-            "text": "Đề xuất: giá = giá vốn cơ sở × hệ số quy đổi × (1 + tỷ lệ lãi / 100), làm tròn đến 500 đ gần nhất, điểm giữa làm tròn lên. Chưa có mã (FR01–FR03)",
+            "text": "Giá = làm tròn (giá làm gốc × hệ số quy đổi × (1 + tỷ lệ lãi / 100) × (1 + thuế bán ra / 100)) đến 500 đ gần nhất, điểm giữa làm tròn lên. Giá làm gốc theo R11",
             "sources": [
               {
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaCoDinh",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
+              },
+              {
                 "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
               }
             ]
           },
           {
             "id": "R02",
-            "type": "policy",
-            "text": "Đề xuất: không nhân thuế GTGT trong công thức; giá là giá chưa thuế. Chưa có mã",
+            "type": "decision",
+            "text": "Bỏ (chốt Q1 ngày 14/12): giá có nhân thuế bán ra, vì bảng giá bán là giá đã gồm thuế; xem R01",
             "sources": [
               {
                 "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
               }
             ]
           },
           {
             "id": "R03",
             "type": "policy",
-            "text": "Đề xuất: mỗi đơn vị tính tính và làm tròn riêng, nên giá thùng có thể khác số lon × giá lon. Chưa có mã (FR03)",
+            "text": "Mỗi đơn vị tính tính và làm tròn riêng, nên giá thùng có thể khác số lon × giá lon",
             "sources": [
               {
-                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaCoDinh",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
               }
             ]
           },
           {
             "id": "R04",
             "type": "invariant",
-            "text": "Đề xuất: không ghi đè bảng giá khác, không hồi tố chứng từ đã lập (FR10)",
+            "text": "Không ghi đè bảng giá khác (công ty, chi nhánh), không hồi tố chứng từ đã lập; chỉ ghi bảng tự động",
             "sources": [
               {
-                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
+              },
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md"
               }
             ]
           },
           {
             "id": "R05",
             "type": "invariant",
-            "text": "Đề xuất: một ô giá cho mỗi bảng giá × mã hàng × đơn vị tính; lưu lại cùng dữ liệu không tạo trùng (FR04–FR06)",
+            "text": "Một ô giá cho mỗi bảng giá × mã hàng × đơn vị tính; ghi lại cùng dữ liệu không tạo dòng trùng",
             "sources": [
               {
-                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
               }
             ]
           },
           {
             "id": "R06",
             "type": "exception",
-            "text": "Đề xuất: thiếu giá vốn, giá vốn bằng 0, thiếu tỷ lệ lãi hoặc hệ số sai thì cảnh báo và giữ giá hợp lệ cũ. Chưa có mã",
+            "text": "Thiếu cả giá mua NCC lẫn giá vốn, giá làm gốc bằng 0, thiếu tỷ lệ lãi, tỷ lệ âm hoặc hệ số sai: cảnh báo, giữ giá cũ",
             "sources": [
               {
-                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
+              },
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md"
               }
             ]
           },
           {
             "id": "R07",
             "type": "policy",
-            "text": "Đề xuất: tỷ lệ 0% được phép, tỷ lệ âm không được. Hàng ngừng sử dụng không áp cho giao dịch mới",
+            "text": "Tỷ lệ 0% được phép, tỷ lệ âm không. Mặt hàng ngừng theo dõi hoặc không bán bị gỡ khỏi bảng tự động",
             "sources": [
               {
-                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
               }
             ]
           },
           {
             "id": "R08",
             "type": "policy",
-            "text": "Đề xuất: tự tính lại khi lưu tỷ lệ lãi, giá vốn được xác nhận, đổi hệ số, thêm đơn vị tính. Thoát không lưu thì không đổi (FR04)",
+            "text": "Tự tính lại khi lưu mặt hàng, khi sửa hay xoá giá mua (MH38, thẻ Giá mua ở DM10, nhập Excel giá mua) cùng giao dịch, khi tính giá vốn, và khi bấm Cập nhật giá tự động",
             "sources": [
               {
-                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md"
               }
             ]
           },
           {
             "id": "R09",
             "type": "policy",
-            "text": "Đề xuất: giá chỉ đọc; mỗi lần đổi ghi giá cũ, giá mới, thời điểm, trạng thái. Lịch sử chưa có mã (FR07–FR09)",
+            "text": "Mỗi lần đổi ghi giá cũ, giá mới và trạng thái vào nhật ký thao tác. Xuất Excel lịch sử để đợt sau (Q8)",
             "sources": [
               {
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
+              },
+              {
                 "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
               }
             ]
           },
           {
             "id": "R10",
             "type": "invariant",
-            "text": "Đề xuất: đồng bộ lỗi thì chạy lại an toàn; lượt tính cũ không ghi đè giá mới. Chưa có mã (FR11–FR13)",
+            "text": "Chạy lại bao nhiêu lần cũng ra cùng kết quả. Chưa thấy chặn lượt tính cũ ghi đè giá mới (FR13 cũ)",
+            "sources": [
+              {
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
+              }
+            ]
+          },
+          {
+            "id": "R11",
+            "type": "policy",
+            "text": "Giá làm gốc = giá mua NCC cao nhất còn hiệu lực hôm nay, trên mọi NCC, mọi chi nhánh và cả dòng giá chung; quy về chưa thuế và về ĐVT gốc. Mã chưa khai giá mua thì lấy giá vốn bình quân kỳ đã tính gần nhất",
+            "sources": [
+              {
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaMuaNccCaoNhat",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
+              },
+              {
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaVonApGia",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
+              },
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md"
+              }
+            ]
+          },
+          {
+            "id": "R12",
+            "type": "decision",
+            "text": "Một bảng tự động duy nhất, giữ mã TU-DONG (không thêm CO-DINH), chung toàn công ty; thứ tự lấy giá ở máy bán theo NT-DM-024",
+            "sources": [
+              {
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#bangGiaTuDong",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
+              },
+              {
+                "label": "db/migrations/0242_gia_ban_tu_dong.sql",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/db/migrations/0242_gia_ban_tu_dong.sql"
+              },
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              }
+            ]
+          },
+          {
+            "id": "R13",
+            "type": "policy",
+            "text": "Tỷ lệ lãi kế thừa theo thứ tự mặt hàng → nhóm → nhãn → ngành",
             "sources": [
               {
                 "label": "docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md",
-                "url": "https://github.com/hoanganh8389/open-ketoan/blob/f92a8966af66814165e25e0701e4394f4fbcb47d/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md"
+              },
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md"
+              }
+            ]
+          },
+          {
+            "id": "R14",
+            "type": "policy",
+            "text": "Màn gợi ý giá ghi nguồn giá làm gốc (NCC, chi nhánh, giá, số giá mua đã so) và nút mở MH38 lọc sẵn dòng cao nhất; nguồn là giá vốn thì mở ACC49",
+            "sources": [
+              {
+                "label": "apps/api/src/modules/catalog/gia-ty-le-lai.ts#tenNguon",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/apps/api/src/modules/catalog/gia-ty-le-lai.ts"
+              },
+              {
+                "label": "docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md",
+                "url": "https://github.com/hoanganh8389/open-ketoan/blob/6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb/docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md"
               }
             ]
           }
@@ -1461,31 +1597,35 @@
         "example": null,
         "sections": [
           {
+            "key": "tests",
+            "text": [
+              "apps/api/test/nt-dm-025-gia-ban-co-dinh.test.ts · apps/api/test/nt-dm-027-gia-ban-theo-gia-ncc.test.ts (T1–T5) · apps/api/test/nt-dm-024-gia-tu-dong-ty-le-lai.test.ts · apps/api/test/gia-ty-le-lai.test.ts"
+            ]
+          },
+          {
             "key": "acceptance",
             "text": [
-              "17 tình huống UAT01–UAT17 ở mục 5 của phiếu. Chưa chạy."
+              "NT-DM-025 và NT-DM-027 \"Chờ nghiệm thu\"; thử tay ở mục 5 phiếu 025 và mục 4 phiếu 027. Chưa có biên bản."
             ]
           },
           {
             "key": "reuse",
             "text": [
-              "Công thức và cách xử lý thiếu dữ liệu dùng lại được. Trước khi dùng phải trả lời hai câu: bảng giá của mình gồm thuế hay chưa, và giá vốn nào là chính thức."
+              "Công thức, cách chọn giá làm gốc và cách xử lý thiếu dữ liệu dùng lại được. Trước khi dùng phải trả lời: bảng giá của mình gồm thuế hay chưa, và giá làm gốc là giá mua hay giá vốn."
             ]
           },
           {
             "key": "limits",
             "text": [
-              "Giá gồm thuế hay chưa. Bảng product_prices quy ước giá đã gồm thuế (db/migrations/0002_goc_danh_muc.sql), R02 thì chưa thuế. Máy bán lấy thẳng giá CO-DINH với thuế 10% thì lãi 10% còn 0%.",
-              "Hai công thức cho cùng một ô tỷ lệ lãi. TU-DONG nhân thuế, làm tròn lên 1.000 đ (apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong). Kế toán chốt cách đó cùng ngày 14/12 ở docs/nghiem-thu/danh-muc/NT-DM-024-gia-tu-dong-ty-le-lai.md.",
-              "Thiếu giá vốn. R06 giữ giá cũ; TU-DONG lấy giá mua nhà cung cấp thay (apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaVonApGia).",
-              "Một hay hai bảng tự động. Cơ sở dữ liệu chỉ cho một bảng mỗi đơn vị (db/migrations/0242_gia_ban_tu_dong.sql#price_lists_mot_bang_tu_dong)."
+              "Ghi chú trong mã còn chữ cũ. Dấu thay đổi đầu apps/api/src/modules/catalog/gia-ty-le-lai.ts còn ghi \"KHÔNG nhân thuế\"; ghi chú của bảng TU-DONG (#bangGiaTuDong) còn ghi \"giá vốn ×\" dù giá làm gốc nay là giá mua NCC. Hàm và test đã đúng chốt; chỉ chữ cũ.",
+              "NT-DM-025 chưa trỏ sang NT-DM-027. Ai đọc riêng phiếu 025 sẽ thấy Q2 \"không lấy giá mua NCC\"."
             ]
           }
         ]
       },
       "id": "pricing.fixed-selling-price",
-      "title": "Giá bán cố định theo giá vốn và tỷ lệ lãi (CO-DINH)",
-      "intent": "Khai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định theo từng đơn vị tính và đưa sang bảng giá riêng.",
+      "title": "Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)",
+      "intent": "Khai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động.",
       "keywords": [
         "giá bán",
         "giá bán cố định",
@@ -1499,18 +1639,20 @@
         "DM14",
         "selling price",
         "markup",
-        "price list"
+        "price list",
+        "giá mua NCC",
+        "MH38"
       ],
-      "version": "0.1.1",
+      "version": "0.2.1",
       "language": "vi",
-      "spec": "proposed",
-      "implementation": "spec-only",
+      "spec": "decided",
+      "implementation": "partial",
       "verification": "none",
-      "acceptance": "not-recorded",
-      "credits": "Người chỉ đạo tiếp nhận: Johnny Chu. Người soạn đặc tả: chưa rõ, tài liệu nguồn không ghi.",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/pricing.fixed-selling-price.silk.md",
+      "acceptance": "pending",
+      "credits": "Người chỉ đạo tiếp nhận: Johnny Chu. Chốt và mã: Võ Hoàng (NT-DM-025, NT-DM-027) theo yêu cầu phòng kế toán. Người soạn đặc tả ban đầu: chưa rõ, tài liệu nguồn không ghi.",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/pricing.fixed-selling-price.silk.md",
       "consent": [
-        "https://github.com/hoanganh8389/open-ketoan/blob/ec4fb762f88c81ffd2b63451205853bc6df1382c/docs/silk/CONSENT.md"
+        "https://github.com/hoanganh8389/open-ketoan/blob/5e95e71ef022c1863bb01696449b91762f2f28d5/docs/silk/CONSENT.md"
       ]
     }
   ]

@@ -102,7 +102,7 @@ export function scan(repo, policy, ts, { changed, useCache = true } = {}) {
   const t0 = Date.now(); const rules = activeRules(policy);
   const ex = policy.exclude.map((g) => new RegExp(globToRe(g)));
   const all = walk(repo, expandPaths(repo, policy.paths), CODE_FILE).filter((f) => !ex.some((r) => r.test(f)));
-  // [2026-12-15 03:39 PM Võ Hoàng] LINT-13 — bản chép khai trong copies mà không nằm trong phạm vi quét thì số đo LINT-006 không đủ: chặn, không coi là không lệch (đóng góp)
+  // [2026-12-15 03:39 PM Võ Hoàng] LINT-19 — bản chép khai trong copies mà không nằm trong phạm vi quét thì số đo LINT-006 không đủ: chặn, không coi là không lệch (đóng góp)
   const live = new Set(all); const lost = (policy.copies ?? []).map((x) => x.path).filter((p) => !live.has(p));
   let tenancy = null; let sqlDirs = [];
   if (policy.tenancy) {

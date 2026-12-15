@@ -1,5 +1,42 @@
 # Changelog
 
+## Chưa phát hành — MAT-15 Open Neuralese định vị (15/12/2026) <!-- [2026-12-15 05:52 PM Johnny Chu - Chu Hoàng Anh] MAT-15 ON-POS -->
+
+- `open_neuralese@1` 0.1.1-draft: §0b vị trí trong OpenSilk, §3b sổ cái chuẩn + chỉ mục dẫn xuất cho bảy loại, R-ON-8, R-ON-9, thứ tự tra của agent. Không đổi schema, envelope hay mã.
+- Khối chung `bizcity:loi-truoc@1`: một dòng "thứ tự tra trước khi nghiên cứu hay viết".
+- PHASE-007 · 35: kiểm kê, quyết định, kiểm kê thay đổi xuyên repo, bảng điểm độ chín, báo cáo nhất quán, nợ.
+
+## [Chưa phát hành] — MAT-14 Open Neuralese
+
+<!-- [2026-12-15 11:20 PM Johnny Chu - Chu Hoàng Anh] MAT-16e -->
+- Cross-repo Composition: `silk project|publish --with owner/repo=<thư mục>` nạp bất biến từ sợi `owner/repo:id` của repo khác (`foreignResolver`, cùng luật đồng ý nội dung). Không `--with` ⇒ hành vi cũ.
+
+<!-- [2026-12-15 11:04 PM Johnny Chu - Chu Hoàng Anh] MAT-16d -->
+- `silk.mjs reconcile [<id>] --repo <dir> [--json] [--write --author "<tên>"]` (`tools/lib/silk-reconcile.mjs`): đối chiếu từng quy tắc của sợi STALE; `FRESH` / `REPIN` / `REVIEW`; `--write` ghim lại sợi REPIN. Thoát 3 khi còn REVIEW.
+
+<!-- [2026-12-15 10:56 PM Johnny Chu - Chu Hoàng Anh] MAT-16c -->
+- Thư viện open-ketoan sinh lại từ `b68e8fe61`: giá bán cố định 0.2.1, thư viện nay báo đúng 1 câu mở (Q8) và 2 mâu thuẫn (0.2.0 báo nhầm Q1, Q2, Q7 và 3).
+
+<!-- [2026-12-15 10:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 -->
+- `neuralese-publish.mjs evidence | failure`: ghi `library/_neuralese/evidence-<repo>.json` (`open_neuralese_evidence@1`, 5 phiếu mới nhất mỗi kind + scope) và `failure-<repo>.json` (`open_neuralese_failure@1`, bỏ fixture). Một bảng loại `ASSET_KINDS` cho cả ba (`assetItem`, `checkAssetFile`); vector chung PHP `evidence.vectors.json`, `failure.vectors.json`. Dữ liệu: platform 25 phiếu; failure 0 (chỉ có fixture).
+
+<!-- [2026-12-15 09:55 PM Johnny Chu - Chu Hoàng Anh] MAT-16c -->
+- Thư viện `library/_silk/*open-ketoan*` sinh lại từ open-ketoan `322df45f1` (MAT-16c): phép chiếu có bất biến kế thừa (MAT-16b); sợi FEFO 0.3.0 và giá bán cố định 0.2.0.
+
+<!-- [2026-12-15 09:19 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 -->
+- ON-11: `neuralese-publish.mjs contracts --repo <owner/repo> --dir <clone>` ghi `library/_neuralese/contracts-<repo>.json` (`open_neuralese_contracts@1`): mọi `*.schema.json` ở commit ghim (platform 23, open-silk 1); schema sai khuôn bị bỏ và báo. Vector chung PHP/Node `contracts.vectors.json`; self-test ON-C5…C9 (C9 kiểm cả tệp thư viện thật); 5 đột biến bị bắt.
+
+<!-- [2026-12-15 04:23 PM Johnny Chu - Chu Hoàng Anh] MAT-14 -->
+- `silk.mjs project <id> --level card|essence|context --budget N`: phép chiếu `open_neuralese@1` (chuẩn `OPEN-NEURALESE-v1`, ADR-0007); thiếu ngân sách báo `BUDGET_TOO_SMALL`, không cắt quy tắc. `check` có SILK-11.
+- `publish` ghi thêm `library/_silk/_neuralese-<repo>.json` (`open_neuralese_library@1`); vector dùng chung Node ↔ PHP ở `schema/open-neuralese/`. Benchmark tĩnh `tools/neuralese-bench.mjs`, phiếu ở `ledger/neuralese/`.
+- Khối AGENTS chung và hai mẫu Starter thêm dòng đọc sợi theo ngân sách (`project`); câu “dùng:” của `silk.mjs` có `project`.
+- `library-agent.mjs project <id> --release v [--level] [--budget]`: symbol của view agent theo `open_neuralese@1` (vai `CTR` ⇒ `contract`, còn lại `function`); phần giao theo mức + ngân sách dùng chung với `projectSilk`. <!-- [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08a -->
+- `neuralese.mjs project <tệp>`: phiếu bằng chứng (`bizcity_verification_run@1` ⇒ `evidence`) và bản đồ lỗi (`bizcity_failure_map@1` ⇒ `failure-knowledge`) theo `open_neuralese@1`; tệp sai khuôn ⇒ `INVALID`, loại chưa hỗ trợ ⇒ `UNSUPPORTED`. <!-- [2026-12-15 05:39 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08b -->
+- `neuralese.mjs project <tệp schema>`: JSON Schema ⇒ `contract` (mã theo `$id`, essence là trường bắt buộc + `$defs`). `schema/code-quality/code-quality.schema.json` thêm `$schema` + `title`. <!-- [2026-12-15 05:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08c -->
+- `neuralese.mjs project <sợi> --as workflow` (mục Luồng ⇒ `workflow`) và `neuralese.mjs project release-manifest.json` (bản phát hành open-silk ⇒ `framework`): đủ 7 loại tài sản của `open_neuralese@1`. <!-- [2026-12-15 06:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d -->
+- Thư viện `open_neuralese_library@2`: mỗi mục thêm khoá `workflow` (khung nhìn mục Luồng, cùng phạm vi đồng ý). Đọc nhận `@1` và `@2`; `silk.mjs publish` vẫn ghi `@1` cho tới khi tracking-open-library đọc `@2` đã triển khai. <!-- [2026-12-15 07:05 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-09 -->
+- `neuralese-releases.mjs publish --repo <owner/repo>` ghi `library/_neuralese/frameworks-<repo>.json` (`open_neuralese_frameworks@1`): mỗi bản phát hành ổn định có `release-manifest.json` một mục `framework`. `selectLevel` nhận `fetch_url` tuỳ chọn. <!-- [2026-12-15 08:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-10 -->
+
 ## [Chưa phát hành] — PHASE-010 OpenSilk Lint (nháp, chỉ cảnh báo)
 
 <!-- [2026-12-14 10:18 PM Johnny Chu - Chu Hoàng Anh] LINT-01 -->

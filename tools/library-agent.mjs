@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path';
 import { ROOT } from './lib/json-schema.mjs';
 import { canon } from './code-quality-check.mjs';
 import { findSymbols, verCmp } from './symbol-inventory.mjs';
+import { projectSymbol } from './lib/silk-neuralese.mjs'; // [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] ON-08a — project <id>
 
 export const VIEW = 'bizcity_library_agent@1';
 export const SEARCH = 'bol_search@5'; // [2026-12-13 12:02 AM Johnny Chu - Chu Hoàng Anh] LCL — @5: tra cả dòng "dùng khi nào" tiếng Việt (khoá use của synonyms.json), điểm như mô tả
@@ -379,6 +380,21 @@ export function selfTest() {
 
 // ── CLI ────────────────────────────────────────────────────────────────────────────────────────
 function args(argv) { const o = { _: [] }; for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (a.startsWith('--')) { const k = a.slice(2); const n = argv[i + 1]; if (n === undefined || n.startsWith('--')) o[k] = true; else { o[k] = n; i++; } } else o._.push(a); } return o; }
+/** [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] ON-08a — nạp view agent của bản ghim (tách từ search để project dùng chung). Trả { repo, rel, view } hoặc mã thoát (2 dùng sai · 3 INDEX_STALE). */
+function openRelease(o) {
+  const idx = readJson(join(LIB, 'index.json')); const repo = o.repo ?? 'open-silk'; const r = idx.repos[repo];
+  if (!r) return (console.error(`không có thư viện ${repo}`), 2);
+  if (!o.release) console.error(`(không ghi --release ⇒ dùng bản mới nhất trong chỉ mục: ${repo}@${r.latest} — ghi bản app đang ghim để tra đúng)`);
+  const rel = o.release ?? r.latest; const p = join(OUT, repo, `${rel}.json`);
+  const st = indexStatus(r.releases.map((x) => x.release), rel);
+  if (st.status !== 'ok' || !existsSync(p)) {
+    const hint = st.nearest_older ? `bản cũ gần nhất có chỉ mục: ${st.nearest_older} (chỉ tham khảo)` : 'không có bản cũ hơn';
+    if (o.json) console.log(JSON.stringify({ search_version: SEARCH, library: repo, ...st, status: 'INDEX_STALE', action: 'kiểm source tại tag của bản ghim (git grep, exports, .d.ts); báo thiếu chỉ mục để chạy symbol-inventory catchup' }, null, 1));
+    else console.error(`INDEX_STALE: chưa có chỉ mục ${repo}@${rel} — ${hint}. Kiểm source tại tag v${rel}; chạy: node tools/symbol-inventory.mjs catchup --repo <bản sao ${repo}>`);
+    return 3;
+  }
+  return { repo, rel, view: readJson(p) };
+}
 export function main(argv = process.argv.slice(2)) {
   const o = args(argv); const cmd = o._[0];
   if (o['self-test']) { const bad = selfTest(); for (const b of bad) console.error(`  ✘ ${b}`); console.log(`SC-LAG-0 library-agent --self-test — ${bad.length ? 'KHÔNG ĐẠT' : 'ĐẠT'}`); return bad.length ? 1 : 0; }
@@ -404,21 +420,22 @@ export function main(argv = process.argv.slice(2)) {
     console.log(`${l.length} biên nhận, ${l.filter((r) => r.status === 'REPLAYED').length} chạy lại đúng`);
     return l.length && l.every((r) => r.status === 'REPLAYED') ? 0 : 1;
   }
+  if (cmd === 'project') {
+    // [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] ON-08a — một symbol theo open_neuralese@1 (function / contract), cùng luật mức + ngân sách với silk.mjs project. Thoát: 0 OK · 1 INVALID / NOT_FOUND · 3 BUDGET_TOO_SMALL / INDEX_STALE
+    const id = o._[1]; if (!id) return (console.error('thiếu id symbol, vd. @bizcity/contracts#ApiFailure'), 2);
+    const v = openRelease(o); if (typeof v === 'number') return v;
+    const a = v.view.assets.find((x) => x.id === id);
+    if (!a) { console.log(JSON.stringify({ status: 'NOT_FOUND', id, library: v.repo, release: v.rel })); return 1; }
+    const r = projectSymbol(a, { release: v.rel, level: o.level ?? 'essence', budget: o.budget ?? null });
+    console.log(JSON.stringify(r, null, 2));
+    return r.status === 'OK' ? 0 : r.status === 'BUDGET_TOO_SMALL' ? 3 : 1;
+  }
   if (cmd === 'search') {
     const q = o._.slice(1).join(' '); if (!q) return (console.error('thiếu câu tra'), 2);
     if (o.kind && !KINDS.includes(o.kind)) return (console.error(`--kind: ${KINDS.join(' | ')}`), 2);
-    const idx = readJson(join(LIB, 'index.json')); const repo = o.repo ?? 'open-silk'; const r = idx.repos[repo];
-    if (!r) return (console.error(`không có thư viện ${repo}`), 2);
-    if (!o.release) console.error(`(không ghi --release ⇒ dùng bản mới nhất trong chỉ mục: ${repo}@${r.latest} — ghi bản app đang ghim để tra đúng)`);
-    const rel = o.release ?? r.latest; const p = join(OUT, repo, `${rel}.json`);
-    const st = indexStatus(r.releases.map((x) => x.release), rel);
-    if (st.status !== 'ok' || !existsSync(p)) {
-      const hint = st.nearest_older ? `bản cũ gần nhất có chỉ mục: ${st.nearest_older} (chỉ tham khảo)` : 'không có bản cũ hơn';
-      if (o.json) console.log(JSON.stringify({ search_version: SEARCH, library: repo, ...st, status: 'INDEX_STALE', action: 'kiểm source tại tag của bản ghim (git grep, exports, .d.ts); báo thiếu chỉ mục để chạy symbol-inventory catchup' }, null, 1));
-      else console.error(`INDEX_STALE: chưa có chỉ mục ${repo}@${rel} — ${hint}. Kiểm source tại tag v${rel}; chạy: node tools/symbol-inventory.mjs catchup --repo <bản sao ${repo}>`);
-      return 3;
-    }
-    const v = readJson(p); const res = search(v.assets, q, loadSyn(), { kind: o.kind, role: o.role, package: o.package, limit: o.limit });
+    const v0 = openRelease(o); if (typeof v0 === 'number') return v0;
+    const repo = v0.repo; const rel = v0.rel;
+    const v = v0.view; const res = search(v.assets, q, loadSyn(), { kind: o.kind, role: o.role, package: o.package, limit: o.limit });
     const by = new Map(v.assets.map((a) => [a.id, a]));
     if (o.receipt) {
       if (o.kind || o.role || o.package) return (console.error('--receipt không dùng cùng --kind / --role / --package'), 2);
@@ -430,6 +447,6 @@ export function main(argv = process.argv.slice(2)) {
     for (const x of res) { const a = by.get(x.id); console.log(`  ${x.match === 'all' ? '●' : '○'} ${x.id}  [${x.score}; ${x.fields.join(',')}]\n      ${a.import}\n      ${a.summary.value ?? `(mô tả: ${a.summary.source})`}`); }
     return 0;
   }
-  console.error('lệnh: build [--write] | check | search "<câu>" | --self-test (xem đầu tệp)'); return 2;
+  console.error('lệnh: build [--write] | check | search "<câu>" | project <id> [--release v] [--level card|essence|context] [--budget N] | --self-test (xem đầu tệp)'); return 2;
 }
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop())) process.exitCode = main();

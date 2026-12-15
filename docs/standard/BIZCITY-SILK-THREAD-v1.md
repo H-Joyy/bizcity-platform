@@ -44,7 +44,7 @@ Bắt buộc: `silk` (`bizcity_silk_thread@1`), `id`, `title`, `intent` (một c
 | `acceptance` | `not-recorded` · `pending` · `mixed` · `accepted` | `accepted` cần `acceptance_ref: [phiếu]` |
 | `sharing` | `repo` · `library` | `repo` = công khai đúng bằng repo chứa nó; `library` cần `consent_ref` |
 
-Tuỳ chọn: `keywords`, `requires`, `extends`, `related`, `supersedes`, `derived_from`, `composed_of` (id trong cùng repo, hoặc `repo:id`).
+Tuỳ chọn: `keywords`, `requires`, `extends`, `related`, `supersedes`, `derived_from`, `composed_of` (id trong cùng repo, hoặc `repo:id`). <!-- [2026-12-15 09:35 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL --> Khai **một chiều** ở sợi phụ thuộc; index tự tính chiều ngược (`inbound`: `required_by`, `extended_by`, `related_by`, `superseded_by`, `derived_by`, `composed_into`). Quan hệ có hướng (`requires`, `extends`, `composed_of`, `derived_from`) không được tạo vòng. Trước khi tạo sợi mới: `node tools/silk.mjs dupes "<ý định>" --repo <repo>` (thoát 3 nếu đã có sợi gần ý định đó). <!-- [2026-12-15 09:46 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC --> **Ghép bất biến (Silk Composition):** phép chiếu (`silk project`, Open Library) tự nạp mọi quy tắc loại `invariant` của sợi được `requires` / `extends` / `composed_of`, bắc cầu tối đa 3 tầng, không lặp khi có vòng; chúng nằm ở mục "Bất biến kế thừa" cuối essence và trong `constraints.invariants` dạng `<sợi>#R01`. Không chép sang tệp sợi (một nguồn sự thật). Ở Open Library chỉ nạp từ sợi đã chia sẻ nội dung; sợi không nạp được ghi vào `constraints.warnings`.
 
 **Tương thích** và **tái sử dụng giữa repo** không khai tay: tính từ phiên bản ghim, `stale` (§6) và sổ adoption. Không tự khai thứ máy tính được.
 
@@ -147,8 +147,12 @@ Yêu cầu kế tiếp cùng ý định là EVOLVE trên cùng Silk ID: giữ m�
 | SILK-6, 7 | commit có thật; tệp và symbol có ở commit đó | `check` |
 | SILK-8 | index đúng với các tệp | `index --check` |
 | SILK-10 | thân sợi không chứa email | `check` |
+| SILK-12 | không có hai sợi trùng ý định (ý định + tiêu đề bỏ dấu, độ giống ≥ 0,6, hoặc trùng tiêu đề), trừ khi một sợi `supersedes` sợi kia <!-- [2026-12-15 09:35 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL --> | `check` |
+| SILK-13 | quan hệ không tự trỏ, không vòng ở quan hệ có hướng, không vừa `requires` vừa `supersedes` cùng một sợi, hai sợi không `supersedes` nhau <!-- [2026-12-15 09:35 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL --> | `check` |
 | SILK-11 | khối `neuralese:` (tuỳ chọn) đúng [`open_neuralese@1`](OPEN-NEURALESE-v1.md); không có khối thì không kiểm <!-- [2026-12-15 03:20 PM Johnny Chu - Chu Hoàng Anh] MAT-14 --> | `check` |
 | SILK-9 | nguồn đã đổi sau commit ghim ⇒ `STALE` (nhắc đọc lại, không tự sửa) | `stale` |
+| SILK-9b | đối chiếu sợi `STALE` theo từng quy tắc: quy tắc dẫn `tệp#ký_hiệu` chỉ phải đọc lại khi diff chạm vùng định nghĩa ký hiệu; dẫn cả tệp thì tệp đổi là đọc lại; ký hiệu hay tệp mất ⇒ đọc lại. Kết luận `FRESH` · `REPIN` (ghim lại được, `--write --author` chỉ đổi `commit`, `updated` và thêm một dòng dấu) · `REVIEW` (liệt kê đúng quy tắc phải đọc). Chỉ chỉ chỗ phải đọc, không đoán nghĩa thay đổi <!-- [2026-12-15 11:04 PM Johnny Chu - Chu Hoàng Anh] MAT-16d --> | `reconcile` |
+| SILK-9c | phép chiếu nạp bất biến từ sợi `owner/repo:id` của repo khác chỉ khi người phát đưa bản sao repo đó (`--with owner/repo=<thư mục>`) và sợi kia `sharing: library` + tệp đồng ý `silk-scope: content` nêu đúng Silk ID + `repo:` khớp khoá; không đủ ⇒ không nạp, cảnh báo thiếu. Quan hệ không ghi repo trong sợi repo khác hiểu theo repo đó. Không có `--with` ⇒ quan hệ sang repo khác bỏ qua như trước <!-- [2026-12-15 11:20 PM Johnny Chu - Chu Hoàng Anh] MAT-16e --> |
 
 **Cổng Silk (`gate`, mức nhắc)** <!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 -->: `node tools/silk.mjs gate --repo <repo> --base origin/main` trả `COVERED`, `MISSING`, `INVALID`, `NOT_BUSINESS` hoặc `UNKNOWN` và luôn thoát 0 trừ khi thêm `--strict`. Dấu hiệu nghiệp vụ: phiếu hoặc BUSINESS-SPEC mới, tệp trong `domain/`, migration đổi cấu trúc, tệp mà một sợi đang dẫn. Giao diện, test, chú thích, sửa vài dòng trạng thái phiếu không bị nhắc. Cổng đoán theo đường dẫn: nó không biết nội dung đúng hay sai, và không được dùng để đòi sợi cho PR kỹ thuật hay nợ cũ.
 

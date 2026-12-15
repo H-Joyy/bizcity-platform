@@ -8,10 +8,10 @@ Một nhóm chỉ số của bảng điểm chất lượng, theo chuẩn [`bizc
 
 | Repo | Ngày (số lượt) | Commit | Cổng | Tệp | Phát hiện | Mới | Đã trả | Đệm trúng | Thời gian | Gọi model | Token |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| open-cake | 2026-12-14 (2) | 2318fb1b | chưa có sổ nợ | 190 | 0 | — | 0 | 100 % | 0.4 s | 0 | 0 |
-| open-ketoan | 2026-12-14 (3) | 9b56676b | không có vi phạm bị chặn | 2165 | 0 | 0 | 0 | 100 % | 2.2 s | 0 | 0 |
-| open-kiot | 2026-12-14 (2) | 6c300537 | chưa có sổ nợ | 30 | 0 | — | 0 | 100 % | 0.1 s | 0 | 0 |
-| open-silk | 2026-12-14 (2) | 0480d742 | không có vi phạm bị chặn | 813 | 0 | 0 | 0 | 100 % | 1.0 s | 0 | 0 |
+| open-cake | 2026-12-15 (3) | 7d079c1d | không có vi phạm bị chặn | 199 | 0 | 0 | 0 | 0 % | 0.6 s | 0 | 0 |
+| open-ketoan | 2026-12-15 (4) | 278e1d62 | không có vi phạm bị chặn | 2350 | 0 | 0 | 0 | 0 % | 7.1 s | 0 | 0 |
+| open-kiot | 2026-12-15 (4) | 8328447e | không có vi phạm bị chặn | 50 | 0 | 0 | 0 | 0 % | 0.3 s | 0 | 0 |
+| open-silk | 2026-12-15 (3) | 23bd2ae0 | không có vi phạm bị chặn | 824 | 0 | 0 | 0 | 0 % | 2.7 s | 0 | 0 |
 
 ## Theo luật
 
@@ -29,8 +29,8 @@ Một nhóm chỉ số của bảng điểm chất lượng, theo chuẩn [`bizc
 | Repo | Điều kiện đơn vị | Chỉ RLS | Rào trước đó | Bảng chung | Bảng chưa biết | Phát hiện |
 |---|---:|---:|---:|---:|---:|---:|
 | open-cake | 25 | 13 | 0 | 1 | 8 | 0 |
-| open-ketoan | 178 | 179 | 0 | 16 | 1 | 0 |
-| open-kiot | 0 | 0 | 0 | 0 | 0 | 0 |
+| open-ketoan | 185 | 207 | 0 | 16 | 1 | 0 |
+| open-kiot | 2 | 0 | 0 | 0 | 0 | 0 |
 | open-silk | 60 | 43 | 0 | 39 | 2 | 0 |
 
 ## Chưa đo

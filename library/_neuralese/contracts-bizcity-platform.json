@@ -1,0 +1,444 @@
+{
+  "schema_version": "open_neuralese_contracts@1",
+  "repo": "hoanganh8389/bizcity-platform",
+  "source_sha": "b3c19eedfe72ea8a9e62de0038899b227013059b",
+  "items": [
+    {
+      "ref": "hoanganh8389/bizcity-platform:capability-learning/capability-learning",
+      "id": "capability-learning/capability-learning",
+      "path": "schema/capability-learning/capability-learning.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/capability-learning/capability-learning.schema.json",
+      "source_digest": "sha256:04ec777d4b69ef3a8b937dabbb2ea194a10f3948148838bb7221515cdf824331",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 82,
+        "essence": 1204,
+        "context": 4028
+      },
+      "card": "# bizcity_capability_learning@1 — sổ học năng lực (máy đọc) (hợp đồng)\nhttps://bizcity.vn/schema/capability-learning/capability-learning.schema.json · gốc: tập $defs · 26 $defs: schemaId, repo, observationId, caseId, capabilityKey, dateTime, sha, text, nullableText, refList, repoList, trigger, …+14\n",
+      "essence": "# bizcity_capability_learning@1 — sổ học năng lực (máy đọc) (hợp đồng)\nhttps://bizcity.vn/schema/capability-learning/capability-learning.schema.json · gốc: tập $defs · 26 $defs: schemaId, repo, observationId, caseId, capabilityKey, dateTime, sha, text, nullableText, refList, repoList, trigger, …+14\n[2026-12-06 08:50 PM Johnny Chu - Chu Hoàng Anh] CLL-02 — hình JSON của ba bản ghi trong BIZCITY-CAPABILITY-LEARNING-v1.md §2: mảnh biên nhận (CapabilityLearningFragment), quan sát (Observation), ca (Case). Ràng buộc cấu trúc theo bậc (§5) viết bằng anyOf vì bộ kiểm tools/lib/json-schema.mjs không có if/then. Phần ngữ nghĩa — SKIP / UNKNOWN không lên verified, app nguồn tự dùng lại không tính, liên kết tồn tại, không vòng aliases — là SC-CLL-2 / SC-CLL-3 của tools/capability-check.mjs (CLL-04), không ở đây. Vector: vectors/capability-learning.vectors.json.\n## $defs\n### schemaId\n- =\"bizcity_capability_learning@1\"\n### repo\n- string /^[a-z][a-z0-9-]{1,49}$/\n### observationId\n- string /^[a-z][a-z0-9-]{1,49}:obs-[0-9]{4,}$/\n### caseId\n- string /^cll:[0-9]{4,}$/\n### capabilityKey\n- string /^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9_-]*)+$/\n### dateTime\n- string /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})$/\n### sha\n- string /^[0-9a-f]{7,40}$/\n### text\n- string\n### nullableText\n- string|null\n### refList\n- [→text]\n### repoList\n- [→repo]\n### trigger\n- enum(\"duplicate\"|\"not_found\"|\"foundation_gap\"|\"extension_gap\"|\"shared_business\"|\"pattern\"|\"verification_gap\"|\"core_change_request\")\n### classification\n- enum(\"CAP-1\"|\"CAP-2\"|\"CAP-3\"|\"CAP-4\"|\"CAP-5\"|\"CAP-6\"|\"CAP-7\"|\"CAP-8\")\n### route\n- enum(\"A\"|\"B\"|\"C\"|\"none\")\n### coreChange\n- enum(\"yes\"|\"no\"|\"unknown\")\n### status\n- enum(\"observed\"|\"triaged\"|\"decided\"|\"verified\"|\"published\"|\"reused\"|\"institutionalized\"|\"closed_no_action\"|…+2)\n### decisionState\n- enum(\"pending\"|\"needs_evidence\"|\"approved\"|\"rejected\"|\"redirected\")\n### layer\n- enum(\"kernel\"|\"extension_contract\"|\"shared_module\"|\"business_package\"|\"app\"|\"docs_skill\"|\"test\")\n### evidence\n- kind*: enum(\"test\"|\"commit\"|\"pr\"|\"release\"|\"registry\"|\"skill\"|\"adr\"|\"other\")\n- ref*: →text\n- result*: enum(\"pass\"|\"fail\"|\"skip\"|\"unknown\"|\"not_applicable\")\n- env: enum(\"ci\"|\"local\")\n- sha: →sha\n- note: →nullableText\n- (không nhận trường khác)\n### evidenceList\n- [→evidence]\n### adoption\n- app*: →repo\n- version*: →text\n- ref*: →text\n- scope*: →text\n- at*: →dateTime\n- evidence: →evidenceList\n- (không nhận trường khác)\n### historyEntry\n- at*: →dateTime\n- actor*: →text\n- from: anyOf(→status, null)\n- to*: →status\n- reason*: →text\n- refs: →refList\n- (không nhận trường khác)\n### CapabilityLearningFragment\n- applicability*: enum(\"applicable\"|\"not_applicable\")\n- reason*: →nullableText\n- searched*: →refList\n- core_first_route*: →route\n- core_change*: →coreChange\n- reused_assets*: →refList\n- observation_refs*: [→observationId]\n- case_refs*: [→caseId]\n- admission_ref*: →nullableText\n- cleanup*: →refList\n- (không nhận trường khác)\n### Observation\n- schema*: →schemaId\n- record_type*: =\"observation\"\n- id*: →observationId\n- observed_at*: →dateTime\n- source*: {repo, ref, work_item, author}\n- capability_key*: →capabilityKey\n- trigger*: →trigger\n- problem*: string\n- context: →nullableText\n- discovery*: {searched, existing_assets, result, why_not_reuse}\n- classification_proposed*: anyOf(→classification, null)\n- core_first_route_proposed*: →route\n- scope*: {confirmed_apps, potential_apps}\n- alternatives: →refList\n- impact*: {core_change, new_tables, new_dependencies}\n- evidence_refs*: →evidenceList\n- failure_refs*: →refList\n- status*: enum(\"observed\"|\"triaged\")\n- case_ref*: anyOf(→caseId, null)\n- (không nhận trường khác)\n### Decision\n- state*: →decisionState\n- target*: anyOf(→repo, null)\n- layer*: anyOf(→layer, null)\n- reason*: →nullableText\n- core_change*: →coreChange\n- adr_ref*: →nullableText\n- reviewer*: →nullableText\n- decided_at*: anyOf(→dateTime, null)\n- (không nhận trường khác)\n### Case\n- schema*: →schemaId\n- record_type*: =\"case\"\n- id*: →caseId\n- capability_key*: →capabilityKey\n- aliases*: [→capabilityKey]\n- observation_refs*: [→observationId]\n- classification*: →classification\n- tags: [→classification]\n- decision*: →Decision\n- owner*: →nullableText\n- confirmed_apps*: →repoList\n- potential_apps*: →repoList\n- asset_refs*: →refList\n- evidence_refs*: →evidenceList\n- adoption_refs*: [→adoption]\n- failure_refs*: →refList\n- status*: →status\n- merged_into*: anyOf(→caseId, null)\n- superseded_by*: anyOf(→caseId, null)\n- history*: [→historyEntry]\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:code-quality/code-quality",
+      "id": "code-quality/code-quality",
+      "path": "schema/code-quality/code-quality.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/code-quality/code-quality.schema.json",
+      "source_digest": "sha256:d49fd24bbbbba145b2e1df583e384ca3db1800a47db5c0524650608fda72ad2b",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 93,
+        "essence": 748,
+        "context": 1922
+      },
+      "card": "# bizcity_code_quality@1 — chính sách ghim, báo cáo quét, sổ nợ, ngoại lệ (BIZCITY-CODE-QUALITY-v1.md §4) (hợp đồng)\nhttps://github.com/hoanganh8389/bizcity-platform/schema/code-quality/code-quality.schema.json · gốc: tập $defs · 13 $defs: sha256, fp, time, rule, relPath, policy, finding, analyzer, report, debtEntry, debt, exception, …+1\n",
+      "essence": "# bizcity_code_quality@1 — chính sách ghim, báo cáo quét, sổ nợ, ngoại lệ (BIZCITY-CODE-QUALITY-v1.md §4) (hợp đồng)\nhttps://github.com/hoanganh8389/bizcity-platform/schema/code-quality/code-quality.schema.json · gốc: tập $defs · 13 $defs: sha256, fp, time, rule, relPath, policy, finding, analyzer, report, debtEntry, debt, exception, …+1\n[2026-12-10 08:47 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — khuôn máy đọc của bizcity_code_quality@1 (BIZCITY-CODE-QUALITY-v1.md §4): chính sách ghim của repo, báo cáo một lượt quét, sổ nợ ban đầu (mô hình *.no.json, chỉ được giảm), ngoại lệ có hạn. Bộ kiểm: tools/code-quality-check.mjs (SC-LCQ-1, SC-LCQ-2).\n## $defs\n### sha256\n- string /^[0-9a-f]{64}$/\n### fp\n- string /^[0-9a-f]{16}$/\n### time\n- string /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$/\n### rule\n- string /^(eslint|jscpd|depcruise):[A-Za-z0-9@/._-]+$/\n### relPath\n- string /^(?![A-Za-z]:)(?!/)(?!\\.\\./)[^\\\\]+$/\n### policy\n- $comment: string\n- schema*: =\"bizcity_code_quality_policy@1\"\n- repo*: string /^[a-z0-9][a-z0-9-]*$/\n- policy_version*: string\n- paths*: [string /^(?!/)(?![A-Za-z]:)(?!.*\\*\\*)[^\\\\]+$/]\n- exclude*: [string]\n- tools_dir*: →relPath\n- debt*: →relPath\n- exceptions: →relPath\n- timeout_s: integer\n- analyzers*: anyOf(bất kỳ, bất kỳ, bất kỳ)\n- (không nhận trường khác)\n### finding\n- fp*: →fp\n- rule*: →rule\n- path*: →relPath\n- anchor*: string\n- measure*: integer|null\n- symbol: string\n- line: integer\n- (không nhận trường khác)\n### analyzer\n- name*: enum(\"eslint\"|\"jscpd\"|\"depcruise\")\n- version: string|null\n- status*: enum(\"ok\"|\"missing\"|\"timeout\"|\"error\"|\"partial\"|\"skipped\")\n- detail: string\n- files: integer\n- plugins: object\n- (không nhận trường khác)\n### report\n- schema*: =\"bizcity_code_quality_report@1\"\n- repo*: string\n- head_sha*: string /^([0-9a-f]{40}|unknown)$/\n- dirty: boolean\n- policy_version*: string\n- policy_hash*: →sha256\n- scope_hash*: →sha256\n- generated_at*: →time\n- duration_ms: integer\n- analyzers*: [→analyzer]\n- findings*: [→finding]\n- scope: {mode, base, files}\n- (không nhận trường khác)\n### debtEntry\n- fp*: →fp\n- rule*: →rule\n- path*: →relPath\n- anchor*: string\n- measure*: integer|null\n- (không nhận trường khác)\n### debt\n- _note: string\n- schema*: =\"bizcity_code_quality_debt@1\"\n- policy_hash*: →sha256\n- scope_hash*: →sha256\n- sha*: string /^([0-9a-f]{40}|unknown)$/\n- known*: [→debtEntry]\n- (không nhận trường khác)\n### exception\n- id*: string /^LCQ-EX-[0-9]{4}$/\n- fp*: →fp\n- rule*: →rule\n- reason*: string\n- owner*: string\n- approver*: string\n- created_at*: →time\n- expires_at*: →time\n- risk*: enum(\"low\"|\"medium\"|\"high\")\n- remediation*: string\n- owner_decision: string\n- evidence_ref: string\n- (không nhận trường khác)\n### exceptions\n- schema*: =\"bizcity_code_quality_exceptions@1\"\n- exceptions*: [→exception]\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:failure-map/failure-map",
+      "id": "failure-map/failure-map",
+      "path": "schema/failure-map/failure-map.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/failure-map/failure-map.schema.json",
+      "source_digest": "sha256:3340697bc80cd70bba20351e99e0734a38101672a3bcc062c384f169e8351c56",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 38,
+        "essence": 430,
+        "context": 2052
+      },
+      "card": "# bizcity_failure_map@1 (hợp đồng)\nhttps://bizcity.vn/schema/failure-map/failure-map.schema.json · gốc: object · 3 $defs: action, row, target\n",
+      "essence": "# bizcity_failure_map@1 (hợp đồng)\nhttps://bizcity.vn/schema/failure-map/failure-map.schema.json · gốc: object · 3 $defs: action, row, target\n[2026-11-25 05:18 PM Johnny Chu - Chu Hoàng Anh] STD-10 — bizcity_failure_map@1 (BIZCITY-FAILURE-MAP-v1.md): bản đồ lỗi theo màn — mỗi thao tác của màn hỏng vì đâu, chỉ vào đâu, bắt ở tầng nào, test nào khoá. · [2026-11-25 06:12 PM Johnny Chu - Chu Hoàng Anh] STD-11 — thêm screen.entities (đối tượng API màn ghi vào, để nối nhật ký từ chối) và questions (câu hỏi ngược đã trả lời, bizcity_feedback_loop@1)\n## Gốc (* = bắt buộc)\n### gốc\n- schema*: =\"bizcity_failure_map@1\"\n- screen*: {code, label, file, route, entities}\n- actions*: [→action]\n- codeSources: [string]\n- rows*: [→row]\n- questions: [object]\n- (không nhận trường khác)\n## $defs\n### action\n- string /^(them|sua|xoa|luu-nhap|ghi-so|duyet|bo-duyet|huy|nhap-file|gui|x-[a-z][a-z0-9-]*)$/\n### row\n- id*: string /^[A-Z][A-Z0-9]*-[0-9]{2,3}$/\n- action*: →action\n- code*: string|null /^[A-Z][A-Z0-9_]*(-[A-Z0-9]+)*$/\n- level*: enum(\"block\"|\"warn\"|\"info\")\n- when*: string\n- target*: →target\n- catchAt*: [enum(\"ui\"|\"module\"|\"intake\"|\"kernel\"|\"db\"|\"ngoai\")]\n- hint*: string\n- remedy: string\n- basis: string\n- test: string|null\n- approvedBy: enum(\"ke-toan-truong\"|\"ke-toan-thue\"|\"ke-toan-noi-bo\"|\"ba\"|\"chu-don-vi\")\n- (không nhận trường khác)\n### target\n- kind*: enum(\"field\"|\"selector\"|\"origin\"|\"flow\"|\"state\")\n- path: string /^[A-Za-z_][A-Za-z0-9_]*(\\.(\\*|[0-9]+|[A-Za-z_][A-Za-z0-9_]*))*$/\n- catalog: string\n- allow: string\n- inlineFix: string\n- source: string\n- step: string\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:feedback/reverse-questions",
+      "id": "feedback/reverse-questions",
+      "path": "schema/feedback/reverse-questions.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/feedback/reverse-questions.schema.json",
+      "source_digest": "sha256:0f94b17a8af655255ffccfda41c05774332a94541258841c68e5ca3ddd21c8a2",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 35,
+        "essence": 153,
+        "context": 416
+      },
+      "card": "# bizcity_reverse_questions@1 (hợp đồng)\nhttps://bizcity.vn/schema/feedback/reverse-questions.schema.json · gốc: object · 0 $defs\n",
+      "essence": "# bizcity_reverse_questions@1 (hợp đồng)\nhttps://bizcity.vn/schema/feedback/reverse-questions.schema.json · gốc: object · 0 $defs\n[2026-11-25 06:12 PM Johnny Chu - Chu Hoàng Anh] STD-11 — bizcity_reverse_questions@1: ngân hàng câu hỏi ngược theo luồng nghiệp vụ (BIZCITY-FEEDBACK-LOOP-v1.md §2). Dev / AI phải trả lời trước khi viết mã lưu.\n## Gốc (* = bắt buộc)\n### gốc\n- schema*: =\"bizcity_reverse_questions@1\"\n- version*: string /^[0-9]+\\.[0-9]+\\.[0-9]+(-draft)?$/\n- $comment: string\n- flows*: object\n- questions*: [object]\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:i18n/i18n",
+      "id": "i18n/i18n",
+      "path": "schema/i18n/i18n.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/i18n/i18n.schema.json",
+      "source_digest": "sha256:e81847ea1221627ef93a0af0e1a44122f0fc9b80f1446adffe88881746660917",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 47,
+        "essence": 239,
+        "context": 737
+      },
+      "card": "# bizcity_i18n@1 — chính sách đo và sổ nợ i18n của một repo (hợp đồng)\nhttps://bizcity.vn/schema/i18n/i18n.schema.json · gốc: tập $defs · 2 $defs: policy, debt\n",
+      "essence": "# bizcity_i18n@1 — chính sách đo và sổ nợ i18n của một repo (hợp đồng)\nhttps://bizcity.vn/schema/i18n/i18n.schema.json · gốc: tập $defs · 2 $defs: policy, debt\n## $defs\n### policy\n- $comment: string\n- schema*: =\"bizcity_i18n_policy@1\"\n- repo*: string /^[a-z0-9][a-z0-9-]*$/\n- policy_version*: string\n- source_locale*: string /^[a-z]{2}$/\n- locales*: [string /^[a-z]{2}$/]\n- paths*: [string]\n- exclude*: [string]\n- catalogs: [string]\n- catalog_consts: [object]\n- formatters: [string]\n- engine_owner: boolean\n- advisory: [enum(\"I18N-TEXT-JSX\"|\"I18N-TEXT-META\"|\"I18N-TEXT-CODE\"|\"I18N-LOGIC\"|\"I18N-FORMAT\"|\"I18N-ENGINE\"|\"I18N-MISSING\"|\"I18N-PARAM\"|…+1)]\n- debt*: string\n- areas*: [object]\n- (không nhận trường khác)\n### debt\n- $comment: string\n- schema*: =\"bizcity_i18n_debt@1\"\n- repo*: string\n- policy_hash*: string /^[0-9a-f]{64}$/\n- commit*: string|null\n- total*: integer\n- files*: object\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:item-lifecycle/item-lifecycle",
+      "id": "item-lifecycle/item-lifecycle",
+      "path": "schema/item-lifecycle/item-lifecycle.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/item-lifecycle/item-lifecycle.schema.json",
+      "source_digest": "sha256:da3cbbaeecdc296fe206cbc4d248b604851e5999ff5047bdfb9016855e4d7531",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 65,
+        "essence": 747,
+        "context": 2945
+      },
+      "card": "# bizcity_item_lifecycle@1 (hợp đồng)\nhttps://bizcity.vn/schema/item-lifecycle/item-lifecycle.schema.json · gốc: tập $defs · 12 $defs: key, typeKey, nature, capability, transition, profile, golden, appType, appFile, linkRole, traceKey, itemField\n",
+      "essence": "# bizcity_item_lifecycle@1 (hợp đồng)\nhttps://bizcity.vn/schema/item-lifecycle/item-lifecycle.schema.json · gốc: tập $defs · 12 $defs: key, typeKey, nature, capability, transition, profile, golden, appType, appFile, linkRole, traceKey, itemField\n[2026-12-05 06:51 PM Johnny Chu - Chu Hoàng Anh] UIF-1 — hình máy đọc của bizcity_item_lifecycle@1 (docs/standard/BIZCITY-ITEM-LIFECYCLE-v1.md): sổ năng lực + hồ sơ vòng đời vàng (golden) và tệp khai của app bizcity.item-lifecycle.json. Đổi tệp này ⇒ đổi chuẩn + vector cùng PR, chạy node tools/item-lifecycle-check.mjs. [2026-12-05 07:04 PM Johnny Chu - Chu Hoàng Anh] UIF-2 — link (vai DocLink của bizcity_spine@1) trên chuyển, keys (định danh bản ghi vòng đời) trên hồ sơ và loại của app: bốn nguyên tắc master.\n## $defs\n### key\n- string /^[a-z][a-z0-9_]{1,39}$/\n### typeKey\n- string /^[a-z][a-z0-9_]{1,39}(\\.[a-z][a-z0-9_]{1,39}){0,3}$/\n### nature\n- enum(\"physical\"|\"service\"|\"any\")\n### capability\n- id*: →key\n- group*: enum(\"mua_nhan\"|\"ton_di_chuyen\"|\"ban_su_dung\"|\"custody\"|\"ket_thuc\"|\"tai_chinh\")\n- nature*: →nature\n- label*: string\n- requires: [→key]\n- conflicts: [→key]\n- (không nhận trường khác)\n### transition\n- id*: →key\n- from*: →key\n- to*: →key\n- capability*: →key\n- optional: boolean\n- link: →linkRole\n- (không nhận trường khác)\n### profile\n- id*: →key\n- label*: {vi, en}\n- examples: string\n- nature*: enum(\"physical\"|\"service\")\n- dm20: [string]\n- tracking*: [enum(\"quantity\"|\"lot\"|\"serial\"|\"asset\"|\"service_acceptance\")]\n- keys*: [→traceKey]\n- required*: [→key]\n- optional*: [→key]\n- states*: [→key]\n- state_labels: object\n- initial*: →key\n- terminal*: [→key]\n- transitions*: [→transition]\n- golden_path*: [→key]\n- negatives*: [object]\n- fixture*: string\n- (không nhận trường khác)\n### golden\n- schema*: =\"bizcity_item_lifecycle_golden@1\"\n- version*: string /^[0-9]+\\.[0-9]+\\.[0-9]+(-draft)?$/\n- capabilities*: [→capability]\n- profiles*: [→profile]\n### appType\n- key*: →typeKey\n- label: string\n- extends*: →key\n- capabilities*: [→key]\n- transitions*: [→key]\n- keys: [→traceKey]\n- extra_transitions: [→transition]\n- tests: [string]\n- fields: object\n- (không nhận trường khác)\n### appFile\n- $comment: string\n- schema*: =\"bizcity_item_lifecycle_app@1\"\n- app*: string /^[a-z][a-z0-9-]{1,39}$/\n- golden_version*: string /^[0-9]+\\.[0-9]+\\.[0-9]+(-draft)?$/\n- types*: [→appType]\n- journey: {provides, fields, tests}\n- (không nhận trường khác)\n### linkRole\n- enum(\"source\"|\"reverses\"|\"replaces\"|\"settles\"|\"attachesTo\"|\"ledger\"|\"applies\"|\"uses\"|…+1)\n### traceKey\n- enum(\"tenant\"|\"item_id\"|\"type_version\"|\"purpose\"|\"doc_ref\"|\"qty\"|\"uom\"|\"location\"|…+6)\n### itemField\n- kind*: enum(\"text\"|\"number\"|\"date\"|\"bool\"|\"enum\")\n- label*: string\n- required: boolean\n- max: integer\n- values: [string /^[a-z0-9][a-z0-9_.-]{0,39}$/]\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:library-activity/library-activity",
+      "id": "library-activity/library-activity",
+      "path": "schema/library-activity/library-activity.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/library-activity/library-activity.schema.json",
+      "source_digest": "sha256:0503873b0fe000998306ec060ba419fa3948906baa37079515508d481e6fc819",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 95,
+        "essence": 983,
+        "context": 2493
+      },
+      "card": "# bizcity_library_activity@1 + bizcity_library_manifest@1 — sự kiện cộng đồng và manifest xuất bản của Bizcity Open Library (máy đọc) (hợp đồng)\nhttps://bizcity.vn/schema/library-activity/library-activity.schema.json · gốc: activity · 17 $defs: sha1, hash, time, repoSlug, repoId, release, assetId, eventId, locator, eventType, actor, ref, …+5\n",
+      "essence": "# bizcity_library_activity@1 + bizcity_library_manifest@1 — sự kiện cộng đồng và manifest xuất bản của Bizcity Open Library (máy đọc) (hợp đồng)\nhttps://bizcity.vn/schema/library-activity/library-activity.schema.json · gốc: activity · 17 $defs: sha1, hash, time, repoSlug, repoId, release, assetId, eventId, locator, eventType, actor, ref, …+5\n[2026-12-11 01:08 PM Johnny Chu - Chu Hoàng Anh] LCL-C01 — hợp đồng của PHASE-005 · 32 §2–§3, §6 (đặc tả V4, chủ duyệt về nguyên tắc 2026-12-11) và ADR-0004. Sự kiện: chỉ thêm, khoá (source, repo_id, upstream_key), event_id suy từ khoá, không URL / email / token / đường dẫn máy; tự khai không bao giờ là verified. Manifest: băm + cỡ từng tệp, phạm vi, chữ ký ed25519 kiểm bằng khoá tin cậy lưu NGOÀI dữ liệu tải về; checksum đơn thuần không chứng minh nguồn (UNSIGNED ≠ VERIFIED). Luật ngoài khuôn R-LA-* / R-LM-* ở tools/library-activity.mjs. Chỉ dùng từ khoá mà tools/lib/json-schema.mjs hỗ trợ.\n## Gốc (* = bắt buộc)\n### activity\n- schema_version*: =\"bizcity_library_activity@1\"\n- event_id*: →eventId\n- source*: enum(\"github\"|\"platform\"|\"wordpress\"|\"opt_in_runtime\")\n- upstream_key*: string /^[A-Za-z0-9._:/#@+-]{1,200}$/\n- repo_id*: →repoId\n- repo_slug*: →repoSlug\n- event_type*: →eventType\n- occurred_at*: →time\n- received_at*: →time\n- published_at: →time\n- asset_ids*: [→assetId]\n- source_sha*: string|null /^[0-9a-f]{40}$/\n- source_sha_reason: string\n- pr_number*: integer|null\n- release*: string|null /^v?[0-9A-Za-z][0-9A-Za-z.+-]{0,63}$/\n- source_ref*: →ref\n- evidence_ref: →ref\n- supersedes: →eventId\n- public_actor_ids*: [→actor]\n- provenance*: enum(\"observed\"|\"declared\"|\"verified\"|\"unknown\")\n- verification_state*: enum(\"unverified\"|\"pending\"|\"verified\"|\"failed\"|\"not_applicable\")\n- visibility*: enum(\"public\"|\"internal\"|\"redacted\")\n- summary: string\n- payload_hash*: →hash\n- (không nhận trường khác)\n## $defs\n### sha1\n- string /^[0-9a-f]{40}$/\n### hash\n- string /^sha256:[0-9a-f]{64}$/\n### time\n- string /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?Z$/\n### repoSlug\n- string /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100}$/\n### repoId\n- integer\n### release\n- string /^v?[0-9A-Za-z][0-9A-Za-z.+-]{0,63}$/\n### assetId\n- string /^[^\\s#]{1,200}#[^\\s#]{1,120}$/\n### eventId\n- string /^act_[0-9a-f]{32}$/\n### locator\n- string /^[A-Za-z0-9._:/#@+-]{1,200}$/\n### eventType\n- enum(\"pr.opened\"|\"pr.updated\"|\"pr.reviewed\"|\"pr.merged\"|\"pr.closed_unmerged\"|\"asset.created\"|\"asset.changed\"|\"asset.fixed\"|…+12)\n### actor\n- id*: string /^(gh|wp):[1-9][0-9]{0,11}$/\n- role*: enum(\"opener\"|\"author\"|\"reviewer\"|\"merger\"|\"releaser\"|\"domain_contributor\"|\"commenter\"|\"moderator\")\n- (không nhận trường khác)\n### ref\n- type*: enum(\"pr\"|\"commit\"|\"release\"|\"review\"|\"discussion\"|\"wp_comment\"|\"verification_run\"|\"failure\"|…+1)\n- value*: →locator\n- (không nhận trường khác)\n### manifestFile\n- path*: string\n- size*: integer\n- sha256*: string /^[0-9a-f]{64}$/\n- (không nhận trường khác)\n### manifest\n- schema_version*: =\"bizcity_library_manifest@1\"\n- template_versions*: [string /^bizcity_[a-z_]+@[0-9]+$/]\n- repo_id*: →repoId\n- repo_slug*: →repoSlug\n- snapshot*: enum(\"merged\"|\"release\")\n- release*: string|null /^v?[0-9A-Za-z][0-9A-Za-z.+-]{0,63}$/\n- source_sha*: →sha1\n- publisher*: {repo_slug, sha, tool, tool_version}\n- generation*: integer\n- scope_hash*: →hash\n- files*: [→manifestFile]\n- evidence_refs*: [→ref]\n- generated_at*: →time\n- signature: {alg, key_id, value}\n- (không nhận trường khác)\n### repos\n- schema_version*: =\"bizcity_library_repos@1\"\n- repos*: object\n- (không nhận trường khác)\n### trustedKeys\n- schema_version*: =\"bizcity_library_trusted_keys@1\"\n- keys*: [object]\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:lint/lint",
+      "id": "lint/lint",
+      "path": "schema/lint/lint.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/lint/lint.schema.json",
+      "source_digest": "sha256:4b00eccb47b79c32c2b74301e2c3ccbda2f2509013a3f0328ccdc69e1682d2fc",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 54,
+        "essence": 704,
+        "context": 2430
+      },
+      "card": "# bizcity_lint@1 (hợp đồng)\nhttps://bizcity.vn/schema/lint/lint.schema.json · gốc: tập $defs · 15 $defs: ruleId, semver, sha256, fp, time, relPath, texts, rule, registry, policy, debtEntry, debt, …+3\n",
+      "essence": "# bizcity_lint@1 (hợp đồng)\nhttps://bizcity.vn/schema/lint/lint.schema.json · gốc: tập $defs · 15 $defs: ruleId, semver, sha256, fp, time, relPath, texts, rule, registry, policy, debtEntry, debt, …+3\n[2026-12-14 10:02 PM Johnny Chu - Chu Hoàng Anh] LINT-01 — khuôn máy đọc của bizcity_lint@1 (OpenSilk Lint, BIZCITY-LINT-v1.md): danh bạ luật, chính sách của repo, sổ nợ, ngoại lệ, nhãn đã rà, vector. Bộ kiểm: tools/lint.mjs.\n## $defs\n### ruleId\n- string /^LINT-[0-9]{3}$/\n### semver\n- string /^[0-9]+\\.[0-9]+\\.[0-9]+$/\n### sha256\n- string /^[0-9a-f]{64}$/\n### fp\n- string /^[0-9a-f]{16}$/\n### time\n- string /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$/\n### relPath\n- string /^(?![A-Za-z]:)(?!/)(?!\\.\\./)[^\\\\]+$/\n### texts\n- [string]\n### rule\n- id*: →ruleId\n- slug*: string /^[a-z][a-z0-9-]+$/\n- aliases*: [string /^OSQ-[0-9]{3}$/]\n- version*: →semver\n- title*: string\n- owner*: string\n- lifecycle*: enum(\"candidate\"|\"shadow\"|\"calibrated\"|\"verified\"|\"enforced\"|\"deprecated\")\n- severity*: enum(\"warn\"|\"error\")\n- execution*: enum(\"static\"|\"semantic\"|\"hybrid\")\n- scope*: {files, description}\n- provenance*: {inspired_by, commit, relation}\n- invariant*: string\n- detects*: →texts\n- not_detected*: →texts\n- exclusions*: →texts\n- remediation*: string\n- vectors*: string /^vectors/LINT-[0-9]{3}\\.json$/\n- cost*: {static, semantic}\n- semantic*: {instruction}\n- (không nhận trường khác)\n### registry\n- $comment: string\n- schema*: =\"bizcity_lint_registry@1\"\n- version*: →semver\n- rules*: [→rule]\n- (không nhận trường khác)\n### policy\n- $comment: string\n- schema*: =\"bizcity_lint_policy@1\"\n- repo*: string /^[a-z0-9][a-z0-9-]*$/\n- policy_version*: string\n- paths*: [string /^(?!/)(?![A-Za-z]:)(?!.*\\*\\*)[^\\\\]+$/]\n- exclude*: [string]\n- debt*: →relPath\n- exceptions: →relPath\n- enforce: [→ruleId]\n- not_applicable: [object]\n- tenancy: {column, migrations}\n- semantic: {allow_send, max_calls, max_input_tokens, timeout_s, concurrency}\n- (không nhận trường khác)\n### debtEntry\n- fp*: →fp\n- rule*: →ruleId\n- path*: →relPath\n- anchor*: string\n- (không nhận trường khác)\n### debt\n- _note: string\n- schema*: =\"bizcity_lint_debt@1\"\n- repo*: string\n- policy_hash*: →sha256\n- commit*: string|null\n- rules*: object\n- known*: [→debtEntry]\n- (không nhận trường khác)\n### exceptions\n- schema*: =\"bizcity_lint_exceptions@1\"\n- exceptions*: [object]\n- (không nhận trường khác)\n### labels\n- $comment: string\n- schema*: =\"bizcity_lint_labels@1\"\n- repo*: string\n- set*: enum(\"calibration\"|\"holdout\")\n- commit*: string /^[0-9a-f]{40}$/\n- reviewer*: {by, independent}\n- labels*: [object]\n- (không nhận trường khác)\n### vectors\n- $comment: string\n- rule*: →ruleId\n- cases*: [object]\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:list/list",
+      "id": "list/list",
+      "path": "schema/list/list.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/list/list.schema.json",
+      "source_digest": "sha256:97a47cacf2c589a45a96dbb881cb8553ff15b6709322f30521a16aadac95b463",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 69,
+        "essence": 681,
+        "context": 2712
+      },
+      "card": "# bizcity_list@1 — danh sách dữ liệu chung (máy đọc) (hợp đồng)\nhttps://bizcity.vn/schema/list/list.schema.json · gốc: tập $defs · 14 $defs: listId, field, colType, op, permission, scalar, ListColumn, ListDef, Filter, SortKey, ListQuery, ListPage, …+2\n",
+      "essence": "# bizcity_list@1 — danh sách dữ liệu chung (máy đọc) (hợp đồng)\nhttps://bizcity.vn/schema/list/list.schema.json · gốc: tập $defs · 14 $defs: listId, field, colType, op, permission, scalar, ListColumn, ListDef, Filter, SortKey, ListQuery, ListPage, …+2\n[2026-11-28 06:37 PM Johnny Chu - Chu Hoàng Anh] STD-LIST-2 — hình JSON chuẩn của: khai báo danh sách (ListDef), truy vấn (ListQuery — dạng JSON của tham số URL f.<cột>.<phép>), trang trả về (ListPage), tệp xuất JSON (ListExport) và dòng đầu NDJSON (ListExportHeader). Vector: vectors/list.vectors.json.\n## $defs\n### listId\n- string /^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_-]*\\.list$/\n### field\n- string /^[a-z][a-z0-9_]{0,62}$/\n### colType\n- enum(\"text\"|\"number\"|\"money\"|\"qty\"|\"date\"|\"datetime\"|\"enum\"|\"status\"|…+6)\n### op\n- enum(\"eq\"|\"ne\"|\"in\"|\"nin\"|\"prefix\"|\"like\"|\"gt\"|\"gte\"|…+4)\n### permission\n- string /^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$/\n### scalar\n- string|boolean\n### ListColumn\n- field*: →field\n- type*: →colType\n- label*: string\n- filter: [→op]\n- sort: boolean\n- search: boolean\n- sum: boolean\n- scope: enum(\"branch\"|\"warehouse\"|\"org_unit\")\n- permission: →permission\n- options: [object]\n- (không nhận trường khác)\n### ListDef\n- contract*: =\"bizcity_list@1\"\n- id*: →listId\n- label: string\n- permission*: →permission\n- exportPermission: →permission\n- columns*: [→ListColumn]\n- defaultSort*: [→SortKey]\n- exportFormats: [enum(\"csv\"|\"xlsx\"|\"json\"|\"ndjson\")]\n- (không nhận trường khác)\n### Filter\n- field*: →field\n- op*: →op\n- value: oneOf(→scalar, [→scalar])\n- (không nhận trường khác)\n### SortKey\n- field*: →field\n- dir*: enum(\"asc\"|\"desc\")\n- (không nhận trường khác)\n### ListQuery\n- q: string\n- filters: [→Filter]\n- sort: [→SortKey]\n- cursor: string /^[A-Za-z0-9_-]{1,512}$/\n- limit: integer\n- count: enum(\"none\"|\"exact\")\n- sums: boolean\n- (không nhận trường khác)\n### ListPage\n- ok*: =true\n- data*: [object]\n- meta*: {nextCursor, total, sums, query, requestId, traceId}\n- (không nhận trường khác)\n### ListExportHeader\n- contract*: =\"bizcity_list_export@1\"\n- list*: →listId\n- tenant: string /^[a-z][a-z0-9-]{2,29}$/\n- generatedAt*: string /^[0-9]{4}-[0-9]{2}-[0-9]{2}T/\n- generatedBy: string\n- query*: →ListQuery\n- columns*: [object]\n- total: integer\n- masked: [→field]\n- (không nhận trường khác)\n### ListExport\n- contract*: =\"bizcity_list_export@1\"\n- list*: →listId\n- tenant: string /^[a-z][a-z0-9-]{2,29}$/\n- generatedAt*: string /^[0-9]{4}-[0-9]{2}-[0-9]{2}T/\n- generatedBy: string\n- query*: →ListQuery\n- columns*: [object]\n- total: integer\n- masked: [→field]\n- rows*: [object]\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:open-neuralese/open-neuralese",
+      "id": "open-neuralese/open-neuralese",
+      "path": "schema/open-neuralese/open-neuralese.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/open-neuralese/open-neuralese.schema.json",
+      "source_digest": "sha256:e6f11ba265e735146c514709bad4a2ffd012ac198e02bb40cd6b72668f33af38",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 69,
+        "essence": 451,
+        "context": 1590
+      },
+      "card": "# open_neuralese@1 — phép chiếu một tài sản cho agent (envelope chung, payload theo loại) (hợp đồng)\nhttps://bizcity.vn/schema/open-neuralese/open-neuralese.schema.json · gốc: projection · 5 $defs: assetType, strList, nullStr, commitOrNull, projection\n",
+      "essence": "# open_neuralese@1 — phép chiếu một tài sản cho agent (envelope chung, payload theo loại) (hợp đồng)\nhttps://bizcity.vn/schema/open-neuralese/open-neuralese.schema.json · gốc: projection · 5 $defs: assetType, strList, nullStr, commitOrNull, projection\n[2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-01 — hình JSON đầu ra của tools/lib/silk-neuralese.mjs#projectSilk (docs/standard/OPEN-NEURALESE-v1.md §4). Chỉ dùng từ khoá mà tools/lib/json-schema.mjs hỗ trợ. Trường null = chưa biết, không bao giờ suy thành 0 / PASS. Sáu loại khác business-silk mới có hồ sơ ở §3 của chuẩn; adapter là ON-08.\n## Gốc (* = bắt buộc)\n### projection\n- status*: enum(\"OK\"|\"INVALID\"|\"BUDGET_TOO_SMALL\")\n- errors*: →strList\n- schema_version*: =\"open_neuralese@1\"\n- projection_version*: string /^[0-9]+\\.[0-9]+\\.[0-9]+$/\n- identity*: {asset_type, asset_id, ref, version, repo, path}\n- provenance*: {doc_commit, canonical_url, sources_pinned_at, source_digest}\n- semantics*: {intent, title, language, concepts, aliases, keywords, concepts_source, relations}\n- trust*: {declared_by, origin, spec, implementation, verification, acceptance, runs, acceptance_ref, …+5}\n- constraints*: {rule_ids, invariants, exceptions, warnings}\n- access*: {sharing, consent_ref}\n- descriptor*: {present, errors}\n- delivery*: {level, requested_level, token_budget, estimated_tokens, token_method, minimum_required_budget, tokens_by_level, completeness, …+3}\n- payload*: anyOf(string, null)\n- (không nhận trường khác)\n## $defs\n### assetType\n- enum(\"business-silk\"|\"function\"|\"framework\"|\"contract\"|\"workflow\"|\"evidence\"|\"failure-knowledge\")\n### strList\n- [string]\n### nullStr\n- anyOf(string, null)\n### commitOrNull\n- anyOf(string /^[0-9a-f]{40}$/, null)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:order/order-flow",
+      "id": "order/order-flow",
+      "path": "schema/order/order-flow.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/order/order-flow.schema.json",
+      "source_digest": "sha256:abecadc163ed227b21ca72a9073346246e823f1e144d9aa207a7c58cdfceb8ee",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 60,
+        "essence": 698,
+        "context": 2366
+      },
+      "card": "# bizcity_order_flow@1 (hợp đồng)\nhttps://bizcity.vn/schema/order/order-flow.schema.json · gốc: tập $defs · 19 $defs: ulid, tenant, branchCode, uom, docRef, posRef, isoTime, money, status, itemRef, stockRow, stockResponse, …+7\n",
+      "essence": "# bizcity_order_flow@1 (hợp đồng)\nhttps://bizcity.vn/schema/order/order-flow.schema.json · gốc: tập $defs · 19 $defs: ulid, tenant, branchCode, uom, docRef, posRef, isoTime, money, status, itemRef, stockRow, stockResponse, …+7\n[2026-11-25 06:00 PM Johnny Chu - Chu Hoàng Anh] ORDER-2 — hình trên dây của bizcity_order_flow@1 (docs/standard/BIZCITY-ORDER-FLOW-v1.md): bizcity_stock_read@1 + bizcity_order_request@1 + sự kiện POS → CRM. Đổi tệp này ⇒ đổi chuẩn + vector cùng PR, chạy node tools/order-flow-check.mjs.\n## $defs\n### ulid\n- string /^[0-9A-HJKMNP-TV-Z]{26}$/\n### tenant\n- string /^[a-z][a-z0-9-]{2,29}$/\n### branchCode\n- string /^[A-Z0-9_.-]{1,20}$/\n### uom\n- string /^[^\\s]{1,20}$/\n### docRef\n- string /^(cake|ocrm)\\.order_request:[A-Za-z0-9_.-]{1,64}$/\n### posRef\n- string /^pos\\.(order_request|order|shipment):[A-Za-z0-9_.-]{1,64}$/\n### isoTime\n- string /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$/\n### money\n- number\n### status\n- enum(\"pending\"|\"confirmed\"|\"shipped\"|\"delivered\"|\"returned\"|\"rejected\"|\"expired\"|\"cancelled\")\n### itemRef\n- id: →ulid\n- code: string /^[A-Za-z0-9_.-]{1,40}$/\n- (không nhận trường khác)\n### stockRow\n- item*: →itemRef\n- branchCode*: →branchCode\n- uom*: →uom\n- onHand*: number\n- pendingOut*: number\n- held*: number\n- available*: number\n- error: string /^IN-[A-Z]+-[0-9]{3}$/\n- (không nhận trường khác)\n### stockResponse\n- ok*: =true\n- data*: [→stockRow]\n- meta*: {asOf, tenant}\n### orderLine\n- line*: integer\n- item*: →itemRef\n- uom*: →uom\n- qty*: number\n- proposedPrice: →money\n- note: string\n- (không nhận trường khác)\n### orderRequest\n- docRef*: →docRef\n- version*: integer\n- tenant*: →tenant\n- branchCode*: →branchCode\n- channel*: enum(\"zalo\"|\"facebook\"|\"website\"|\"phone\"|\"store\"|\"other\")\n- customer*: {partner, identity, name, shipTo}\n- lines*: [→orderLine]\n- payment*: {method, prepaid}\n- shipping*: {method, preferredCarrier}\n- note: string\n- createdBy*: {sub}\n- stockSeen: {asOf, available}\n- (không nhận trường khác)\n### accepted\n- status*: →status\n- posRef*: →posRef\n- expiresAt: →isoTime\n### cancel\n- docRef*: →docRef\n- reason: string\n- (không nhận trường khác)\n### statusRow\n- docRef*: →docRef\n- version*: integer\n- status*: →status\n- posRef*: →posRef\n- orderRef: →posRef\n- shipments: [→posRef]\n- updatedAt*: →isoTime\n### eventBase\n- docRef*: →docRef\n- posRef*: →posRef\n- version*: integer\n### event\n- id*: string\n- type*: enum(\"pos.order_request.received\"|\"pos.order_request.rejected\"|\"pos.order_request.expired\"|\"pos.order.confirmed\"|\"pos.order.shipped\"|\"pos.order.delivered\"|\"pos.order.returned\"|\"pos.order.cancelled\")\n- occurredAt*: →isoTime\n- tenant*: →tenant\n- data*: →eventBase\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:spine/app-lock",
+      "id": "spine/app-lock",
+      "path": "schema/spine/app-lock.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/app-lock.schema.json",
+      "source_digest": "sha256:70dda0594b2e09917165bacb29a1ff6e452fc2ef73263c6e5a128973326e66ab",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 65,
+        "essence": 419,
+        "context": 984
+      },
+      "card": "# bizcity_app_lock@1 — bizcity.lock.json: khoá SINH RA từ đúng tham số chạy app (UAR-02a, ADR-0012 D4) (hợp đồng)\nhttps://bizcity.vn/schema/spine/app-lock.schema.json · gốc: object · 4 $defs: Sha256, CorePackage, LockModule, LockMigration\n",
+      "essence": "# bizcity_app_lock@1 — bizcity.lock.json: khoá SINH RA từ đúng tham số chạy app (UAR-02a, ADR-0012 D4) (hợp đồng)\nhttps://bizcity.vn/schema/spine/app-lock.schema.json · gốc: object · 4 $defs: Sha256, CorePackage, LockModule, LockMigration\n[2026-12-05 07:12 PM Johnny Chu - Chu Hoàng Anh] UAR-PR1 — chủ duyệt Q-UAR-3 (2026-12-05, theo gợi ý): lockfile là chuẩn riêng, tệp sinh ra, không viết tay. Hình dạng khớp mã đã merge: open-silk packages/server/src/lock.ts (computeLock / verifyLock, open-silk #329). Trường chưa sinh (app.sourceCommit, core.packages, distribution, configSchema, registry) được khai tuỳ chọn để mở rộng không phải đổi chuẩn.\n## Gốc (* = bắt buộc)\n### gốc\n- schema*: =\"bizcity_app_lock@1\"\n- app*: {id, version, sourceCommit}\n- core*: {version, packages}\n- distribution: object|null\n- modules*: [→LockModule]\n- migrations*: [→LockMigration]\n- toolchain*: {node, pnpm}\n- configSchema: →Sha256\n- registry: →Sha256\n- digest*: →Sha256\n- generatedAt: string /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$/\n- (không nhận trường khác)\n## $defs\n### Sha256\n- string /^sha256:[0-9a-f]{64}$/\n### CorePackage\n- url: string /^https:///\n- integrity*: string /^sha(256|384|512)-[A-Za-z0-9+/=]+$/\n- (không nhận trường khác)\n### LockModule\n- key*: string /^[a-z][a-z0-9._-]{0,60}$/\n- version*: string\n- hash*: string|null /^sha256:[0-9a-f]{64}$/\n- requires*: object\n- (không nhận trường khác)\n### LockMigration\n- source*: string /^[a-z][a-z0-9._-]{0,60}$/\n- file*: string /^[0-9A-Za-z_.-]+\\.sql$/\n- sha256*: string /^[0-9a-f]{64}$/\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:spine/app-manifest",
+      "id": "spine/app-manifest",
+      "path": "schema/spine/app-manifest.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/app-manifest.schema.json",
+      "source_digest": "sha256:7fe453c6b955b24fd5e2275f4f4ea8bc2f679db35947383de018b5fcf24c3da6",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 55,
+        "essence": 348,
+        "context": 1214
+      },
+      "card": "# bizcity_app@1 — manifest bizcity.app.json ở gốc mỗi repo app (chủ duyệt 2026-11-24) (hợp đồng)\nhttps://bizcity.vn/schema/spine/app-manifest.schema.json · gốc: object · 2 $defs: axisList, Runner\n",
+      "essence": "# bizcity_app@1 — manifest bizcity.app.json ở gốc mỗi repo app (chủ duyệt 2026-11-24) (hợp đồng)\nhttps://bizcity.vn/schema/spine/app-manifest.schema.json · gốc: object · 2 $defs: axisList, Runner\n[2026-11-24 05:08 PM Johnny Chu - Chu Hoàng Anh] SPINE-1 — manifest khai trục làm chủ / dùng / bản sao / cục bộ, cách đồng bộ, giấy phép (BIZCITY-SPINE-v1.md §5). Luật chéo (owns∩uses=∅, chủ đúng trục…) ở tools/spine-check.mjs.\n## Gốc (* = bắt buộc)\n### gốc\n- schema*: enum(\"bizcity_app@1\"|\"bizcity_app@1-draft\")\n- id*: string /^[a-z][a-z0-9-]{1,40}$/\n- name*: string\n- repo*: string /^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$/\n- public: boolean\n- runtime*: enum(\"node-ts\"|\"wordpress-php\"|\"php\"|\"python\"|\"other\")\n- license*: string\n- paid*: boolean\n- version: string\n- axes*: {owns, uses, replica, local}\n- sync: {pull_via, push_via, outbox, reconcile}\n- contracts*: [string /^bizcity_[a-z_]+@[0-9]+(-draft)?$/]\n- docs: {canon, public}\n- notes: string\n- runner: →Runner\n- (không nhận trường khác)\n## $defs\n### axisList\n- [string /^[a-z][a-z0-9_]{1,30}$/]\n### Runner\n- core*: string\n- distribution: object|null\n- modules*: string /^\\./[^\\s\\\\]+\\.m?js$/\n- migrations: [object]\n- capabilities: [string /^[a-z][a-z0-9._-]{0,40}$/]\n- profile: enum(\"standard\"|\"worker\"|\"api-only\")\n- web: {dist}\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:spine/conformance-report",
+      "id": "spine/conformance-report",
+      "path": "schema/spine/conformance-report.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/conformance-report.schema.json",
+      "source_digest": "sha256:d366648559699c2626c76d2476dc194ce8714bf7f9a3c69410266047f77eb51e",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 58,
+        "essence": 285,
+        "context": 808
+      },
+      "card": "# bizcity_conformance_report@1 — kết quả một lần chạy bộ kiểm tương thích (spine-check / spine-contract) (hợp đồng)\nhttps://bizcity.vn/schema/spine/conformance-report.schema.json · gốc: object · 0 $defs\n",
+      "essence": "# bizcity_conformance_report@1 — kết quả một lần chạy bộ kiểm tương thích (spine-check / spine-contract) (hợp đồng)\nhttps://bizcity.vn/schema/spine/conformance-report.schema.json · gốc: object · 0 $defs\n[2026-11-24 08:10 PM Johnny Chu - Chu Hoàng Anh] SPINE-4 — tệp kết quả máy đọc: bizcity.vn hiện nhãn mức C0–C3 và trạng thái từ đây, không gõ tay (DE-XUAT-BO-KIEM-TUONG-THICH §5). Kết luận theo cổng: một phát hiện mức fail là KHÔNG ĐẠT.\n## Gốc (* = bắt buộc)\n### gốc\n- schema*: =\"bizcity_conformance_report@1\"\n- tool*: enum(\"spine-check\"|\"spine-contract\"|\"spine-house\"|\"standard-check\"|\"users-check\"|\"delivery-check\"|\"failure-check\"|\"loi\")\n- tool_version: string\n- standard*: string /^bizcity_(spine|standard_map)@[0-9]+$/\n- ran_at*: string\n- app_id: string /^[a-z][a-z0-9-]{1,40}$/\n- target: string\n- scope*: anyOf(string, [string])\n- lane: enum(\"MANIFEST\"|\"CONTRACT\"|\"HOUSE\")\n- level: enum(\"C0\"|\"C1\"|\"C2\"|\"C3\"|\"S0\"|\"S1\"|\"S2\"|\"S3\")\n- checks: [object]\n- findings*: [object]\n- verdict*: enum(\"ĐẠT\"|\"KHÔNG ĐẠT\")\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:spine/identity",
+      "id": "spine/identity",
+      "path": "schema/spine/identity.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/identity.schema.json",
+      "source_digest": "sha256:f532bd6e8e7920ef23674e72994ffc183e2ef7a9bd9aa528027ed8caabbe9eec",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 67,
+        "essence": 270,
+        "context": 625
+      },
+      "card": "# bizcity_identity@1 — vé đăng nhập một lần từ WordPress và phiên của app (chủ duyệt 2026-11-24) (hợp đồng)\nhttps://bizcity.vn/schema/spine/identity.schema.json · gốc: tập $defs · 5 $defs: sub, tenant, perm, TicketClaims, SessionUser\n",
+      "essence": "# bizcity_identity@1 — vé đăng nhập một lần từ WordPress và phiên của app (chủ duyệt 2026-11-24) (hợp đồng)\nhttps://bizcity.vn/schema/spine/identity.schema.json · gốc: tập $defs · 5 $defs: sub, tenant, perm, TicketClaims, SessionUser\n[2026-11-24 08:10 PM Johnny Chu - Chu Hoàng Anh] SPINE-4 — hình vé giữ đúng bản đang chạy ở open-ketoan (wp-sso.ts: email, name, login, perms, tenant, iat, exp), thêm sub và aud theo chuẩn spine. Hạn: exp − iat ≤ 300 kiểm ở mã (schema không so hai trường).\n## $defs\n### sub\n- string /^(wp:[0-9]+|biz:[A-Za-z0-9_-]{1,64})$/\n### tenant\n- string /^[a-z][a-z0-9-]{2,29}$/\n### perm\n- string /^[a-z][a-z0-9_-]*:[a-z][a-z0-9_-]*$/\n### TicketClaims\n- sub*: →sub\n- email*: string /^[^@\\s]+@[^@\\s]+$/\n- name: string\n- login: string\n- tenant: →tenant\n- perms: [→perm]\n- aud: string /^[a-z][a-z0-9-]{1,40}$/\n- iat*: integer\n- exp*: integer\n- (không nhận trường khác)\n### SessionUser\n- sub*: →sub\n- tenant*: →tenant\n- name: string\n- perms*: [→perm]\n- is_active: boolean\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:spine/knowledge",
+      "id": "spine/knowledge",
+      "path": "schema/spine/knowledge.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/knowledge.schema.json",
+      "source_digest": "sha256:180303ae05114970d947cd45eaa4d30b0453946c4f1cc2417c03d8e58208f6b0",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 71,
+        "essence": 306,
+        "context": 887
+      },
+      "card": "# bizcity_knowledge@1 — kết quả công cụ tri thức chỉ đọc cho Twin Brain (chủ duyệt 2026-11-24) (hợp đồng)\nhttps://bizcity.vn/schema/spine/knowledge.schema.json · gốc: tập $defs · 5 $defs: ulid, doc_ref, Source, KnowledgeData, ToolDescriptorKnowledge\n",
+      "essence": "# bizcity_knowledge@1 — kết quả công cụ tri thức chỉ đọc cho Twin Brain (chủ duyệt 2026-11-24) (hợp đồng)\nhttps://bizcity.vn/schema/spine/knowledge.schema.json · gốc: tập $defs · 5 $defs: ulid, doc_ref, Source, KnowledgeData, ToolDescriptorKnowledge\n[2026-11-24 08:10 PM Johnny Chu - Chu Hoàng Anh] SPINE-4 — data của một công cụ MCP _knowledge_ (BIZCITY-KNOWLEDGE-v1.md §3): as_of bắt buộc, pii_masked phải true, mọi nguồn dẫn bằng ID trục.\n## $defs\n### ulid\n- string /^[0-9A-HJKMNP-TV-Z]{26}$/\n### doc_ref\n- string /^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_-]*:[A-Za-z0-9_.:-]{1,200}$/\n### Source\n- kind*: enum(\"item\"|\"partner\"|\"contact\"|\"branch\"|\"document\"|\"tenant\")\n- id: string\n- code: string\n- doc_ref: →doc_ref\n- (không nhận trường khác)\n### KnowledgeData\n- as_of*: string\n- rows*: [object]\n- sources*: [→Source]\n- pii_masked*: =true\n- cursor: string\n- note: string\n- (không nhận trường khác)\n### ToolDescriptorKnowledge\n- name*: string /^[a-z][a-z0-9]*_knowledge_[a-z][a-z0-9_]*$/\n- title*: string\n- description*: string\n- inputSchema*: object\n- outputSchema*: object\n- annotations*: {readOnlyHint, destructiveHint, idempotentHint, openWorldHint}\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:spine/refs",
+      "id": "spine/refs",
+      "path": "schema/spine/refs.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/refs.schema.json",
+      "source_digest": "sha256:5fc739a78717a74b7f153732ab21fe3de269d2b6438d97dd6dae6a3a15b4e52c",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 73,
+        "essence": 621,
+        "context": 2080
+      },
+      "card": "# bizcity_spine@1 — định danh và hình thức tham chiếu trên dây (hợp đồng)\nhttps://bizcity.vn/schema/spine/refs.schema.json · gốc: tập $defs · 25 $defs: ulid, tenant, sub, item_id, contact_id, uom, branch_code, partner_code, doc_ref, date, local_key, identity, …+13\n",
+      "essence": "# bizcity_spine@1 — định danh và hình thức tham chiếu trên dây (hợp đồng)\nhttps://bizcity.vn/schema/spine/refs.schema.json · gốc: tập $defs · 25 $defs: ulid, tenant, sub, item_id, contact_id, uom, branch_code, partner_code, doc_ref, date, local_key, identity, …+13\n[2026-11-24 05:08 PM Johnny Chu - Chu Hoàng Anh] SPINE-1 — tám trục (BIZCITY-SPINE-v1.md §2) và bốn hình thức *Ref (§3). Máy đọc cho mọi ngôn ngữ. [2026-11-28 02:36 PM Johnny Chu - Chu Hoàng Anh] SPINE-1.2 — NC-004 S-PIL-1: tách site / tenant (tenant ↔ blog_id), slug một bản theo MULTISITE, doc_ref bắt buộc <module>.<type> + id ≤ 200 ký tự an toàn, qty quy về đơn vị nhỏ nhất (QtyLine), DocLink đủ vai của open-ketoan.\n## $defs\n### ulid\n- string /^[0-9A-HJKMNP-TV-Z]{26}$/\n### tenant\n- string /^[a-z][a-z0-9-]{2,29}$/\n### sub\n- string /^(wp:[0-9]+|biz:[A-Za-z0-9_-]{1,64})$/\n### item_id\n- →ulid\n### contact_id\n- →ulid\n### uom\n- string /^[^\\s]{1,20}$/\n### branch_code\n- string /^[A-Z0-9_.-]{1,20}$/\n### partner_code\n- string /^[A-Za-z0-9_.-]{1,40}$/\n### doc_ref\n- string /^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_-]*:[A-Za-z0-9_.:-]{1,200}$/\n### date\n- string /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/\n### local_key\n- string /^[a-z][a-z0-9-]*:[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]{1,64}$/\n### identity\n- kind*: enum(\"phone\"|\"email\"|\"tax_code\"|\"zalo_uid\"|\"fb_psid\"|\"fb_uid\"|\"bank_account\")\n- value*: string\n- scope: string\n- proof: string\n- (không nhận trường khác)\n### refBase\n- id: string\n- code: string\n- as_of: →date\n- identity: →identity\n- local: →local_key\n- (không nhận trường khác)\n### ItemRef\n- allOf(→refBase, object)\n### PartnerRef\n- allOf(→refBase, object)\n### ContactRef\n- allOf(→refBase, object)\n### BranchRef\n- code*: →branch_code\n- as_of: →date\n- (không nhận trường khác)\n### UomRef\n- uom*: →uom\n- (không nhận trường khác)\n### DocLink\n- from*: →doc_ref\n- to*: →doc_ref\n- role*: enum(\"source\"|\"reverses\"|\"replaces\"|\"settles\"|\"attachesTo\"|\"ledger\"|\"applies\"|\"uses\"|…+1)\n- (không nhận trường khác)\n### Envelope\n- tenant*: →tenant\n- actor: {sub}\n- site: →site\n### site\n- string /^[a-z][a-z0-9-]{2,29}$/\n### blog_ref\n- string /^wp-blog:[0-9]+$/\n### qty\n- string /^-?[0-9]{1,14}(\\.[0-9]{1,4})?$/\n### ratio\n- string /^[0-9]{1,12}(\\.[0-9]{1,6})?$/\n### QtyLine\n- item*: →ItemRef\n- qty*: →qty\n- unit: →uom\n- unitQty: →qty\n- unitRatio: →ratio\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:spine/sync",
+      "id": "spine/sync",
+      "path": "schema/spine/sync.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/sync.schema.json",
+      "source_digest": "sha256:28d27309fbef429395323e2c8916d99b996e2b6e08e5b84ca1d219a9dfbb1e28",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 60,
+        "essence": 241,
+        "context": 537
+      },
+      "card": "# bizcity_sync@1 — changefeed, digest, resolve (BIZCITY-SPINE-v1.md §4.1) (hợp đồng)\nhttps://bizcity.vn/schema/spine/sync.schema.json · gốc: tập $defs · 6 $defs: cursor, ChangeRow, ChangePage, DigestRow, Digest, ResolveResult\n",
+      "essence": "# bizcity_sync@1 — changefeed, digest, resolve (BIZCITY-SPINE-v1.md §4.1) (hợp đồng)\nhttps://bizcity.vn/schema/spine/sync.schema.json · gốc: tập $defs · 6 $defs: cursor, ChangeRow, ChangePage, DigestRow, Digest, ResolveResult\n[2026-11-24 05:08 PM Johnny Chu - Chu Hoàng Anh] SPINE-1 — hình trả về chủ phải mở cho app khác kéo bản sao và đối chiếu.\n## $defs\n### cursor\n- string\n### ChangeRow\n- id*: string\n- version*: integer\n- updated_at*: string\n- deleted: boolean\n- data: object\n### ChangePage\n- data*: [→ChangeRow]\n- meta*: {cursor, as_of, has_more}\n- (không nhận trường khác)\n### DigestRow\n- id*: string\n- version*: integer\n- deleted: boolean\n- (không nhận trường khác)\n### Digest\n- [→DigestRow]\n### ResolveResult\n- status*: enum(\"found\"|\"not_found\"|\"ambiguous\"|\"retired\")\n- id: string\n- code_at: string\n- merged_into: string\n- finding: string /^IN-[A-Z]+-[0-9]{3}$/\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:symbol-inventory/symbol-inventory",
+      "id": "symbol-inventory/symbol-inventory",
+      "path": "schema/symbol-inventory/symbol-inventory.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/symbol-inventory/symbol-inventory.schema.json",
+      "source_digest": "sha256:0c299265a6d89d436bd360a42b10047bba4db2eefdc03ef9dfa08759c94dffdf",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 83,
+        "essence": 852,
+        "context": 3322
+      },
+      "card": "# bizcity_symbol_inventory@1 — kiểm kê symbol của một repo (Bizcity Open Library, máy đọc) (hợp đồng)\nhttps://bizcity.vn/schema/symbol-inventory/symbol-inventory.schema.json · gốc: inventory · 16 $defs: sha256, time, relPath, role, known, unknown, field, roleField, symbol, inventory, allowlist, change, …+4\n",
+      "essence": "# bizcity_symbol_inventory@1 — kiểm kê symbol của một repo (Bizcity Open Library, máy đọc) (hợp đồng)\nhttps://bizcity.vn/schema/symbol-inventory/symbol-inventory.schema.json · gốc: inventory · 16 $defs: sha256, time, relPath, role, known, unknown, field, roleField, symbol, inventory, allowlist, change, …+4\n[2026-12-10 11:09 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — khuôn của ADR-0003 (lát V2-1, PHASE-005 · 30). Trường không chắc mang nguồn gốc (extracted · declared · inferred · verified · unknown); UNKNOWN có lý do (R-STD-LCQ-16). Vai trò chỉ từ thẻ @bizcity-role (declared); bản công khai không có vai trò inferred. Chỉ dùng từ khoá mà tools/lib/json-schema.mjs hỗ trợ.\n## Gốc (* = bắt buộc)\n### inventory\n- schema*: =\"bizcity_symbol_inventory@1\"\n- visibility*: enum(\"internal\"|\"public\")\n- repo*: string /^[a-z][a-z0-9-]{1,49}$/\n- release: string|null\n- head_sha*: string /^([0-9a-f]{40}|unknown)$/\n- dirty: boolean\n- generated_at*: →time\n- extractor*: {tool, typescript}\n- scope_hash*: →sha256\n- counts*: {symbols, public, with_summary, with_role}\n- packages: [object]\n- symbols*: [→symbol]\n- (không nhận trường khác)\n## $defs\n### sha256\n- string /^[0-9a-f]{64}$/\n### time\n- string /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?Z$/\n### relPath\n- string /^(?![/\\\\])(?![A-Za-z]:)(?!.*(^|[/\\\\])\\.\\.([/\\\\]|$))[A-Za-z0-9._@/+-]{1,200}$/\n### role\n- enum(\"FND\"|\"CTR\"|\"GRD\"|\"RNT\"|\"DAT\"|\"DOC\"|\"DOM\"|\"POL\"|…+8)\n### known\n- value*: string\n- source*: enum(\"extracted\"|\"declared\"|\"inferred\"|\"verified\")\n- (không nhận trường khác)\n### unknown\n- value*: enum(\"UNKNOWN\"|\"NOT_APPLICABLE\")\n- source*: =\"unknown\"\n- reason*: string\n- (không nhận trường khác)\n### field\n- anyOf(→known, →unknown)\n### roleField\n- anyOf(object, →unknown)\n### symbol\n- id*: string\n- kind*: enum(\"function\"|\"class\"|\"interface\"|\"type\"|\"enum\"|\"const\"|\"namespace\")\n- name*: string\n- path*: →relPath\n- line: integer\n- package: string|null\n- exported*: boolean\n- public*: anyOf(object, →unknown)\n- signature*: →field\n- summary*: →field\n- role*: →roleField\n- layer*: →field\n- (không nhận trường khác)\n### allowlist\n- $comment: string\n- schema*: =\"bizcity_library_allowlist@1\"\n- repos*: object\n- (không nhận trường khác)\n### change\n- id*: string\n- type*: enum(\"added\"|\"removed\"|\"moved\"|\"signature\"|\"doc\"|\"visibility\"|\"role\"|\"unresolved\")\n- before: object\n- after: object\n- candidate: string\n- evidence*: {prs, source, reason}\n- (không nhận trường khác)\n### changes\n- schema*: =\"bizcity_symbol_changes@1\"\n- repo*: string /^[a-z][a-z0-9-]{1,49}$/\n- visibility: enum(\"internal\"|\"public\")\n- from*: →endpoint\n- to*: →endpoint\n- generated_at*: →time\n- counts*: object\n- changes*: [→change]\n- (không nhận trường khác)\n### endpoint\n- release*: string|null\n- head_sha*: string /^([0-9a-f]{40}|unknown)$/\n- (không nhận trường khác)\n### index\n- schema*: =\"bizcity_library_index@1\"\n- repos*: object\n- (không nhận trường khác)\n### uses\n- schema*: =\"bizcity_library_uses@1\"\n- consumer*: string /^[a-z][a-z0-9-]{1,49}$/\n- head_sha*: string /^([0-9a-f]{40}|unknown)$/\n- dirty*: boolean\n- generated_at*: →time\n- local_same_name*: [object]\n- dependencies*: [object]\n- counts*: {files, edges, resolved, unresolved}\n- edges*: [object]\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:sync/delivery",
+      "id": "sync/delivery",
+      "path": "schema/sync/delivery.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/sync/delivery.schema.json",
+      "source_digest": "sha256:6b9b0b22a959aeb681feba6e73f2f7227ac19f49480dfa62fd8a318a008edfea",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 95,
+        "essence": 701,
+        "context": 2268
+      },
+      "card": "# bizcity_sync@1 0.1 — giao nhận giữa các bản cài: phong bì, biên nhận giao nhận, biên nhận nghiệp vụ, lỗi điểm nhận (hợp đồng)\nhttps://bizcity.vn/schema/sync/delivery.schema.json · gốc: tập $defs · 16 $defs: uuid, instance, tenant, hash, time, eventType, docRef, Target, SyncEvent, DeliveryEnvelope, DeliveryReceipt, PingReceipt, …+4\n",
+      "essence": "# bizcity_sync@1 0.1 — giao nhận giữa các bản cài: phong bì, biên nhận giao nhận, biên nhận nghiệp vụ, lỗi điểm nhận (hợp đồng)\nhttps://bizcity.vn/schema/sync/delivery.schema.json · gốc: tập $defs · 16 $defs: uuid, instance, tenant, hash, time, eventType, docRef, Target, SyncEvent, DeliveryEnvelope, DeliveryReceipt, PingReceipt, …+4\n[2026-11-30 07:15 PM Johnny Chu - Chu Hoàng Anh] SYNC-1 — hình trên dây của BIZCITY-SYNC-v1.md §3–§6. Phần feed / con trỏ / digest vẫn ở schema/spine/sync.schema.json (SPINE §4.1).\n## $defs\n### uuid\n- string /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/\n### instance\n- string /^[a-z0-9][a-z0-9-]{1,62}$/\n### tenant\n- string /^[a-z0-9][a-z0-9-]{0,62}$/\n### hash\n- string /^sha256:[0-9a-f]{64}$/\n### time\n- string /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$/\n### eventType\n- string /^[a-z][a-z0-9-]*(\\.[a-z0-9-]+){2,}$/\n### docRef\n- string /^[a-z][a-z0-9_-]*\\.[a-z][a-z0-9_-]*:[A-Za-z0-9._/-]{1,160}$/\n### Target\n- instance*: →instance\n- tenant*: →tenant\n- (không nhận trường khác)\n### SyncEvent\n- id*: →uuid\n- type*: →eventType\n- version*: integer\n- tenant*: →tenant\n- occurredAt*: →time\n- source*: {module, instance}\n- subject*: string\n- actor*: {kind, id}\n- correlationId: string|null\n- causationId: anyOf(→uuid, null)\n- entity: {ref, version}\n- authorityEpoch: integer\n- docRef: →docRef\n- data*: object\n- (không nhận trường khác)\n### DeliveryEnvelope\n- contract*: =\"bizcity_sync@1\"\n- event*: →SyncEvent\n- target*: →Target\n- (không nhận trường khác)\n### DeliveryReceipt\n- contract*: =\"bizcity_sync@1\"\n- kind*: =\"delivery\"\n- eventId*: →uuid\n- source*: →instance\n- target*: →Target\n- bodyHash*: →hash\n- receivedAt*: →time\n- duplicate: boolean\n- inbox*: enum(\"received\"|\"processed\"|\"buffered\"|\"quarantined\"|\"failed\")\n- (không nhận trường khác)\n### PingReceipt\n- contract*: =\"bizcity_sync@1\"\n- kind*: =\"ping\"\n- eventId*: →uuid\n- source*: →instance\n- target*: →Target\n- bodyHash*: →hash\n- receivedAt*: →time\n- (không nhận trường khác)\n### BusinessReceipt\n- contract*: =\"bizcity_sync@1\"\n- kind*: =\"business\"\n- eventId*: →uuid\n- source*: →instance\n- target*: →Target\n- outcome*: enum(\"processed\"|\"pending_approval\"|\"posted\"|\"rejected\"|\"buffered\"|\"quarantined\")\n- reason: string /^[A-Z][A-Z0-9_]{2,63}$/\n- produced: [→docRef]\n- at*: →time\n- (không nhận trường khác)\n### DigestBuckets\n- data*: [object]\n- meta*: {as_of, bits, count, owner}\n- (không nhận trường khác)\n### DigestPage\n- data*: [object]\n- meta*: {as_of, count, owner}\n- (không nhận trường khác)\n### InboundError\n- ok*: =false\n- error*: {code, message, details}\n- (không nhận trường khác)\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:users/auth",
+      "id": "users/auth",
+      "path": "schema/users/auth.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/users/auth.schema.json",
+      "source_digest": "sha256:62bfd68639f725ed724c22336efde9c585e5f5218981be2f95590e569a15ede6",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 98,
+        "essence": 1047,
+        "context": 2494
+      },
+      "card": "# bizcity_users@1 1.2.0 — hình trên dây của đăng nhập, phiên, lời mời, chính sách mật khẩu, trạng thái người dùng, lịch sử vai (hợp đồng)\nhttps://bizcity.vn/schema/users/auth.schema.json · gốc: tập $defs · 20 $defs: id, time, email, roleKey, permissionKey, jwt, rawToken, UserStatus, UserSummary, AccessTokenClaims, LoginResult, MeResult, …+8\n",
+      "essence": "# bizcity_users@1 1.2.0 — hình trên dây của đăng nhập, phiên, lời mời, chính sách mật khẩu, trạng thái người dùng, lịch sử vai (hợp đồng)\nhttps://bizcity.vn/schema/users/auth.schema.json · gốc: tập $defs · 20 $defs: id, time, email, roleKey, permissionKey, jwt, rawToken, UserStatus, UserSummary, AccessTokenClaims, LoginResult, MeResult, …+8\n[2026-12-04 09:07 PM Johnny Chu - Chu Hoàng Anh] USERS-1.2 — BIZCITY-USERS-ROLES-v1.md §10–§16. Không định nghĩa thân yêu cầu chứa mật khẩu / mã: chúng là đầu vào bí mật, bị loại khỏi bằng chứng (R-USER-30). Thuật toán (chính sách mật khẩu, tạm khoá, băm mã, xoay vé) ở tools/lib/users-auth.mjs + vectors/auth-algorithms.vectors.json.\n## $defs\n### id\n- string /^[A-Za-z0-9_-]{1,64}$/\n### time\n- string /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$/\n### email\n- string /^[^@\\s]+@[^@\\s]+$/\n### roleKey\n- string /^([a-z][a-z0-9_]{1,39}|r-[a-z0-9][a-z0-9-]{0,59})$/\n### permissionKey\n- string /^[a-z][a-z0-9-]*:[a-z0-9*][a-z0-9-]*$/\n### jwt\n- string /^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/\n### rawToken\n- string /^[A-Za-z0-9_-]{43}$/\n### UserStatus\n- enum(\"active\"|\"invited\"|\"must_change_password\"|\"temporarily_locked\"|\"locked\"|\"pending_approval\")\n### UserSummary\n- id*: →id\n- email*: →email\n- fullName*: string\n- role*: →roleKey\n- (không nhận trường khác)\n### AccessTokenClaims\n- sub*: →id\n- tid*: →id\n- sid: string\n- role*: →roleKey\n- name*: string\n- sv*: integer\n- perms: [→permissionKey]\n- ssn*: →id\n- iat*: integer\n- exp*: integer\n- (không nhận trường khác)\n### LoginResult\n- accessToken*: →jwt\n- expiresAt*: →time\n- refreshToken: →rawToken\n- refreshExpiresAt: →time\n- user*: →UserSummary\n- mustChangePassword*: boolean\n- (không nhận trường khác)\n### MeResult\n- user*: →UserSummary\n- role*: →roleKey\n- tenant*: {id, code, name}\n- permissions*: [→permissionKey]\n- mustChangePassword*: boolean\n- sessions*: integer\n- (không nhận trường khác)\n### SessionInfo\n- id*: →id\n- createdAt*: →time\n- lastUsedAt*: →time\n- expiresAt*: →time\n- current: boolean\n- userAgent: string\n- ipPrefix: string /^([0-9]{1,3}\\.){3}\\*$|^([0-9a-f]{4}:){4}:/64$/\n- (không nhận trường khác)\n### AcceptedResult\n- accepted*: =true\n- (không nhận trường khác)\n### InviteInspect\n- tenantName*: string\n- email*: →email\n- invitedBy*: string\n- role*: string\n- (không nhận trường khác)\n### PasswordPolicy\n- minLength*: integer\n- maxLength*: =128\n- blockCommon*: =true\n- blockSameAsEmail*: =true\n- blockSameAsTenant*: =true\n- compositionRules*: =false\n- (không nhận trường khác)\n### PasswordWeakDetails\n- reason*: =\"AUTH_PASSWORD_WEAK\"\n- rule*: enum(\"length_min\"|\"length_max\"|\"same_as_email\"|\"same_as_tenant\"|\"common\")\n- minLength: integer\n- (không nhận trường khác)\n### AuthSettings\n- bizcity.auth.self_signup: enum(\"off\"|\"request\"|\"open\")\n- bizcity.auth.self_signup_role: →roleKey\n- bizcity.auth.self_signup_domains: [string /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/]\n- bizcity.auth.invite_ttl_hours: integer\n- bizcity.auth.password_min_length: integer\n- bizcity.auth.lockout_threshold: integer\n- (không nhận trường khác)\n### RoleHistoryItem\n- id*: →id\n- at*: →time\n- kind*: enum(\"assigned\"|\"revoked\"|\"rule_added\"|\"rule_removed\"|\"role_created\"|\"role_updated\"|\"role_archived\"|\"primary_role_changed\")\n- source*: enum(\"user_role_assignments\"|\"tenant_role_rules\"|\"audit_logs\")\n- actor*: {kind, id, name}\n- userId: →id\n- role: →roleKey\n- previousRole: →roleKey\n- scope: {type, id}\n- purpose: enum(\"operate\"|\"approve\"|\"report\"|\"export\")\n- validFrom: →time\n- validTo: →time\n- permission: string /^[a-z][a-z0-9-]*:([a-z0-9*][a-z0-9-]*|\\*)$|^\\*$/\n- effect: enum(\"allow\"|\"deny\")\n- reason: string\n- receipt: string\n- (không nhận trường khác)\n### AuthErrorDetails\n- reason*: enum(\"AUTH_INVALID_CREDENTIALS\"|\"AUTH_ACCOUNT_DISABLED\"|\"AUTH_TEMPORARILY_LOCKED\"|\"AUTH_THROTTLED\"|\"AUTH_SESSION_REVOKED\"|\"AUTH_REFRESH_REUSED\"|\"AUTH_TOKEN_INVALID\"|\"AUTH_PASSWORD_WEAK\"|…+5)\n- retryAfter: integer\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:users/authz-manifest",
+      "id": "users/authz-manifest",
+      "path": "schema/users/authz-manifest.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/users/authz-manifest.schema.json",
+      "source_digest": "sha256:ac256e9f2b65d20087d81115d256bd2c6ec886f4090dc2f6ce24ef0053c9b08d",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 61,
+        "essence": 242,
+        "context": 910
+      },
+      "card": "# bizcity_authz_manifest@1 — bizcity.authz.json: quyền, vai, phạm vi khoá API, user meta, cài đặt của một app (hợp đồng)\nhttps://bizcity.vn/schema/users/authz-manifest.schema.json · gốc: object · 1 $defs: permissionKey\n",
+      "essence": "# bizcity_authz_manifest@1 — bizcity.authz.json: quyền, vai, phạm vi khoá API, user meta, cài đặt của một app (hợp đồng)\nhttps://bizcity.vn/schema/users/authz-manifest.schema.json · gốc: object · 1 $defs: permissionKey\n[2026-11-25 10:34 AM Johnny Chu - Chu Hoàng Anh] USERS-1 — khuôn chung người dùng · vai · phân quyền (BIZCITY-USERS-ROLES-v1.md §3). Sinh bằng authzManifest() của @bizcity/platform; plugin WordPress viết tay. Luật chéo (vai trỏ quyền có thật, phạm vi khoá không có quyền rủi ro cao…) ở tools/users-check.mjs.\n## Gốc (* = bắt buộc)\n### gốc\n- schema*: =\"bizcity_authz_manifest@1\"\n- app*: string /^[a-z][a-z0-9-]{1,40}$/\n- core_permissions: [→permissionKey]\n- permissions*: [object]\n- roles*: [object]\n- api_scopes: object\n- user_meta: [object]\n- settings: [object]\n- (không nhận trường khác)\n## $defs\n### permissionKey\n- string /^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$/\n"
+    },
+    {
+      "ref": "hoanganh8389/bizcity-platform:verification-run/verification-run",
+      "id": "verification-run/verification-run",
+      "path": "schema/verification-run/verification-run.schema.json",
+      "scope": "content",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/verification-run/verification-run.schema.json",
+      "source_digest": "sha256:0e7b9d1f35d6bf5db2b8b5d26aea9329ff26df52f9e13595982c5a8878b031a4",
+      "trust": {
+        "declared_by": "source-repo",
+        "verification": null
+      },
+      "tokens": {
+        "card": 78,
+        "essence": 1138,
+        "context": 4195
+      },
+      "card": "# bizcity_verification_run@1 — một lượt kiểm chứng (Evidence Ledger, máy đọc) (hợp đồng)\nhttps://bizcity.vn/schema/verification-run/verification-run.schema.json · gốc: run · 23 $defs: schemaId, runId, slug, dateTime, sha256, commit, text, count, relPath, status, scope, source, …+11\n",
+      "essence": "# bizcity_verification_run@1 — một lượt kiểm chứng (Evidence Ledger, máy đọc) (hợp đồng)\nhttps://bizcity.vn/schema/verification-run/verification-run.schema.json · gốc: run · 23 $defs: schemaId, runId, slug, dateTime, sha256, commit, text, count, relPath, status, scope, source, …+11\n[2026-12-07 Johnny Chu - Chu Hoàng Anh] VR-01 — hình JSON của manifest một lượt chạy trong BIZCITY-VERIFICATION-RUN-v1.md §2. Chỉ dùng từ khoá mà tools/lib/json-schema.mjs hỗ trợ (không if/then: luật có điều kiện viết bằng anyOf). Luật không diễn đạt được bằng schema (R-VR-6…10) do bộ kiểm tools/verification-run-check.mjs thực hiện. Trường có thể chưa biết (started_at, finished_at, duration_ms, exit_code, reason, counts, source.*) được phép vắng: vắng ≡ chưa biết (R-VR-2), không bao giờ suy thành 0 / PASS.\n## Gốc (* = bắt buộc)\n### run\n- schema*: →schemaId\n- run_id*: →runId\n- repo*: →slug\n- app_id: anyOf(→slug, null)\n- scope*: →scope\n- kind*: enum(\"test\"|\"checker\"|\"trust\"|\"benchmark\"|\"conformance\"|\"smoke\"|\"acceptance\"|\"recovery\")\n- runner*: string /^[a-z@][a-z0-9@/._:-]{1,80}$/\n- runner_version: string|null\n- source*: →source\n- recipe*: →recipe\n- environment*: →environment\n- started_at: anyOf(→dateTime, null)\n- finished_at: anyOf(→dateTime, null)\n- duration_ms: anyOf(→count, null)\n- status*: →status\n- exit_code: integer|null\n- reason: anyOf(→reason, null)\n- counts: anyOf(→counts, null)\n- metrics*: [→metric]\n- artifacts*: [→artifact]\n- relations*: →relations\n- provenance*: →provenance\n- (không nhận trường khác)\n## $defs\n### schemaId\n- =\"bizcity_verification_run@1\"\n### runId\n- string /^[0-9]{8}T[0-9]{9}Z-[0-9a-f]{16}$/\n### slug\n- string /^[a-z][a-z0-9-]{1,49}$/\n### dateTime\n- string /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?Z$/\n### sha256\n- string /^sha256:[0-9a-f]{64}$/\n### commit\n- string /^[0-9a-f]{40}$/\n### text\n- string\n### count\n- integer\n### relPath\n- string /^(?![/\\\\])(?![A-Za-z]:)(?!.*(^|[/\\\\])\\.\\.([/\\\\]|$))[A-Za-z0-9._/-]{1,200}$/\n### status\n- enum(\"PASS\"|\"FAIL\"|\"SKIPPED\"|\"BLOCKED\"|\"UNKNOWN\"|\"TIMEOUT\"|\"ABORTED\"|\"ERROR\")\n### scope\n- mode*: enum(\"full\"|\"partial\")\n- name: →text\n- checks: [→text]\n- filter: string|null\n- (không nhận trường khác)\n### source\n- commit: anyOf(→commit, null)\n- dirty: boolean|null\n- source_digest: anyOf(→sha256, null)\n- lock_digest: anyOf(→sha256, null)\n- artifact_digest: anyOf(→sha256, null)\n- core_version: string|null\n- app_version: string|null\n- (không nhận trường khác)\n### recipe\n- command*: [string]\n- config_digest: anyOf(→sha256, null)\n- test_digest: anyOf(→sha256, null)\n- fixture_digest: anyOf(→sha256, null)\n- missing: [→text]\n- (không nhận trường khác)\n### environment\n- type*: enum(\"local\"|\"ci\")\n- os: string|null\n- arch: string|null\n- runtime: string|null\n- db_engine: string|null\n- db_version: string|null\n- profile: string|null\n- machine_class: string|null\n- workload: string|null\n- (không nhận trường khác)\n### reason\n- code*: string /^[A-Z][A-Z0-9_]{2,60}$/\n- message: →text\n- (không nhận trường khác)\n### counts\n- level*: enum(\"case\"|\"file\"|\"suite\"|\"check\")\n- total*: →count\n- passed*: →count\n- failed*: →count\n- skipped*: →count\n- todo: →count\n- cancelled: →count\n- (không nhận trường khác)\n### metric\n- key*: string /^[a-z][a-zA-Z0-9_.:-]{1,80}$/\n- value*: number|null\n- unit*: string /^[a-zA-Z%/_]{1,16}$/\n- direction*: enum(\"higher\"|\"lower\"|\"bounded\")\n- profile: string|null\n- sample_count: anyOf(→count, null)\n- stats: object\n- (không nhận trường khác)\n### artifact\n- path*: →relPath\n- media_type*: string /^[a-z]+/[a-z0-9.+-]+$/\n- sha256*: →sha256\n- bytes*: →count\n- visibility*: enum(\"private\"|\"internal\"|\"public\")\n- availability*: enum(\"present\"|\"expired\"|\"deleted\")\n- (không nhận trường khác)\n### relations\n- parent_run_id: anyOf(→runId, null)\n- retry_of: anyOf(→runId, null)\n- comparison_run_id: anyOf(→runId, null)\n- supersedes: anyOf(→runId, null)\n- failure_refs: [string /^[A-Za-z][A-Za-z0-9-]{0,20}-[0-9]{1,5}$/]\n- capability_refs: [string /^cll:[0-9]{4,}$/]\n- (không nhận trường khác)\n### provenance\n- type*: enum(\"machine\"|\"manual\"|\"imported\")\n- tool*: string /^[a-z@][a-z0-9@/._-]{1,80}$/\n- tool_version*: string\n- ci_run_ref: string|null\n- (không nhận trường khác)\n### passNeedsProof\n- anyOf(object, object)\n### failNeedsReason\n- anyOf(object, object)\n"
+    }
+  ]
+}
