@@ -3,7 +3,7 @@
 <!-- [2026-12-15 03:19 PM Johnny Chu - Chu Hoàng Anh] MAT-14 — mở theo đề bài "Open Neuralese — Native Silk Integration" của chủ (15/12/2026) -->
 
 > **Nguồn yêu cầu:** `OPEN-NEURALESE-NATIVE-SILK-INTEGRATION.md` (đề bài của chủ, 15/12/2026; không chép vào repo). Định hướng chủ đã đồng ý; chi tiết là đề xuất.
-> **Chuẩn:** [`open_neuralese@1`](../../standard/OPEN-NEURALESE-v1.md) (nháp) · **Nơi đặt mã:** [ADR-0007](../../adr/ADR-0007-open-neuralese-o-platform.md) (đề xuất, chờ chủ) · **Bằng chứng:** [`ledger/neuralese/`](../../../ledger/neuralese/)
+> **Chuẩn:** [`open_neuralese@1`](../../standard/OPEN-NEURALESE-v1.md) (nháp) · **Nơi đặt mã:** [ADR-0007](../../adr/ADR-0007-open-neuralese-o-platform.md) (chấp nhận 2026-12-15) · **Bằng chứng:** [`ledger/neuralese/`](../../../ledger/neuralese/)
 > **Trạng thái:** ◐ — ON-00 xong; ON-01, ON-02 ĐẠT; ON-03, ON-04 PARTIAL; ON-05…ON-08 chưa làm hoặc bị chặn (§3).
 
 ## 1. ON-00 — hiện trạng (đọc `origin/main` ngày 15/12/2026)
@@ -38,7 +38,7 @@ Số 11 sợi khác số 8 của đợt công bố đầu ([30 §6g](30-SILK-THR
 
 ### 1c. Nơi đặt mã
 
-Đề bài muốn OpenSilk sở hữu engine. Mọi mã Silk đang ở bizcity-platform (không phụ thuộc npm); thêm package vào open-silk cần ADR, lockfile và chuỗi build do lane R giữ, và vẫn phải chép lại parser. Theo lối thoát §5.1 của đề bài: [ADR-0007](../../adr/ADR-0007-open-neuralese-o-platform.md) giữ **một bản** ở bizcity-platform, ghi điều kiện chuyển. **Chờ chủ duyệt.**
+Đề bài muốn OpenSilk sở hữu engine. Mọi mã Silk đang ở bizcity-platform (không phụ thuộc npm); thêm package vào open-silk cần ADR, lockfile và chuỗi build do lane R giữ, và vẫn phải chép lại parser. Theo lối thoát §5.1 của đề bài: [ADR-0007](../../adr/ADR-0007-open-neuralese-o-platform.md) giữ **một bản** ở bizcity-platform, ghi điều kiện chuyển. **Chủ duyệt 2026-12-15.** <!-- [2026-12-15 03:25 PM Johnny Chu - Chu Hoàng Anh] MAT-14 — chủ duyệt 2026-12-15 -->
 
 ## 2. Tiêu chí ON-C ↔ ca kiểm
 
@@ -64,7 +64,7 @@ Số 11 sợi khác số 8 của đợt công bố đầu ([30 §6g](30-SILK-THR
 
 | Phase | Kết quả | Trạng thái | Việc còn / chặn |
 |---|---|---|---|
-| ON-00 | §1, ADR-0007 | **ĐẠT** (ADR chờ chủ) | chủ duyệt nơi đặt mã |
+| ON-00 | §1, ADR-0007 | **ĐẠT** | ADR chủ duyệt 2026-12-15 |
 | ON-01 | chuẩn, schema, khối mô tả, hồ sơ 7 loại | **ĐẠT** | — |
 | ON-02 | `silk-neuralese.mjs`, `project`, SILK-11, 24 ca mới (101 → 125) | **ĐẠT** | — |
 | ON-03 | CLI trong `silk.mjs` | **PARTIAL** | dời ghim bizcity-platform ở bốn kit + skill: chờ cùng đợt dời ghim kế tiếp (luật "dời ghim thì dời cả năm skill") |
@@ -101,6 +101,8 @@ Danh mục `docs/standard/metrics/opensilk-agent-adoption.json` giữ mục tiê
 **Đọc đúng số:** mức giảm 51 % so với cả tệp `show essence` đã đạt sẵn (49 %); Neuralese thêm khoảng 4 %. Đây là số token ước lượng trên tệp, không phải token của một phiên agent, và không nói gì về đúng / sai hay chi phí của việc.
 
 ## 6. Câu hỏi cho chủ
+
+Chủ trả lời 2026-12-15: "duyệt, merge và tiếp" ⇒ Q-ON-1 duyệt; Q-ON-2…4 theo cột đề xuất. <!-- [2026-12-15 03:25 PM Johnny Chu - Chu Hoàng Anh] MAT-14 — chủ duyệt 2026-12-15 -->
 
 | Mã | Câu | Đề xuất |
 |---|---|---|

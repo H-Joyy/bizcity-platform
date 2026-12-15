@@ -2,7 +2,7 @@
 
 <!-- [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-00 -->
 
-**Trạng thái:** **Đề xuất** — chờ chủ duyệt (lệch §5.1 của đề bài, xem Hệ quả) · **Ngày:** 2026-12-15 · **Mức:** K1 · **Phase:** [PHASE-007 · 34](../phases/PHASE-007-ECOSYSTEM-MATURITY/34-OPEN-NEURALESE.md)
+**Trạng thái:** **Chấp nhận** — chủ duyệt 2026-12-15 (Q-ON-1) <!-- [2026-12-15 03:25 PM Johnny Chu - Chu Hoàng Anh] MAT-14 — chủ duyệt 2026-12-15 --> · **Ngày:** 2026-12-15 · **Mức:** K1 · **Phase:** [PHASE-007 · 34](../phases/PHASE-007-ECOSYSTEM-MATURITY/34-OPEN-NEURALESE.md)
 
 ## Bối cảnh
 
@@ -32,6 +32,6 @@ Kiểm kê ON-00 (đọc `origin/main` ngày 15/12/2026):
 
 ## Hệ quả
 
-- Đề bài nói "OpenSilk sở hữu"; ADR này giữ chủ sở hữu tạm là bizcity-platform. **Chủ cần duyệt** hoặc chỉ định lane nhận việc chuyển.
+- Đề bài nói "OpenSilk sở hữu"; ADR này giữ chủ sở hữu tạm là bizcity-platform. Chủ đã duyệt 2026-12-15; việc chuyển cần lane R nhận khi đủ điều kiện ở Quyết định 5.
 - Repo nghiệp vụ không phải đổi gì; khối `neuralese:` là tuỳ chọn.
 - Kit nào ghim bizcity-platform chỉ có lệnh `project` khi dời ghim.
