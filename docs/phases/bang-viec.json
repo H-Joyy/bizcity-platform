@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_task_board@1",
-  "generated": "2026-12-15T07:03:48.083Z",
+  "generated": "2026-12-15T11:01:02.707Z",
   "phases": [
     {
       "name": "PHASE-001-LUONG-DON-CRM-POS-KE-TOAN",
@@ -732,15 +732,15 @@
         },
         {
           "id": "LINT-08",
-          "group": "Chưa làm",
-          "text": "open-cake, open-kiot nhận chuẩn khi có người làm tiếp ở repo đó",
+          "group": "Đang làm / có mã",
+          "text": "open-cake, open-kiot nhận chuẩn: chính sách về repo, sổ nợ rỗng, Lint chạy trong pnpm test. open-cake #49 merged; open-kiot #41 chờ chủ merge (open-kiot chỉ merge PR chủ chỉ định) <!-- [2026-12-15 06:40 PM Johnny Chu - Chu Hoàng Anh] LINT-17 -->",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
           "line": 17
         },
         {
           "id": "LINT-09",
           "group": "Đang làm / có mã",
-          "text": "Đồng bộ khối AGENTS: open-silk, open-ketoan xong; open-cake, open-kiot chưa <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-09 -->",
+          "text": "Đồng bộ khối AGENTS: open-silk, open-ketoan xong; open-cake xong (#49), open-kiot trong #41 — agents-block --repo ĐẠT cả hai <!-- [2026-12-14 10:35 PM Johnny Chu - Chu Hoàng Anh] LINT-09 · [2026-12-15 06:40 PM Johnny Chu - Chu Hoàng Anh] LINT-17 -->",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
           "line": 18
         },
@@ -752,18 +752,39 @@
           "line": 19
         },
         {
+          "id": "LINT-13",
+          "group": "Xong",
+          "text": "Lint tự chạy ở open-silk: bước của pnpm test (kiem-lint --in-test, open-silk #724) <!-- [2026-12-15 06:40 PM Johnny Chu - Chu Hoàng Anh] LINT-17 -->",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 20
+        },
+        {
+          "id": "LINT-14",
+          "group": "Xong",
+          "text": "Lint tự chạy ở open-ketoan: bước chỉ báo trong hook pre-push, npm run lint:opensilk quét cả repo (giữ chỗ #1866, mã #1867) <!-- [2026-12-15 06:40 PM Johnny Chu - Chu Hoàng Anh] LINT-17 -->",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 21
+        },
+        {
+          "id": "LINT-17",
+          "group": "Xong",
+          "text": "Lượt quét thật ngày 15/12 trên main cả bốn repo, không đệm, ghi sổ + bảng điểm: open-ketoan 2350 tệp, open-silk 824, open-cake 199, open-kiot 50 (nhánh #41); 0 phát hiện; LINT-004 còn 1 / 2 / 8 lệnh ghi trên bảng chưa biết ở ketoan / silk / cake <!-- [2026-12-15 06:40 PM Johnny Chu - Chu Hoàng Anh] LINT-17 -->",
+          "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
+          "line": 22
+        },
+        {
           "id": "LINT-10",
           "group": "Bị chặn",
           "text": "Lượt semantic thật đầu tiên: chủ chọn provider, cho phép gửi mã, đặt hạn mức",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
-          "line": 20
+          "line": 23
         },
         {
           "id": "LINT-11",
           "group": "Bị chặn",
           "text": "Người rà độc lập gán nhãn; đủ điều kiện mới đề nghị nâng nấc",
           "file": "docs/phases/PHASE-010-LINT/CHECKLIST.md",
-          "line": 21
+          "line": 24
         }
       ]
     }

@@ -1,0 +1,201 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "run_id": "20261215T110035119Z-891f3046826429ff",
+  "repo": "open-kiot",
+  "app_id": null,
+  "scope": {
+    "mode": "full",
+    "name": "lint",
+    "checks": [
+      "LINT-001@0.2.0",
+      "LINT-002@0.1.0",
+      "LINT-003@0.1.0",
+      "LINT-004@0.2.0",
+      "LINT-005@0.1.0"
+    ],
+    "filter": null
+  },
+  "kind": "checker",
+  "runner": "bizcity-platform/lint",
+  "runner_version": "1.0.0",
+  "source": {
+    "commit": "aa2b8d278308f759bbe291b0b5096c51698e287d",
+    "dirty": false,
+    "source_digest": null,
+    "lock_digest": null,
+    "artifact_digest": null,
+    "core_version": null,
+    "app_version": null
+  },
+  "recipe": {
+    "command": [
+      "node",
+      "bizcity-platform/tools/lint.mjs",
+      "record",
+      "--repo",
+      "."
+    ],
+    "config_digest": "sha256:7026c1f63d9246e6b5be450014890687f02a4f2c354747113c1fe0eb7e7275e7",
+    "test_digest": null,
+    "fixture_digest": null,
+    "missing": [
+      "source_digest",
+      "lock_digest"
+    ]
+  },
+  "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node 24.15.0",
+    "db_engine": null,
+    "db_version": null,
+    "profile": null,
+    "machine_class": null,
+    "workload": null
+  },
+  "started_at": "2026-12-15T11:00:35.119Z",
+  "finished_at": "2026-12-15T11:00:35.340Z",
+  "duration_ms": 221,
+  "status": "PASS",
+  "exit_code": 0,
+  "reason": null,
+  "counts": null,
+  "metrics": [
+    {
+      "key": "lint.files",
+      "value": 50,
+      "unit": "count",
+      "direction": "higher"
+    },
+    {
+      "key": "lint.findings",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.new",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.retired",
+      "value": 0,
+      "unit": "count",
+      "direction": "higher"
+    },
+    {
+      "key": "lint.excepted",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.cache.hit",
+      "value": 0,
+      "unit": "count",
+      "direction": "higher"
+    },
+    {
+      "key": "lint.cache.miss",
+      "value": 155,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.semantic.calls",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.semantic.tokens",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.LINT-001.findings",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.LINT-001.new",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.LINT-002.findings",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.LINT-002.new",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.LINT-003.findings",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.LINT-003.new",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.LINT-004.findings",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.LINT-004.new",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.LINT-005.findings",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.LINT-005.new",
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    {
+      "key": "lint.LINT-004.predicate",
+      "value": 2,
+      "unit": "count",
+      "direction": "bounded"
+    }
+  ],
+  "artifacts": [],
+  "relations": {
+    "parent_run_id": null,
+    "retry_of": null,
+    "comparison_run_id": null,
+    "supersedes": null,
+    "failure_refs": [],
+    "capability_refs": []
+  },
+  "provenance": {
+    "type": "machine",
+    "tool": "bizcity-platform/lint",
+    "tool_version": "1.0.0",
+    "ci_run_ref": null
+  }
+}
