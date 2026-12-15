@@ -95,7 +95,31 @@ const ruleRowCount = (sec) => (sec ? bodyOf(sec).split('\n').filter((l) => /^\|\
  * @param text nội dung tệp · opts.path đường dẫn trong repo · opts.level card|core|context · opts.budget trần token (tuỳ chọn)
  *        opts.docCommit commit chứa chính tệp sợi (nếu biết) · opts.stale kết quả `silk.mjs stale` cho sợi này (nếu đã chạy)
  */
-export function projectSilk(text, { path = null, level = 'essence', budget = null, docCommit = null, stale = null } = {}) {
+// [2026-12-15 09:39 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC — Silk Composition: nạp bất biến (loại invariant) từ các sợi mà sợi này requires / extends / composed_of, bắc cầu tới COMPOSE_DEPTH tầng.
+//   related(id) ⇒ văn bản tệp sợi cùng repo, hoặc null (không có / chưa được phép nạp). Chỉ sợi cùng repo (id không có ':'); vòng quan hệ không lặp vô hạn.
+//   Không có related ⇒ không nạp gì (phép chiếu giữ như cũ). Sợi không nạp được ghi vào warnings, không chép chữ của nó.
+export const COMPOSE = ['requires', 'extends', 'composed_of'];
+export const COMPOSE_DEPTH = 3;
+export function composeInvariants(meta, related) {
+  const inherited = [], missing = [];
+  if (typeof related !== 'function') return { inherited, missing };
+  const seen = new Set([meta.id]);
+  let frontier = COMPOSE.flatMap((r) => list(meta[r]));
+  for (let d = 0; d < COMPOSE_DEPTH && frontier.length; d++) {
+    const next = [];
+    for (const id of [...new Set(frontier)].filter((x) => !String(x).includes(':')).sort()) {
+      if (seen.has(id)) continue; seen.add(id);
+      const text = related(id); const s = text ? parse(lf(text)) : null;
+      if (!s || s.meta.id !== id) { missing.push(id); continue; }
+      for (const r of contentOf(s.meta, s.body).rules) if (r.type === 'invariant') inherited.push({ from: id, id: r.id, text: r.text });
+      next.push(...COMPOSE.flatMap((k) => list(s.meta[k])));
+    }
+    frontier = next;
+  }
+  return { inherited, missing };
+}
+
+export function projectSilk(text, { path = null, level = 'essence', budget = null, docCommit = null, stale = null, related = null } = {}) {
   if (level === 'core') level = 'essence';
   if (!LEVELS[level]) return { status: 'INVALID', errors: [`level phải là ${Object.keys(LEVELS).join(' | ')}`] };
   const s = parse(lf(text));
@@ -106,6 +130,7 @@ export function projectSilk(text, { path = null, level = 'essence', budget = nul
   const all = sections(s.body);
   const get = (k) => all.find((x) => SEC[k].test(x.head));
   const content = contentOf(m, s.body);
+  const comp = composeInvariants(m, related); // [2026-12-15 09:39 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC
   const rulesSec = get('rules');
   const truncated = ruleRowCount(rulesSec) > content.rules.length;
   const exceptions = [...content.rules.filter((r) => r.type === 'exception').map((r) => r.id), ...(get('exceptions') ? items(bodyOf(get('exceptions'))) : [])];
@@ -137,8 +162,8 @@ export function projectSilk(text, { path = null, level = 'essence', budget = nul
       freshness: stale === null ? 'unknown' : (stale.length ? 'stale' : 'fresh'), stale_sources: stale ?? [],
     },
     constraints: {
-      rule_ids: content.rules.map((r) => r.id), invariants: content.rules.filter((r) => r.type === 'invariant').map((r) => r.id),
-      exceptions, warnings: content.warnings,
+      rule_ids: content.rules.map((r) => r.id), invariants: [...content.rules.filter((r) => r.type === 'invariant').map((r) => r.id), ...comp.inherited.map((x) => `${x.from}#${x.id}`)],
+      exceptions, warnings: [...content.warnings, ...comp.missing.map((id) => `không nạp được bất biến của "${id}" (không có trong repo, hoặc chưa được phép chia sẻ)`)],
     },
     access: { sharing: m.sharing ?? null, consent_ref: list(m.consent_ref) },
     descriptor: desc ? { present: true, errors: descErrors.map((e) => e.code) } : { present: false, errors: [] },
@@ -146,7 +171,7 @@ export function projectSilk(text, { path = null, level = 'essence', budget = nul
 
   const omitted = level === 'context' ? [] : all.map((x) => x.head).filter((h) => level === 'card' || !ESSENCE.test(h));
   const errors = [...descErrors.map((e) => `${e.code} ${e.msg}`), ...(truncated ? ['bảng quy tắc dài hơn phần đọc được: phép chiếu cốt lõi không đầy đủ'] : [])];
-  return deliver(envelope, { card: renderCard(m), essence: renderCore(m, all, content, get), context: lf(text) }, { level, budget, errors, omitted, partial: truncated && level !== 'context' });
+  return deliver(envelope, { card: renderCard(m), essence: renderCore(m, all, content, get) + inheritedBlock(m, comp.inherited), context: lf(text) }, { level, budget, errors, omitted, partial: truncated && level !== 'context' });
 }
 
 /**
@@ -267,6 +292,13 @@ function renderCard(m) {
 }
 
 /** L1 dạng gọn: toàn bộ quy tắc (mã · loại · chữ · nguồn), mọi mục cốt lõi, không giới hạn số dòng. */
+// [2026-12-15 09:39 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC — mục bất biến kế thừa ở cuối essence; không có thì không thêm gì (sợi không quan hệ giữ nguyên từng byte)
+function inheritedBlock(m, inherited) {
+  if (!inherited.length) return '';
+  const head = m.language === 'en' ? '## Inherited invariants (loaded from referenced silks)' : '## Bất biến kế thừa (tự nạp từ sợi được dẫn)';
+  return [head, ...inherited.map((x) => `- ${x.from} ${x.id}: ${x.text}`)].join('\n') + '\n';
+}
+
 function renderCore(m, all, content, get) {
   const out = [renderCard(m).trimEnd()];
   for (const sec of all) {
@@ -289,6 +321,23 @@ export function neuraleseSelfTest(want) {
   const doc = (extraFm = '', body = '') => `---\nsilk: bizcity_silk_thread@1\nid: pricing.demo\ntitle: Giá demo\nintent: tính giá demo\nversion: 0.1.0\nlanguage: vi\nrepo: o/r\ncommit: ${sha}\nupdated: 2026-12-15\norigin: native\nspec: proposed\nimplementation: spec-only\nverification: none\nacceptance: not-recorded\nsharing: repo\n${extraFm}---\n\n## Ý định\nGiá.\n\n## Quy tắc hiện hành\n\n| ID | Loại | Quy tắc | Nguồn |\n|---|---|---|---|\n| R01 | policy | làm tròn 500 | \`docs/a.md\` |\n| R02 | invariant | không ghi đè bảng khác | \`docs/a.md\` |\n| R03 | exception | thiếu giá vốn thì giữ giá cũ | \`docs/a.md\` |\n\n## Chưa quyết\n\nQ1 thuế · Q2 giá vốn.\n\n## Mâu thuẫn chưa giải\n\n- Giá gồm thuế hay chưa.\n- Hai công thức.\n\n## Lịch sử\n\n- 0.1.0 tạo.\n${body}\n## Nguồn\n\n- \`docs/a.md\`\n`;
   const v1 = doc();
   const p = projectSilk(v1, { path: 'docs/silk/pricing.demo.silk.md' });
+  // [2026-12-15 09:40 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC — Silk Composition: bất biến của sợi được dẫn, bắc cầu 3 tầng, không vòng, không nạp policy, sợi thiếu ⇒ cảnh báo
+  { const mk = (id, fm = '') => doc(fm).split('pricing.demo').join(id);
+    const bank = { 'sc.a': mk('sc.a', 'requires: [sc.b]\n'), 'sc.b': mk('sc.b', 'extends: [sc.c]\n'), 'sc.c': mk('sc.c', 'composed_of: [sc.d]\n'), 'sc.d': mk('sc.d', 'requires: [sc.e]\n'), 'sc.e': mk('sc.e') };
+    const rel = (id) => bank[id] ?? null;
+    const pa = projectSilk(bank['sc.a'], { related: rel });
+    want('SC-1 nạp bất biến qua requires / extends / composed_of, bắc cầu đúng 3 tầng, không nạp policy', pa.status === 'OK' && pa.constraints.invariants.join() === 'R02,sc.b#R02,sc.c#R02,sc.d#R02'
+      && pa.payload.includes('## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- sc.b R02: không ghi đè bảng khác') && !pa.payload.includes('sc.e R02') && !pa.constraints.invariants.some((x) => x.endsWith('#R01')));
+    const cyc = { 'sc.a': mk('sc.a', 'requires: [sc.b]\n'), 'sc.b': mk('sc.b', 'requires: [sc.a]\n') };
+    want('SC-2 vòng quan hệ: dừng, không tự nạp chính mình', projectSilk(cyc['sc.a'], { related: (id) => cyc[id] ?? null }).constraints.invariants.join() === 'R02,sc.b#R02');
+    const miss = projectSilk(mk('sc.a', 'requires: [sc.khong-co, o/r2:sc.ngoai]\n'), { related: rel });
+    want('SC-3 sợi thiếu ⇒ cảnh báo, không bịa; quan hệ sang repo khác không nạp', miss.constraints.invariants.join() === 'R02' && miss.constraints.warnings.some((w) => w.includes('"sc.khong-co"')) && !miss.constraints.warnings.some((w) => w.includes('sc.ngoai')));
+    want('SC-4 không truyền related, hoặc sợi không quan hệ: phép chiếu giữ nguyên từng byte', JSON.stringify(projectSilk(bank['sc.a'])) === JSON.stringify(projectSilk(bank['sc.a'], { related: null })) && JSON.stringify(projectSilk(bank['sc.e'], { related: rel })) === JSON.stringify(projectSilk(bank['sc.e'])) && !projectSilk(bank['sc.a']).payload.includes('kế thừa'));
+    want('SC-5 khớp schema phong bì ở mọi mức khi có bất biến kế thừa', ['card', 'essence', 'context'].every((level) => checkEnvelope(projectSilk(bank['sc.a'], { level, related: rel })).length === 0));
+    const li = libraryItem(bank['sc.a'], { path: 'docs/silk/sc.a.silk.md', sha, scope: 'content', schema: LIBRARY_SCHEMA_2, related: rel }).item;
+    const lc = libraryItem(bank['sc.a'], { path: 'docs/silk/sc.a.silk.md', sha, scope: 'card', schema: LIBRARY_SCHEMA_2, related: rel }).item;
+    want('SC-6 thư viện: essence có bất biến kế thừa, constraints giữ mã của chính sợi, mục qua checkLibrary; thẻ-only không nạp', li.essence.includes('sc.b R02') && li.constraints.invariants.join() === 'R02'
+      && checkLibrary({ schema_version: LIBRARY_SCHEMA_2, source_sha: sha, repo: 'o/r', items: [li] }).length === 0 && !JSON.stringify(lc).includes('sc.b R02')); }
   want('ON-C01 sợi v1 không có khối neuralese vẫn chiếu', p.status === 'OK' && p.descriptor.present === false);
   want('ON-C01 parser v1 bỏ qua khối lồng', parse(doc('neuralese:\n  schema: open_neuralese@1\n  concepts: [a-b]\n')).meta.id === 'pricing.demo');
   want('ON-C02 khớp schema ở mọi mức và khi thiếu ngân sách', ['card', 'essence', 'context'].every((level) => checkEnvelope(projectSilk(v1, { path: 'docs/silk/pricing.demo.silk.md', level, docCommit: 'b'.repeat(40) })).length === 0) && checkEnvelope(projectSilk(v1, { budget: 10 })).length === 0);
@@ -365,8 +414,9 @@ export const LIBRARY_SCHEMAS = [LIBRARY_SCHEMA, LIBRARY_SCHEMA_2];
 const PIN_SILK = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/([0-9a-f]{40})\/([\w./-]+\.silk\.md)$/;
 
 /** Một mục thư viện từ tệp sợi. `scope` = 'content' (đồng ý nội dung) | 'card'. Thẻ-only: không có chữ quy tắc, câu mở, mâu thuẫn. */
-export function libraryItem(text, { path, sha, scope, schema = LIBRARY_SCHEMA }) {
-  const p = projectSilk(text, { path, level: scope === 'content' ? 'essence' : 'card', docCommit: sha });
+export function libraryItem(text, { path, sha, scope, schema = LIBRARY_SCHEMA, related = null }) {
+  // [2026-12-15 09:39 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC — related chỉ dùng khi chia sẻ nội dung; mã bất biến kế thừa (sợi#R01) ở trong essence, constraints giữ mã của chính sợi
+  const p = projectSilk(text, { path, level: scope === 'content' ? 'essence' : 'card', docCommit: sha, related: scope === 'content' ? related : null });
   if (p.status !== 'OK') return { ok: false, errors: p.errors };
   const t = p.delivery.tokens_by_level;
   const full = scope === 'content';
@@ -381,7 +431,7 @@ export function libraryItem(text, { path, sha, scope, schema = LIBRARY_SCHEMA })
         declared_by: 'source-repo', spec: p.trust.spec, implementation: p.trust.implementation, verification: p.trust.verification, acceptance: p.trust.acceptance,
         open_decisions: full ? p.trust.open_decisions : [], unresolved_conflicts: full ? p.trust.unresolved_conflicts.length : null,
       },
-      constraints: full ? { rule_ids: p.constraints.rule_ids, invariants: p.constraints.invariants, exceptions: p.constraints.exceptions.filter((x) => /^[A-Z]{1,3}\d{1,3}$/.test(x)) } : null,
+      constraints: full ? { rule_ids: p.constraints.rule_ids, invariants: p.constraints.invariants.filter((x) => /^[A-Z]{1,3}\d{1,3}$/.test(x)), exceptions: p.constraints.exceptions.filter((x) => /^[A-Z]{1,3}\d{1,3}$/.test(x)) } : null,
       tokens: { card: t.card, essence: full ? t.essence : null, context: t.context },
       card: renderCard(parse(lf(text)).meta), essence: full ? p.payload : null,
       ...(schema === LIBRARY_SCHEMA_2 ? { workflow: libraryWorkflow(text, { path, sha, full }) } : {}),
