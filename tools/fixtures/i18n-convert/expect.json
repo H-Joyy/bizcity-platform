@@ -1,0 +1,32 @@
+{
+ "$comment": "Kết quả mong đợi của SC-I18N-4 — đã đọc bằng mắt từng dòng trước khi ghi (I18N-08)",
+ "files": [
+  "Screen.tsx",
+  "Has.tsx",
+  "Taken.tsx"
+ ],
+ "items": {
+  "Screen.tsx": [
+   "may Screen.tsx:6 Chi nhánh → app:org.branch",
+   "may Screen.tsx:7 Đóng → ui.close",
+   "may Screen.tsx:9 Mã hàng → app:item.code",
+   "lech-chu Screen.tsx:11 MÃ HÀNG → app:item.code",
+   "nhieu-nghia Screen.tsx:12 Có",
+   "manh-cau Screen.tsx:13 Ghi chú:",
+   "may Screen.tsx:14 Tồn kho → app:stock.onhand",
+   "may Screen.tsx:15 Ghi chú → app:field.notes",
+   "chua-co-khoa Screen.tsx:16 Lọc theo nhóm",
+   "may Screen.tsx:17 Đóng → ui.close",
+   "trung-ten-t Screen.tsx:18 Đóng → ui.close",
+   "ngoai-component Screen.tsx:23 Đóng → ui.close",
+   "khong-chen-duoc Screen.tsx:24 Đóng → ui.close"
+  ],
+  "Has.tsx": [
+   "may Has.tsx:5 Chi nhánh → app:org.branch",
+   "manh-cau Has.tsx:5 Chi nhánh"
+  ],
+  "Taken.tsx": [
+   "trung-ten-t Taken.tsx:2 Đóng → ui.close"
+  ]
+ }
+}

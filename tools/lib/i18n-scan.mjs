@@ -6,7 +6,8 @@
 /** Chữ có dấu tiếng Việt — dấu hiệu chắc chắn là chữ cho người đọc. */
 export const VI = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ]/;
 const WORD = /\p{L}{2,}/u;
-const ATTRS = new Set(['title', 'placeholder', 'label', 'alt', 'aria-label', 'aria-description', 'ariaLabel', 'hint', 'description', 'subtitle', 'emptyText', 'confirmText', 'cancelText', 'okText', 'message']);
+// [2026-12-15 01:45 PM Johnny Chu - Chu Hoàng Anh] I18N-08 — xuất ATTRS cho i18n-convert dùng chung một danh sách
+export const ATTRS = new Set(['title', 'placeholder', 'label', 'alt', 'aria-label', 'aria-description', 'ariaLabel', 'hint', 'description', 'subtitle', 'emptyText', 'confirmText', 'cancelText', 'okText', 'message']);
 const META = new Set(['label', 'labels', 'title', 'subtitle', 'description', 'hint', 'placeholder', 'header', 'valueLabels', 'name', 'ten', 'nhan', 'tieuDe', 'moTa', 'goiY']);
 const FOREIGN = /^(i18next|react-i18next|react-intl|@formatjs\/|vue-i18n|@lingui\/|next-intl|typesafe-i18n|node-polyglot|rosetta)/;
 const ENGINE = new Set(['defineMessages', 'makeT', 'shellT', 'useT', 'useTranslation', 'resolveLocale', 'I18nProvider', 'createI18n', 'createTranslator', 'translate', 'loadShellCatalog']);

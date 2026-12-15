@@ -40,14 +40,14 @@ export const policyHash = (p) => sha(canon({ paths: p.paths, exclude: p.exclude,
 export const fp = (f) => sha(`${f.rule}|${f.anchor}`).slice(0, 10);
 
 // ── đo ───────────────────────────────────────────────────────────────────────────────────────
-function loadTs(repo, dir) {
+export function loadTs(repo, dir) { // [2026-12-15 01:45 PM Johnny Chu - Chu Hoàng Anh] I18N-08 — xuất cho i18n-convert dùng lại
   for (const d of [dir, repo, join(repo, '..', 'open-silk'), process.cwd()].filter(Boolean)) {
     try { return createRequire(join(resolve(d), 'package.json'))('typescript'); } catch { /* thử nơi kế */ }
   }
   return null;
 }
 
-function walk(repo, dirs) {
+export function walk(repo, dirs) {
   const out = [];
   const go = (rel) => {
     const abs = join(repo, rel);

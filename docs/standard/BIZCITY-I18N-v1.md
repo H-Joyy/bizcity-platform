@@ -152,12 +152,29 @@ Hai luật cuối chưa chặn vì lõi chưa cho cách sửa; chặn lúc này 
 
 **Giới hạn đã biết:** chữ tiếng Việt không dấu trong mã `.ts` không bị bắt; chuỗi ghép lúc chạy không nhìn thấy; chữ dành cho lập trình viên vẫn bị đếm tới khi ghi ngoại lệ.
 
+### 9b. Chuyển chữ cũ ra danh mục <!-- [2026-12-15 02:00 PM Johnny Chu - Chu Hoàng Anh] I18N-08 — công cụ chuyển chữ -->
+
+`tools/i18n-convert.mjs` dùng lại bộ quét ở trên. `plan` chỉ in; `apply` ghi tệp. Máy chỉ đổi một chỗ khi đủ ba điều:
+
+1. **Chuỗi nguyên vẹn:** phần tử chỉ có một mẩu chữ (nút, `<th>`, nhãn), hoặc thuộc tính `title`, `label`, `placeholder`… là một chuỗi.
+2. **Một nghĩa:** cụm ứng với đúng một khoá trong tệp cụm từ của repo (`--phrases`), hoặc người đã chốt trong `--map`.
+3. **Chữ `vi` giống hệt:** chữ của khoá trong danh mục đã nạp (danh mục của repo + `SHELL_CATALOGS` của lõi) trùng từng ký tự với chữ gốc, nên màn tiếng Việt không đổi.
+
+Máy thêm `const { t } = useT()` vào component (chỉ component dùng làm thẻ trong tệp hoặc được xuất, không bị gọi như hàm thường) và thêm dòng nhập `useT` (`--use-t-from`, module của app thì truyền mặt tiền của app). Chỗ còn lại được liệt kê theo lớp để người làm: nhiều nghĩa, chưa có khoá, chữ lệch, mảnh câu cạnh biểu thức, ngoài component, trùng tên `t`, và các dạng bộ quét đếm mà công cụ không xét (chữ trong biểu thức điều kiện, thuộc tính khác). Công cụ chưa đổi `toLocaleString`.
+
+```
+node ../bizcity-platform/tools/i18n-convert.mjs plan  --repo . --path <thư mục> --phrases <cụm-từ.json> [--map <tệp>] [--list <lớp>] [--out r.json]
+node ../bizcity-platform/tools/i18n-convert.mjs apply --repo . --path <thư mục> --phrases <cụm-từ.json> [--use-t-from <module>]
+```
+
+Sau `apply`: chạy kiểu, build và test của repo, thêm dấu thay đổi theo luật repo, rồi `i18n-check debt --shrink`. Mỗi phân hệ vẫn hai PR như §7: PR một chỉ đưa chữ ra danh mục.
+
 ## 10. Bánh cóc, bảng điểm, sổ bằng chứng
 
 - **Chính sách** `bizcity.i18n.json` và **sổ nợ** nằm ở repo, theo [schema](../../schema/i18n/i18n.schema.json). Dấu vân = luật + chữ, không có số dòng hay tên tệp: dời mã không sinh nợ, chép thêm chữ cũ là nợ mới.
 - **Lập sổ:** `i18n-check debt --repo . --init`, qua PR có người duyệt. **Trả nợ:** `--shrink`.
 - **Bằng chứng:** `i18n-check record` ghi một `bizcity_verification_run@1` vào [`ledger/i18n/`](../../ledger/i18n/BANG-DIEM.md). Không có khuôn sổ thứ hai. Sổ nợ chưa commit không được tính là đạt.
-- **Phép kiểm:** SC-I18N-1 (cổng: vector và đột biến), SC-I18N-2 (bộ quét trên fixture; thiếu TypeScript thì SKIP), SC-I18N-3 (bảng điểm khớp sổ).
+- **Phép kiểm:** SC-I18N-1 (cổng: vector và đột biến), SC-I18N-2 (bộ quét trên fixture; thiếu TypeScript thì SKIP), SC-I18N-3 (bảng điểm khớp sổ), SC-I18N-4 (công cụ chuyển trên fixture: kết quả đúng từng ký tự, chạy lần hai không đổi, đổi chữ `vi` một ký tự thì máy không đổi; thiếu TypeScript thì SKIP).
 
 ## 11. Chỉ dẫn cho AI Coding Agent
 
@@ -183,3 +200,4 @@ Trước khi viết một chuỗi người dùng nhìn thấy:
 ## Lịch sử
 
 - **0.1.0-draft (2026-12-14):** bản đầu.
+- **0.1.0-draft, bổ sung (2026-12-15):** §9b công cụ chuyển chữ, SC-I18N-4. Không đổi luật.
