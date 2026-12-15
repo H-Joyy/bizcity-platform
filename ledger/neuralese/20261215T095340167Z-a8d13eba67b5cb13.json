@@ -1,0 +1,138 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "repo": "bizcity-platform",
+  "app_id": null,
+  "source": {
+    "commit": "e2ca1441193efb217d8283fe338f562887285cc5",
+    "dirty": false,
+    "source_digest": "sha256:52a2b70d691b80d4e059eb7eea66c8e01668a3e42f7a6a834fa5de6ca4332db2",
+    "lock_digest": null,
+    "artifact_digest": null,
+    "core_version": "0.8.0-beta.22",
+    "app_version": null
+  },
+  "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node 24.15.0",
+    "db_engine": null,
+    "db_version": null,
+    "profile": null,
+    "machine_class": null,
+    "workload": null
+  },
+  "relations": {
+    "parent_run_id": null,
+    "retry_of": null,
+    "comparison_run_id": null,
+    "supersedes": null,
+    "failure_refs": [],
+    "capability_refs": []
+  },
+  "provenance": {
+    "type": "machine",
+    "tool": "bizcity-platform/tools/lib/silk-neuralese.mjs",
+    "tool_version": "open_neuralese@1 0.1.0",
+    "ci_run_ref": null
+  },
+  "run_id": "20261215T095340167Z-a8d13eba67b5cb13",
+  "scope": {
+    "mode": "full",
+    "name": "projectSymbol trên mọi symbol open-silk@0.8.0-beta.22: 3 mức khớp schema + thiếu ngân sách không lộ chữ ký",
+    "checks": [
+      "schema.card",
+      "schema.essence",
+      "schema.context",
+      "budget.no_leak"
+    ],
+    "filter": null
+  },
+  "kind": "test",
+  "runner": "node",
+  "runner_version": "24.15.0",
+  "recipe": {
+    "command": [
+      "node",
+      "record-on08a.mjs",
+      "<bizcity-platform>"
+    ],
+    "config_digest": null,
+    "test_digest": null,
+    "fixture_digest": "sha256:ad45e5ea78b0d3f5a222d76f8ab5dfa834b8bf3bed2e1750d0fe725da380c40e",
+    "missing": [
+      "config_digest",
+      "test_digest"
+    ]
+  },
+  "started_at": "2026-12-15T09:53:40.167Z",
+  "finished_at": "2026-12-15T09:53:41.505Z",
+  "duration_ms": 1338,
+  "status": "PASS",
+  "exit_code": 0,
+  "reason": null,
+  "counts": {
+    "level": "case",
+    "total": 13952,
+    "passed": 13952,
+    "failed": 0,
+    "skipped": 0
+  },
+  "metrics": [
+    {
+      "key": "neuralese.symbols.function",
+      "value": 2166,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "open-silk@0.8.0-beta.22 library/_agent",
+      "sample_count": 3488,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.symbols.contract",
+      "value": 1322,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "open-silk@0.8.0-beta.22 library/_agent",
+      "sample_count": 3488,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.symbols.partial",
+      "value": 1,
+      "unit": "count",
+      "direction": "lower",
+      "profile": "open-silk@0.8.0-beta.22 library/_agent",
+      "sample_count": 3488,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.tokens_est.card.total",
+      "value": 190457,
+      "unit": "tokens",
+      "direction": "lower",
+      "profile": "open-silk@0.8.0-beta.22 library/_agent",
+      "sample_count": 3488,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.tokens_est.essence.total",
+      "value": 383646,
+      "unit": "tokens",
+      "direction": "lower",
+      "profile": "open-silk@0.8.0-beta.22 library/_agent",
+      "sample_count": 3488,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.tokens_est.context.total",
+      "value": 523524,
+      "unit": "tokens",
+      "direction": "lower",
+      "profile": "open-silk@0.8.0-beta.22 library/_agent",
+      "sample_count": 3488,
+      "stats": {}
+    }
+  ],
+  "artifacts": []
+}
