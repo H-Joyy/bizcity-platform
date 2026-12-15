@@ -8,6 +8,9 @@
 
 ## [Chưa phát hành] — MAT-14 Open Neuralese
 
+<!-- [2026-12-15 09:55 PM Johnny Chu - Chu Hoàng Anh] MAT-16c -->
+- Thư viện `library/_silk/*open-ketoan*` sinh lại từ open-ketoan `322df45f1` (MAT-16c): phép chiếu có bất biến kế thừa (MAT-16b); sợi FEFO 0.3.0 và giá bán cố định 0.2.0.
+
 <!-- [2026-12-15 09:19 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 -->
 - ON-11: `neuralese-publish.mjs contracts --repo <owner/repo> --dir <clone>` ghi `library/_neuralese/contracts-<repo>.json` (`open_neuralese_contracts@1`): mọi `*.schema.json` ở commit ghim (platform 23, open-silk 1); schema sai khuôn bị bỏ và báo. Vector chung PHP/Node `contracts.vectors.json`; self-test ON-C5…C9 (C9 kiểm cả tệp thư viện thật); 5 đột biến bị bắt.
 

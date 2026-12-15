@@ -1,12 +1,12 @@
 {
   "schema_version": "open_neuralese_library@2",
-  "source_sha": "39a864178d58099ad47e6f3e53206b197dc0c7f8",
+  "source_sha": "322df45f1654e16765632bc83e969f5199861404",
   "repo": "hoanganh8389/open-ketoan",
   "items": [
     {
       "ref": "hoanganh8389/open-ketoan:accounting.debt-reconciliation",
       "id": "accounting.debt-reconciliation",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/39a864178d58099ad47e6f3e53206b197dc0c7f8/docs/silk/accounting.debt-reconciliation.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/accounting.debt-reconciliation.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -48,7 +48,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:accounting.posting-traceability",
       "id": "accounting.posting-traceability",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/39a864178d58099ad47e6f3e53206b197dc0c7f8/docs/silk/accounting.posting-traceability.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/accounting.posting-traceability.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -90,7 +90,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:catalog.combo-identity",
       "id": "catalog.combo-identity",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/39a864178d58099ad47e6f3e53206b197dc0c7f8/docs/silk/catalog.combo-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/catalog.combo-identity.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -121,17 +121,17 @@
       },
       "tokens": {
         "card": 66,
-        "essence": 346,
+        "essence": 452,
         "context": 769
       },
       "card": "# catalog.combo-identity — Định danh combo và quà tặng\nĐịnh danh combo và quà theo phiên bản, giữ nguồn quà mà không tạo thêm mặt hàng.\nspec: decided · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim 7157f5ccf\n",
-      "essence": "# catalog.combo-identity — Định danh combo và quà tặng\nĐịnh danh combo và quà theo phiên bản, giữ nguồn quà mà không tạo thêm mặt hàng.\nspec: decided · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim 7157f5ccf\n## Ý định\n- Mới có luật, ADR và hợp đồng nháp; chưa có mã cho bất kỳ quy tắc nào dưới đây.\n## Quy tắc hiện hành\nR01 combo_id không phải item_id; thành phần là mặt hàng có sẵn; không tạo mã cho bao bì hay tỷ lệ tặng — chưa có mã ⟨docs/rules/RULE-COMBO.md; docs/adr/ADR-0035-combo-identity-phan-kho-nguon-qua.md⟩\nR02 Phiên bản đã phát hành không sửa; dòng chứng từ giữ ảnh chụp combo_id@version#hash — chưa có mã ⟨docs/contracts/BIZCITY-COMBO-v1.md⟩\nR03 Ghép, tách, đổi mục đích giữ nguyên số lượng theo mặt hàng, lô, đơn vị — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\nR04 Mỗi dòng quà truy được về dòng nhập, chứng từ gốc, lô và phân bổ giá trị — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\nR05 Một sự thật kế toán: engine tồn giữ số lượng và giá trị, chỉ kernel ghi sổ — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\n## Mâu thuẫn chưa giải\n- README phase dẫn hợp đồng 0.1.0-draft; hợp đồng và luật ghi 0.2.0-draft.\n",
+      "essence": "# catalog.combo-identity — Định danh combo và quà tặng\nĐịnh danh combo và quà theo phiên bản, giữ nguồn quà mà không tạo thêm mặt hàng.\nspec: decided · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim 7157f5ccf\n## Ý định\n- Mới có luật, ADR và hợp đồng nháp; chưa có mã cho bất kỳ quy tắc nào dưới đây.\n## Quy tắc hiện hành\nR01 combo_id không phải item_id; thành phần là mặt hàng có sẵn; không tạo mã cho bao bì hay tỷ lệ tặng — chưa có mã ⟨docs/rules/RULE-COMBO.md; docs/adr/ADR-0035-combo-identity-phan-kho-nguon-qua.md⟩\nR02 Phiên bản đã phát hành không sửa; dòng chứng từ giữ ảnh chụp combo_id@version#hash — chưa có mã ⟨docs/contracts/BIZCITY-COMBO-v1.md⟩\nR03 Ghép, tách, đổi mục đích giữ nguyên số lượng theo mặt hàng, lô, đơn vị — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\nR04 Mỗi dòng quà truy được về dòng nhập, chứng từ gốc, lô và phân bổ giá trị — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\nR05 Một sự thật kế toán: engine tồn giữ số lượng và giá trị, chỉ kernel ghi sổ — chưa có mã ⟨docs/rules/RULE-COMBO.md⟩\n## Mâu thuẫn chưa giải\n- README phase dẫn hợp đồng 0.1.0-draft; hợp đồng và luật ghi 0.2.0-draft.\n## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- catalog.item-identity R01: item_id, đơn vị, ngày tạo không đổi; không xoá mặt hàng, chỉ ngừng\n- catalog.item-identity R02: Mã chỉ thêm, có ngày hiệu lực; một mã tại một ngày trỏ đúng một mặt hàng\n- catalog.item-identity R04: Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối\n",
       "workflow": null
     },
     {
       "ref": "hoanganh8389/open-ketoan:catalog.item-identity",
       "id": "catalog.item-identity",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/39a864178d58099ad47e6f3e53206b197dc0c7f8/docs/silk/catalog.item-identity.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/catalog.item-identity.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -176,15 +176,15 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fefo-picking",
       "id": "inventory.fefo-picking",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/39a864178d58099ad47e6f3e53206b197dc0c7f8/docs/silk/inventory.fefo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.fefo-picking.silk.md",
       "scope": "content",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "language": "vi",
       "intent": "Ưu tiên xuất lô hết hạn sớm trước.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:45f0cfc91f7fd751333d791d7a11959241ed8c7b30979cb0de5cf81775866774",
-      "sources_pinned_at": "b066c75ea1a472fa6cccaee21238dfeaea79918e",
+      "source_digest": "sha256:1cf593f51ae39cb4a6d5dd4ae39176f9f30c02df17734ee78acb9e14393cf9bb",
+      "sources_pinned_at": "6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb",
       "trust": {
         "declared_by": "source-repo",
         "spec": "mixed",
@@ -200,37 +200,39 @@
           "R02",
           "R03",
           "R04",
-          "R05"
+          "R05",
+          "R06"
         ],
         "invariants": [],
         "exceptions": []
       },
       "tokens": {
         "card": 53,
-        "essence": 345,
-        "context": 1104
+        "essence": 545,
+        "context": 1534
       },
-      "card": "# inventory.fefo-picking — Chọn lô hết hạn trước (FEFO)\nƯu tiên xuất lô hết hạn sớm trước.\nspec: mixed · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim b066c75ea\n",
-      "essence": "# inventory.fefo-picking — Chọn lô hết hạn trước (FEFO)\nƯu tiên xuất lô hết hạn sớm trước.\nspec: mixed · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim b066c75ea\n## Ý định\n- Thứ tự FEFO đã chạy. Cảnh báo: lô đã hết hạn chưa bị loại khỏi việc tự chọn. Chế độ ép buộc và chính sách chưa có.\n## Quy tắc hiện hành\nR01 Tự chọn: hạn sớm nhất trước, cùng hạn thì nhập trước ⟨docs/nghiep-vu/16-lo-hang.md; packages/kernel/src/modules/inventory/lot.service.ts#availableLots⟩\nR02 Lô ghi trên dòng được ưu tiên hơn thứ tự tự chọn ⟨packages/kernel/src/modules/inventory/lot.service.ts#allocateLots⟩\nR03 Cảnh báo khi trả nhà cung cấp / xuất quà chọn lô hạn muộn hơn ⟨modules/mua-hang/domain/src/engine.ts#fefoCheck⟩\nR04 Khuyến mại hàng cận hạn chỉ giảm phần lấy từ lô cận hạn (đợt trích này chưa mở mã) ⟨docs/nghiem-thu/ban-hang/NT-BH-064-khuyen-mai-theo-lo-han-dung.md⟩\nR05 Loại lô hết hạn / cách ly, ngưỡng cận hạn 30 ngày — chưa có mã ⟨docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/30-FIFO-FEFO-VAN-HANH-KHO.md⟩\n## Dùng lại\n- Với ngành hạn dùng (dược, thực phẩm) phải thêm việc loại lô hết hạn trước khi coi là đạt.\n",
+      "card": "# inventory.fefo-picking — Chọn lô hết hạn trước (FEFO)\nƯu tiên xuất lô hết hạn sớm trước.\nspec: mixed · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim 6c989f417\n",
+      "essence": "# inventory.fefo-picking — Chọn lô hết hạn trước (FEFO)\nƯu tiên xuất lô hết hạn sớm trước.\nspec: mixed · mã: partial · kiểm: none · nghiệm thu: not-recorded · ghim 6c989f417\n## Ý định\n- Thứ tự FEFO đã chạy. Từ 15/12/2026 hàng bán không còn tự chọn lô đã quá hạn dùng tại ngày chứng từ (NT-BH-125). Cảnh báo: chuyển kho, điều chỉnh, huỷ vẫn lấy được lô quá hạn (chủ ý); chưa chặn bán khi thiếu tồn lô, chưa kiểm lô ghi sẵn trên dòng, chưa có ngưỡng cận hạn và cách ly.\n## Quy tắc hiện hành\nR01 Tự chọn: hạn sớm nhất trước, cùng hạn thì nhập trước ⟨docs/nghiep-vu/16-lo-hang.md; packages/kernel/src/modules/inventory/lot.service.ts#availableLots⟩\nR02 Lô ghi trên dòng được ưu tiên hơn thứ tự tự chọn ⟨packages/kernel/src/modules/inventory/lot.service.ts#allocateLots⟩\nR03 Cảnh báo khi trả nhà cung cấp / xuất quà chọn lô hạn muộn hơn ⟨modules/mua-hang/domain/src/engine.ts#fefoCheck⟩\nR04 Khuyến mại hàng cận hạn chỉ giảm phần lấy từ lô cận hạn (đợt trích này chưa mở mã) ⟨docs/nghiem-thu/ban-hang/NT-BH-064-khuyen-mai-theo-lo-han-dung.md⟩\nR05 Hàng bán bỏ lô có hạn dùng trước ngày chứng từ; lô hết hạn đúng ngày bán vẫn lấy. Chuyển kho, điều chỉnh, huỷ vẫn lấy lô quá hạn ⟨packages/kernel/src/modules/inventory/lot.service.ts#availableLots; docs/nghiem-thu/ban-hang/NT-BH-125-phieu-z-doanh-thu-lam-tron-lo-het-han.md⟩\nR06 Chặn bán khi thiếu tồn lô, kiểm lô ghi sẵn trên dòng, loại lô cách ly, ngưỡng cận hạn 30 ngày — chưa có mã ⟨docs/nghiem-thu/ban-hang/NT-BH-125-phieu-z-doanh-thu-lam-tron-lo-het-han.md; docs/phases/PHASE-032-INVENTORY-ENGINE-GIA-VON-KHO/30-FIFO-FEFO-VAN-HANH-KHO.md⟩\n## Dùng lại\n- Với ngành hạn dùng (dược, thực phẩm) đã có lớp đầu: bán không tự lấy lô quá hạn. Trước khi coi là đạt còn phải có R06 (chặn bán khi thiếu lô, kiểm lô ghi sẵn trên dòng, cách ly, cận hạn).\n",
       "workflow": {
         "ref": "hoanganh8389/open-ketoan:inventory.fefo-picking#luong",
         "card": "# Chọn lô hết hạn trước (FEFO) — luồng\ninventory.fefo-picking · 5 bước\n",
-        "essence": "# Chọn lô hết hạn trước (FEFO) — luồng\ninventory.fefo-picking · 5 bước\n## Luồng\nĐường tự chọn lô của một dòng xuất, theo `packages/kernel/src/modules/inventory/lot.service.ts#allocateLots`.\n\n1. Dòng đã ghi số lô hoặc hạn dùng thì lấy đúng lô đó và dừng; chưa ghi thì đi tiếp (R02)\n2. Gom các lô còn tồn của mặt hàng ở đúng chi nhánh và kho, tính tới ngày chứng từ (R01)\n3. Xếp hạn sớm trước, lô không ghi hạn xếp cuối; cùng hạn thì lô nhập trước đứng trước (R01)\n4. Lấy lần lượt từng lô cho tới đủ số cần, kể cả lô đã hết hạn (R01)\n5. Vẫn thiếu thì phần thiếu ghi vào phần không lô và đánh dấu thiếu\n## Quy tắc được dẫn\n- R01: Tự chọn: hạn sớm nhất trước, cùng hạn thì nhập trước\n- R02: Lô ghi trên dòng được ưu tiên hơn thứ tự tự chọn\n",
+        "essence": "# Chọn lô hết hạn trước (FEFO) — luồng\ninventory.fefo-picking · 5 bước\n## Luồng\nĐường tự chọn lô của một dòng xuất, theo `packages/kernel/src/modules/inventory/lot.service.ts#allocateLots`.\n\n1. Dòng đã ghi số lô hoặc hạn dùng thì lấy đúng lô đó và dừng; chưa ghi thì đi tiếp (R02)\n2. Gom các lô còn tồn của mặt hàng ở đúng chi nhánh và kho, tính tới ngày chứng từ; hàng bán thì bỏ lô có hạn trước ngày chứng từ (R01, R05)\n3. Xếp hạn sớm trước, lô không ghi hạn xếp cuối; cùng hạn thì lô nhập trước đứng trước (R01)\n4. Lấy lần lượt từng lô còn lại cho tới đủ số cần; chuyển kho, điều chỉnh, huỷ vẫn lấy cả lô quá hạn (R01, R05)\n5. Vẫn thiếu thì phần thiếu ghi vào phần không lô và đánh dấu thiếu; hàng bán chỉ còn lô quá hạn cũng đi nhánh này, lô quá hạn giữ nguyên tồn (R05)\n## Quy tắc được dẫn\n- R01: Tự chọn: hạn sớm nhất trước, cùng hạn thì nhập trước\n- R02: Lô ghi trên dòng được ưu tiên hơn thứ tự tự chọn\n- R05: Hàng bán bỏ lô có hạn dùng trước ngày chứng từ; lô hết hạn đúng ngày bán vẫn lấy. Chuyển kho, điều chỉnh, huỷ vẫn lấy lô quá hạn\n",
         "tokens": {
           "card": 23,
-          "essence": 239,
-          "context": 1104
+          "essence": 341,
+          "context": 1534
         },
         "rule_ids": [
           "R01",
-          "R02"
+          "R02",
+          "R05"
         ]
       }
     },
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fifo-costing",
       "id": "inventory.fifo-costing",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/39a864178d58099ad47e6f3e53206b197dc0c7f8/docs/silk/inventory.fifo-costing.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.fifo-costing.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -270,7 +272,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.fifo-picking",
       "id": "inventory.fifo-picking",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/39a864178d58099ad47e6f3e53206b197dc0c7f8/docs/silk/inventory.fifo-picking.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.fifo-picking.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -316,7 +318,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.short-receipt-return",
       "id": "inventory.short-receipt-return",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/39a864178d58099ad47e6f3e53206b197dc0c7f8/docs/silk/inventory.short-receipt-return.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.short-receipt-return.silk.md",
       "scope": "content",
       "version": "0.1.0",
       "language": "vi",
@@ -347,17 +349,17 @@
       },
       "tokens": {
         "card": 71,
-        "essence": 373,
+        "essence": 571,
         "context": 847
       },
       "card": "# inventory.short-receipt-return — Nhận thiếu và chuyển trả\nBên nhận ghi đủ số trên phiếu, phần thiếu lập thành phiếu chuyển trả nháp về bên gửi.\nspec: decided · mã: implemented · kiểm: reported · nghiệm thu: pending · ghim 7157f5ccf\n",
-      "essence": "# inventory.short-receipt-return — Nhận thiếu và chuyển trả\nBên nhận ghi đủ số trên phiếu, phần thiếu lập thành phiếu chuyển trả nháp về bên gửi.\nspec: decided · mã: implemented · kiểm: reported · nghiệm thu: pending · ghim 7157f5ccf\n## Ý định\n- Thay cách cũ để chênh lệch treo trên tài khoản hàng đang chuyển.\n## Quy tắc hiện hành\nR01 Bên nhận ghi đủ số lượng; phần thiếu thành phiếu trả nháp B→A ⟨docs/nghiem-thu/kho/NT-KHO-014-tra-phan-nhan-thieu.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#receiveTransfer; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#lapPhieuTra⟩\nR02 Lô trả lấy lô xuất sau cùng trước ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#lapPhieuTra⟩\nR03 Thiếu thêm thì thêm phiếu nháp; nhận quá số đang giữ bị từ chối ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#receiveTransfer⟩\nR04 Bỏ nhận / huỷ: phiếu trả còn nháp thì huỷ theo; phiếu trả đã xuất thì chặn ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#huyPhieuTraNhap; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#unreceiveTransfer⟩\nR05 Danh sách lệch (nhận thiếu, từ chối, đang đi quá lâu) chỉ đọc ⟨docs/nghiem-thu/kho/NT-KHO-015-van-hanh-kho.md⟩\n## Mâu thuẫn chưa giải\n- Chú thích đầu tệp mã vẫn nói phần thiếu nằm lại tài khoản đang chuyển, cạnh chú thích mới theo NT-KHO-014.\n",
+      "essence": "# inventory.short-receipt-return — Nhận thiếu và chuyển trả\nBên nhận ghi đủ số trên phiếu, phần thiếu lập thành phiếu chuyển trả nháp về bên gửi.\nspec: decided · mã: implemented · kiểm: reported · nghiệm thu: pending · ghim 7157f5ccf\n## Ý định\n- Thay cách cũ để chênh lệch treo trên tài khoản hàng đang chuyển.\n## Quy tắc hiện hành\nR01 Bên nhận ghi đủ số lượng; phần thiếu thành phiếu trả nháp B→A ⟨docs/nghiem-thu/kho/NT-KHO-014-tra-phan-nhan-thieu.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#receiveTransfer; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#lapPhieuTra⟩\nR02 Lô trả lấy lô xuất sau cùng trước ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#lapPhieuTra⟩\nR03 Thiếu thêm thì thêm phiếu nháp; nhận quá số đang giữ bị từ chối ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#receiveTransfer⟩\nR04 Bỏ nhận / huỷ: phiếu trả còn nháp thì huỷ theo; phiếu trả đã xuất thì chặn ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#huyPhieuTraNhap; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#unreceiveTransfer⟩\nR05 Danh sách lệch (nhận thiếu, từ chối, đang đi quá lâu) chỉ đọc ⟨docs/nghiem-thu/kho/NT-KHO-015-van-hanh-kho.md⟩\n## Mâu thuẫn chưa giải\n- Chú thích đầu tệp mã vẫn nói phần thiếu nằm lại tài khoản đang chuyển, cạnh chú thích mới theo NT-KHO-014.\n## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- inventory.stock-transfer R01: Hai vế sổ: xuất Nợ 1579 (13681 khi khác đơn vị hạch toán) / Có 1561; nhận Nợ 1561 / Có 1579\n- inventory.stock-transfer R02: Kho đi khác kho đến; cùng chi nhánh phải khác kho; mã tạm \"~\" không chuyển tới shop\n- inventory.stock-transfer R05: Đầu nhận kế thừa đúng lô đầu xuất đã ra\n- catalog.item-identity R01: item_id, đơn vị, ngày tạo không đổi; không xoá mặt hàng, chỉ ngừng\n- catalog.item-identity R02: Mã chỉ thêm, có ngày hiệu lực; một mã tại một ngày trỏ đúng một mặt hàng\n- catalog.item-identity R04: Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối\n",
       "workflow": null
     },
     {
       "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
       "id": "inventory.stock-transfer",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/39a864178d58099ad47e6f3e53206b197dc0c7f8/docs/silk/inventory.stock-transfer.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.stock-transfer.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -393,11 +395,11 @@
       },
       "tokens": {
         "card": 76,
-        "essence": 466,
+        "essence": 572,
         "context": 1124
       },
       "card": "# inventory.stock-transfer — Chuyển kho (KHO01)\nChuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.\nspec: mixed · mã: partial · kiểm: reported · nghiệm thu: pending · ghim 7157f5ccf\n",
-      "essence": "# inventory.stock-transfer — Chuyển kho (KHO01)\nChuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.\nspec: mixed · mã: partial · kiểm: reported · nghiệm thu: pending · ghim 7157f5ccf\n## Ý định\n- Phiếu chuyển hai đầu. Đã có mã cho chuyển nội bộ; cặp mua bán giữa hai pháp nhân (R-INV-8) chưa có.\n## Quy tắc hiện hành\nR01 [invariant] Hai vế sổ: xuất Nợ 1579 (13681 khi khác đơn vị hạch toán) / Có 1561; nhận Nợ 1561 / Có 1579 ⟨docs/nghiep-vu/17-chuyen-kho.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postOut; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postIn⟩\nR02 [invariant] Kho đi khác kho đến; cùng chi nhánh phải khác kho; mã tạm \"~\" không chuyển tới shop ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#validate⟩\nR03 [policy] Âm kho theo chính sách bizcity.kho.negative_stock: mặc định cảnh báo, block thì chặn ⟨docs/nghiem-thu/kho/NT-KHO-003-chan-xuat-am.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#chanXuatAm⟩\nR04 [policy] Tách tồn có hoá đơn và tồn Z ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#tachZTransfer⟩\nR05 [invariant] Đầu nhận kế thừa đúng lô đầu xuất đã ra ⟨docs/nghiep-vu/16-lo-hang.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postIn⟩\nR06 [policy] Khác pháp nhân phải có cặp bán / mua nội bộ — chưa có mã ⟨docs/rules/RULE-INVENTORY.md⟩\n## Mâu thuẫn chưa giải\n- docs/nghiep-vu/17-chuyen-kho.md còn chữ cũ \"ghi phiếu = xuất\" cạnh luồng nháp mới.\n- R-INV-8 mô tả cặp nội bộ mà mã chưa có.\n## Dùng lại\n- Đi qua KHO01 và cửa ghi sổ có thẩm quyền. Không tự ghi bảng kho hay bút toán trong module khác.\n",
+      "essence": "# inventory.stock-transfer — Chuyển kho (KHO01)\nChuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.\nspec: mixed · mã: partial · kiểm: reported · nghiệm thu: pending · ghim 7157f5ccf\n## Ý định\n- Phiếu chuyển hai đầu. Đã có mã cho chuyển nội bộ; cặp mua bán giữa hai pháp nhân (R-INV-8) chưa có.\n## Quy tắc hiện hành\nR01 [invariant] Hai vế sổ: xuất Nợ 1579 (13681 khi khác đơn vị hạch toán) / Có 1561; nhận Nợ 1561 / Có 1579 ⟨docs/nghiep-vu/17-chuyen-kho.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postOut; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postIn⟩\nR02 [invariant] Kho đi khác kho đến; cùng chi nhánh phải khác kho; mã tạm \"~\" không chuyển tới shop ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#validate⟩\nR03 [policy] Âm kho theo chính sách bizcity.kho.negative_stock: mặc định cảnh báo, block thì chặn ⟨docs/nghiem-thu/kho/NT-KHO-003-chan-xuat-am.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#chanXuatAm⟩\nR04 [policy] Tách tồn có hoá đơn và tồn Z ⟨apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#tachZTransfer⟩\nR05 [invariant] Đầu nhận kế thừa đúng lô đầu xuất đã ra ⟨docs/nghiep-vu/16-lo-hang.md; apps/api/src/phan-he/kho/phieu-chuyen-kho.ts#postIn⟩\nR06 [policy] Khác pháp nhân phải có cặp bán / mua nội bộ — chưa có mã ⟨docs/rules/RULE-INVENTORY.md⟩\n## Mâu thuẫn chưa giải\n- docs/nghiep-vu/17-chuyen-kho.md còn chữ cũ \"ghi phiếu = xuất\" cạnh luồng nháp mới.\n- R-INV-8 mô tả cặp nội bộ mà mã chưa có.\n## Dùng lại\n- Đi qua KHO01 và cửa ghi sổ có thẩm quyền. Không tự ghi bảng kho hay bút toán trong module khác.\n## Bất biến kế thừa (tự nạp từ sợi được dẫn)\n- catalog.item-identity R01: item_id, đơn vị, ngày tạo không đổi; không xoá mặt hàng, chỉ ngừng\n- catalog.item-identity R02: Mã chỉ thêm, có ngày hiệu lực; một mã tại một ngày trỏ đúng một mặt hàng\n- catalog.item-identity R04: Dòng gửi cả sku và itemId trỏ hai mặt hàng khác nhau thì từ chối\n",
       "workflow": {
         "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer#luong",
         "card": "# Chuyển kho (KHO01) — luồng\ninventory.stock-transfer · không đánh số bước · trạng thái: draft, shipped, received, rejected, cancelled\n",
@@ -413,7 +415,7 @@
     {
       "ref": "hoanganh8389/open-ketoan:inventory.transfer-request",
       "id": "inventory.transfer-request",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/39a864178d58099ad47e6f3e53206b197dc0c7f8/docs/silk/inventory.transfer-request.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/inventory.transfer-request.silk.md",
       "scope": "content",
       "version": "0.1.1",
       "language": "vi",
@@ -468,32 +470,28 @@
     {
       "ref": "hoanganh8389/open-ketoan:pricing.fixed-selling-price",
       "id": "pricing.fixed-selling-price",
-      "url": "https://github.com/hoanganh8389/open-ketoan/blob/39a864178d58099ad47e6f3e53206b197dc0c7f8/docs/silk/pricing.fixed-selling-price.silk.md",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/322df45f1654e16765632bc83e969f5199861404/docs/silk/pricing.fixed-selling-price.silk.md",
       "scope": "content",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "language": "vi",
-      "intent": "Khai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định theo từng đơn vị tính và đưa sang bảng giá riêng.",
+      "intent": "Khai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động.",
       "concepts": [],
       "aliases": [],
-      "source_digest": "sha256:4ffe7a4015a29129cfb915dc43748ab9869d9d7d61348ebcf725042bb500736c",
-      "sources_pinned_at": "f92a8966af66814165e25e0701e4394f4fbcb47d",
+      "source_digest": "sha256:84773ed4edc6dd3c211509a78980098465eff4136bd580db9a904191711328ca",
+      "sources_pinned_at": "6c989f417ec7cd7d7e6929bb2c55b0606d96b2fb",
       "trust": {
         "declared_by": "source-repo",
-        "spec": "proposed",
-        "implementation": "spec-only",
+        "spec": "decided",
+        "implementation": "partial",
         "verification": "none",
-        "acceptance": "not-recorded",
+        "acceptance": "pending",
         "open_decisions": [
+          "Q8",
           "Q1",
-          "Q2",
-          "Q3",
-          "Q4",
-          "Q5",
-          "Q6",
           "Q7",
-          "Q8"
+          "Q2"
         ],
-        "unresolved_conflicts": 4
+        "unresolved_conflicts": 3
       },
       "constraints": {
         "rule_ids": [
@@ -506,7 +504,11 @@
           "R07",
           "R08",
           "R09",
-          "R10"
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14"
         ],
         "invariants": [
           "R04",
@@ -518,12 +520,12 @@
         ]
       },
       "tokens": {
-        "card": 87,
-        "essence": 1288,
-        "context": 1799
+        "card": 108,
+        "essence": 1742,
+        "context": 2528
       },
-      "card": "# pricing.fixed-selling-price — Giá bán cố định theo giá vốn và tỷ lệ lãi (CO-DINH)\nKhai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định theo từng đơn vị tính và đưa sang bảng giá riêng.\nspec: proposed · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim f92a8966a\n",
-      "essence": "# pricing.fixed-selling-price — Giá bán cố định theo giá vốn và tỷ lệ lãi (CO-DINH)\nKhai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định theo từng đơn vị tính và đưa sang bảng giá riêng.\nspec: proposed · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim f92a8966a\n## Ý định\n- Biết ngay giá bán đạt tỷ lệ lãi yêu cầu cho từng đơn vị tính mà không tính tay, không đụng bảng giá công ty và chứng từ đã lập. Ngoài phạm vi: sổ cái, định khoản, cách tính giá vốn.\n## Quy tắc hiện hành\nR01 [policy] Đề xuất: giá = giá vốn cơ sở × hệ số quy đổi × (1 + tỷ lệ lãi / 100), làm tròn đến 500 đ gần nhất, điểm giữa làm tròn lên. Chưa có mã (FR01–FR03) ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR02 [policy] Đề xuất: không nhân thuế GTGT trong công thức; giá là giá chưa thuế. Chưa có mã ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR03 [policy] Đề xuất: mỗi đơn vị tính tính và làm tròn riêng, nên giá thùng có thể khác số lon × giá lon. Chưa có mã (FR03) ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR04 [invariant] Đề xuất: không ghi đè bảng giá khác, không hồi tố chứng từ đã lập (FR10) ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR05 [invariant] Đề xuất: một ô giá cho mỗi bảng giá × mã hàng × đơn vị tính; lưu lại cùng dữ liệu không tạo trùng (FR04–FR06) ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR06 [exception] Đề xuất: thiếu giá vốn, giá vốn bằng 0, thiếu tỷ lệ lãi hoặc hệ số sai thì cảnh báo và giữ giá hợp lệ cũ. Chưa có mã ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR07 [policy] Đề xuất: tỷ lệ 0% được phép, tỷ lệ âm không được. Hàng ngừng sử dụng không áp cho giao dịch mới ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR08 [policy] Đề xuất: tự tính lại khi lưu tỷ lệ lãi, giá vốn được xác nhận, đổi hệ số, thêm đơn vị tính. Thoát không lưu thì không đổi (FR04) ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR09 [policy] Đề xuất: giá chỉ đọc; mỗi lần đổi ghi giá cũ, giá mới, thời điểm, trạng thái. Lịch sử chưa có mã (FR07–FR09) ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR10 [invariant] Đề xuất: đồng bộ lỗi thì chạy lại an toàn; lượt tính cũ không ghi đè giá mới. Chưa có mã (FR11–FR13) ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\n## Chưa quyết\n- Q1 cộng thuế khi lập chứng từ · Q2 giá vốn chính thức và lúc xác nhận · Q3 vị trí trong thứ tự lấy giá, nhất là hàng chính · Q4 phạm vi HO, chi nhánh, shop · Q5 kế thừa tỷ lệ lãi từ nhóm · Q6 chạy song song với TU-DONG bao lâu · Q7 quyền · Q8 thời hạn lịch sử. Đề xuất từng câu: mục 7 của phiếu. Đừng chọn thay bộ phận nghiệp vụ.\n## Mâu thuẫn chưa giải\n- Giá gồm thuế hay chưa. Bảng product_prices quy ước giá đã gồm thuế (db/migrations/0002_goc_danh_muc.sql), R02 thì chưa thuế. Máy bán lấy thẳng giá CO-DINH với thuế 10% thì lãi 10% còn 0%.\n- Hai công thức cho cùng một ô tỷ lệ lãi. TU-DONG nhân thuế, làm tròn lên 1.000 đ (apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong). Kế toán chốt cách đó cùng ngày 14/12 ở docs/nghiem-thu/danh-muc/NT-DM-024-gia-tu-dong-ty-le-lai.md.\n- Thiếu giá vốn. R06 giữ giá cũ; TU-DONG lấy giá mua nhà cung cấp thay (apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaVonApGia).\n- Một hay hai bảng tự động. Cơ sở dữ liệu chỉ cho một bảng mỗi đơn vị (db/migrations/0242_gia_ban_tu_dong.sql#price_lists_mot_bang_tu_dong).\n## Màn và mockup\nMàn · Đang có · Phần đề xuất (chưa có mã) · Mockup gần nhất\nM01 · DM10 Mặt hàng, thẻ Giá bán · cột giá TU-DONG, ô tỷ lệ lãi · 1 cột giá CO-DINH và lãi trên giá vốn (FR01, FR03, FR07) · 2 câu nhắc giá chưa thuế, mở lịch sử (FR02, FR09) · docs/dac-ta-nghiep-vu/gia-ban-co-dinh/mockup-m01.svg\nM02 · DM14 Bảng giá bán · lưới bảng giá, bảng tự động không cho gõ tay · 3 bảng giá CO-DINH chỉ đọc (FR04, FR08) · 4 cột giá, lúc cập nhật, trạng thái (FR07, FR11) · 5 lịch sử giá (FR09) · docs/dac-ta-nghiep-vu/gia-ban-co-dinh/mockup-m02.svg\n- Tài liệu gần nhất: docs/dac-ta-nghiep-vu/gia-ban-co-dinh/gia-ban-co-dinh.md. Đã dùng tới R10, FR13, UAT19, Q8; lần sau đánh số tiếp.\n## Dùng lại\n- Công thức và cách xử lý thiếu dữ liệu dùng lại được. Trước khi dùng phải trả lời hai câu: bảng giá của mình gồm thuế hay chưa, và giá vốn nào là chính thức.\n",
+      "card": "# pricing.fixed-selling-price — Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)\nKhai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động.\nspec: decided · mã: partial · kiểm: none · nghiệm thu: pending · ghim 6c989f417\n",
+      "essence": "# pricing.fixed-selling-price — Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)\nKhai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động.\nspec: decided · mã: partial · kiểm: none · nghiệm thu: pending · ghim 6c989f417\n## Ý định\n- Biết ngay giá bán đạt tỷ lệ lãi yêu cầu cho từng đơn vị tính mà không tính tay, không đụng bảng giá công ty và chứng từ đã lập. Ngoài phạm vi: sổ cái, định khoản, cách tính giá vốn. Cảnh báo: giá làm gốc là giá mua NCC cao nhất, không phải giá vốn; mã có giá mua sẽ đổi giá bán khi cập nhật (giá mua cao hơn giá vốn thì giá bán tăng).\n## Quy tắc hiện hành\nR01 [policy] Giá = làm tròn (giá làm gốc × hệ số quy đổi × (1 + tỷ lệ lãi / 100) × (1 + thuế bán ra / 100)) đến 500 đ gần nhất, điểm giữa làm tròn lên. Giá làm gốc theo R11 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaCoDinh; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR02 [decision] Bỏ (chốt Q1 ngày 14/12): giá có nhân thuế bán ra, vì bảng giá bán là giá đã gồm thuế; xem R01 ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR03 [policy] Mỗi đơn vị tính tính và làm tròn riêng, nên giá thùng có thể khác số lon × giá lon ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaCoDinh⟩\nR04 [invariant] Không ghi đè bảng giá khác (công ty, chi nhánh), không hồi tố chứng từ đã lập; chỉ ghi bảng tự động ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR05 [invariant] Một ô giá cho mỗi bảng giá × mã hàng × đơn vị tính; ghi lại cùng dữ liệu không tạo dòng trùng ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR06 [exception] Thiếu cả giá mua NCC lẫn giá vốn, giá làm gốc bằng 0, thiếu tỷ lệ lãi, tỷ lệ âm hoặc hệ số sai: cảnh báo, giữ giá cũ ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR07 [policy] Tỷ lệ 0% được phép, tỷ lệ âm không. Mặt hàng ngừng theo dõi hoặc không bán bị gỡ khỏi bảng tự động ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR08 [policy] Tự tính lại khi lưu mặt hàng, khi sửa hay xoá giá mua (MH38, thẻ Giá mua ở DM10, nhập Excel giá mua) cùng giao dịch, khi tính giá vốn, và khi bấm Cập nhật giá tự động ⟨docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR09 [policy] Mỗi lần đổi ghi giá cũ, giá mới và trạng thái vào nhật ký thao tác. Xuất Excel lịch sử để đợt sau (Q8) ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR10 [invariant] Chạy lại bao nhiêu lần cũng ra cùng kết quả. Chưa thấy chặn lượt tính cũ ghi đè giá mới (FR13 cũ) ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#capNhatGiaTuDong⟩\nR11 [policy] Giá làm gốc = giá mua NCC cao nhất còn hiệu lực hôm nay, trên mọi NCC, mọi chi nhánh và cả dòng giá chung; quy về chưa thuế và về ĐVT gốc. Mã chưa khai giá mua thì lấy giá vốn bình quân kỳ đã tính gần nhất ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaMuaNccCaoNhat; apps/api/src/modules/catalog/gia-ty-le-lai.ts#giaVonApGia; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR12 [decision] Một bảng tự động duy nhất, giữ mã TU-DONG (không thêm CO-DINH), chung toàn công ty; thứ tự lấy giá ở máy bán theo NT-DM-024 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#bangGiaTuDong; db/migrations/0242_gia_ban_tu_dong.sql; docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md⟩\nR13 [policy] Tỷ lệ lãi kế thừa theo thứ tự mặt hàng → nhóm → nhãn → ngành ⟨docs/nghiem-thu/danh-muc/NT-DM-025-gia-ban-co-dinh.md; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\nR14 [policy] Màn gợi ý giá ghi nguồn giá làm gốc (NCC, chi nhánh, giá, số giá mua đã so) và nút mở MH38 lọc sẵn dòng cao nhất; nguồn là giá vốn thì mở ACC49 ⟨apps/api/src/modules/catalog/gia-ty-le-lai.ts#tenNguon; docs/nghiem-thu/danh-muc/NT-DM-027-gia-ban-theo-gia-mua-ncc.md⟩\n## Chưa quyết\n- Chỉ còn xuất Excel lịch sử giá (Q8, để đợt sau). Q1–Q7 đã chốt ở NT-DM-025; Q2 bị NT-DM-027 thay.\n## Quyết định\nNgày · Câu · Chốt · Nguồn\n14/12/2026 · Q1 thuế · Nhân (1 + thuế bán ra) ngay trong giá · NT-DM-025 §4\n14/12/2026 · Q3, Q4, Q6 bảng giá · Một bảng TU-DONG chung, đổi sang công thức này · NT-DM-025 §4\n14/12/2026 · Q5, Q7, Q8 · Kế thừa tỷ lệ; giữ quyền DM10, DM14; lịch sử ở nhật ký thao tác · NT-DM-025 §4\n15/12/2026 · Q2 giá làm gốc · Giá mua NCC cao nhất, không có thì giá vốn bình quân (thay \"không lấy giá mua NCC\" của 14/12) · NT-DM-027 §2\n## Mâu thuẫn chưa giải\n- Ghi chú trong mã còn chữ cũ. Dấu thay đổi đầu apps/api/src/modules/catalog/gia-ty-le-lai.ts còn ghi \"KHÔNG nhân thuế\"; ghi chú của bảng TU-DONG (#bangGiaTuDong) còn ghi \"giá vốn ×\" dù giá làm gốc nay là giá mua NCC. Hàm và test đã đúng chốt; chỉ chữ cũ.\n- NT-DM-025 chưa trỏ sang NT-DM-027. Ai đọc riêng phiếu 025 sẽ thấy Q2 \"không lấy giá mua NCC\".\n- Bốn mâu thuẫn của bản 0.1.x (gồm thuế hay chưa, hai công thức, thiếu giá vốn, một hay hai bảng) đã giải bằng chốt Q1, Q2, Q3.\n## Màn và mockup\nMàn · Đang có\nM01 · DM10 Mặt hàng, thẻ Giá bán · giá bảng TU-DONG từng ĐVT, ô tỷ lệ lãi, câu nguồn giá làm gốc và nút Xem mở MH38 / ACC49 (R14)\nM02 · DM14 Bảng giá bán · bảng tự động chỉ đọc; xem trước theo tỷ lệ lãi với cột \"Giá làm gốc\" và nguồn (R14)\nMH38 Bảng giá mua · nhận ?sku=&ncc=&cn= để mở bảng chi tiết lọc sẵn\n- Mockup của bản đề xuất: docs/dac-ta-nghiep-vu/gia-ban-co-dinh/mockup-m01.svg, mockup-m02.svg (vẽ trước chốt, cột CO-DINH riêng không còn). Đã dùng tới R14, FR13, UAT19, Q8; lần sau đánh số tiếp.\n## Dùng lại\n- Công thức, cách chọn giá làm gốc và cách xử lý thiếu dữ liệu dùng lại được. Trước khi dùng phải trả lời: bảng giá của mình gồm thuế hay chưa, và giá làm gốc là giá mua hay giá vốn.\n",
       "workflow": null
     }
   ]
