@@ -4,7 +4,7 @@
 
 > **Nguồn yêu cầu:** `OPEN-NEURALESE-NATIVE-SILK-INTEGRATION.md` (đề bài của chủ, 15/12/2026; không chép vào repo). Định hướng chủ đã đồng ý; chi tiết là đề xuất.
 > **Chuẩn:** [`open_neuralese@1`](../../standard/OPEN-NEURALESE-v1.md) (nháp) · **Nơi đặt mã:** [ADR-0007](../../adr/ADR-0007-open-neuralese-o-platform.md) (chấp nhận 2026-12-15) · **Bằng chứng:** [`ledger/neuralese/`](../../../ledger/neuralese/)
-> **Trạng thái:** ◐ — ON-00 xong; ON-01, ON-02 ĐẠT; ON-03, ON-04 PARTIAL; ON-05…ON-08 chưa làm hoặc bị chặn (§3).
+> **Trạng thái:** ◐ — ON-00 xong; ON-01, ON-02 ĐẠT; ON-03, ON-04 PARTIAL; ON-05 PARTIAL (mã + test, chưa triển khai); ON-06…ON-08 chưa làm hoặc bị chặn (§3). <!-- [2026-12-15 03:35 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-05 -->
 
 ## 1. ON-00 — hiện trạng (đọc `origin/main` ngày 15/12/2026)
 
@@ -69,7 +69,7 @@ Số 11 sợi khác số 8 của đợt công bố đầu ([30 §6g](30-SILK-THR
 | ON-02 | `silk-neuralese.mjs`, `project`, SILK-11, 24 ca mới (101 → 125) | **ĐẠT** | — |
 | ON-03 | CLI trong `silk.mjs` | **PARTIAL** | dời ghim bizcity-platform ở bốn kit + skill: chờ cùng đợt dời ghim kế tiếp (luật "dời ghim thì dời cả năm skill") |
 | ON-04 | chạy thử 11 sợi, không sửa tệp nào | **PARTIAL** | người nghiệp vụ chưa chấm; chưa thêm khối `neuralese:` vào sợi nào (sửa sợi open-ketoan là việc của nhóm nghiệp vụ, cần người duyệt `concepts`) |
-| ON-05 | Library: JSON / Markdown theo ngân sách, `llms.txt` | chưa làm | cần mở `bizcity-library/v1` thêm route Silk ở tracking-open-library và bản PHP của phép chiếu (vector chung như `silk-library.vectors.json`); chủ triển khai lên bizcity.vn |
+| ON-05 | Library: JSON / Markdown theo ngân sách, `llms.txt` | PARTIAL | `publish` ghi `library/_silk/_neuralese-<repo>.json` (`open_neuralese_library@1`, 11 mục open-ketoan); vector chung `schema/open-neuralese/library.vectors.json`; tracking-open-library 0.16.0 thêm `GET /agent/silks` và `/agent/silks/<owner>/<repo>/<id>?level=&budget=` (T22 ĐẠT). Còn: chủ triển khai plugin + đồng bộ thế hệ 30; Markdown và `llms.txt` chưa làm |
 | ON-06 | Agent Less Skill | chưa làm | thêm đoạn Silk / `project` vào `references/knowledge.md`; bản phát hành mới ⇒ dời ghim năm skill |
 | ON-07 | benchmark đối chứng B0–B3 | **BLOCKED** | ngân sách đo là nợ ([30 §6f](30-SILK-THREAD.md)); nhánh D chưa có trong harness |
 | ON-08 | adapter 6 loại còn lại | chưa làm | sau ON-05 |
@@ -114,3 +114,4 @@ Chủ trả lời 2026-12-15: "duyệt, merge và tiếp" ⇒ Q-ON-1 duyệt; Q-
 ## 7. Nhật ký
 
 - **15/12/2026:** ON-00 kiểm kê; ON-01, ON-02 lên nhánh `feat/on-00-neuralese`; ON-04 chạy thử 11 sợi; hai phiếu bằng chứng.
+- **15/12/2026 chiều:** chủ duyệt ADR-0007, merge PR #229; ON-05 mã + test (platform self-test 128 ca, `npm test` 50/50; plugin 20 ĐẠT kể cả T22, T6/T13 hỏng do PHP local thiếu ext-sodium, có từ trước); manifest thế hệ 30 ký lại. <!-- [2026-12-15 03:35 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-05 -->
