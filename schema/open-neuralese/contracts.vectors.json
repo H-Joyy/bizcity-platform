@@ -1,0 +1,285 @@
+{
+  "$comment": "[2026-12-15 09:18 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 — vector chung Node (neuralese-assets.mjs#checkContracts, silk-neuralese.mjs#selectLevel) ↔ PHP (TOL_Neuralese::parse_contracts). base dựng từ hai schema thật của platform ở commit giả 111…1; sinh lại bằng: node <scratch>/vec11.mjs khi đổi phép chiếu.",
+  "sources": [
+    {
+      "path": "schema/feedback/reverse-questions.schema.json",
+      "text": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://bizcity.vn/schema/feedback/reverse-questions.schema.json\",\n  \"$comment\": \"[2026-11-25 06:12 PM Johnny Chu - Chu Hoàng Anh] STD-11 — bizcity_reverse_questions@1: ngân hàng câu hỏi ngược theo luồng nghiệp vụ (BIZCITY-FEEDBACK-LOOP-v1.md §2). Dev / AI phải trả lời trước khi viết mã lưu.\",\n  \"title\": \"bizcity_reverse_questions@1\",\n  \"type\": \"object\",\n  \"required\": [\"schema\", \"version\", \"flows\", \"questions\"],\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"schema\": { \"const\": \"bizcity_reverse_questions@1\" },\n    \"version\": { \"type\": \"string\", \"pattern\": \"^[0-9]+\\\\.[0-9]+\\\\.[0-9]+(-draft)?$\" },\n    \"$comment\": { \"type\": \"string\" },\n    \"flows\": {\n      \"type\": \"object\",\n      \"$comment\": \"khoá luồng → tên tiếng Việt; luồng 'chung' áp cho mọi màn\"\n    },\n    \"questions\": {\n      \"type\": \"array\", \"minItems\": 1,\n      \"items\": {\n        \"type\": \"object\",\n        \"required\": [\"id\", \"flow\", \"kind\", \"ask\", \"why\"],\n        \"additionalProperties\": false,\n        \"properties\": {\n          \"id\": { \"type\": \"string\", \"pattern\": \"^Q-[A-Z]+-[0-9]{2}$\" },\n          \"flow\": { \"type\": \"string\", \"pattern\": \"^[a-z][a-z-]*$\" },\n          \"kind\": { \"enum\": [\"field\", \"selector\", \"origin\", \"flow\", \"state\"] },\n          \"ask\": { \"type\": \"string\", \"minLength\": 10, \"maxLength\": 240 },\n          \"why\": { \"type\": \"string\", \"minLength\": 10, \"maxLength\": 240 },\n          \"codes\": { \"type\": \"array\", \"items\": { \"type\": \"string\" }, \"$comment\": \"mã hay gặp (gợi ý, không bắt buộc có ở mọi repo)\" }\n        }\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "schema/spine/sync.schema.json",
+      "text": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://bizcity.vn/schema/spine/sync.schema.json\",\n  \"title\": \"bizcity_sync@1 — changefeed, digest, resolve (BIZCITY-SPINE-v1.md §4.1)\",\n  \"$comment\": \"[2026-11-24 05:08 PM Johnny Chu - Chu Hoàng Anh] SPINE-1 — hình trả về chủ phải mở cho app khác kéo bản sao và đối chiếu.\",\n  \"$defs\": {\n    \"cursor\": { \"type\": \"string\", \"minLength\": 1, \"maxLength\": 200 },\n    \"ChangeRow\": {\n      \"type\": \"object\",\n      \"required\": [\"id\", \"version\", \"updated_at\"],\n      \"properties\": {\n        \"id\": { \"type\": \"string\", \"minLength\": 1, \"maxLength\": 64 },\n        \"version\": { \"type\": \"integer\", \"minimum\": 1 },\n        \"updated_at\": { \"type\": \"string\", \"minLength\": 20 },\n        \"deleted\": { \"type\": \"boolean\" },\n        \"data\": { \"type\": \"object\" }\n      }\n    },\n    \"ChangePage\": {\n      \"type\": \"object\",\n      \"required\": [\"data\", \"meta\"],\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"data\": { \"type\": \"array\", \"items\": { \"$ref\": \"#/$defs/ChangeRow\" } },\n        \"meta\": {\n          \"type\": \"object\",\n          \"required\": [\"cursor\", \"as_of\"],\n          \"properties\": {\n            \"cursor\": { \"$ref\": \"#/$defs/cursor\" },\n            \"as_of\": { \"type\": \"string\", \"minLength\": 20 },\n            \"has_more\": { \"type\": \"boolean\" }\n          }\n        }\n      }\n    },\n    \"DigestRow\": {\n      \"type\": \"object\",\n      \"required\": [\"id\", \"version\"],\n      \"additionalProperties\": false,\n      \"properties\": { \"id\": { \"type\": \"string\" }, \"version\": { \"type\": \"integer\", \"minimum\": 1 }, \"deleted\": { \"type\": \"boolean\" } }\n    },\n    \"Digest\": { \"type\": \"array\", \"items\": { \"$ref\": \"#/$defs/DigestRow\" } },\n    \"ResolveResult\": {\n      \"type\": \"object\",\n      \"required\": [\"status\"],\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"status\": { \"enum\": [\"found\", \"not_found\", \"ambiguous\", \"retired\"] },\n        \"id\": { \"type\": \"string\" },\n        \"code_at\": { \"type\": \"string\" },\n        \"merged_into\": { \"type\": \"string\" },\n        \"finding\": { \"type\": \"string\", \"pattern\": \"^IN-[A-Z]+-[0-9]{3}$\" }\n      }\n    }\n  }\n}\n"
+    }
+  ],
+  "base": {
+    "schema_version": "open_neuralese_contracts@1",
+    "repo": "hoanganh8389/bizcity-platform",
+    "source_sha": "1111111111111111111111111111111111111111",
+    "items": [
+      {
+        "ref": "hoanganh8389/bizcity-platform:feedback/reverse-questions",
+        "id": "feedback/reverse-questions",
+        "path": "schema/feedback/reverse-questions.schema.json",
+        "scope": "content",
+        "url": "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/schema/feedback/reverse-questions.schema.json",
+        "source_digest": "sha256:0f94b17a8af655255ffccfda41c05774332a94541258841c68e5ca3ddd21c8a2",
+        "trust": {
+          "declared_by": "source-repo",
+          "verification": null
+        },
+        "tokens": {
+          "card": 35,
+          "essence": 153,
+          "context": 416
+        },
+        "card": "# bizcity_reverse_questions@1 (hợp đồng)\nhttps://bizcity.vn/schema/feedback/reverse-questions.schema.json · gốc: object · 0 $defs\n",
+        "essence": "# bizcity_reverse_questions@1 (hợp đồng)\nhttps://bizcity.vn/schema/feedback/reverse-questions.schema.json · gốc: object · 0 $defs\n[2026-11-25 06:12 PM Johnny Chu - Chu Hoàng Anh] STD-11 — bizcity_reverse_questions@1: ngân hàng câu hỏi ngược theo luồng nghiệp vụ (BIZCITY-FEEDBACK-LOOP-v1.md §2). Dev / AI phải trả lời trước khi viết mã lưu.\n## Gốc (* = bắt buộc)\n### gốc\n- schema*: =\"bizcity_reverse_questions@1\"\n- version*: string /^[0-9]+\\.[0-9]+\\.[0-9]+(-draft)?$/\n- $comment: string\n- flows*: object\n- questions*: [object]\n- (không nhận trường khác)\n"
+      },
+      {
+        "ref": "hoanganh8389/bizcity-platform:spine/sync",
+        "id": "spine/sync",
+        "path": "schema/spine/sync.schema.json",
+        "scope": "content",
+        "url": "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/schema/spine/sync.schema.json",
+        "source_digest": "sha256:28d27309fbef429395323e2c8916d99b996e2b6e08e5b84ca1d219a9dfbb1e28",
+        "trust": {
+          "declared_by": "source-repo",
+          "verification": null
+        },
+        "tokens": {
+          "card": 60,
+          "essence": 241,
+          "context": 537
+        },
+        "card": "# bizcity_sync@1 — changefeed, digest, resolve (BIZCITY-SPINE-v1.md §4.1) (hợp đồng)\nhttps://bizcity.vn/schema/spine/sync.schema.json · gốc: tập $defs · 6 $defs: cursor, ChangeRow, ChangePage, DigestRow, Digest, ResolveResult\n",
+        "essence": "# bizcity_sync@1 — changefeed, digest, resolve (BIZCITY-SPINE-v1.md §4.1) (hợp đồng)\nhttps://bizcity.vn/schema/spine/sync.schema.json · gốc: tập $defs · 6 $defs: cursor, ChangeRow, ChangePage, DigestRow, Digest, ResolveResult\n[2026-11-24 05:08 PM Johnny Chu - Chu Hoàng Anh] SPINE-1 — hình trả về chủ phải mở cho app khác kéo bản sao và đối chiếu.\n## $defs\n### cursor\n- string\n### ChangeRow\n- id*: string\n- version*: integer\n- updated_at*: string\n- deleted: boolean\n- data: object\n### ChangePage\n- data*: [→ChangeRow]\n- meta*: {cursor, as_of, has_more}\n- (không nhận trường khác)\n### DigestRow\n- id*: string\n- version*: integer\n- deleted: boolean\n- (không nhận trường khác)\n### Digest\n- [→DigestRow]\n### ResolveResult\n- status*: enum(\"found\"|\"not_found\"|\"ambiguous\"|\"retired\")\n- id: string\n- code_at: string\n- merged_into: string\n- finding: string /^IN-[A-Z]+-[0-9]{3}$/\n- (không nhận trường khác)\n"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "đúng",
+      "patch": [],
+      "valid": true
+    },
+    {
+      "name": "schema lạ",
+      "patch": [
+        [
+          "schema_version",
+          "x@1"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "thừa trường",
+      "patch": [
+        [
+          "items.0.extra",
+          1
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "ref không khớp",
+      "patch": [
+        [
+          "items.0.ref",
+          "o/r:feedback/reverse-questions"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "id viết hoa",
+      "patch": [
+        [
+          "items.0.id",
+          "Feedback/x"
+        ],
+        [
+          "items.0.ref",
+          "hoanganh8389/bizcity-platform:Feedback/x"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "trùng id",
+      "patch": [
+        [
+          "items.1.id",
+          "feedback/reverse-questions"
+        ],
+        [
+          "items.1.ref",
+          "hoanganh8389/bizcity-platform:feedback/reverse-questions"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "scope card",
+      "patch": [
+        [
+          "items.0.scope",
+          "card"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "url sang commit khác",
+      "patch": [
+        [
+          "items.0.url",
+          "https://github.com/hoanganh8389/bizcity-platform/blob/2222222222222222222222222222222222222222/schema/feedback/reverse-questions.schema.json"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "đường dẫn có ..",
+      "patch": [
+        [
+          "items.0.path",
+          "schema/../x.schema.json"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "source_sha sai dạng",
+      "patch": [
+        [
+          "source_sha",
+          "abc"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "tự nhận chứng nhận",
+      "patch": [
+        [
+          "items.0.trust.verification",
+          "PASS"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "declared_by thư viện",
+      "patch": [
+        [
+          "items.0.trust.declared_by",
+          "library"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "digest sai dạng",
+      "patch": [
+        [
+          "items.0.source_digest",
+          "sha256:xyz"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "token âm",
+      "patch": [
+        [
+          "items.0.tokens.card",
+          -1
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "thẻ rỗng",
+      "patch": [
+        [
+          "items.0.card",
+          ""
+        ]
+      ],
+      "valid": false
+    }
+  ],
+  "select": [
+    {
+      "name": "essence không ngân sách",
+      "item": 0,
+      "level": "essence",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L1",
+        "completeness": "essence",
+        "minimum_required_budget": 153,
+        "fetch": null,
+        "payload_is": "essence"
+      }
+    },
+    {
+      "name": "thiếu ngân sách ⇒ thẻ",
+      "item": 0,
+      "level": "essence",
+      "budget": 152,
+      "expect": {
+        "status": "BUDGET_TOO_SMALL",
+        "level": "L0",
+        "completeness": "card-only",
+        "minimum_required_budget": 153,
+        "fetch": null,
+        "payload_is": "card"
+      }
+    },
+    {
+      "name": "thiếu cả thẻ",
+      "item": 0,
+      "level": "essence",
+      "budget": 0,
+      "expect": {
+        "status": "BUDGET_TOO_SMALL",
+        "level": null,
+        "completeness": "none",
+        "minimum_required_budget": 153,
+        "fetch": null,
+        "payload_is": null
+      }
+    },
+    {
+      "name": "thẻ",
+      "item": 1,
+      "level": "card",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L0",
+        "completeness": "card-only",
+        "minimum_required_budget": 60,
+        "fetch": null,
+        "payload_is": "card"
+      }
+    },
+    {
+      "name": "context ⇒ tải blob ghim commit",
+      "item": 0,
+      "level": "context",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L2",
+        "completeness": "full",
+        "minimum_required_budget": 416,
+        "fetch": "https://raw.githubusercontent.com/hoanganh8389/bizcity-platform/1111111111111111111111111111111111111111/schema/feedback/reverse-questions.schema.json",
+        "payload_is": null
+      }
+    }
+  ]
+}

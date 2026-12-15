@@ -8,6 +8,9 @@
 
 ## [Chưa phát hành] — MAT-14 Open Neuralese
 
+<!-- [2026-12-15 09:19 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 -->
+- ON-11: `neuralese-publish.mjs contracts --repo <owner/repo> --dir <clone>` ghi `library/_neuralese/contracts-<repo>.json` (`open_neuralese_contracts@1`): mọi `*.schema.json` ở commit ghim (platform 23, open-silk 1); schema sai khuôn bị bỏ và báo. Vector chung PHP/Node `contracts.vectors.json`; self-test ON-C5…C9 (C9 kiểm cả tệp thư viện thật); 5 đột biến bị bắt.
+
 <!-- [2026-12-15 04:23 PM Johnny Chu - Chu Hoàng Anh] MAT-14 -->
 - `silk.mjs project <id> --level card|essence|context --budget N`: phép chiếu `open_neuralese@1` (chuẩn `OPEN-NEURALESE-v1`, ADR-0007); thiếu ngân sách báo `BUDGET_TOO_SMALL`, không cắt quy tắc. `check` có SILK-11.
 - `publish` ghi thêm `library/_silk/_neuralese-<repo>.json` (`open_neuralese_library@1`); vector dùng chung Node ↔ PHP ở `schema/open-neuralese/`. Benchmark tĩnh `tools/neuralese-bench.mjs`, phiếu ở `ledger/neuralese/`.

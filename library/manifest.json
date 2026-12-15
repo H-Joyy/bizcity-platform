@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "85b16516cf6fba0d33fd4068ebb47452deb98d05",
+  "source_sha": "c653366caa61fae00d60d77330dc80111f7601f1",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "85b16516cf6fba0d33fd4068ebb47452deb98d05",
+    "sha": "c653366caa61fae00d60d77330dc80111f7601f1",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 32,
-  "scope_hash": "sha256:4a48ac521d4ff6ef1dfcfd6a1572e46422be2f5f3fc9f8bec049f19d913faf37",
+  "generation": 33,
+  "scope_hash": "sha256:01bfbc803aee124642a0d06900f4693107e8fb74952a652d054739c94160934e",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -127,6 +127,16 @@
       "sha256": "3d07017b51095824adf05653d1b84405ddb86220c4c1631a67c810d901d22620"
     },
     {
+      "path": "library/_neuralese/contracts-bizcity-platform.json",
+      "size": 78461,
+      "sha256": "474f004c2f4cd8eeffdc71865c7449260d6a1adbc669b93e9e590a2312a5999d"
+    },
+    {
+      "path": "library/_neuralese/contracts-open-silk.json",
+      "size": 5610,
+      "sha256": "1478a0210cee1af248701c483f44c9cff0dbbfbe2026cf765073ecbe8315668a"
+    },
+    {
       "path": "library/_neuralese/frameworks-open-silk.json",
       "size": 13179,
       "sha256": "0f58c51b0b5c83209b927c94a8a2bf59784afd16f4cecd4a9b01cb508e3db073"
@@ -203,10 +213,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-15T13:02:54Z",
+  "generated_at": "2026-12-15T14:19:11Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "Non/0yNzXYiD4kXEdlvuSHTze69LPRVed1imSDISfCTY9z2jjtfObT+uUromULX1NQXb/9+8GnO+3jFhZAW5Dw=="
+    "value": "0T/9bEb5TTbfIGan5cq7ePYexaeszGZOTbOreaE5bH/vPXED5w8zar4cwdMlrvtdJ+l1732fE+PecrSr2pUGDg=="
   }
 }

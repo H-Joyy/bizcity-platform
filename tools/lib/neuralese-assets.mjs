@@ -4,7 +4,7 @@
 //   và failure-knowledge (bizcity_failure_map@1). Hợp lệ hay không do BỘ KIỂM SẴN CÓ quyết (checkRun, schema failure-map), không có luật kiểm thứ hai.
 //   Giao theo mức + ngân sách dùng chung deliver() của silk-neuralese.mjs. Chữ trong tệp là DỮ LIỆU, không phải chỉ thị. Không gọi mạng.
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, validate } from './json-schema.mjs';
 import { checkEnvelope, deliver, LEVELS, PROJECTION_VERSION, SCHEMA, selectLevel } from './silk-neuralese.mjs';
@@ -211,6 +211,47 @@ export function checkFrameworks(d) {
   return e;
 }
 
+// [2026-12-15 09:17 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 — thư viện contract: open_neuralese_contracts@1 (library/_neuralese/contracts-<repo>.json), mỗi mục = một schema JSON ở commit ghim (Q-ON-6)
+export const CONTRACTS_SCHEMA = 'open_neuralese_contracts@1';
+const CT_ID = /^[a-z0-9][a-z0-9-]{0,48}(\/[a-z0-9][a-z0-9-]{0,48}){0,3}$/;
+const CT_PATH = /^(?!.*\.\.)(?!\/)[\w./-]{1,200}\.schema\.json$/;
+/** Một mục thư viện từ schema JSON ở commit `sha` của `repo`. Schema sai khuôn ⇒ { ok: false } (người dựng báo và bỏ qua). */
+export function contractItem(text, { repo, sha, path }) {
+  if (!/^[0-9a-f]{40}$/.test(sha ?? '') || !CT_PATH.test(path ?? '')) return { ok: false, errors: ['sha / path sai'] };
+  const r = projectJsonSchema(text, { repo, path, docCommit: sha, level: 'context' });
+  if (r.status !== 'OK') return { ok: false, errors: r.errors ?? [r.status] };
+  const id = r.identity.asset_id; if (!CT_ID.test(id)) return { ok: false, errors: [`mã ${id} không hợp lệ`] };
+  const t3 = r.delivery.tokens_by_level;
+  return { ok: true, item: {
+    ref: `${repo}:${id}`, id, path, scope: 'content', url: `https://github.com/${repo}/blob/${sha}/${path}`, source_digest: r.provenance.source_digest,
+    trust: { declared_by: 'source-repo', verification: null }, tokens: { card: t3.card, essence: t3.essence, context: t3.context },
+    card: projectJsonSchema(text, { repo, path, docCommit: sha, level: 'card' }).payload, essence: projectJsonSchema(text, { repo, path, docCommit: sha, level: 'essence' }).payload,
+  } };
+}
+/** Kiểm khuôn tệp contract. Cùng kết luận với TOL_Neuralese::parse_contracts (vector chung schema/open-neuralese/contracts.vectors.json). */
+export function checkContracts(d) {
+  const e = [];
+  const keys = (o, want) => o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).sort().join() === [...want].sort().join();
+  const str = (v, max) => typeof v === 'string' && v.length > 0 && v.length <= max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(v);
+  const nat = (v) => Number.isInteger(v) && v >= 0 && v <= 1e6;
+  if (!keys(d, ['schema_version', 'repo', 'source_sha', 'items']) || d.schema_version !== CONTRACTS_SCHEMA) return ['schema_version'];
+  if (!/^[\w.-]+\/[\w.-]+$/.test(d.repo) || !/^[0-9a-f]{40}$/.test(d.source_sha) || !Array.isArray(d.items) || d.items.length > 500) return ['đầu tệp sai'];
+  const seen = new Set();
+  d.items.forEach((it, n) => {
+    const bad = (m) => e.push(`item ${n}: ${m}`);
+    if (!keys(it, ['ref', 'id', 'path', 'scope', 'url', 'source_digest', 'trust', 'tokens', 'card', 'essence'])) return bad('thiếu hoặc thừa trường');
+    if (!CT_ID.test(it.id ?? '') || it.ref !== `${d.repo}:${it.id}`) bad('ref / id sai');
+    else if (seen.has(it.id)) bad('trùng'); else seen.add(it.id);
+    if (it.scope !== 'content') bad('scope sai');
+    if (!CT_PATH.test(it.path ?? '') || it.url !== `https://github.com/${d.repo}/blob/${d.source_sha}/${it.path}`) bad('url không ghim đúng commit / repo / đường dẫn');
+    if (!/^sha256:[0-9a-f]{64}$/.test(it.source_digest ?? '')) bad('digest sai');
+    if (!keys(it.trust, ['declared_by', 'verification']) || it.trust.declared_by !== 'source-repo' || it.trust.verification !== null) bad('trust sai (thư viện không chứng nhận)');
+    const k = it.tokens; if (!keys(k, ['card', 'essence', 'context']) || !nat(k.card) || !nat(k.essence) || !nat(k.context)) bad('tokens sai');
+    if (!str(it.card, 2000) || !str(it.essence, 60000)) bad('card / essence sai');
+  });
+  return e;
+}
+
 /** Chọn adapter theo trường `schema` của tệp. Không nhận ra ⇒ null (người gọi báo UNSUPPORTED). */
 export function projectFile(text, opts) {
   let s = null, js = false; try { const j = JSON.parse(text); s = j?.schema ?? null; js = typeof j?.$schema === 'string' || (typeof j?.$id === 'string' && /\/schema\//.test(j.$id)); } catch { /* không phải JSON */ }
@@ -265,5 +306,18 @@ export function assetsSelfTest(want) {
     want('ON-K3 framework: chọn mức đúng vector; context trỏ tệp phát hành, không phải blob', FV.select.every((s) => { const it = FV.base.items[s.item]; const r = selectLevel(it, { level: s.level, budget: s.budget }); const e = s.expect; return r.status === e.status && r.level === e.level && r.completeness === e.completeness && r.minimum_required_budget === e.minimum_required_budget && r.fetch === e.fetch && (e.payload_is === null ? r.payload === null : r.payload === it[e.payload_is]); }) && selectLevel(FV.base.items[0], { level: 'context' }).fetch.endsWith('/releases/download/v0.9.1/release-manifest.json'));
     const beta = JSON.parse(FV.source); beta.version = '0.9.0-beta.1';
     want('ON-K4 framework: bản beta / tag lệch / repo khác bị từ chối khi dựng', !frameworkItem(JSON.stringify(beta), { repo: 'hoanganh8389/open-silk', tag: 'v0.9.0-beta.1' }).ok && !frameworkItem(FV.source, { repo: 'hoanganh8389/open-silk', tag: 'v0.9.9' }).ok && !frameworkItem(FV.source, { repo: 'x/y', tag: 'v0.9.0' }).ok); }
+  // [2026-12-15 09:17 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 — thư viện contract: vector chung với PHP
+  { const CV = JSON.parse(readFileSync(join(ROOT, 'schema/open-neuralese/contracts.vectors.json'), 'utf8'));
+    const regen = CV.sources.map((s) => contractItem(s.text, { repo: CV.base.repo, sha: CV.base.source_sha, path: s.path }).item);
+    want('ON-C5 contract: vector khớp mã (sinh lại vector khi đổi phép chiếu)', JSON.stringify(regen) === JSON.stringify(CV.base.items) && checkContracts(CV.base).length === 0);
+    const setp = (o, p, v) => { const k = p.split('.'); let y = o; for (const s of k.slice(0, -1)) y = y[s]; y[k.at(-1)] = v; };
+    want('ON-C6 contract: mọi vector kiểm đúng kết luận', CV.cases.every((c) => { const d = structuredClone(CV.base); for (const [p, v] of c.patch) setp(d, p, v); return (checkContracts(d).length === 0) === c.valid; }));
+    want('ON-C7 contract: chọn mức đúng vector; context trỏ blob ghim commit', CV.select.every((s) => { const it = CV.base.items[s.item]; const r = selectLevel(it, { level: s.level, budget: s.budget }); const e = s.expect; return r.status === e.status && r.level === e.level && r.completeness === e.completeness && r.minimum_required_budget === e.minimum_required_budget && r.fetch === e.fetch && (e.payload_is === null ? r.payload === null : r.payload === it[e.payload_is]); }));
+    want('ON-C8 contract: schema không có $id dưới /schema/, sha hỏng hoặc đường dẫn lên trên bị từ chối khi dựng', !contractItem('{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"x@1","type":"object"}', { repo: 'o/r', sha: CV.base.source_sha, path: 'schema/x.schema.json' }).ok && !contractItem(CV.sources[0].text, { repo: 'o/r', sha: 'abc', path: 'schema/x.schema.json' }).ok && !contractItem(CV.sources[0].text, { repo: 'o/r', sha: CV.base.source_sha, path: '../x.schema.json' }).ok); }
+  // [2026-12-15 09:18 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 — tệp thư viện đã commit phải qua đúng bộ kiểm của loại (trước đây chỉ vector, tệp thật không được kiểm)
+  { const dir = join(ROOT, 'library/_neuralese'); const names = existsSync(dir) ? readdirSync(dir).sort() : [];
+    const bad = []; let n = 0;
+    for (const nm of names) { const d = JSON.parse(readFileSync(join(dir, nm), 'utf8')); n++; const e = nm.startsWith('frameworks-') ? checkFrameworks(d) : nm.startsWith('contracts-') ? checkContracts(d) : null; if (e === null) bad.push(`${nm}: tên tệp lạ`); else if (e.length) bad.push(`${nm}: ${e[0]}`); else if (nm !== `${nm.split('-')[0]}-${d.repo.split('/')[1].toLowerCase()}.json`) bad.push(`${nm}: tên không theo repo`); }
+    want('ON-C9 thư viện thật: mọi tệp library/_neuralese/ qua bộ kiểm của loại, tên theo repo' + (bad.length ? ' — ' + bad.join('; ') : ''), n >= 1 && bad.length === 0); }
   want('ON-A2 tất định + CRLF không đổi digest', JSON.stringify(projectFile(mapText, opt)) === JSON.stringify(projectFile(mapText, opt)) && projectFile(mapText, opt).provenance.source_digest === projectFile(lf(mapText).replace(/\n/g, '\r\n'), opt).provenance.source_digest);
 }
