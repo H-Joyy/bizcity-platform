@@ -153,7 +153,7 @@ export function projectSilk(text, { path = null, level = 'essence', budget = nul
  * Giao theo mức + ngân sách, DÙNG CHUNG cho mọi loại tài sản (R-ON-1: thiếu ngân sách thì báo thiếu kèm số tối thiểu, không cắt).
  * // [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] ON-08a — tách từ projectSilk để projectSymbol dùng lại (không có bộ giao thứ hai).
  */
-function deliver(envelope, payloads, { level, budget, errors = [], omitted = [], partial = false, contextNext = 'sources (L3): mở đúng tệp được dẫn' }) {
+export function deliver(envelope, payloads, { level, budget, errors = [], omitted = [], partial = false, contextNext = 'sources (L3): mở đúng tệp được dẫn' }) {
   const { card } = payloads;
   const tokens = Object.fromEntries(Object.entries(payloads).map(([k, v]) => [k, estimateTokens(v)]));
 
