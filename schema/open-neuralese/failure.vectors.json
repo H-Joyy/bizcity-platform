@@ -1,0 +1,301 @@
+{
+  "$comment": "[2026-12-15 10:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 — vector chung Node (neuralese-assets.mjs#checkAssetFile('failure'), silk-neuralese.mjs#selectLevel) ↔ PHP (TOL_Neuralese::parse_assets). Dữ liệu giả định, sha 1…1. Sinh lại khi đổi phép chiếu.",
+  "sources": [
+    {
+      "path": "web/PhieuForm.failure-map.json",
+      "text": "{\n  \"schema\": \"bizcity_failure_map@1\",\n  \"screen\": { \"code\": \"MH05\", \"label\": \"Phiếu mua hàng (mẫu)\", \"file\": \"web/PhieuForm.tsx\" },\n  \"actions\": [\"them\", \"ghi-so\"],\n  \"codeSources\": [\"contracts/errors.ts\"],\n  \"rows\": [\n    { \"id\": \"MH05-01\", \"action\": \"ghi-so\", \"code\": \"PERIOD_LOCKED\", \"level\": \"block\", \"when\": \"Ngày chứng từ thuộc kỳ đã khoá\",\n      \"target\": { \"kind\": \"field\", \"path\": \"docDate\" }, \"catchAt\": [\"ui\", \"kernel\"],\n      \"hint\": \"Kỳ đã khoá — chọn ngày trong kỳ còn mở hoặc nhờ kế toán trưởng mở kỳ\", \"test\": \"test/phieu.failure.test.ts\" },\n    { \"id\": \"MH05-02\", \"action\": \"ghi-so\", \"code\": \"IN-ITEM-009\", \"level\": \"block\", \"when\": \"Dòng hàng chọn mặt hàng còn nháp\",\n      \"target\": { \"kind\": \"selector\", \"path\": \"lines.*.itemId\", \"catalog\": \"item\", \"allow\": \"active\", \"inlineFix\": \"core.item.update\" },\n      \"catchAt\": [\"ui\", \"intake\"], \"hint\": \"Mặt hàng còn nháp — bấm để hoàn thiện đơn vị tính, nhóm hạch toán\", \"test\": \"test/phieu.failure.test.ts#IN-ITEM-009\", \"approvedBy\": \"ke-toan-truong\" },\n    { \"id\": \"MH05-03\", \"action\": \"them\", \"code\": \"OV-PO-001\", \"level\": \"block\", \"when\": \"Số lượng vượt số còn lại của hợp đồng mua\",\n      \"target\": { \"kind\": \"origin\", \"path\": \"lines.*.qty\", \"source\": \"hop-dong-mua\" }, \"catchAt\": [\"ui\", \"module\"],\n      \"hint\": \"Vượt hợp đồng mua — mở hợp đồng để xem số còn lại\", \"test\": \"test/phieu.failure.test.ts\" },\n    { \"id\": \"MH05-04\", \"action\": \"ghi-so\", \"code\": \"IN-INV-002\", \"level\": \"warn\", \"when\": \"Kho nhận không thuộc chi nhánh của phiếu\",\n      \"target\": { \"kind\": \"flow\", \"path\": \"lines.*.warehouseCode\", \"step\": \"kho-thuoc-chi-nhanh\" }, \"catchAt\": [\"ui\", \"intake\"],\n      \"hint\": \"Kho không thuộc chi nhánh này — chọn kho của chi nhánh hoặc lập phiếu chuyển kho\" },\n    { \"id\": \"MH05-05\", \"action\": \"them\", \"code\": \"FORBIDDEN\", \"level\": \"info\", \"when\": \"Người dùng không có quyền lập phiếu mua\",\n      \"target\": { \"kind\": \"state\" }, \"catchAt\": [\"ui\", \"module\"], \"hint\": \"Bạn chưa có quyền — nhờ chủ đơn vị cấp quyền\" }\n  ]\n}\n"
+    },
+    {
+      "path": "web/mua-hang/PhieuMua.failure-map.json",
+      "text": "{\n  \"schema\": \"bizcity_failure_map@1\",\n  \"screen\": {\n    \"code\": \"MH05\",\n    \"label\": \"Phiếu mua hàng (mẫu)\",\n    \"file\": \"web/PhieuForm.tsx\",\n    \"entities\": [\n      \"mua-hang/phieu-mua\"\n    ]\n  },\n  \"actions\": [\n    \"them\",\n    \"ghi-so\"\n  ],\n  \"codeSources\": [\n    \"contracts/errors.ts\"\n  ],\n  \"rows\": [\n    {\n      \"id\": \"MH05-01\",\n      \"action\": \"ghi-so\",\n      \"code\": \"PERIOD_LOCKED\",\n      \"level\": \"block\",\n      \"when\": \"Ngày chứng từ thuộc kỳ đã khoá\",\n      \"target\": {\n        \"kind\": \"field\",\n        \"path\": \"docDate\"\n      },\n      \"catchAt\": [\n        \"ui\",\n        \"kernel\"\n      ],\n      \"hint\": \"Kỳ đã khoá — chọn ngày trong kỳ còn mở hoặc nhờ kế toán trưởng mở kỳ\",\n      \"test\": \"test/phieu.failure.test.ts\"\n    },\n    {\n      \"id\": \"MH05-02\",\n      \"action\": \"ghi-so\",\n      \"code\": \"IN-ITEM-009\",\n      \"level\": \"block\",\n      \"when\": \"Dòng hàng chọn mặt hàng còn nháp\",\n      \"target\": {\n        \"kind\": \"selector\",\n        \"path\": \"lines.*.itemId\",\n        \"catalog\": \"item\",\n        \"allow\": \"active\",\n        \"inlineFix\": \"core.item.update\"\n      },\n      \"catchAt\": [\n        \"ui\",\n        \"intake\"\n      ],\n      \"hint\": \"Mặt hàng còn nháp — bấm để hoàn thiện đơn vị tính, nhóm hạch toán\",\n      \"test\": \"test/phieu.failure.test.ts#IN-ITEM-009\",\n      \"approvedBy\": \"ke-toan-truong\"\n    },\n    {\n      \"id\": \"MH05-03\",\n      \"action\": \"them\",\n      \"code\": \"OV-PO-001\",\n      \"level\": \"block\",\n      \"when\": \"Số lượng vượt số còn lại của hợp đồng mua\",\n      \"target\": {\n        \"kind\": \"origin\",\n        \"path\": \"lines.*.qty\",\n        \"source\": \"hop-dong-mua\"\n      },\n      \"catchAt\": [\n        \"ui\",\n        \"module\"\n      ],\n      \"hint\": \"Vượt hợp đồng mua — mở hợp đồng để xem số còn lại\",\n      \"test\": \"test/phieu.failure.test.ts\"\n    },\n    {\n      \"id\": \"MH05-04\",\n      \"action\": \"ghi-so\",\n      \"code\": \"IN-INV-002\",\n      \"level\": \"warn\",\n      \"when\": \"Kho nhận không thuộc chi nhánh của phiếu\",\n      \"target\": {\n        \"kind\": \"flow\",\n        \"path\": \"lines.*.warehouseCode\",\n        \"step\": \"kho-thuoc-chi-nhanh\"\n      },\n      \"catchAt\": [\n        \"ui\",\n        \"intake\"\n      ],\n      \"hint\": \"Kho không thuộc chi nhánh này — chọn kho của chi nhánh hoặc lập phiếu chuyển kho\"\n    },\n    {\n      \"id\": \"MH05-05\",\n      \"action\": \"them\",\n      \"code\": \"FORBIDDEN\",\n      \"level\": \"info\",\n      \"when\": \"Người dùng không có quyền lập phiếu mua\",\n      \"target\": {\n        \"kind\": \"state\"\n      },\n      \"catchAt\": [\n        \"ui\",\n        \"module\"\n      ],\n      \"hint\": \"Bạn chưa có quyền — nhờ chủ đơn vị cấp quyền\"\n    }\n  ]\n}\n"
+    }
+  ],
+  "base": {
+    "schema_version": "open_neuralese_failure@1",
+    "repo": "hoanganh8389/bizcity-platform",
+    "source_sha": "1111111111111111111111111111111111111111",
+    "items": [
+      {
+        "ref": "hoanganh8389/bizcity-platform:web/PhieuForm",
+        "id": "web/PhieuForm",
+        "path": "web/PhieuForm.failure-map.json",
+        "scope": "content",
+        "url": "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/web/PhieuForm.failure-map.json",
+        "source_digest": "sha256:bc33c04cd38bb713da7a853b24398b55ea20abbd58b4f524f8ed9baa151978e9",
+        "trust": {
+          "declared_by": "source-repo",
+          "verification": null
+        },
+        "tokens": {
+          "card": 38,
+          "essence": 414,
+          "context": 546
+        },
+        "card": "# MH05 — Phiếu mua hàng (mẫu) (bản đồ lỗi)\nweb/PhieuForm.tsx · 5 lỗi: 3 chặn, 1 cảnh báo, 1 thông tin · thao tác: them, ghi-so\n",
+        "essence": "# MH05 — Phiếu mua hàng (mẫu) (bản đồ lỗi)\nweb/PhieuForm.tsx · 5 lỗi: 3 chặn, 1 cảnh báo, 1 thông tin · thao tác: them, ghi-so\n## Lỗi\nMH05-01 [block] ghi-so · PERIOD_LOCKED — khi: Ngày chứng từ thuộc kỳ đã khoá ⟨bắt ở ui, kernel; field docDate⟩\n  gợi ý cho người dùng: Kỳ đã khoá — chọn ngày trong kỳ còn mở hoặc nhờ kế toán trưởng mở kỳ\n  test: test/phieu.failure.test.ts\nMH05-02 [block] ghi-so · IN-ITEM-009 — khi: Dòng hàng chọn mặt hàng còn nháp ⟨bắt ở ui, intake; selector lines.*.itemId⟩\n  gợi ý cho người dùng: Mặt hàng còn nháp — bấm để hoàn thiện đơn vị tính, nhóm hạch toán\n  test: test/phieu.failure.test.ts#IN-ITEM-009\n  duyệt: ke-toan-truong\nMH05-03 [block] them · OV-PO-001 — khi: Số lượng vượt số còn lại của hợp đồng mua ⟨bắt ở ui, module; origin lines.*.qty⟩\n  gợi ý cho người dùng: Vượt hợp đồng mua — mở hợp đồng để xem số còn lại\n  test: test/phieu.failure.test.ts\nMH05-04 [warn] ghi-so · IN-INV-002 — khi: Kho nhận không thuộc chi nhánh của phiếu ⟨bắt ở ui, intake; flow lines.*.warehouseCode⟩\n  gợi ý cho người dùng: Kho không thuộc chi nhánh này — chọn kho của chi nhánh hoặc lập phiếu chuyển kho\nMH05-05 [info] them · FORBIDDEN — khi: Người dùng không có quyền lập phiếu mua ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Bạn chưa có quyền — nhờ chủ đơn vị cấp quyền\n## Cảnh báo\n- MH05-04: chưa có test\n- MH05-05: chưa có test\n"
+      },
+      {
+        "ref": "hoanganh8389/bizcity-platform:web/mua-hang/PhieuMua",
+        "id": "web/mua-hang/PhieuMua",
+        "path": "web/mua-hang/PhieuMua.failure-map.json",
+        "scope": "content",
+        "url": "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/web/mua-hang/PhieuMua.failure-map.json",
+        "source_digest": "sha256:120df91e917a71f9d7426f6c4c2f50d32e2ce70b1f5c85a14748d6bde77ecf62",
+        "trust": {
+          "declared_by": "source-repo",
+          "verification": null
+        },
+        "tokens": {
+          "card": 38,
+          "essence": 414,
+          "context": 691
+        },
+        "card": "# MH05 — Phiếu mua hàng (mẫu) (bản đồ lỗi)\nweb/PhieuForm.tsx · 5 lỗi: 3 chặn, 1 cảnh báo, 1 thông tin · thao tác: them, ghi-so\n",
+        "essence": "# MH05 — Phiếu mua hàng (mẫu) (bản đồ lỗi)\nweb/PhieuForm.tsx · 5 lỗi: 3 chặn, 1 cảnh báo, 1 thông tin · thao tác: them, ghi-so\n## Lỗi\nMH05-01 [block] ghi-so · PERIOD_LOCKED — khi: Ngày chứng từ thuộc kỳ đã khoá ⟨bắt ở ui, kernel; field docDate⟩\n  gợi ý cho người dùng: Kỳ đã khoá — chọn ngày trong kỳ còn mở hoặc nhờ kế toán trưởng mở kỳ\n  test: test/phieu.failure.test.ts\nMH05-02 [block] ghi-so · IN-ITEM-009 — khi: Dòng hàng chọn mặt hàng còn nháp ⟨bắt ở ui, intake; selector lines.*.itemId⟩\n  gợi ý cho người dùng: Mặt hàng còn nháp — bấm để hoàn thiện đơn vị tính, nhóm hạch toán\n  test: test/phieu.failure.test.ts#IN-ITEM-009\n  duyệt: ke-toan-truong\nMH05-03 [block] them · OV-PO-001 — khi: Số lượng vượt số còn lại của hợp đồng mua ⟨bắt ở ui, module; origin lines.*.qty⟩\n  gợi ý cho người dùng: Vượt hợp đồng mua — mở hợp đồng để xem số còn lại\n  test: test/phieu.failure.test.ts\nMH05-04 [warn] ghi-so · IN-INV-002 — khi: Kho nhận không thuộc chi nhánh của phiếu ⟨bắt ở ui, intake; flow lines.*.warehouseCode⟩\n  gợi ý cho người dùng: Kho không thuộc chi nhánh này — chọn kho của chi nhánh hoặc lập phiếu chuyển kho\nMH05-05 [info] them · FORBIDDEN — khi: Người dùng không có quyền lập phiếu mua ⟨bắt ở ui, module⟩\n  gợi ý cho người dùng: Bạn chưa có quyền — nhờ chủ đơn vị cấp quyền\n## Cảnh báo\n- MH05-04: chưa có test\n- MH05-05: chưa có test\n"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "đúng",
+      "patch": [],
+      "valid": true
+    },
+    {
+      "name": "schema lạ",
+      "patch": [
+        [
+          "schema_version",
+          "open_neuralese_contracts@1"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "thừa trường",
+      "patch": [
+        [
+          "items.0.extra",
+          1
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "ref không khớp",
+      "patch": [
+        [
+          "items.0.ref",
+          "o/r:web/PhieuForm"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "trùng id",
+      "patch": [
+        [
+          "items.1.id",
+          "web/PhieuForm"
+        ],
+        [
+          "items.1.ref",
+          "hoanganh8389/bizcity-platform:web/PhieuForm"
+        ],
+        [
+          "items.1.path",
+          "web/PhieuForm.failure-map.json"
+        ],
+        [
+          "items.1.url",
+          "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/web/PhieuForm.failure-map.json"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "scope card",
+      "patch": [
+        [
+          "items.0.scope",
+          "card"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "url sang commit khác",
+      "patch": [
+        [
+          "items.0.url",
+          "https://github.com/hoanganh8389/bizcity-platform/blob/2222222222222222222222222222222222222222/web/PhieuForm.failure-map.json"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "đường dẫn có ..",
+      "patch": [
+        [
+          "items.0.path",
+          "web/../PhieuForm.failure-map.json"
+        ],
+        [
+          "items.0.url",
+          "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/web/../PhieuForm.failure-map.json"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "source_sha sai dạng",
+      "patch": [
+        [
+          "source_sha",
+          "abc"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "tự nhận chứng nhận",
+      "patch": [
+        [
+          "items.0.trust.verification",
+          "PASS"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "digest sai dạng",
+      "patch": [
+        [
+          "items.0.source_digest",
+          "sha256:xyz"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "token âm",
+      "patch": [
+        [
+          "items.0.tokens.card",
+          -1
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "thẻ rỗng",
+      "patch": [
+        [
+          "items.0.card",
+          ""
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "mã khác đường dẫn",
+      "patch": [
+        [
+          "items.0.id",
+          "web/Khac"
+        ],
+        [
+          "items.0.ref",
+          "hoanganh8389/bizcity-platform:web/Khac"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "đuôi không phải .failure-map.json",
+      "patch": [
+        [
+          "items.0.path",
+          "web/PhieuForm.json"
+        ],
+        [
+          "items.0.url",
+          "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/web/PhieuForm.json"
+        ]
+      ],
+      "valid": false
+    }
+  ],
+  "select": [
+    {
+      "name": "essence không ngân sách",
+      "item": 0,
+      "level": "essence",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L1",
+        "completeness": "essence",
+        "minimum_required_budget": 414,
+        "fetch": null,
+        "payload_is": "essence"
+      }
+    },
+    {
+      "name": "thiếu ngân sách ⇒ thẻ",
+      "item": 0,
+      "level": "essence",
+      "budget": 413,
+      "expect": {
+        "status": "BUDGET_TOO_SMALL",
+        "level": "L0",
+        "completeness": "card-only",
+        "minimum_required_budget": 414,
+        "fetch": null,
+        "payload_is": "card"
+      }
+    },
+    {
+      "name": "thiếu cả thẻ",
+      "item": 0,
+      "level": "essence",
+      "budget": 0,
+      "expect": {
+        "status": "BUDGET_TOO_SMALL",
+        "level": null,
+        "completeness": "none",
+        "minimum_required_budget": 414,
+        "fetch": null,
+        "payload_is": null
+      }
+    },
+    {
+      "name": "thẻ",
+      "item": 1,
+      "level": "card",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L0",
+        "completeness": "card-only",
+        "minimum_required_budget": 38,
+        "fetch": null,
+        "payload_is": "card"
+      }
+    },
+    {
+      "name": "context ⇒ tải blob ghim commit",
+      "item": 0,
+      "level": "context",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L2",
+        "completeness": "full",
+        "minimum_required_budget": 546,
+        "fetch": "https://raw.githubusercontent.com/hoanganh8389/bizcity-platform/1111111111111111111111111111111111111111/web/PhieuForm.failure-map.json",
+        "payload_is": null
+      }
+    }
+  ]
+}

@@ -8,6 +8,9 @@
 
 ## [Chưa phát hành] — MAT-14 Open Neuralese
 
+<!-- [2026-12-15 10:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-11 -->
+- `neuralese-publish.mjs evidence | failure`: ghi `library/_neuralese/evidence-<repo>.json` (`open_neuralese_evidence@1`, 5 phiếu mới nhất mỗi kind + scope) và `failure-<repo>.json` (`open_neuralese_failure@1`, bỏ fixture). Một bảng loại `ASSET_KINDS` cho cả ba (`assetItem`, `checkAssetFile`); vector chung PHP `evidence.vectors.json`, `failure.vectors.json`. Dữ liệu: platform 25 phiếu; failure 0 (chỉ có fixture).
+
 <!-- [2026-12-15 09:55 PM Johnny Chu - Chu Hoàng Anh] MAT-16c -->
 - Thư viện `library/_silk/*open-ketoan*` sinh lại từ open-ketoan `322df45f1` (MAT-16c): phép chiếu có bất biến kế thừa (MAT-16b); sợi FEFO 0.3.0 và giá bán cố định 0.2.0.
 

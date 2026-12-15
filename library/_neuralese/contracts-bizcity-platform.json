@@ -1,14 +1,14 @@
 {
   "schema_version": "open_neuralese_contracts@1",
   "repo": "hoanganh8389/bizcity-platform",
-  "source_sha": "88e79a58f792db1366e1f2ec87f055d2d94a36b0",
+  "source_sha": "b3c19eedfe72ea8a9e62de0038899b227013059b",
   "items": [
     {
       "ref": "hoanganh8389/bizcity-platform:capability-learning/capability-learning",
       "id": "capability-learning/capability-learning",
       "path": "schema/capability-learning/capability-learning.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/capability-learning/capability-learning.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/capability-learning/capability-learning.schema.json",
       "source_digest": "sha256:04ec777d4b69ef3a8b937dabbb2ea194a10f3948148838bb7221515cdf824331",
       "trust": {
         "declared_by": "source-repo",
@@ -27,7 +27,7 @@
       "id": "code-quality/code-quality",
       "path": "schema/code-quality/code-quality.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/code-quality/code-quality.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/code-quality/code-quality.schema.json",
       "source_digest": "sha256:d49fd24bbbbba145b2e1df583e384ca3db1800a47db5c0524650608fda72ad2b",
       "trust": {
         "declared_by": "source-repo",
@@ -46,7 +46,7 @@
       "id": "failure-map/failure-map",
       "path": "schema/failure-map/failure-map.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/failure-map/failure-map.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/failure-map/failure-map.schema.json",
       "source_digest": "sha256:3340697bc80cd70bba20351e99e0734a38101672a3bcc062c384f169e8351c56",
       "trust": {
         "declared_by": "source-repo",
@@ -65,7 +65,7 @@
       "id": "feedback/reverse-questions",
       "path": "schema/feedback/reverse-questions.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/feedback/reverse-questions.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/feedback/reverse-questions.schema.json",
       "source_digest": "sha256:0f94b17a8af655255ffccfda41c05774332a94541258841c68e5ca3ddd21c8a2",
       "trust": {
         "declared_by": "source-repo",
@@ -84,7 +84,7 @@
       "id": "i18n/i18n",
       "path": "schema/i18n/i18n.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/i18n/i18n.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/i18n/i18n.schema.json",
       "source_digest": "sha256:e81847ea1221627ef93a0af0e1a44122f0fc9b80f1446adffe88881746660917",
       "trust": {
         "declared_by": "source-repo",
@@ -103,7 +103,7 @@
       "id": "item-lifecycle/item-lifecycle",
       "path": "schema/item-lifecycle/item-lifecycle.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/item-lifecycle/item-lifecycle.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/item-lifecycle/item-lifecycle.schema.json",
       "source_digest": "sha256:da3cbbaeecdc296fe206cbc4d248b604851e5999ff5047bdfb9016855e4d7531",
       "trust": {
         "declared_by": "source-repo",
@@ -122,7 +122,7 @@
       "id": "library-activity/library-activity",
       "path": "schema/library-activity/library-activity.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/library-activity/library-activity.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/library-activity/library-activity.schema.json",
       "source_digest": "sha256:0503873b0fe000998306ec060ba419fa3948906baa37079515508d481e6fc819",
       "trust": {
         "declared_by": "source-repo",
@@ -141,7 +141,7 @@
       "id": "lint/lint",
       "path": "schema/lint/lint.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/lint/lint.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/lint/lint.schema.json",
       "source_digest": "sha256:4b00eccb47b79c32c2b74301e2c3ccbda2f2509013a3f0328ccdc69e1682d2fc",
       "trust": {
         "declared_by": "source-repo",
@@ -160,7 +160,7 @@
       "id": "list/list",
       "path": "schema/list/list.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/list/list.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/list/list.schema.json",
       "source_digest": "sha256:97a47cacf2c589a45a96dbb881cb8553ff15b6709322f30521a16aadac95b463",
       "trust": {
         "declared_by": "source-repo",
@@ -179,7 +179,7 @@
       "id": "open-neuralese/open-neuralese",
       "path": "schema/open-neuralese/open-neuralese.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/open-neuralese/open-neuralese.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/open-neuralese/open-neuralese.schema.json",
       "source_digest": "sha256:e6f11ba265e735146c514709bad4a2ffd012ac198e02bb40cd6b72668f33af38",
       "trust": {
         "declared_by": "source-repo",
@@ -198,7 +198,7 @@
       "id": "order/order-flow",
       "path": "schema/order/order-flow.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/order/order-flow.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/order/order-flow.schema.json",
       "source_digest": "sha256:abecadc163ed227b21ca72a9073346246e823f1e144d9aa207a7c58cdfceb8ee",
       "trust": {
         "declared_by": "source-repo",
@@ -217,7 +217,7 @@
       "id": "spine/app-lock",
       "path": "schema/spine/app-lock.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/spine/app-lock.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/app-lock.schema.json",
       "source_digest": "sha256:70dda0594b2e09917165bacb29a1ff6e452fc2ef73263c6e5a128973326e66ab",
       "trust": {
         "declared_by": "source-repo",
@@ -236,7 +236,7 @@
       "id": "spine/app-manifest",
       "path": "schema/spine/app-manifest.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/spine/app-manifest.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/app-manifest.schema.json",
       "source_digest": "sha256:7fe453c6b955b24fd5e2275f4f4ea8bc2f679db35947383de018b5fcf24c3da6",
       "trust": {
         "declared_by": "source-repo",
@@ -255,7 +255,7 @@
       "id": "spine/conformance-report",
       "path": "schema/spine/conformance-report.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/spine/conformance-report.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/conformance-report.schema.json",
       "source_digest": "sha256:d366648559699c2626c76d2476dc194ce8714bf7f9a3c69410266047f77eb51e",
       "trust": {
         "declared_by": "source-repo",
@@ -274,7 +274,7 @@
       "id": "spine/identity",
       "path": "schema/spine/identity.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/spine/identity.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/identity.schema.json",
       "source_digest": "sha256:f532bd6e8e7920ef23674e72994ffc183e2ef7a9bd9aa528027ed8caabbe9eec",
       "trust": {
         "declared_by": "source-repo",
@@ -293,7 +293,7 @@
       "id": "spine/knowledge",
       "path": "schema/spine/knowledge.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/spine/knowledge.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/knowledge.schema.json",
       "source_digest": "sha256:180303ae05114970d947cd45eaa4d30b0453946c4f1cc2417c03d8e58208f6b0",
       "trust": {
         "declared_by": "source-repo",
@@ -312,7 +312,7 @@
       "id": "spine/refs",
       "path": "schema/spine/refs.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/spine/refs.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/refs.schema.json",
       "source_digest": "sha256:5fc739a78717a74b7f153732ab21fe3de269d2b6438d97dd6dae6a3a15b4e52c",
       "trust": {
         "declared_by": "source-repo",
@@ -331,7 +331,7 @@
       "id": "spine/sync",
       "path": "schema/spine/sync.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/spine/sync.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/spine/sync.schema.json",
       "source_digest": "sha256:28d27309fbef429395323e2c8916d99b996e2b6e08e5b84ca1d219a9dfbb1e28",
       "trust": {
         "declared_by": "source-repo",
@@ -350,7 +350,7 @@
       "id": "symbol-inventory/symbol-inventory",
       "path": "schema/symbol-inventory/symbol-inventory.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/symbol-inventory/symbol-inventory.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/symbol-inventory/symbol-inventory.schema.json",
       "source_digest": "sha256:0c299265a6d89d436bd360a42b10047bba4db2eefdc03ef9dfa08759c94dffdf",
       "trust": {
         "declared_by": "source-repo",
@@ -369,7 +369,7 @@
       "id": "sync/delivery",
       "path": "schema/sync/delivery.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/sync/delivery.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/sync/delivery.schema.json",
       "source_digest": "sha256:6b9b0b22a959aeb681feba6e73f2f7227ac19f49480dfa62fd8a318a008edfea",
       "trust": {
         "declared_by": "source-repo",
@@ -388,7 +388,7 @@
       "id": "users/auth",
       "path": "schema/users/auth.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/users/auth.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/users/auth.schema.json",
       "source_digest": "sha256:62bfd68639f725ed724c22336efde9c585e5f5218981be2f95590e569a15ede6",
       "trust": {
         "declared_by": "source-repo",
@@ -407,7 +407,7 @@
       "id": "users/authz-manifest",
       "path": "schema/users/authz-manifest.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/users/authz-manifest.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/users/authz-manifest.schema.json",
       "source_digest": "sha256:ac256e9f2b65d20087d81115d256bd2c6ec886f4090dc2f6ce24ef0053c9b08d",
       "trust": {
         "declared_by": "source-repo",
@@ -426,7 +426,7 @@
       "id": "verification-run/verification-run",
       "path": "schema/verification-run/verification-run.schema.json",
       "scope": "content",
-      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/88e79a58f792db1366e1f2ec87f055d2d94a36b0/schema/verification-run/verification-run.schema.json",
+      "url": "https://github.com/hoanganh8389/bizcity-platform/blob/b3c19eedfe72ea8a9e62de0038899b227013059b/schema/verification-run/verification-run.schema.json",
       "source_digest": "sha256:0e7b9d1f35d6bf5db2b8b5d26aea9329ff26df52f9e13595982c5a8878b031a4",
       "trust": {
         "declared_by": "source-repo",
