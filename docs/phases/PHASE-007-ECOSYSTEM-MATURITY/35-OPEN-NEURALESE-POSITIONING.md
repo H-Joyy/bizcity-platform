@@ -24,7 +24,7 @@ Phát hiện phụ: (a) `automation/silk-inventory` của growth **gãy** khi `l
 
 | Mã | Quyết định |
 |---|---|
-| D-ON15-1 | **Phân loại (đích):** "The open-source Neuralese framework for AI-built, accounting-connected business software". **Giới thiệu (cái đang có):** "An open-source framework for AI-built, accounting-connected business software, with Open Neuralese, a draft open standard that helps AI agents find and reuse business knowledge and capabilities." Câu đích luôn đi với "aims to be" / "hướng tới". |
+| D-ON15-1 | **Phân loại (đích):** "The open-source Neuralese framework for AI-built, accounting-connected business software". **Giới thiệu (cái đang có):** "An open-source framework for AI-built, accounting-connected business software, with Open Neuralese, a draft open standard that helps AI agents find and reuse business knowledge and capabilities." ~~Câu đích luôn đi với "aims to be" / "hướng tới".~~ **Chủ duyệt 2026-12-15: câu phân loại là điểm chính** — đứng làm tiêu đề (in đậm) ở README open-silk, khối value chung và llms.txt; ngay sau nó là câu "Open Neuralese … hiện là bản nháp" (messaging `openNeuralese.*.short`). <!-- [2026-12-15 06:32 PM Johnny Chu - Chu Hoàng Anh] MAT-15 — chủ: câu phân loại là key point --> |
 | D-ON15-2 | Thứ bậc: phân loại → Agent Less → ba Less → **Open Neuralese** → Dual Trust → Business Silks → bằng chứng → Zero Friction. Agent Less vẫn là điểm mạnh duy nhất; Open Neuralese là lớp ngữ nghĩa đứng sau ba Less. |
 | D-ON15-3 | Không được nói: giao tiếp tiềm ẩn gốc giữa các mô hình, chuẩn Neuralese quốc tế, Neuralese tiết kiệm token / chi phí. Có trong `claimsPolicy.forbidden` và test. |
 | D-ON15-4 | Open Library = **AI Knowledge & Capability Library**; phục vụ, không sở hữu; giữ đồng ý và quyền của repo nguồn. |
@@ -138,7 +138,7 @@ Ngoài khối README:
 
 | Mã | Câu | Đề xuất |
 |---|---|---|
-| Q-ON15-1 | Duyệt câu phân loại và câu giới thiệu ở D-ON15-1 (hai thứ tiếng)? | duyệt; merge growth #58 trước |
+| Q-ON15-1 | Duyệt câu phân loại và câu giới thiệu ở D-ON15-1 (hai thứ tiếng)? | ✅ chủ duyệt 2026-12-15 ("is key point"); growth #58 đã merge (55d7e46) |
 | Q-ON15-2 | Đổi `references/knowledge.md` của AgentLess sang tên "Open Neuralese" (phát hành v0.1.2 + dời ghim năm skill)? | chưa; gộp vào lần phát hành AgentLess kế tiếp |
 | Q-ON15-3 | Chạy `sync --apply` mô tả + topic GitHub? | sau khi growth merge |
 | Q-ON15-4 | Cập nhật website `/open-silk/` ở đợt này hay đợt sau? | đợt sau, cùng lần triển khai open-hub kế tiếp |
