@@ -77,11 +77,59 @@ export function projectFailureMap(text, { repo = null, path = null, docCommit = 
   return deliver({ ...env, semantics: sem, trust: emptyTrust(), constraints }, { card: head, essence, context: lf(text) }, { level, budget, contextNext: 'mở test và mã nguồn của màn hình' });
 }
 
+// [2026-12-15 05:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08c — contract từ JSON Schema (schema/**): một tệp schema = một hợp đồng; essence tóm tắt hình dạng từng $def
+const defName = (ref) => String(ref).replace(/^#\/\$defs\//, '');
+const cap = (xs, n) => (xs.length > n ? [...xs.slice(0, n), `…+${xs.length - n}`] : xs);
+function shape(node, depth = 0) {
+  if (!node || typeof node !== 'object') return 'bất kỳ';
+  if (node.$ref) return `→${defName(node.$ref)}`;
+  if ('const' in node) return `=${JSON.stringify(node.const)}`;
+  if (node.enum) return `enum(${cap(node.enum.map((v) => JSON.stringify(v)), 8).join('|')})`;
+  for (const k of ['oneOf', 'anyOf', 'allOf']) if (Array.isArray(node[k])) return `${k}(${cap(node[k].map((x) => shape(x, depth + 1)), 5).join(', ')})`;
+  const ty = Array.isArray(node.type) ? node.type.join('|') : node.type ?? (node.properties ? 'object' : 'bất kỳ');
+  if (ty === 'array') return `[${shape(node.items, depth + 1)}]`;
+  if (ty === 'object' && node.properties && depth < 1) return `{${cap(Object.keys(node.properties), 8).join(', ')}}`;
+  return ty + (node.pattern ? ` /${node.pattern}/` : '') + (node.format ? ` (${node.format})` : '');
+}
+function describe(name, node) {
+  const lines = [`### ${name}${node?.description ? ` — ${one(node.description)}` : ''}`];
+  if (node?.properties) {
+    const req = new Set(node.required ?? []);
+    for (const [k, v] of Object.entries(node.properties)) lines.push(`- ${k}${req.has(k) ? '*' : ''}: ${shape(v)}${v?.description ? ` — ${one(v.description).slice(0, 120)}` : ''}`);
+    if (node.additionalProperties === false) lines.push('- (không nhận trường khác)');
+  } else lines.push(`- ${shape(node)}`);
+  return lines.join('\n');
+}
+export function projectJsonSchema(text, { repo = null, path = null, docCommit = null, level = 'essence', budget = null } = {}) {
+  level = lvl(level); const bl = badLevel(level); if (bl) return bl;
+  let s; try { s = JSON.parse(text); } catch { return { status: 'INVALID', errors: ['không phải JSON'] }; }
+  // mã = đường dẫn trong $id sau /schema/ (title không duy nhất: hai schema cùng ghi bizcity_sync@1); tên trên dây vào aliases
+  const id = (String(s?.$id ?? '').match(/\/schema\/(.+?)(?:\.schema)?\.json$/) ?? [null, null])[1];
+  const wire = (String(s?.title ?? '').match(/^[a-z][a-z0-9_]*@\d+/) ?? [])[0];
+  const errs = [];
+  if (typeof s?.$schema !== 'string' || !s.$schema.includes('json-schema')) errs.push('$.$schema: không phải JSON Schema');
+  if (typeof s?.$id !== 'string' || !id) errs.push('$.$id: thiếu hoặc không nằm dưới /schema/');
+  if (typeof s?.title !== 'string' || !s.title) errs.push('$.title: thiếu');
+  const env = base('contract', id, { repo, path, docCommit, text });
+  if (errs.length) return { status: 'INVALID', errors: errs, ...env, semantics: null };
+  const defs = Object.entries(s.$defs ?? {});
+  const rootRef = s.$ref ? defName(s.$ref) : null;
+  const root = rootRef ? s.$defs?.[rootRef] : (s.properties ? s : null);
+  const sem = { intent: `Hợp đồng dữ liệu ${wire ?? id}: hình dạng hợp lệ của tài liệu`, title: one(s.title), language: null, concepts: [], aliases: wire ? [wire] : [], keywords: defs.map(([k]) => k), concepts_source: 'none', relations: { schema_id: [s.$id] } };
+  const head = `# ${one(s.title)} (hợp đồng)\n${s.$id} · gốc: ${rootRef ?? (root ? 'object' : 'tập $defs')} · ${defs.length} $defs${defs.length ? `: ${cap(defs.map(([k]) => k), 12).join(', ')}` : ''}\n`;
+  const essence = head + (s.$comment ? `${one(s.$comment)}\n` : '')
+    + (root ? `## Gốc (* = bắt buộc)\n${describe(rootRef ?? 'gốc', root)}\n` : '')
+    + (defs.length ? `## $defs\n${defs.filter(([k]) => k !== rootRef).map(([k, v]) => describe(k, v)).join('\n')}\n` : '');
+  const constraints = { rule_ids: [], invariants: (root?.required ?? []).map((k) => `${rootRef ?? 'gốc'}.${k}`), exceptions: [], warnings: [] };
+  return deliver({ ...env, semantics: sem, trust: emptyTrust(), constraints }, { card: head, essence, context: lf(text) }, { level, budget, contextNext: 'kiểm tài liệu bằng chính schema này' });
+}
+
 /** Chọn adapter theo trường `schema` của tệp. Không nhận ra ⇒ null (người gọi báo UNSUPPORTED). */
 export function projectFile(text, opts) {
-  let s = null; try { s = JSON.parse(text)?.schema ?? null; } catch { /* không phải JSON */ }
+  let s = null, js = false; try { const j = JSON.parse(text); s = j?.schema ?? null; js = typeof j?.$schema === 'string' || (typeof j?.$id === 'string' && /\/schema\//.test(j.$id)); } catch { /* không phải JSON */ }
   if (s === 'bizcity_verification_run@1') return projectEvidence(text, opts);
   if (s === 'bizcity_failure_map@1') return projectFailureMap(text, opts);
+  if (js) return projectJsonSchema(text, opts); // ON-08c
   return null;
 }
 
@@ -100,5 +148,15 @@ export function assetsSelfTest(want) {
   want('ON-F4 failure: thẻ không đủ để làm, thiếu ngân sách không lộ gợi ý', projectFailureMap(mapText, { ...opt, level: 'card' }).delivery.sufficient_to_implement === false && !String(projectFailureMap(mapText, { ...opt, budget: f.delivery.minimum_required_budget - 1 }).payload).includes('Kỳ đã khoá'));
   { const m2 = JSON.parse(mapText); m2.rows[0].code = null; const g = projectFailureMap(JSON.stringify(m2), opt); want('ON-F5 failure: hàng chưa có mã vẫn chiếu được, keywords chỉ là chuỗi', g.status === 'OK' && checkEnvelope(g).length === 0 && g.semantics.keywords.every((k) => typeof k === 'string')); }
   want('ON-A1 chọn adapter theo schema; loại lạ ⇒ null', projectFile(runText, opt)?.identity.asset_type === 'evidence' && projectFile(mapText, opt)?.identity.asset_type === 'failure-knowledge' && projectFile('{"schema":"x@1"}', opt) === null);
+  // [2026-12-15 05:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08c — ca kiểm hợp đồng từ JSON Schema
+  { const sch = (p) => readFileSync(join(ROOT, p), 'utf8'); const o = (p) => ({ ...opt, path: p });
+    const c = projectJsonSchema(sch('schema/spine/app-lock.schema.json'), o('schema/spine/app-lock.schema.json'));
+    want('ON-C1 schema: hợp đồng có mã theo $id, tên trên dây là alias, essence có trường bắt buộc và $defs', c.status === 'OK' && checkEnvelope(c).length === 0 && c.identity.asset_type === 'contract' && c.identity.asset_id === 'spine/app-lock' && c.semantics.aliases[0] === 'bizcity_app_lock@1' && c.payload.includes('- digest*: →Sha256') && c.payload.includes('### LockModule') && c.constraints.invariants.includes('gốc.digest'));
+    const a = projectJsonSchema(sch('schema/spine/sync.schema.json'), opt), b = projectJsonSchema(sch('schema/sync/delivery.schema.json'), opt);
+    want('ON-C2 schema: hai schema cùng title vẫn ra hai mã khác nhau', a.identity.asset_id !== b.identity.asset_id && a.semantics.aliases[0] === 'bizcity_sync@1' && b.semantics.aliases[0] === 'bizcity_sync@1');
+    const bad = projectJsonSchema(JSON.stringify({ $id: 'https://x/schema/y.schema.json', $defs: {} }), opt);
+    want('ON-C3 schema: thiếu $schema / title ⇒ INVALID có lý do', bad.status === 'INVALID' && bad.errors.some((e) => e.startsWith('$.$schema')) && bad.errors.some((e) => e.startsWith('$.title')));
+    const viaFile = projectFile(sch('schema/spine/app-lock.schema.json'), opt); const tight = projectFile(sch('schema/spine/app-lock.schema.json'), { ...opt, budget: viaFile.delivery.minimum_required_budget - 1 });
+    want('ON-C4 schema: projectFile nhận ra JSON Schema; thiếu ngân sách không lộ $defs', viaFile?.identity.asset_type === 'contract' && tight.status === 'BUDGET_TOO_SMALL' && !String(tight.payload).includes('### LockModule')); }
   want('ON-A2 tất định + CRLF không đổi digest', JSON.stringify(projectFile(mapText, opt)) === JSON.stringify(projectFile(mapText, opt)) && projectFile(mapText, opt).provenance.source_digest === projectFile(lf(mapText).replace(/\n/g, '\r\n'), opt).provenance.source_digest);
 }

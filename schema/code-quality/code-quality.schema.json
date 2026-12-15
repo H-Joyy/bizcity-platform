@@ -1,5 +1,7 @@
 {
   "$comment": "[2026-12-10 08:47 PM Johnny Chu - Chu Hoàng Anh] LCQ-02 — khuôn máy đọc của bizcity_code_quality@1 (BIZCITY-CODE-QUALITY-v1.md §4): chính sách ghim của repo, báo cáo một lượt quét, sổ nợ ban đầu (mô hình *.no.json, chỉ được giảm), ngoại lệ có hạn. Bộ kiểm: tools/code-quality-check.mjs (SC-LCQ-1, SC-LCQ-2).",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bizcity_code_quality@1 — chính sách ghim, báo cáo quét, sổ nợ, ngoại lệ (BIZCITY-CODE-QUALITY-v1.md §4)",
   "$id": "https://github.com/hoanganh8389/bizcity-platform/schema/code-quality/code-quality.schema.json",
   "$defs": {
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },

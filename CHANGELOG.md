@@ -8,6 +8,7 @@
 - Khối AGENTS chung và hai mẫu Starter thêm dòng đọc sợi theo ngân sách (`project`); câu “dùng:” của `silk.mjs` có `project`.
 - `library-agent.mjs project <id> --release v [--level] [--budget]`: symbol của view agent theo `open_neuralese@1` (vai `CTR` ⇒ `contract`, còn lại `function`); phần giao theo mức + ngân sách dùng chung với `projectSilk`. <!-- [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08a -->
 - `neuralese.mjs project <tệp>`: phiếu bằng chứng (`bizcity_verification_run@1` ⇒ `evidence`) và bản đồ lỗi (`bizcity_failure_map@1` ⇒ `failure-knowledge`) theo `open_neuralese@1`; tệp sai khuôn ⇒ `INVALID`, loại chưa hỗ trợ ⇒ `UNSUPPORTED`. <!-- [2026-12-15 05:39 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08b -->
+- `neuralese.mjs project <tệp schema>`: JSON Schema ⇒ `contract` (mã theo `$id`, essence là trường bắt buộc + `$defs`). `schema/code-quality/code-quality.schema.json` thêm `$schema` + `title`. <!-- [2026-12-15 05:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08c -->
 
 ## [Chưa phát hành] — PHASE-010 OpenSilk Lint (nháp, chỉ cảnh báo)
 
