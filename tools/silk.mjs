@@ -23,7 +23,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 // [2026-12-13 06:32 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — lệnh show / impact / readme / daily ở tools/lib/silk-report.mjs
 import { daily, diffSnapshots, impact, readmeBlock, reportSelfTest, show, syncReadme } from './lib/silk-report.mjs';
-import { publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
+import { foreignResolver, publishIndex, publishSelfTest } from './lib/silk-publish.mjs';
 import { kpi, kpiSelfTest } from './lib/silk-kpi.mjs';
 import { findLibrary, libraryCard, librarySelfTest, ownRepo } from './lib/silk-library.mjs';
 import { fileURLToPath } from 'node:url';
@@ -256,6 +256,8 @@ function selfTest() {
 function main(argv) {
   if (argv.includes('--self-test')) return selfTest();
   const opt = (name, def) => { const i = argv.indexOf(name); return i > -1 ? argv[i + 1] : def; };
+  // [2026-12-15 11:14 PM Johnny Chu - Chu Hoàng Anh] MAT-16e — --with owner/repo=<thư mục> (lặp được) ⇒ { 'owner/repo': thư mục }; không có ⇒ null
+  const withRepos = () => { const w = {}; argv.forEach((a, i) => { const m = a === '--with' ? /^([\w.-]+\/[\w.-]+)=(.+)$/.exec(argv[i + 1] ?? '') : null; if (m) w[m[1]] = resolve(m[2]); }); return Object.keys(w).length ? w : null; };
   const [cmd, arg] = argv;
   const repo = resolve(opt('--repo', '.'));
   const dir = opt('--dir', 'docs/silk');
@@ -324,7 +326,10 @@ function main(argv) {
     const docCommit = (() => { try { return git(repo, ['log', '-1', '--format=%H', '--', path]).trim() || null; } catch { return null; } })();
     const st = argv.includes('--stale') ? stale(repo, opt('--ref', 'origin/main'), dir).find((x) => x.id === arg)?.changed ?? null : null;
     // [2026-12-15 09:39 PM Johnny Chu - Chu Hoàng Anh] MAT-16b SC — nạp bất biến từ sợi được dẫn trong cùng thư mục sợi
-    const related = (id) => { const f = join(repo, dir, `${id}.silk.md`); return /^[a-z][a-z0-9.-]*$/.test(id) && existsSync(f) ? readFileSync(f, 'utf8') : null; };
+    const local = (id) => { const f = join(repo, dir, `${id}.silk.md`); return /^[a-z][a-z0-9.-]*$/.test(id) && existsSync(f) ? readFileSync(f, 'utf8') : null; };
+    // [2026-12-15 11:14 PM Johnny Chu - Chu Hoàng Anh] MAT-16e — --with owner/repo=<thư mục> (lặp được): nạp bất biến từ sợi repo khác đã đồng ý nội dung
+    const foreign = withRepos() ? foreignResolver(withRepos(), { ref: opt('--ref', 'origin/main'), dir }) : null;
+    const related = Object.assign((k) => (String(k).includes(':') ? (foreign ? foreign(k) : null) : local(k)), { crossRepo: Boolean(foreign) });
     const r = projectSilk(readFileSync(join(repo, path), 'utf8'), { path, level: opt('--level', 'essence'), budget: opt('--budget', null), docCommit, stale: st, related });
     console.log(JSON.stringify(r, null, 2));
     if (r.status === 'INVALID') process.exit(1);
@@ -341,7 +346,7 @@ function main(argv) {
     if (r.status === 'stale' || r.status === 'no-marker') process.exit(1);
   } else if (cmd === 'publish') {
     // [2026-12-13 10:03 PM Johnny Chu - Chu Hoàng Anh] MAT-11i — ghi library/_silk/<repo>.json; xong phải dựng lại library/manifest.json
-    const r = publishIndex(repo, { ref: opt('--ref', 'origin/main'), dir });
+    const r = publishIndex(repo, { ref: opt('--ref', 'origin/main'), dir, withRepos: withRepos() });
     if (!r.ok) { for (const e of r.errors) console.error(`✘ ${e}`); process.exit(1); }
     const lib = opt('--library', null);
     if (!lib) return console.log(JSON.stringify(r.index, null, 2));

@@ -8,6 +8,9 @@
 
 ## [Chưa phát hành] — MAT-14 Open Neuralese
 
+<!-- [2026-12-15 11:20 PM Johnny Chu - Chu Hoàng Anh] MAT-16e -->
+- Cross-repo Composition: `silk project|publish --with owner/repo=<thư mục>` nạp bất biến từ sợi `owner/repo:id` của repo khác (`foreignResolver`, cùng luật đồng ý nội dung). Không `--with` ⇒ hành vi cũ.
+
 <!-- [2026-12-15 11:04 PM Johnny Chu - Chu Hoàng Anh] MAT-16d -->
 - `silk.mjs reconcile [<id>] --repo <dir> [--json] [--write --author "<tên>"]` (`tools/lib/silk-reconcile.mjs`): đối chiếu từng quy tắc của sợi STALE; `FRESH` / `REPIN` / `REVIEW`; `--write` ghim lại sợi REPIN. Thoát 3 khi còn REVIEW.
 
