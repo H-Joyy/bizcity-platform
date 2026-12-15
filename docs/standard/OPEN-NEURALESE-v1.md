@@ -66,11 +66,11 @@ neuralese:
 |---|---|---|
 | `business-silk` | `docs/silk/<id>.silk.md` | **có** (`projectSilk`) |
 | `function` | symbol trong `library/<lib>/<ver>.json` (`symbol-inventory`) + view agent `library/_agent/` | **có** (`projectSymbol`, `library-agent.mjs project <id> --release`) <!-- [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08a --> |
-| `framework` | package, CANON của framework | chưa (ON-08) |
-| `contract` | symbol vai `CTR`, `schema/**` | **có** cho symbol vai `CTR` (cùng `projectSymbol`); `schema/**` chưa |
-| `workflow` | định nghĩa luồng, mục `## Luồng` của sợi | chưa (ON-08) |
-| `evidence` | `bizcity_verification_run@1`, `library/_impact/evidence/` | chưa (ON-08) |
-| `failure-knowledge` | Failure Ledger, `bizcity_failure_map@1` | chưa (ON-08) |
+| `framework` | bản phát hành được ghim: `release-manifest.json` (`bizcity_release_manifest@1`) | có — `neuralese.mjs project release-manifest.json`; mã `<repo>@<bản>` <!-- [2026-12-15 06:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d --> |
+| `contract` | symbol vai `CTR`, `schema/**` | **có** cho symbol vai `CTR` (cùng `projectSymbol`) và cho `schema/**` (`neuralese.mjs project <tệp schema>`; mã = đường dẫn trong `$id`, tên trên dây là alias) <!-- [2026-12-15 05:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08c --> |
+| `workflow` | mục `## Luồng` của sợi — khung nhìn, không có tệp riêng | có — `neuralese.mjs project <sợi> --as workflow`; mã `<sợi>#luong` <!-- [2026-12-15 06:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d --> |
+| `evidence` | `bizcity_verification_run@1`, `library/_impact/evidence/` | có — `tools/neuralese.mjs project <tệp>`; status là lời khai của repo nguồn <!-- [2026-12-15 05:39 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08b --> |
+| `failure-knowledge` | Failure Ledger, `bizcity_failure_map@1` | có — cùng CLI; chỉ kiểm schema, `trust.verification` = null, kiểm sâu bằng `failure-check.mjs` <!-- [2026-12-15 05:39 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08b --> |
 
 Không ép sáu loại kia thành `.silk.md`. Nhiều sợi có thể dẫn tới cùng một function / evidence; không tạo bản sao. Khoá xuyên repo: `owner/repo:id` + version + commit.
 

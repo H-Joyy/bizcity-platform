@@ -1,0 +1,235 @@
+{
+  "schema": "bizcity_release_manifest@1",
+  "version": "0.9.0",
+  "source": {
+    "repo": "hoanganh8389/open-silk",
+    "commit": "23bd2ae0c8d37bb1fbb6938172006fc01be89f8e",
+    "dirty": false
+  },
+  "install": {
+    "base": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/"
+  },
+  "packages": [
+    {
+      "name": "@bizcity/contracts",
+      "file": "bizcity-contracts-0.9.0.tgz",
+      "bytes": 180461,
+      "sha256": "8c9ca65b14002d535ad0112a4bdca073e83f08bb99e54a999ba0fa2311a28ba8",
+      "integrity": "sha512-naY02Kyyt11+C034Wab2jl0oRb2vlQqPtnK9fHr5QhVUR7rqdqBMuz4r3Ny89VBr8miiG8dOktsvi43i56BS0Q==",
+      "bizcityDeps": []
+    },
+    {
+      "name": "@bizcity/platform",
+      "file": "bizcity-platform-0.9.0.tgz",
+      "bytes": 1820535,
+      "sha256": "5c4aa9091ba233718a24262471174b45cef2ebe977c177e552dc066ea98d0f97",
+      "integrity": "sha512-xO5kcJKql/hLcyzFGhbrLGCCMPPos4sIaElPXNTbGIJ2aDnBaF1QTbp6Q/CSXmtfpQj79EvyyUi2Of1t2Fs4WA==",
+      "bizcityDeps": [
+        "@bizcity/contracts"
+      ]
+    },
+    {
+      "name": "@bizcity/module-sdk",
+      "file": "bizcity-module-sdk-0.9.0.tgz",
+      "bytes": 41858,
+      "sha256": "ed11ef10cfcec3935920f02ab531ba587cecb98d952047cc2517dfa02c7c4f00",
+      "integrity": "sha512-mumb+g8seElRUdE+cogTyqGoHW8VuUS7zJzOIlYUlLFUL7n8UrYdY1zUDNBb473QgywkCpeHFWDD3kKkP0CCAA==",
+      "bizcityDeps": [
+        "@bizcity/contracts",
+        "@bizcity/platform"
+      ]
+    },
+    {
+      "name": "@bizcity/server",
+      "file": "bizcity-server-0.9.0.tgz",
+      "bytes": 50813,
+      "sha256": "7a76bf691525c38ff968baacbbc0f7cf9c29eb3cdeec916adff4109b527105d9",
+      "integrity": "sha512-ppajPgJAQf2Ope0XHukN2Srk7nqlAyhVAT4v3FCHFQjSHqboE0nd2PF32Oi/l7rMV2maxUnzL0bPxjZgz1u5Hg==",
+      "bizcityDeps": [
+        "@bizcity/platform"
+      ]
+    },
+    {
+      "name": "@bizcity/testing",
+      "file": "bizcity-testing-0.9.0.tgz",
+      "bytes": 97880,
+      "sha256": "6719091ea2f4c84d344eb7a148e8aa60420c2b751c2d32f1f01596ec21544f84",
+      "integrity": "sha512-aPYNtgRDvVcwFRSo0Tr9X6WVFuGEmKzs5BWvrfft06HDCwJF649N8eQxV9v/0BnSGaW7d+nIl/UNrF/QpHOOFQ==",
+      "bizcityDeps": [
+        "@bizcity/platform",
+        "@bizcity/server"
+      ]
+    },
+    {
+      "name": "@bizcity/catalog",
+      "file": "bizcity-catalog-0.9.0.tgz",
+      "bytes": 56360,
+      "sha256": "20172682492d48eb5310d6ea77cd58e77a3fd81134f445df361e111e6b93ca8a",
+      "integrity": "sha512-nVxXY+gmQPK71CsBnk0cgKz90/8tdhz946+4QKwXH4yC0ZBOM+dMFubui8t9A0vlR7t4qTdHq4oS6iuav+Cx/g==",
+      "bizcityDeps": [
+        "@bizcity/contracts",
+        "@bizcity/module-sdk",
+        "@bizcity/platform"
+      ]
+    },
+    {
+      "name": "@bizcity/web-shell",
+      "file": "bizcity-web-shell-0.9.0.tgz",
+      "bytes": 1326272,
+      "sha256": "842f9c87e243e3ef9a817ee81b50e971cbae7f0635835bef643956c22e635ada",
+      "integrity": "sha512-cIEWWHpJeMGtddVW4Qm+4HW2dkp/smL7DkDRKKyzlviW/qbeUtNOdrLt+snL/Qi/wQdZL3TKSr0b4Fa0FlGKfQ==",
+      "bizcityDeps": []
+    },
+    {
+      "name": "@bizcity/cli",
+      "file": "bizcity-cli-0.9.0.tgz",
+      "bytes": 39005,
+      "sha256": "85c5b83788c9891d595ae17a9849f4ccf4a1959c5313ae8594ccc8529b38782a",
+      "integrity": "sha512-Ea9NC4jqVMGzdJ4J2vZS3o3UTXhgHnhq6PAnwc3Hyydn5iWMIcRj3QmszLpulHUMgi0bWKB0Qn7TDkegcNaShQ==",
+      "bizcityDeps": [
+        "@bizcity/server"
+      ]
+    }
+  ],
+  "apiSurface": {
+    "file": "docs/scoreboard/api-surface.json",
+    "sha256": "d978daf7f58dcc3407a445b792c0e36679808b2a21e121fe649eb2a1710630d6"
+  },
+  "migrations": [
+    {
+      "source": "core",
+      "file": "0001_platform_nen_tang.sql",
+      "sha256": "ef57dc146c7c018490cbe018fabf18e0d829ef5b56cf2235384c290ab183c2cf"
+    },
+    {
+      "source": "core",
+      "file": "0002_platform_vai_theo_app.sql",
+      "sha256": "e38f4ac4eb4eb1a96197160b5f1c0366e7eebb526a4f374c99270c575406baf1"
+    },
+    {
+      "source": "core",
+      "file": "0003_platform_external_sub.sql",
+      "sha256": "9ff828dd4933049c5537fd7e5b8cb9cb22f53811e10d5703fe4f2c66c2a2718a"
+    },
+    {
+      "source": "core",
+      "file": "0004_platform_secrets.sql",
+      "sha256": "eabd3a79d72c3180258053d396080bd70024947066acc7f0764bd855a3137804"
+    },
+    {
+      "source": "core",
+      "file": "0005_platform_truc_chung_tu.sql",
+      "sha256": "b6b69775cb8a9455ae6305f1a92ccaa54f6f136345c2b8856fdfab5afda44718"
+    },
+    {
+      "source": "core",
+      "file": "0006_platform_bac_cai_dat_mo.sql",
+      "sha256": "c968ad772e533f8893bf15bbfece57b1c6a369ad6925dbf15a5b5c20565cc013"
+    },
+    {
+      "source": "core",
+      "file": "0007_platform_danh_muc_co_che.sql",
+      "sha256": "c303aebaa3d6b31293eb7842fcc9291cb6f5158908ae9cf82e171165ee48e32b"
+    },
+    {
+      "source": "core",
+      "file": "0008_platform_gia_tri_truong_mo_rong.sql",
+      "sha256": "4830e609f00c854840c0eaafa77973d9f5e8292b0c5c4b090d6b1a0b6af70557"
+    },
+    {
+      "source": "core",
+      "file": "0009_platform_hoat_dong_thuc_the.sql",
+      "sha256": "931e953ac7b58cded9acc37cfe611db33f954a9b50442d171c1620e3be2106c0"
+    },
+    {
+      "source": "core",
+      "file": "0010_platform_viec_co_han.sql",
+      "sha256": "2bbfa24d053c11a5b52ae172c9faf50cc6fbd5179b69b1ab186165baa97e6f45"
+    },
+    {
+      "source": "core",
+      "file": "0011_platform_quy_tac_thong_bao.sql",
+      "sha256": "ff0c44abf3982b6af612415232af9933b5da3f495589b12c10906fa6dc8e2122"
+    },
+    {
+      "source": "core",
+      "file": "0012_platform_giao_ban_cai_khac.sql",
+      "sha256": "3b8ca3df358c0c05d10bc8bb9cf18d7a4ae62d3c86866165c78d8da3893c0ab2"
+    },
+    {
+      "source": "core",
+      "file": "0013_platform_so_nhan.sql",
+      "sha256": "daad0867abb5ec6610c26dba4f851bfe662776e298a3226ee34b5a368626d580"
+    },
+    {
+      "source": "core",
+      "file": "0014_platform_so_nhan_dong_bo.sql",
+      "sha256": "71cde966f51f972cffefdd4f7ec332a5eb49fcc0cc27012eb71fa185cb49c3e6"
+    },
+    {
+      "source": "core",
+      "file": "0015_platform_xu_ly_so_nhan.sql",
+      "sha256": "0178601b895e9c142d5dc5cd402c50fbb96e1bd922b961b1ab3045e4b4e87982"
+    },
+    {
+      "source": "core",
+      "file": "0016_platform_loi_moi_chuyen_chu.sql",
+      "sha256": "e833c1648212f796b84785f1fd5fdf87e506af90de80892d6c18d4e6f284e24b"
+    },
+    {
+      "source": "core",
+      "file": "0017_platform_tuy_chon_ca_nhan.sql",
+      "sha256": "a4b06b03405a6afeb47da534cf11f9b0d42d1869706ef641b5a78d746fff2542"
+    },
+    {
+      "source": "core",
+      "file": "0018_platform_nhat_ky_thay_doi.sql",
+      "sha256": "86e30bf0fe0ffd47b84aa3780abe5d6ab25b1f5be32c91b5f8b4557b7b9afa74"
+    },
+    {
+      "source": "core",
+      "file": "0019_platform_chi_muc_nhat_ky.sql",
+      "sha256": "033d79e151d3ca883fd1715f49696c35a32849d8d85710facdbb0ff91abd24e9"
+    },
+    {
+      "source": "core",
+      "file": "0020_platform_viec_nhap.sql",
+      "sha256": "3a2206ef7c60012144339159fa1b66b24a162492d52422c7b4a6e06782180448"
+    },
+    {
+      "source": "core",
+      "file": "0021_platform_nguoi_dung_phien.sql",
+      "sha256": "460de86df3efaf8b3a653dc16c774032553ff100c8c1a9b6489415cbd6332ac7"
+    },
+    {
+      "source": "core",
+      "file": "0022_platform_ma_mot_lan_bo_ham.sql",
+      "sha256": "f0ef2bec71f5a34efde9c7a935499e03be02a682830b6b8e6a3fb84ca08d530d"
+    },
+    {
+      "source": "core",
+      "file": "0023_platform_chi_muc_khoa_ngoai.sql",
+      "sha256": "4233e06a85d835824112609daa604bbec0fa1f531fbd8d15610674ad8fddba7e"
+    },
+    {
+      "source": "core",
+      "file": "0024_platform_huong_dan_mau_in.sql",
+      "sha256": "97b23539175247c36300c0bf899411ad293cd44376df36c51444dd9b1cd17c48"
+    },
+    {
+      "source": "core",
+      "file": "0025_platform_item_serials.sql",
+      "sha256": "9842e184e9b428b2b9235b24d445f77f5c3f8f9816ec077cc6d318b2c3a963fa"
+    },
+    {
+      "source": "core",
+      "file": "0026_platform_phien_quyen_cap_ngoai.sql",
+      "sha256": "0f3475a3a7f9f7611722383c48c5e8bc61941c9602a081b6bdd0e151a512b6e3"
+    }
+  ],
+  "sbom": {
+    "file": "sbom.cdx.json",
+    "format": "CycloneDX 1.5",
+    "sha256": "a3e56f25026e3b33b5ae6d5b6dc80308e26bac6fa4bc392aebc04fde7ddb8dac"
+  }
+}
