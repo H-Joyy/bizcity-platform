@@ -97,7 +97,6 @@ Danh mục `docs/standard/metrics/opensilk-agent-adoption.json` giữ mục tiê
 | [`20261215T093005531Z-39873d5e2c652987`](../../../ledger/neuralese/20261215T093005531Z-39873d5e2c652987.json) | test: kit agent đầu-cuối (fetch, verify, find, project ngân sách 50 ⇒ mã 3 `BUDGET_TOO_SMALL`, project essence, verify) | `b7c2501` | PASS 6 / 6 |
 | [`20261215T093015400Z-a7cee7eb62ac8377`](../../../ledger/neuralese/20261215T093015400Z-a7cee7eb62ac8377.json) | test: kit crm đầu-cuối (fetch, verify, find, project ngân sách 50 ⇒ mã 3 `BUDGET_TOO_SMALL`, project essence, verify) | `b7c2501` | PASS 6 / 6 |
 | [`20261215T093036187Z-834f65cf9f4123e0`](../../../ledger/neuralese/20261215T093036187Z-834f65cf9f4123e0.json) | test: kit erp đầu-cuối (fetch, verify, find, project ngân sách 50 ⇒ mã 3 `BUDGET_TOO_SMALL`, project essence, verify) | `b7c2501` | PASS 6 / 6 |
-| [`20261215T095306192Z-e718642db17fcd0b`](../../../ledger/neuralese/20261215T095306192Z-e718642db17fcd0b.json) | test: `projectSymbol` trên 3488 symbol open-silk `0.8.0-beta.22` (3 mức khớp schema + thiếu ngân sách không lộ chữ ký) | `af7410f` | PASS 13952 / 13952; 1 symbol `partial` (mô tả withheld) |
 
 **Ca vàng giá bán cố định** (`pricing.fixed-selling-price`): L1 giữ R01–R10, Q1–Q8 vẫn mở (`decided` rỗng), bốn mâu thuẫn (giá gồm thuế hay chưa với R02; hai công thức; R06 giữ giá cũ khác TU-DONG; một hay hai bảng tự động), trạng thái `proposed` · `spec-only` · `none` · `not-recorded` chép nguyên. Phép chiếu không chọn giải pháp cho câu nào.
 
