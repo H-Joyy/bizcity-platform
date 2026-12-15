@@ -32,6 +32,7 @@ Phase này không tạo sổ, chuẩn, registry, bộ kiểm hay điểm Trust m
 | MAT-12 | bizcity-platform (công cụ, skill) · open-ketoan (thí điểm) | Tiếp nhận nghiệp vụ thành Silk trước khi code | [32](32-NATIVE-BUSINESS-SILK-INTAKE.md) | ◐ công cụ và skill xong; thí điểm chờ PR đầu tiên của contributor <!-- [2026-12-14 06:05 PM Johnny Chu - Chu Hoàng Anh] MAT-12 --> |
 | MAT-13 | open-ketoan (skill, mẫu) · bizcity-platform (tiếp nhận) · opensilk-benchmarks (đo) | Đặc tả nghiệp vụ từ một đường dẫn và một câu nói | [33](33-DAC-TA-NGHIEP-VU-TU-LINK.md) | ◐ khuôn gốc ở open-silk, có trong Starter; link open-silk bản cuối 3/3 phiên đủ khuôn; chờ kế toán chấm, chặng developer <!-- [2026-12-14 10:30 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC --> |
 | MAT-14 | bizcity-platform (chuẩn, công cụ) · open-ketoan (chạy thử) · tracking-open-library, agentless-skill (sau) | Open Neuralese: phép chiếu có cấu trúc, ngân sách token, bảy loại tài sản | [34](34-OPEN-NEURALESE.md) | ◐ ON-00…02 xong, ON-03/04 một phần, ON-07 chờ ngân sách đo; ADR-0007 chờ chủ <!-- [2026-12-15 03:20 PM Johnny Chu - Chu Hoàng Anh] MAT-14 --> |
+| MAT-15 | opensilk-growth (định vị) · bizcity-platform (chuẩn) · open-silk · tracking-open-library · opensilk-benchmarks | Open Neuralese thành điểm khác biệt định vị: phân loại, thực thể, lối tra cho agent, bảng điểm độ chín | [35](35-OPEN-NEURALESE-POSITIONING.md) | ◐ năm PR mở; khối README các repo khác, website, benchmark còn lại <!-- [2026-12-15 05:52 PM Johnny Chu - Chu Hoàng Anh] MAT-15 ON-POS --> |
 
 ## 2. Đợt thử biên nhận (MAT-07b)
 
