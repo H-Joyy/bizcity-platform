@@ -51,9 +51,9 @@ neuralese:
 | `asset_type` | Nguồn gốc | Phép chiếu v1 |
 |---|---|---|
 | `business-silk` | `docs/silk/<id>.silk.md` | **có** (`projectSilk`) |
-| `function` | symbol trong `library/<lib>/<ver>.json` (`symbol-inventory`) + view agent `library/_agent/` | chưa (ON-08) — `library-agent.mjs` đã có thẻ 11 trường |
+| `function` | symbol trong `library/<lib>/<ver>.json` (`symbol-inventory`) + view agent `library/_agent/` | **có** (`projectSymbol`, `library-agent.mjs project <id> --release`) <!-- [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08a --> |
 | `framework` | package, CANON của framework | chưa (ON-08) |
-| `contract` | symbol vai `CTR`, `schema/**` | chưa (ON-08) |
+| `contract` | symbol vai `CTR`, `schema/**` | **có** cho symbol vai `CTR` (cùng `projectSymbol`); `schema/**` chưa |
 | `workflow` | định nghĩa luồng, mục `## Luồng` của sợi | chưa (ON-08) |
 | `evidence` | `bizcity_verification_run@1`, `library/_impact/evidence/` | chưa (ON-08) |
 | `failure-knowledge` | Failure Ledger, `bizcity_failure_map@1` | chưa (ON-08) |

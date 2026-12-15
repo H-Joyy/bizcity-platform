@@ -52,7 +52,7 @@ Số 11 sợi khác số 8 của đợt công bố đầu ([30 §6g](30-SILK-THR
 | C06 | đồng ý, quyền, cache | dùng `publish` cũ; chiếu chưa đi qua Library | chưa |
 | C07 | đầu vào hỏng, chèn chỉ thị | ca ON-C07, ON-D0…D4 | ĐẠT (phần tệp); URL độc, payload lớn: chưa |
 | C08 | CLI cũ, ghim, rollback | 50 lệnh test cũ đạt; rollback = ghim commit cũ; chạy thật qua bốn kit (fetch · verify · find · project · verify) 6/6 mỗi kit | ĐẠT <!-- [2026-12-15 04:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 --> |
-| C09 | 7 loại | schema có enum 7 loại; adapter mới có `business-silk` | chưa |
+| C09 | 7 loại | schema có enum 7 loại; adapter mới có `business-silk`; adapter `function`, `contract` (ON-08a) | PARTIAL |
 | C10 | tra vi/en, không khớp, mơ hồ | — | chưa (chưa có bộ câu có nhãn cho Silk) |
 | C11 | ca vàng open-ketoan | §5 | ĐẠT cho giá bán cố định; bốn ca còn lại chỉ có kiểm máy, chưa người chấm |
 | C12 | offline, Library lỗi | phép chiếu chạy cục bộ không mạng | PARTIAL |
@@ -72,7 +72,7 @@ Số 11 sợi khác số 8 của đợt công bố đầu ([30 §6g](30-SILK-THR
 | ON-05 | Library: JSON / Markdown theo ngân sách, `llms.txt` | PARTIAL | `publish` ghi `library/_silk/_neuralese-<repo>.json` (`open_neuralese_library@1`, 11 mục open-ketoan); vector chung `schema/open-neuralese/library.vectors.json`; tracking-open-library 0.16.0 thêm `GET /agent/silks` và `/agent/silks/<owner>/<repo>/<id>?level=&budget=` (T22 ĐẠT). PR #230, #32 đã merge. Markdown + `llms.txt`: tracking-open-library PR #33 (0.17.0, `format=md` cùng `select()`, mục Open Library qua filter; T23 ĐẠT, bắt hai đột biến) và open-hub PR #41 (2.14.3, filter `bizcity_open_hub_llms_sections`). Còn: merge hai PR; chủ triển khai plugin + open-hub, đồng bộ thế hệ 30; kiểm `serve_md` và `/llms.txt` trên site thật bằng curl |
 | ON-06 | Agent Less Skill | PARTIAL | agentless-skill PR #4: mục "Business rules written as Silk Threads" trong `references/knowledge.md` (`silk.mjs project`, `/agent/silks`, câu Q mở thì hỏi chủ, mâu thuẫn thì báo, `BUDGET_TOO_SMALL` thì nâng ngân sách); `SKILL.md` không đổi, `evals/check.mjs` OK. PR #4, #5 đã merge; phát hành **v0.1.1** (`94f4d4b`). PR dời ghim `5c85518` → `94f4d4b`: clone-everything #20, excel-to-anything #24, html-to-anything #7, screenshot-to-anything #9, vibe-to-production #6 (`npm test` đạt cả năm); opensilk-growth #57 (`skillUrl`/`skillVersion`, `llms.txt`, test 84/84). Sáu PR đã merge. Còn: khối pitch README ở open-silk và bản ở open-hub vẫn ghi `v0.1.0` tới khi sinh lại. Chưa có lượt chạy agent nào đo tác dụng |
 | ON-07 | benchmark đối chứng B0–B3 | **BLOCKED** | ngân sách đo là nợ ([30 §6f](30-SILK-THREAD.md)); nhánh D chưa có trong harness |
-| ON-08 | adapter 6 loại còn lại | chưa làm | sau ON-05 |
+| ON-08 | adapter 6 loại còn lại | **PARTIAL** | **ON-08a** `function` + `contract` (symbol vai `CTR`): `projectSymbol` + `library-agent.mjs project`; 3488 symbol open-silk `0.8.0-beta.22` đều khớp schema ở ba mức (2166 function, 1322 contract; thẻ ~55, essence ~110 token ước lượng); đầu ra `silk.mjs project` của 11 sợi giữ nguyên từng byte sau khi tách phần giao. Còn: `contract` từ `schema/**`, `framework`, `workflow`, `evidence`, `failure-knowledge` <!-- [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08a --> |
 | ON-RD | latent adapter | không mở | ngoài MVP |
 
 ## 4. Chỉ số (KR đề xuất, chưa vào danh mục Scoreboard)
@@ -123,3 +123,4 @@ Chủ trả lời 2026-12-15: "duyệt, merge và tiếp" ⇒ Q-ON-1 duyệt; Q-
 - **15/12/2026 chiều:** AgentLess v0.1.1 phát hành; mở sáu PR dời ghim. <!-- [2026-12-15 04:17 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-06 -->
 - **15/12/2026 chiều:** ON-03 — PR #233 merge (`b7c2501`); bốn kit dời ghim, bốn phiếu bằng chứng chạy thật qua kit. <!-- [2026-12-15 04:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 -->
 - **15/12/2026 chiều:** ON-04 ĐẠT theo lời chủ "nghiệp vụ ok"; ON-05 mở tracking-open-library #33 và open-hub #41 (Markdown + llms.txt). <!-- [2026-12-15 04:39 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-04 ON-05 -->
+- **15/12/2026 chiều:** ON-05 chạy đúng trên bizcity.vn sau 0.17.1 (0.17.0 trả 500 ở `format=md`, sửa ở tracking-open-library #34); ON-08a `function` + `contract`. <!-- [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08a -->
