@@ -140,11 +140,15 @@
       "valid": false
     },
     {
-      "name": "đường dẫn có ..",
+      "name": "đường dẫn có .. (url khớp đường dẫn, chỉ luật .. chặn)",
       "patch": [
         [
           "items.0.path",
           "schema/../x.schema.json"
+        ],
+        [
+          "items.0.url",
+          "https://github.com/hoanganh8389/bizcity-platform/blob/1111111111111111111111111111111111111111/schema/../x.schema.json"
         ]
       ],
       "valid": false
