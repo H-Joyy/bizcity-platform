@@ -1,6 +1,6 @@
 {
   "schema_version": "bizcity_silk_people@1",
-  "source_sha": "39a864178d58099ad47e6f3e53206b197dc0c7f8",
+  "source_sha": "322df45f1654e16765632bc83e969f5199861404",
   "repo": "hoanganh8389/open-ketoan",
   "people": [
     {
@@ -9,7 +9,8 @@
         "accounting.debt-reconciliation",
         "accounting.posting-traceability",
         "inventory.fefo-picking",
-        "inventory.transfer-request"
+        "inventory.transfer-request",
+        "pricing.fixed-selling-price"
       ]
     },
     {
