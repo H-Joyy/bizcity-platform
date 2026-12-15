@@ -1,0 +1,139 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "repo": "bizcity-platform",
+  "app_id": null,
+  "source": {
+    "commit": "96e430e7d9705bd4103b68259587644bb343b4d2",
+    "dirty": false,
+    "source_digest": "sha256:89367b9e47e3e5153fc4888f755c4ab744afaef66ab9a0b5a2449085add19872",
+    "lock_digest": null,
+    "artifact_digest": null,
+    "core_version": null,
+    "app_version": null
+  },
+  "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node 24.15.0",
+    "db_engine": null,
+    "db_version": null,
+    "profile": null,
+    "machine_class": null,
+    "workload": null
+  },
+  "relations": {
+    "parent_run_id": null,
+    "retry_of": null,
+    "comparison_run_id": null,
+    "supersedes": null,
+    "failure_refs": [],
+    "capability_refs": []
+  },
+  "provenance": {
+    "type": "machine",
+    "tool": "bizcity-platform/tools/lib/neuralese-assets.mjs",
+    "tool_version": "open_neuralese@1 0.1.0",
+    "ci_run_ref": null
+  },
+  "run_id": "20261215T104041908Z-4b63acb40e8c5e3c",
+  "scope": {
+    "mode": "full",
+    "name": "projectFile trên mọi phiếu chạy trong ledger/ và fixture bản đồ lỗi: 3 mức khớp schema, thiếu ngân sách ⇒ BUDGET_TOO_SMALL, bản đồ lỗi không tự chứng nhận",
+    "checks": [
+      "schema.card",
+      "schema.essence",
+      "schema.context",
+      "budget.too_small",
+      "failure.trust_null"
+    ],
+    "filter": null
+  },
+  "kind": "test",
+  "runner": "node",
+  "runner_version": "24.15.0",
+  "recipe": {
+    "command": [
+      "node",
+      "record-on08b.mjs",
+      "<bizcity-platform>"
+    ],
+    "config_digest": null,
+    "test_digest": null,
+    "fixture_digest": "sha256:7ab3b91300479ec21e2e0c6e71c07fef6983012cbf64d3507b9bda842977a284",
+    "missing": [
+      "config_digest",
+      "test_digest"
+    ]
+  },
+  "started_at": "2026-12-15T10:40:41.908Z",
+  "finished_at": "2026-12-15T10:40:42.017Z",
+  "duration_ms": 109,
+  "status": "PASS",
+  "exit_code": 0,
+  "reason": null,
+  "counts": {
+    "level": "case",
+    "total": 104,
+    "passed": 104,
+    "failed": 0,
+    "skipped": 0
+  },
+  "metrics": [
+    {
+      "key": "neuralese.assets.evidence",
+      "value": 24,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure",
+      "sample_count": 26,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.assets.failure_knowledge",
+      "value": 2,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure",
+      "sample_count": 26,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.files.unsupported",
+      "value": 7,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure",
+      "sample_count": 26,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.tokens_est.card.total",
+      "value": 839,
+      "unit": "tokens",
+      "direction": "lower",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure",
+      "sample_count": 26,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.tokens_est.essence.total",
+      "value": 8121,
+      "unit": "tokens",
+      "direction": "lower",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure",
+      "sample_count": 26,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.tokens_est.context.total",
+      "value": 26418,
+      "unit": "tokens",
+      "direction": "lower",
+      "profile": "bizcity-platform ledger/ + tools/fixtures/failure",
+      "sample_count": 26,
+      "stats": {}
+    }
+  ],
+  "artifacts": []
+}
