@@ -17,6 +17,7 @@
 - `neuralese.mjs project <tệp schema>`: JSON Schema ⇒ `contract` (mã theo `$id`, essence là trường bắt buộc + `$defs`). `schema/code-quality/code-quality.schema.json` thêm `$schema` + `title`. <!-- [2026-12-15 05:51 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08c -->
 - `neuralese.mjs project <sợi> --as workflow` (mục Luồng ⇒ `workflow`) và `neuralese.mjs project release-manifest.json` (bản phát hành open-silk ⇒ `framework`): đủ 7 loại tài sản của `open_neuralese@1`. <!-- [2026-12-15 06:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d -->
 - Thư viện `open_neuralese_library@2`: mỗi mục thêm khoá `workflow` (khung nhìn mục Luồng, cùng phạm vi đồng ý). Đọc nhận `@1` và `@2`; `silk.mjs publish` vẫn ghi `@1` cho tới khi tracking-open-library đọc `@2` đã triển khai. <!-- [2026-12-15 07:05 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-09 -->
+- `neuralese-releases.mjs publish --repo <owner/repo>` ghi `library/_neuralese/frameworks-<repo>.json` (`open_neuralese_frameworks@1`): mỗi bản phát hành ổn định có `release-manifest.json` một mục `framework`. `selectLevel` nhận `fetch_url` tuỳ chọn. <!-- [2026-12-15 08:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-10 -->
 
 ## [Chưa phát hành] — PHASE-010 OpenSilk Lint (nháp, chỉ cảnh báo)
 

@@ -454,7 +454,8 @@ export function checkLibrary(d) {
 export function selectLevel(it, { level = 'essence', budget = null } = {}) {
   if (level === 'core') level = 'essence';
   if (!LEVELS[level]) return { status: 'INVALID', level: null, payload: null, minimum_required_budget: null, completeness: 'none', fetch: null };
-  const raw = it.url.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace('/blob/', '/');
+  // [2026-12-15 08:00 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-10 — mục framework mang fetch_url (tệp phát hành); sợi không có khoá này nên giữ cách cũ
+  const raw = it.fetch_url ?? it.url.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace('/blob/', '/');
   if (level !== 'card' && it.scope !== 'content') return { status: 'NOT_SHARED', level: 'L0', payload: it.card, minimum_required_budget: it.tokens.card, completeness: 'card-only', fetch: null };
   const need = it.tokens[level];
   const fits = budget === null || need <= Number(budget);

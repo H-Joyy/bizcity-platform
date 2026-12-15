@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, validate } from './json-schema.mjs';
-import { checkEnvelope, deliver, LEVELS, PROJECTION_VERSION, SCHEMA } from './silk-neuralese.mjs';
+import { checkEnvelope, deliver, LEVELS, PROJECTION_VERSION, SCHEMA, selectLevel } from './silk-neuralese.mjs';
 import { checkRun } from '../verification-run-check.mjs';
 
 const FAILURE_SCHEMA = JSON.parse(readFileSync(join(ROOT, 'schema/failure-map/failure-map.schema.json'), 'utf8'));
@@ -164,6 +164,53 @@ export function projectReleaseManifest(text, { level = 'essence', budget = null 
   return deliver({ ...env, semantics: sem, trust: emptyTrust(), constraints: { rule_ids: [], invariants: [], exceptions: [], warnings } }, { card: head, essence, context: lf(text) }, { level, budget, contextNext: 'tải tệp .tgz đúng sha256 và đọc README của gói' });
 }
 
+// [2026-12-15 08:00 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-10 — thư viện framework: open_neuralese_frameworks@1 (library/_neuralese/frameworks-<repo>.json), mỗi mục = một bản phát hành ổn định
+export const FRAMEWORKS_SCHEMA = 'open_neuralese_frameworks@1';
+const FW_ID = /^[a-z0-9][a-z0-9.-]{0,99}@\d+\.\d+\.\d+$/;
+/** Một mục thư viện từ release-manifest.json của bản phát hành ổn định (không có hậu tố -beta). */
+export function frameworkItem(text, { repo, tag }) {
+  const r = projectReleaseManifest(text, { level: 'context' });
+  if (r.status !== 'OK') return { ok: false, errors: r.errors };
+  const m = JSON.parse(text);
+  if (m.source.repo !== repo) return { ok: false, errors: [`manifest của ${m.source.repo}, không phải ${repo}`] };
+  if (tag !== `v${m.version}`) return { ok: false, errors: [`tag ${tag} không khớp phiên bản ${m.version}`] };
+  if (!FW_ID.test(r.identity.asset_id)) return { ok: false, errors: [`bản ${m.version} không phải bản ổn định`] };
+  const t = r.delivery.tokens_by_level;
+  const card = projectReleaseManifest(text, { level: 'card' }).payload, essence = projectReleaseManifest(text, { level: 'essence' }).payload;
+  const base = `https://github.com/${repo}/releases`;
+  return { ok: true, item: {
+    ref: `${repo}:${r.identity.asset_id}`, id: r.identity.asset_id, version: m.version, scope: 'content',
+    url: `${base}/tag/${tag}`, fetch_url: `${base}/download/${tag}/release-manifest.json`,
+    source_commit: m.source.commit, source_digest: r.provenance.source_digest,
+    trust: { declared_by: 'source-repo', verification: null }, tokens: { card: t.card, essence: t.essence, context: t.context }, card, essence,
+  } };
+}
+/** Kiểm khuôn tệp framework. Cùng kết luận với TOL_Neuralese::parse_frameworks (vector chung schema/open-neuralese/frameworks.vectors.json). */
+export function checkFrameworks(d) {
+  const e = [];
+  const keys = (o, want) => o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).sort().join() === [...want].sort().join();
+  const str = (v, max) => typeof v === 'string' && v.length > 0 && v.length <= max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(v);
+  const nat = (v) => Number.isInteger(v) && v >= 0 && v <= 1e6;
+  if (!keys(d, ['schema_version', 'repo', 'items']) || d.schema_version !== FRAMEWORKS_SCHEMA) return ['schema_version'];
+  if (!/^[\w.-]+\/[\w.-]+$/.test(d.repo) || !Array.isArray(d.items) || d.items.length > 200) return ['đầu tệp sai'];
+  const seen = new Set();
+  d.items.forEach((it, n) => {
+    const bad = (m) => e.push(`item ${n}: ${m}`);
+    if (!keys(it, ['ref', 'id', 'version', 'scope', 'url', 'fetch_url', 'source_commit', 'source_digest', 'trust', 'tokens', 'card', 'essence'])) return bad('thiếu hoặc thừa trường');
+    if (!FW_ID.test(it.id ?? '') || it.ref !== `${d.repo}:${it.id}` || it.id.split('@')[1] !== it.version) bad('ref / id / version sai');
+    else if (seen.has(it.id)) bad('trùng'); else seen.add(it.id);
+    if (it.scope !== 'content') bad('scope sai');
+    const base = `https://github.com/${d.repo}/releases`;
+    if (it.url !== `${base}/tag/v${it.version}` || it.fetch_url !== `${base}/download/v${it.version}/release-manifest.json`) bad('url không theo bản phát hành của repo');
+    if (!/^[0-9a-f]{40}$/.test(it.source_commit ?? '') || !/^sha256:[0-9a-f]{64}$/.test(it.source_digest ?? '')) bad('commit / digest sai');
+    if (!keys(it.trust, ['declared_by', 'verification']) || it.trust.declared_by !== 'source-repo' || it.trust.verification !== null) bad('trust sai (thư viện không chứng nhận)');
+    const k = it.tokens; if (!keys(k, ['card', 'essence', 'context']) || !nat(k.card) || !nat(k.essence) || !nat(k.context)) bad('tokens sai');
+    if (!str(it.card, 2000) || !str(it.essence, 60000)) bad('card / essence sai');
+    else if (!it.essence.includes(it.source_commit.slice(0, 7))) bad('essence không nêu commit nguồn');
+  });
+  return e;
+}
+
 /** Chọn adapter theo trường `schema` của tệp. Không nhận ra ⇒ null (người gọi báo UNSUPPORTED). */
 export function projectFile(text, opts) {
   let s = null, js = false; try { const j = JSON.parse(text); s = j?.schema ?? null; js = typeof j?.$schema === 'string' || (typeof j?.$id === 'string' && /\/schema\//.test(j.$id)); } catch { /* không phải JSON */ }
@@ -208,5 +255,15 @@ export function assetsSelfTest(want) {
     want('ON-R2 framework: phụ thuộc ngoài bản phát hành / sha256 sai dạng ⇒ INVALID có lý do', bad.status === 'INVALID' && bad.errors.some((e) => e.includes('@bizcity/khong-co')) && bad2.status === 'INVALID' && bad2.errors.some((e) => e.includes('sha256')));
     const tr = projectReleaseManifest(relText, { budget: r.delivery.minimum_required_budget - 1 });
     want('ON-R3 framework: ba mức khớp schema; không tự chứng nhận; thiếu ngân sách không lộ gói', ['card', 'essence', 'context'].every((level) => checkEnvelope(projectReleaseManifest(relText, { level })).length === 0) && r.trust.verification === null && tr.status === 'BUDGET_TOO_SMALL' && !String(tr.payload).includes('bizcity-server-0.9.0.tgz')); }
+  // [2026-12-15 08:00 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-10 — thư viện framework (open_neuralese_frameworks@1): vector chung với PHP
+  { const FV = JSON.parse(readFileSync(join(ROOT, 'schema/open-neuralese/frameworks.vectors.json'), 'utf8'));
+    const j2 = JSON.parse(FV.source); j2.version = '0.9.1'; j2.source.commit = '1'.repeat(40); j2.install.base = j2.install.base.replace('v0.9.0', 'v0.9.1'); for (const p of j2.packages) p.file = p.file.replace('0.9.0', '0.9.1');
+    const regen = [[JSON.stringify(j2), 'v0.9.1'], [FV.source, 'v0.9.0']].map(([x, tag]) => frameworkItem(x, { repo: 'hoanganh8389/open-silk', tag }).item);
+    want('ON-K1 framework: vector khớp mã (sinh lại vector khi đổi phép chiếu)', JSON.stringify(regen) === JSON.stringify(FV.base.items) && checkFrameworks(FV.base).length === 0);
+    const setp = (o, p, v) => { const k = p.split('.'); let y = o; for (const s of k.slice(0, -1)) y = y[s]; y[k.at(-1)] = v; };
+    want('ON-K2 framework: mọi vector kiểm đúng kết luận', FV.cases.every((c) => { const d = structuredClone(FV.base); for (const [p, v] of c.patch) setp(d, p, v); return (checkFrameworks(d).length === 0) === c.valid; }));
+    want('ON-K3 framework: chọn mức đúng vector; context trỏ tệp phát hành, không phải blob', FV.select.every((s) => { const it = FV.base.items[s.item]; const r = selectLevel(it, { level: s.level, budget: s.budget }); const e = s.expect; return r.status === e.status && r.level === e.level && r.completeness === e.completeness && r.minimum_required_budget === e.minimum_required_budget && r.fetch === e.fetch && (e.payload_is === null ? r.payload === null : r.payload === it[e.payload_is]); }) && selectLevel(FV.base.items[0], { level: 'context' }).fetch.endsWith('/releases/download/v0.9.1/release-manifest.json'));
+    const beta = JSON.parse(FV.source); beta.version = '0.9.0-beta.1';
+    want('ON-K4 framework: bản beta / tag lệch / repo khác bị từ chối khi dựng', !frameworkItem(JSON.stringify(beta), { repo: 'hoanganh8389/open-silk', tag: 'v0.9.0-beta.1' }).ok && !frameworkItem(FV.source, { repo: 'hoanganh8389/open-silk', tag: 'v0.9.9' }).ok && !frameworkItem(FV.source, { repo: 'x/y', tag: 'v0.9.0' }).ok); }
   want('ON-A2 tất định + CRLF không đổi digest', JSON.stringify(projectFile(mapText, opt)) === JSON.stringify(projectFile(mapText, opt)) && projectFile(mapText, opt).provenance.source_digest === projectFile(lf(mapText).replace(/\n/g, '\r\n'), opt).provenance.source_digest);
 }

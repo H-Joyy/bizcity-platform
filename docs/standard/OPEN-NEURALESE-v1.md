@@ -90,7 +90,7 @@ Agent tìm tài sản qua **một** sổ cái chuẩn và các chỉ mục dẫn
 | `business-silk` | `library/_silk/<repo>.json` (thẻ, nội dung có đồng ý) · `library/_silk/_neuralese-<repo>.json` (`open_neuralese_library@1`) · `library/_silk_community/` | `silk.mjs publish` · `silk-community.mjs refresh` | có |
 | `function` | `library/<lib>/<ver>.json` (`bizcity_symbol_inventory@1`) · `library/_agent/<lib>/<ver>.json` | `library-activity.mjs publish-library` | có |
 | `contract` | như `function`, symbol vai `CTR`; `schema/**` chiếu bằng `neuralese.mjs project`, chưa có chỉ mục | như trên | một phần |
-| `framework` | — (chiếu từ `release-manifest.json` bằng `neuralese.mjs project`) | — | chiếu có, chỉ mục chưa |
+| `framework` | `library/_neuralese/frameworks-<repo>.json` (`open_neuralese_frameworks@1`): mỗi bản phát hành ỔN ĐỊNH của repo lõi (không prerelease, có `release-manifest.json`) một mục; context trỏ tệp phát hành, không phải blob | `neuralese-releases.mjs publish --repo <owner/repo>` | có <!-- [2026-12-15 08:01 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-10 --> |
 | `workflow` | khoá `workflow` của mục trong `_neuralese-<repo>.json` `open_neuralese_library@2` (`null` khi sợi không có Luồng); đọc nhận `@1` và `@2`, GHI vẫn `@1` cho tới khi tracking-open-library đọc `@2` chạy trên bizcity.vn | `silk.mjs publish` (tuỳ chọn `librarySchema`) | một phần <!-- [2026-12-15 07:05 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-09 --> |
 | `evidence` | `library/_impact/evidence/<lib>/<ver>.json`; phiếu chạy chiếu bằng `neuralese.mjs project` | `library-impact` | chiếu có, chỉ mục chưa |
 | `failure-knowledge` | — (bản đồ lỗi ở repo chủ; chiếu bằng `neuralese.mjs project`) | — | chiếu có, chỉ mục chưa |
