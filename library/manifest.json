@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "e01503092be291943413414c3e4e0b37ccfe0ecf",
+  "source_sha": "2dbddf1c446fff7e829b900d0d4a8654c3078d50",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "e01503092be291943413414c3e4e0b37ccfe0ecf",
+    "sha": "2dbddf1c446fff7e829b900d0d4a8654c3078d50",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 29,
-  "scope_hash": "sha256:79d4d18803f27630ecdac5921deae65cdac2d83c7adb424632de70460717aabb",
+  "generation": 30,
+  "scope_hash": "sha256:c0fd104851870b32cb8aae1be227d5986ca92548741051d4162b5e6d8e2cbde3",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -132,14 +132,19 @@
       "sha256": "07173125900533fdb2d4a166baf86d0c61a79af315a511ab242b3383824e948d"
     },
     {
+      "path": "library/_silk/_neuralese-open-ketoan.json",
+      "size": 41457,
+      "sha256": "a8ca3283c2787c20d065113ce77dbe6eb676587f2e9100bc7bb3047c85651897"
+    },
+    {
       "path": "library/_silk/_people-open-ketoan.json",
       "size": 926,
-      "sha256": "fc08d5aa69c912ddf32db113f93be89adc735c905c26ff68b0c3b2914f572b04"
+      "sha256": "b38c7c969449390829b8923adb665f8139a5f6a3934cf794f2223f77dd2a154b"
     },
     {
       "path": "library/_silk/open-ketoan.json",
       "size": 68570,
-      "sha256": "235fded06d7654f2d708243eabe61308527796d647e096ff7f6ad65224c5cbb8"
+      "sha256": "7c45b50d9eb31eec34a6c52d701863c967d3380e703c24a162ed798b4f4aa179"
     },
     {
       "path": "library/_silk_community/1492820528.json",
@@ -193,10 +198,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-14T14:32:58Z",
+  "generated_at": "2026-12-15T08:30:01Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "ldFQseBuI8m4L2bUS72pHXsMFFv158JbwpynZFGecORSvk8Hzt4abVY1MztoanrA2ks+vfaGKeGUThfIC2O+Cw=="
+    "value": "CO8n2y55DespMt/9ZTjvrWIim+ZhCjx/QIlb8tJlXsoLul4MehlSTAisKj1iuoE4eJGdfJalFHOer/Nu2cClCQ=="
   }
 }
