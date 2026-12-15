@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "2dbddf1c446fff7e829b900d0d4a8654c3078d50",
+  "source_sha": "38c7381f2e188d5b27b5146146eb22fca693dc12",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "2dbddf1c446fff7e829b900d0d4a8654c3078d50",
+    "sha": "38c7381f2e188d5b27b5146146eb22fca693dc12",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 30,
-  "scope_hash": "sha256:c0fd104851870b32cb8aae1be227d5986ca92548741051d4162b5e6d8e2cbde3",
+  "generation": 31,
+  "scope_hash": "sha256:bbf605357076f6e9a2c5462ad6629e23b17c2aa338ed40a749bc358c3a3b334e",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -133,18 +133,18 @@
     },
     {
       "path": "library/_silk/_neuralese-open-ketoan.json",
-      "size": 41457,
-      "sha256": "a8ca3283c2787c20d065113ce77dbe6eb676587f2e9100bc7bb3047c85651897"
+      "size": 44738,
+      "sha256": "28e69b395c6ac6350fcee0605524b0437f5a20c8dfbc961aeb00d888f0f51318"
     },
     {
       "path": "library/_silk/_people-open-ketoan.json",
       "size": 926,
-      "sha256": "b38c7c969449390829b8923adb665f8139a5f6a3934cf794f2223f77dd2a154b"
+      "sha256": "c32c04ed3a33984440db95dd4f570a8958756ff56290ad396af5ff3142eb668d"
     },
     {
       "path": "library/_silk/open-ketoan.json",
       "size": 68570,
-      "sha256": "7c45b50d9eb31eec34a6c52d701863c967d3380e703c24a162ed798b4f4aa179"
+      "sha256": "e53a9311d40b3d678d727e2f7a1367be076bd8c762c47bca4b63792816451447"
     },
     {
       "path": "library/_silk_community/1492820528.json",
@@ -198,10 +198,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-15T08:30:01Z",
+  "generated_at": "2026-12-15T12:29:37Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "CO8n2y55DespMt/9ZTjvrWIim+ZhCjx/QIlb8tJlXsoLul4MehlSTAisKj1iuoE4eJGdfJalFHOer/Nu2cClCQ=="
+    "value": "9djXNpfo1zYVhhsPzit1jp1uP2aivEaVY2dV4MY5mOyi2bV4ul0GuVvlvUW2u5pNm69o+VcA9QoxhcZ4QjNMBQ=="
   }
 }

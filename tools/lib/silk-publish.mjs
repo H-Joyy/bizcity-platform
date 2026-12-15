@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { check, parse } from '../silk.mjs';
 import { sections } from './silk-report.mjs';
-import { checkIndex, checkPeople, checkReuse, contentOf, GH_RE, SCOPE_MARK } from './silk-content.mjs';
+import { checkIndex, checkPeople, checkReuse, contentOf, GH_RE, SCOPE_MARK } from './silk-content.mjs';
 // [2026-12-15 03:26 PM Johnny Chu - Chu Hoàng Anh] ON-05
-import { checkLibrary, libraryItem, LIBRARY_SCHEMA } from './silk-neuralese.mjs';
+import { checkLibrary, libraryItem, LIBRARY_SCHEMA, LIBRARY_SCHEMA_2 } from './silk-neuralese.mjs';
 
 const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
 const tryShow = (repo, sha, path) => { try { return git(repo, ['show', `${sha}:${path}`]); } catch { return null; } };
@@ -33,7 +33,8 @@ export function passingRun(repo, sha, id) {
 
 /** Dựng index của một repo từ cây tại `ref`. Trả { ok, errors, index }; có lỗi thì không phát gì. */
 // [2026-12-15 07:00 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-09 — librarySchema: mặc định @1; đổi sang @2 (có workflow) khi plugin đọc @2 đã chạy trên bizcity.vn
-export function publishIndex(repo, { ref = 'origin/main', dir = 'docs/silk', grant = null, librarySchema = LIBRARY_SCHEMA } = {}) {
+// [2026-12-15 07:28 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-09 bước 3 — tracking-open-library 0.18.0 đã chạy trên bizcity.vn (chủ cài 15/12, view=workflow trả 404 trước khi có dữ liệu) ⇒ mặc định @2
+export function publishIndex(repo, { ref = 'origin/main', dir = 'docs/silk', grant = null, librarySchema = LIBRARY_SCHEMA_2 } = {}) {
   // [2026-12-14 05:32 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — grant: repo ngoài đồng ý qua .bizcity/open-agent.json { slug, scope: 'card'|'content', url }; không cần consent_ref.
   const errors = [];
   const sha = git(repo, ['rev-parse', `${ref}^{commit}`]).trim();
