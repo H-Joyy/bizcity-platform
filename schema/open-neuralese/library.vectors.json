@@ -405,5 +405,305 @@
         "payload_is": null
       }
     }
+  ],
+  "$comment2": "[2026-12-15 07:00 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-09 — open_neuralese_library@2: base2/cases2 kiểm checkLibrary ↔ TOL_Neuralese::parse; select2 chọn mức trên workflowView(base2.items[i]) ↔ PHP. source2 = source + mục Luồng.",
+  "source2": "---\nsilk: bizcity_silk_thread@1\nid: pricing.demo\ntitle: Giá demo\nintent: tính giá demo\nversion: 0.1.0\nlanguage: vi\nrepo: o/r\ncommit: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nupdated: 2026-12-15\norigin: native\nspec: proposed\nimplementation: spec-only\nverification: none\nacceptance: not-recorded\nsharing: library\nconsent_ref: [docs/silk/CONSENT.md]\nneuralese:\n  schema: open_neuralese@1\n  concepts: [selling-price]\n---\n\n## Ý định\nGiá.\n\n## Quy tắc hiện hành\n\n| ID | Loại | Quy tắc | Nguồn |\n|---|---|---|---|\n| R01 | policy | làm tròn 500 | `docs/a.md` |\n| R02 | invariant | không ghi đè bảng khác | `docs/a.md` |\n| R03 | exception | thiếu giá vốn thì giữ giá cũ | `docs/a.md` |\n\n## Chưa quyết\n\nQ1 thuế · Q2 giá vốn.\n\n## Mâu thuẫn chưa giải\n\n- Giá gồm thuế hay chưa.\n\n## Luồng\n\n1. Lấy giá bán theo bảng, làm tròn (R01)\n2. Ghi giá, không ghi đè bảng khác (R02)\n\n`nhap → duyet`\n\n## Nguồn\n\n- `docs/a.md`\n",
+  "base2": {
+    "schema_version": "open_neuralese_library@2",
+    "source_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "repo": "o/r",
+    "items": [
+      {
+        "ref": "o/r:pricing.demo",
+        "id": "pricing.demo",
+        "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/pricing.demo.silk.md",
+        "scope": "content",
+        "version": "0.1.0",
+        "language": "vi",
+        "intent": "tính giá demo",
+        "concepts": [
+          "selling-price"
+        ],
+        "aliases": [],
+        "source_digest": "sha256:80224dafc8c009ccbd3307f6758afc7597467d5fd816eaad7ce14e221428b98f",
+        "sources_pinned_at": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "trust": {
+          "declared_by": "source-repo",
+          "spec": "proposed",
+          "implementation": "spec-only",
+          "verification": "none",
+          "acceptance": "not-recorded",
+          "open_decisions": [
+            "Q1",
+            "Q2"
+          ],
+          "unresolved_conflicts": 1
+        },
+        "constraints": {
+          "rule_ids": [
+            "R01",
+            "R02",
+            "R03"
+          ],
+          "invariants": [
+            "R02"
+          ],
+          "exceptions": [
+            "R03"
+          ]
+        },
+        "tokens": {
+          "card": 36,
+          "essence": 119,
+          "context": 245
+        },
+        "card": "# pricing.demo — Giá demo\ntính giá demo\nspec: proposed · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim bbbbbbbbb\n",
+        "essence": "# pricing.demo — Giá demo\ntính giá demo\nspec: proposed · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim bbbbbbbbb\n## Ý định\n- Giá.\n## Quy tắc hiện hành\nR01 [policy] làm tròn 500 ⟨docs/a.md⟩\nR02 [invariant] không ghi đè bảng khác ⟨docs/a.md⟩\nR03 [exception] thiếu giá vốn thì giữ giá cũ ⟨docs/a.md⟩\n## Chưa quyết\n- Q1 thuế · Q2 giá vốn.\n## Mâu thuẫn chưa giải\n- Giá gồm thuế hay chưa.\n",
+        "workflow": {
+          "ref": "o/r:pricing.demo#luong",
+          "card": "# Giá demo — luồng\npricing.demo · 2 bước · trạng thái: nhap, duyet\n",
+          "essence": "# Giá demo — luồng\npricing.demo · 2 bước · trạng thái: nhap, duyet\n## Luồng\n1. Lấy giá bán theo bảng, làm tròn (R01)\n2. Ghi giá, không ghi đè bảng khác (R02)\n\n`nhap → duyet`\n## Chuyển trạng thái\n- nhap → duyet\n## Quy tắc được dẫn\n- R01 [policy]: làm tròn 500\n- R02 [invariant]: không ghi đè bảng khác\n",
+          "tokens": {
+            "card": 20,
+            "essence": 89,
+            "context": 245
+          },
+          "rule_ids": [
+            "R01",
+            "R02"
+          ]
+        }
+      },
+      {
+        "ref": "o/r:pricing.card",
+        "id": "pricing.card",
+        "url": "https://github.com/o/r/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/pricing.card.silk.md",
+        "scope": "card",
+        "version": "0.1.0",
+        "language": "vi",
+        "intent": "tính giá demo",
+        "concepts": [
+          "selling-price"
+        ],
+        "aliases": [],
+        "source_digest": "sha256:a4fc5969eacbbdb5fe0884e124dede0c0d7d8f39f53fa335e534edccf6af64bb",
+        "sources_pinned_at": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "trust": {
+          "declared_by": "source-repo",
+          "spec": "proposed",
+          "implementation": "spec-only",
+          "verification": "none",
+          "acceptance": "not-recorded",
+          "open_decisions": [],
+          "unresolved_conflicts": null
+        },
+        "constraints": null,
+        "tokens": {
+          "card": 36,
+          "essence": null,
+          "context": 245
+        },
+        "card": "# pricing.card — Giá demo\ntính giá demo\nspec: proposed · mã: spec-only · kiểm: none · nghiệm thu: not-recorded · ghim bbbbbbbbb\n",
+        "essence": null,
+        "workflow": {
+          "ref": "o/r:pricing.card#luong",
+          "card": "# Giá demo — luồng\npricing.card · 2 bước · trạng thái: nhap, duyet\n",
+          "essence": null,
+          "tokens": {
+            "card": 20,
+            "essence": null,
+            "context": 245
+          },
+          "rule_ids": null
+        }
+      }
+    ]
+  },
+  "cases2": [
+    {
+      "name": "@2 đúng",
+      "patch": [],
+      "valid": true
+    },
+    {
+      "name": "@2 sợi không có Luồng: workflow null",
+      "patch": [
+        [
+          "items.0.workflow",
+          null
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "name": "@1 mang workflow",
+      "patch": [
+        [
+          "schema_version",
+          "open_neuralese_library@1"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "workflow ref không theo mục",
+      "patch": [
+        [
+          "items.0.workflow.ref",
+          "o/r:khac#luong"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "workflow thừa khoá",
+      "patch": [
+        [
+          "items.0.workflow.extra",
+          1
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "workflow thẻ-only mang essence",
+      "patch": [
+        [
+          "items.1.workflow.essence",
+          "R01 lộ chữ"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "workflow thẻ-only mang mã quy tắc",
+      "patch": [
+        [
+          "items.1.workflow.rule_ids",
+          [
+            "R01"
+          ]
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "workflow dẫn quy tắc sợi không có",
+      "patch": [
+        [
+          "items.0.workflow.rule_ids",
+          [
+            "R09"
+          ]
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "workflow essence thiếu quy tắc được dẫn",
+      "patch": [
+        [
+          "items.0.workflow.essence",
+          "# Giá demo — luồng\npricing.demo · 2 bước · trạng thái: nhap, duyet\n## Luồng\n1. Lấy giá bán theo bảng, làm tròn (Rxx)\n2. Ghi giá, không ghi đè bảng khác (R02)\n\n`nhap → duyet`\n## Chuyển trạng thái\n- nhap → duyet\n## Quy tắc được dẫn\n- Rxx [policy]: làm tròn 500\n- R02 [invariant]: không ghi đè bảng khác\n"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "name": "workflow token âm",
+      "patch": [
+        [
+          "items.0.workflow.tokens.card",
+          -1
+        ]
+      ],
+      "valid": false
+    }
+  ],
+  "select2": [
+    {
+      "name": "workflow essence không ngân sách",
+      "item": 0,
+      "level": "essence",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L1",
+        "completeness": "essence",
+        "minimum_required_budget": 89,
+        "fetch": null,
+        "payload_is": "essence"
+      }
+    },
+    {
+      "name": "workflow thiếu ngân sách ⇒ thẻ",
+      "item": 0,
+      "level": "essence",
+      "budget": 20,
+      "expect": {
+        "status": "BUDGET_TOO_SMALL",
+        "level": "L0",
+        "completeness": "card-only",
+        "minimum_required_budget": 89,
+        "fetch": null,
+        "payload_is": "card"
+      }
+    },
+    {
+      "name": "workflow thiếu cả thẻ",
+      "item": 0,
+      "level": "essence",
+      "budget": 0,
+      "expect": {
+        "status": "BUDGET_TOO_SMALL",
+        "level": null,
+        "completeness": "none",
+        "minimum_required_budget": 89,
+        "fetch": null,
+        "payload_is": null
+      }
+    },
+    {
+      "name": "workflow context ⇒ tải tệp sợi",
+      "item": 0,
+      "level": "context",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L2",
+        "completeness": "full",
+        "minimum_required_budget": 245,
+        "fetch": "https://raw.githubusercontent.com/o/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/silk/pricing.demo.silk.md",
+        "payload_is": null
+      }
+    },
+    {
+      "name": "workflow thẻ-only xin essence ⇒ NOT_SHARED",
+      "item": 1,
+      "level": "essence",
+      "budget": null,
+      "expect": {
+        "status": "NOT_SHARED",
+        "level": "L0",
+        "completeness": "card-only",
+        "minimum_required_budget": 20,
+        "fetch": null,
+        "payload_is": "card"
+      }
+    },
+    {
+      "name": "workflow thẻ",
+      "item": 1,
+      "level": "card",
+      "budget": null,
+      "expect": {
+        "status": "OK",
+        "level": "L0",
+        "completeness": "card-only",
+        "minimum_required_budget": 20,
+        "fetch": null,
+        "payload_is": "card"
+      }
+    }
   ]
 }
