@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "91b64ca97eb16aafd8f5fe02fc53e4a99b11c7fd",
+  "source_sha": "46e8aaa67dd9aae06aec0915e6b74cc54e26209f",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "91b64ca97eb16aafd8f5fe02fc53e4a99b11c7fd",
+    "sha": "46e8aaa67dd9aae06aec0915e6b74cc54e26209f",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 36,
-  "scope_hash": "sha256:a699ee231132f8170acbc906dcf37ed0842712c36c49f80488a57fbc0e33457c",
+  "generation": 37,
+  "scope_hash": "sha256:60aa4471dac6e7537ca7e925ccb2def1838a835128658b960fcc3e17e806af78",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -153,18 +153,18 @@
     },
     {
       "path": "library/_silk/_neuralese-open-ketoan.json",
-      "size": 49510,
-      "sha256": "5b7ce947b55c42cf215ac9ad1287de4e69cb3fcc16c889bd0afea5de66f4415f"
+      "size": 50403,
+      "sha256": "009eb83655b88a4e77250c6ec85b1d25b2298cb4caf39d7da2b01370d8c0032d"
     },
     {
       "path": "library/_silk/_people-open-ketoan.json",
       "size": 965,
-      "sha256": "4b57c5e1f60f6265f096032885665166a37e431e5a0b467cb8cb66f83de7f842"
+      "sha256": "4ed0e771953211caeda96776e44d67442b6f01b6e40ccd9dd6167ac789dfd571"
     },
     {
       "path": "library/_silk/open-ketoan.json",
-      "size": 76570,
-      "sha256": "b8d302b083112e0a354e957b75f8b3d91ed0522a278f26eeff3a132c7ead95c7"
+      "size": 78662,
+      "sha256": "eae85f434e7d94a952c7298173c3eac911cdc8be4247a0c6f4f9a05f08f3d1be"
     },
     {
       "path": "library/_silk_community/1492820528.json",
@@ -218,10 +218,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-15T15:56:19Z",
+  "generated_at": "2026-12-15T16:21:59Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "DydPc4GOKx+vzyHYCqqsT6UBiqZ8kqGAlotcQOknzU1M2AQd+EreBDQcu8oDs0MjTROAcWkhvrL5vlKti1DGCg=="
+    "value": "1im6De/j1u7I2uKFFKFu320rc1A1CFuBhe/G6TEN7Ag0KVxgV+QYud8/YNUoOa01tdtUj935pBeRtrl0ub56Aw=="
   }
 }
