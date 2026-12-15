@@ -6,6 +6,7 @@
 //   node tools/silk.mjs check --repo <dir> [--dir docs/silk]      # khuôn, trạng thái có bằng chứng, tham chiếu có thật ở commit ghim
 //   node tools/silk.mjs index --repo <dir> [--check]              # sinh docs/silk/index.json (hoặc kiểm đã mới)
 //   node tools/silk.mjs find "<ý định>" --repo <dir>              # thẻ ngắn trước, tệp Silk sau
+//   node tools/silk.mjs dupes "<ý định>" --repo <dir>             # [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL: trước khi tạo sợi mới — sợi đã có giống ý định này (thoát 3 nếu có)
 //   node tools/silk.mjs stale --repo <dir> [--ref origin/main]    # tệp nguồn nào đã đổi so với commit ghim
 //   node tools/silk.mjs publish --repo <dir> [--library <platform>] [--ref origin/main]   # Silk Index của Open Library (chỉ sợi có đồng ý)
 //   node tools/silk.mjs kpi --repo <dir>… [--library <platform>] [--since YYYY-MM-DD]        # sáu chỉ số + PR đụng vùng có sợi
@@ -29,6 +30,8 @@ import { fileURLToPath } from 'node:url';
 import { gate, gateReport, gateSelfTest, intake, quality } from './lib/silk-gate.mjs';
 // [2026-12-15 03:14 PM Johnny Chu - Chu Hoàng Anh] ON-02 — Open Neuralese: khối mô tả tuỳ chọn + phép chiếu có ngân sách (tools/lib/silk-neuralese.mjs)
 import { checkDescriptor, neuraleseSelfTest, projectSilk } from './lib/silk-neuralese.mjs';
+// [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL — sổ quan hệ: chống trùng ý định, quản trị quan hệ, chiều ngược trong index (tools/lib/silk-ledger.mjs)
+import { duplicateIntents, inbound, ledgerSelfTest, RELATIONS, relationFindings, similarSilks } from './lib/silk-ledger.mjs';
 
 const SCHEMA = 'bizcity_silk_thread@1';
 const ENUMS = {
@@ -41,7 +44,6 @@ const ENUMS = {
 };
 const REQUIRED = ['silk', 'id', 'title', 'intent', 'version', 'language', 'repo', 'commit', 'updated', ...Object.keys(ENUMS)];
 const SECTIONS = { vi: ['Ý định', 'Quy tắc hiện hành', 'Nguồn'], en: ['Intent', 'Current rules', 'Sources'] };
-const RELATIONS = ['requires', 'extends', 'related', 'supersedes', 'derived_from', 'composed_of'];
 const RULE_TYPES = ['invariant', 'policy', 'decision', 'exception', 'implementation'];
 const ID_RE = /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+$/;
 // Tham chiếu: đường dẫn tương đối có "/" và (đuôi tệp | "/" cuối | #symbol). Không nhận "/api/…", mã quyền, khoá cấu hình.
@@ -125,6 +127,11 @@ export function check(repo, dir = 'docs/silk') {
       if (symbol && !new RegExp(`(^|[^\\w$])${escapeRe(symbol)}([^\\w$]|$)`).test(git(repo, ['show', `${m.commit}:${path}`]))) bad('SILK-7', `"${path}" không chứa "${symbol}"`);
     }
   }
+  // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL — SILK-12 trùng ý định, SILK-13 quan hệ (vòng, tự trỏ, mâu thuẫn). Chạy trên mọi sợi có frontmatter.
+  const graph = items.filter((i) => i.meta?.id).map((i) => ({ id: i.meta.id, title: i.meta.title, intent: i.meta.intent, path: i.path, relations: Object.fromEntries(RELATIONS.map((r) => [r, list(i.meta[r])])) }));
+  const pathOf = new Map(graph.map((g) => [g.id, g.path]));
+  for (const d of duplicateIntents(graph)) out.push({ code: 'SILK-12', where: pathOf.get(d.b), msg: `trùng ý định với "${d.a}" (độ giống ${d.score}) — gộp vào sợi đã có, hoặc ghi supersedes nếu sợi này thay sợi cũ` });
+  for (const r of relationFindings(graph)) out.push({ code: 'SILK-13', where: pathOf.get(r.id), msg: r.msg });
   return { count: items.length, findings: out };
 }
 
@@ -136,7 +143,9 @@ export function buildIndex(repo, dir = 'docs/silk') {
       id: i.meta.id, title: i.meta.title, intent: i.meta.intent, keywords: list(i.meta.keywords), version: i.meta.version,
       spec: i.meta.spec, implementation: i.meta.implementation, verification: i.meta.verification, acceptance: i.meta.acceptance,
       requires: list(i.meta.requires), repo: i.meta.repo, commit: i.meta.commit, path: i.path,
-    })),
+      // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL — đủ sáu quan hệ đã khai + chiều ngược tính ra (requires giữ lại cho bên đọc cũ)
+      relations: Object.fromEntries(RELATIONS.map((r) => [r, list(i.meta[r])])),
+    })).map((it, _, all) => ({ ...it, inbound: (all.ib ??= inbound(all))[it.id] })),
   };
 }
 const indexText = (repo, dir) => JSON.stringify(buildIndex(repo, dir), null, 2) + '\n';
@@ -196,7 +205,18 @@ function selfTest() {
     want('quan hệ treo', codes({ requires: '[inventory.khong-co]' }).includes('SILK-3'));
     want('commit sai', codes({ commit: 'abc' }).includes('SILK-6'));
     want('giá trị ngoài enum', codes({ implementation: 'done' }).includes('SILK-1'));
+    // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL — trùng ý định giữa hai tệp, vòng quan hệ, index hai chiều
     writeFileSync(file, doc());
+    const file2 = join(dir, 'docs/silk/inventory.transfer-ask.silk.md');
+    writeFileSync(file2, doc({ id: 'inventory.transfer-ask', title: 'Xin chuyển hàng' }).replace(/\n## Ý định/, '\n## Ý định'));
+    want('SL-C1 hai sợi cùng ý định ⇒ SILK-12 ở sợi sau', check(dir).findings.some((x) => x.code === 'SILK-12' && x.where.endsWith('inventory.transfer-request.silk.md')));
+    writeFileSync(file2, doc({ id: 'inventory.transfer-ask', title: 'Xin chuyển hàng', intent: 'gom phiếu trả hàng', requires: '[inventory.transfer-request]' }));
+    writeFileSync(file, doc({ requires: '[inventory.transfer-ask]' }));
+    want('SL-C2 vòng requires giữa hai tệp ⇒ SILK-13', check(dir).findings.some((x) => x.code === 'SILK-13' && x.msg.startsWith('vòng quan hệ')));
+    writeFileSync(file, doc());
+    const idx2 = buildIndex(dir); const ask = idx2.items.find((x) => x.id === 'inventory.transfer-ask'), req = idx2.items.find((x) => x.id === 'inventory.transfer-request');
+    want('SL-C3 index: đủ sáu quan hệ + chiều ngược', ask.relations.requires.join() === 'inventory.transfer-request' && Object.keys(ask.relations).length === 6 && req.inbound.required_by.join() === 'inventory.transfer-ask' && req.requires.length === 0);
+    rmSync(file2);
     const index = buildIndex(dir);
     want('index', index.items.length === 1 && index.items[0].id === 'inventory.transfer-request');
     want('tra không dấu', find(index, 'de nghi dieu chuyen').length === 1);
@@ -211,6 +231,7 @@ function selfTest() {
   librarySelfTest(want);
   gateSelfTest(want);
   neuraleseSelfTest(want);
+  ledgerSelfTest(want); // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL
   if (fails.length) { console.error('SILK self-test HỎNG: ' + fails.join(', ')); process.exit(1); }
   console.log(`SILK self-test ĐẠT (${ran} ca)`);
 }
@@ -244,6 +265,13 @@ function main(argv) {
       return;
     }
     for (const h of hits) console.log(`${h.id} — ${h.title}\n  ${h.intent}\n  mã: ${h.implementation} · kiểm: ${h.verification} · nghiệm thu: ${h.acceptance} · ghim ${h.commit.slice(0, 9)}\n  đọc: ${h.path}`);
+  } else if (cmd === 'dupes' && arg) {
+    // [2026-12-15 09:29 PM Johnny Chu - Chu Hoàng Anh] MAT-16 SL — kiểm trước khi tạo sợi mới; thoát 3 khi đã có sợi gần ý định này
+    const hits = similarSilks(buildIndex(repo, dir).items, arg);
+    if (!hits.length) return console.log('KHÔNG TRÙNG — chưa có sợi nào gần ý định này');
+    console.log('Đã có sợi gần ý định này — đọc trước, sửa sợi đó thay vì tạo sợi mới (hoặc ghi supersedes):');
+    for (const h of hits) console.log(`  ${h.score.toFixed(2)}  ${h.id} — ${h.title}`);
+    process.exitCode = 3;
   } else if (cmd === 'stale') {
     const r = stale(repo, opt('--ref', 'origin/main'), dir);
     for (const s of r) console.log(`${s.changed.length ? 'STALE' : 'OK   '} ${s.id}${s.changed.length ? ': ' + s.changed.map((c) => `${c.state} ${c.path}`).join(', ') : ''}`);

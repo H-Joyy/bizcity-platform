@@ -103,7 +103,7 @@ export function publishSelfTest(want) {
     run('init', '-q'); run('config', 'user.email', 't@example.invalid'); run('config', 'user.name', 't'); run('config', 'core.autocrlf', 'false');
     put('README.md', 'x\n'); put('src/a.ts', 'export const a = 1;\n'); commit();
     const base = run('rev-parse', 'HEAD').trim();
-    const doc = (id, extra, more = '') => `---\nsilk: bizcity_silk_thread@1\nid: ${id}\ntitle: t\nintent: i\nversion: 0.1.0\nlanguage: vi\nrepo: o/r\ncommit: ${base}\nupdated: 2026-12-13\norigin: retrospective\nspec: decided\nimplementation: partial\nverification: none\nacceptance: not-recorded\n${extra}\n---\n\n## Ý định\nx\n\n## Quy tắc hiện hành\n\n| ID | Quy tắc | Nguồn |\n|---|---|---|\n| R01 | x | \`src/a.ts\` |\n\n## Ghi công\n\nA\n${more}\n## Nguồn\n- \`src/a.ts\`\n`;
+    const doc = (id, extra, more = '') => `---\nsilk: bizcity_silk_thread@1\nid: ${id}\ntitle: t ${id}\nintent: i ${id}\nversion: 0.1.0\nlanguage: vi\nrepo: o/r\ncommit: ${base}\nupdated: 2026-12-13\norigin: retrospective\nspec: decided\nimplementation: partial\nverification: none\nacceptance: not-recorded\n${extra}\n---\n\n## Ý định\nx\n\n## Quy tắc hiện hành\n\n| ID | Quy tắc | Nguồn |\n|---|---|---|\n| R01 | x | \`src/a.ts\` |\n\n## Ghi công\n\nA\n${more}\n## Nguồn\n- \`src/a.ts\`\n`;
     const shared = 'sharing: library\nconsent_ref: [docs/silk/CONSENT.md]';
     put('docs/silk/a.one.silk.md', doc('a.one', shared)); put('docs/silk/a.two.silk.md', doc('a.two', 'sharing: repo'));
     put('docs/silk/CONSENT.md', 'ok\n'); commit();
