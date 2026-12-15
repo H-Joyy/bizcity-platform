@@ -6,11 +6,11 @@
 
 | Cột | Số việc |
 |---|---|
-| Đang làm / có mã | 8 |
+| Đang làm / có mã | 7 |
 | Bị chặn | 8 |
 | Chưa làm | 41 |
 | Hoãn | 0 |
-| Xong | 46 |
+| Xong | 47 |
 | Huỷ | 0 |
 | Đã chuyển | 0 |
 | Theo dõi ở repo khác | 0 |
@@ -29,9 +29,9 @@
 | [PHASE-007-ECOSYSTEM-MATURITY](PHASE-007-ECOSYSTEM-MATURITY/) | Đang làm / có mã | 0 | 0 | 0 | 0 | 0 |
 | [PHASE-008-ACCOUNTING-CONNECTED](PHASE-008-ACCOUNTING-CONNECTED/) | Đang làm / có mã | 11 | 2 | 1 | 5 | 19 |
 | [PHASE-009-I18N](PHASE-009-I18N/) | Đang làm / có mã | 8 | 2 | 5 | 4 | 19 |
-| [PHASE-010-LINT](PHASE-010-LINT/) | Đang làm / có mã | 12 | 2 | 2 | 0 | 16 |
+| [PHASE-010-LINT](PHASE-010-LINT/) | Đang làm / có mã | 13 | 1 | 2 | 0 | 16 |
 
-## Đang làm / có mã (8)
+## Đang làm / có mã (7)
 
 | Mã | Phase | Việc |
 |---|---|---|
@@ -41,8 +41,7 @@
 | [POS-012](PHASE-008-ACCOUNTING-CONNECTED/CHECKLIST.md#L19) | PHASE-008-ACCOUNTING-CONNECTED | Trang tài sản Silk và hồ sơ người góp trên tracking-open-library; cập nhật README thiếu route Silk; kiểm thế hệ manifest đang chạy — route … |
 | [I18N-03](PHASE-009-I18N/CHECKLIST.md#L14) | PHASE-009-I18N | Chủ duyệt mockup (đã duyệt 2026-12-14); trả lời Q-I18N-1…6 (chưa) <!-- [2026-12-14 09:30 PM Johnny Chu - Chu Hoàng Anh] I18N-03 — chủ duyệt… |
 | [I18N-20](PHASE-009-I18N/CHECKLIST.md#L37) | PHASE-009-I18N | open-ketoan: S047-17…S047-22 trong PHASE-047 · 40 |
-| [LINT-08](PHASE-010-LINT/CHECKLIST.md#L17) | PHASE-010-LINT | open-cake, open-kiot nhận chuẩn: chính sách về repo, sổ nợ rỗng, Lint chạy trong pnpm test. open-cake #49 merged; open-kiot #41 chờ chủ mer… |
-| [LINT-09](PHASE-010-LINT/CHECKLIST.md#L18) | PHASE-010-LINT | Đồng bộ khối AGENTS: open-silk, open-ketoan xong; open-cake xong (#49), open-kiot trong #41 — agents-block --repo ĐẠT cả hai <!-- [2026-12-… |
+| [LINT-09](PHASE-010-LINT/CHECKLIST.md#L18) | PHASE-010-LINT | Đồng bộ khối AGENTS: open-silk, open-ketoan xong; open-cake xong (#49), open-kiot xong (#41) — agents-block --repo ĐẠT cả hai <!-- [2026-12… |
 
 ## Bị chặn (8)
 
@@ -54,8 +53,8 @@
 | [I18N-13](PHASE-009-I18N/CHECKLIST.md#L28) | PHASE-009-I18N | VFER-014, 018, 020 metadata, lỗi, mẫu in |
 | [I18N-14](PHASE-009-I18N/CHECKLIST.md#L29) | PHASE-009-I18N | VFER-019 Module SDK; template có danh mục mẫu chạy được |
 | [I18N-15](PHASE-009-I18N/CHECKLIST.md#L30) | PHASE-009-I18N | VFER-021 khoá trợ giúp không sinh từ tiêu đề |
-| [LINT-10](PHASE-010-LINT/CHECKLIST.md#L23) | PHASE-010-LINT | Lượt semantic thật đầu tiên: chủ chọn provider, cho phép gửi mã, đặt hạn mức |
-| [LINT-11](PHASE-010-LINT/CHECKLIST.md#L24) | PHASE-010-LINT | Người rà độc lập gán nhãn; đủ điều kiện mới đề nghị nâng nấc |
+| [LINT-10](PHASE-010-LINT/CHECKLIST.md#L24) | PHASE-010-LINT | Lượt semantic thật đầu tiên: chủ chọn provider, cho phép gửi mã, đặt hạn mức |
+| [LINT-11](PHASE-010-LINT/CHECKLIST.md#L25) | PHASE-010-LINT | Người rà độc lập gán nhãn; đủ điều kiện mới đề nghị nâng nấc |
 
 ## Chưa làm (41)
 
