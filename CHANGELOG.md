@@ -6,6 +6,7 @@
 - `silk.mjs project <id> --level card|essence|context --budget N`: phép chiếu `open_neuralese@1` (chuẩn `OPEN-NEURALESE-v1`, ADR-0007); thiếu ngân sách báo `BUDGET_TOO_SMALL`, không cắt quy tắc. `check` có SILK-11.
 - `publish` ghi thêm `library/_silk/_neuralese-<repo>.json` (`open_neuralese_library@1`); vector dùng chung Node ↔ PHP ở `schema/open-neuralese/`. Benchmark tĩnh `tools/neuralese-bench.mjs`, phiếu ở `ledger/neuralese/`.
 - Khối AGENTS chung và hai mẫu Starter thêm dòng đọc sợi theo ngân sách (`project`); câu “dùng:” của `silk.mjs` có `project`.
+- `library-agent.mjs project <id> --release v [--level] [--budget]`: symbol của view agent theo `open_neuralese@1` (vai `CTR` ⇒ `contract`, còn lại `function`); phần giao theo mức + ngân sách dùng chung với `projectSilk`. <!-- [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08a -->
 
 ## [Chưa phát hành] — PHASE-010 OpenSilk Lint (nháp, chỉ cảnh báo)
 
