@@ -4,7 +4,7 @@
 
 > **Nguồn yêu cầu:** `OPEN-NEURALESE-NATIVE-SILK-INTEGRATION.md` (đề bài của chủ, 15/12/2026; không chép vào repo). Định hướng chủ đã đồng ý; chi tiết là đề xuất.
 > **Chuẩn:** [`open_neuralese@1`](../../standard/OPEN-NEURALESE-v1.md) (nháp) · **Nơi đặt mã:** [ADR-0007](../../adr/ADR-0007-open-neuralese-o-platform.md) (chấp nhận 2026-12-15) · **Bằng chứng:** [`ledger/neuralese/`](../../../ledger/neuralese/)
-> **Trạng thái:** ◐ — ON-00 xong; ON-01, ON-02 ĐẠT; ON-03, ON-04 PARTIAL; ON-05 PARTIAL (mã + test, chưa triển khai); ON-06…ON-08 chưa làm hoặc bị chặn (§3). <!-- [2026-12-15 03:35 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-05 -->
+> **Trạng thái:** ◐ — ON-00 xong; ON-01, ON-02 ĐẠT; ON-03 ĐẠT về mã và bằng chứng (chờ merge bốn PR kit); ON-04 PARTIAL; ON-05 PARTIAL (mã + test, chưa triển khai); ON-06…ON-08 chưa làm hoặc bị chặn (§3). <!-- [2026-12-15 03:35 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-05 -->
 
 ## 1. ON-00 — hiện trạng (đọc `origin/main` ngày 15/12/2026)
 
@@ -51,7 +51,7 @@ Số 11 sợi khác số 8 của đợt công bố đầu ([30 §6g](30-SILK-THR
 | C05 | stale, không tự nâng | ca ON-C05 (2 ca); cache Library chưa có | PARTIAL |
 | C06 | đồng ý, quyền, cache | dùng `publish` cũ; chiếu chưa đi qua Library | chưa |
 | C07 | đầu vào hỏng, chèn chỉ thị | ca ON-C07, ON-D0…D4 | ĐẠT (phần tệp); URL độc, payload lớn: chưa |
-| C08 | CLI cũ, ghim, rollback | 50 lệnh test cũ đạt; rollback = ghim commit cũ | PARTIAL (chưa thử ở kit) |
+| C08 | CLI cũ, ghim, rollback | 50 lệnh test cũ đạt; rollback = ghim commit cũ; chạy thật qua bốn kit (fetch · verify · find · project · verify) 6/6 mỗi kit | ĐẠT <!-- [2026-12-15 04:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 --> |
 | C09 | 7 loại | schema có enum 7 loại; adapter mới có `business-silk` | chưa |
 | C10 | tra vi/en, không khớp, mơ hồ | — | chưa (chưa có bộ câu có nhãn cho Silk) |
 | C11 | ca vàng open-ketoan | §5 | ĐẠT cho giá bán cố định; bốn ca còn lại chỉ có kiểm máy, chưa người chấm |
@@ -67,7 +67,7 @@ Số 11 sợi khác số 8 của đợt công bố đầu ([30 §6g](30-SILK-THR
 | ON-00 | §1, ADR-0007 | **ĐẠT** | ADR chủ duyệt 2026-12-15 |
 | ON-01 | chuẩn, schema, khối mô tả, hồ sơ 7 loại | **ĐẠT** | — |
 | ON-02 | `silk-neuralese.mjs`, `project`, SILK-11, 24 ca mới (101 → 125) | **ĐẠT** | — |
-| ON-03 | CLI trong `silk.mjs` | **PARTIAL** | dời ghim bizcity-platform ở bốn kit + skill: chờ cùng đợt dời ghim kế tiếp (luật "dời ghim thì dời cả năm skill") |
+| ON-03 | CLI trong `silk.mjs` | **ĐẠT (chờ merge)** | PR #233 (`b7c2501`): khối AGENTS + hai mẫu Starter có dòng `project` theo ngân sách, câu "dùng:" có `project`. Bốn kit dời ghim `5e8c599` → `b7c2501`: accounting #36, agent #35, crm #35, erp #36 (`npm test` 19/19 mỗi kit). Bản open-ketoan kit ghim (`v0.1.0`) chưa có sợi nào, nên lần chạy thử dùng sợi giá bán cố định chép vào `docs/silk` của app tạm |
 | ON-04 | chạy thử 11 sợi, không sửa tệp nào | **PARTIAL** | người nghiệp vụ chưa chấm; chưa thêm khối `neuralese:` vào sợi nào (sửa sợi open-ketoan là việc của nhóm nghiệp vụ, cần người duyệt `concepts`) |
 | ON-05 | Library: JSON / Markdown theo ngân sách, `llms.txt` | PARTIAL | `publish` ghi `library/_silk/_neuralese-<repo>.json` (`open_neuralese_library@1`, 11 mục open-ketoan); vector chung `schema/open-neuralese/library.vectors.json`; tracking-open-library 0.16.0 thêm `GET /agent/silks` và `/agent/silks/<owner>/<repo>/<id>?level=&budget=` (T22 ĐẠT). Còn: chủ triển khai plugin + đồng bộ thế hệ 30; Markdown và `llms.txt` chưa làm |
 | ON-06 | Agent Less Skill | PARTIAL | agentless-skill PR #4: mục "Business rules written as Silk Threads" trong `references/knowledge.md` (`silk.mjs project`, `/agent/silks`, câu Q mở thì hỏi chủ, mâu thuẫn thì báo, `BUDGET_TOO_SMALL` thì nâng ngân sách); `SKILL.md` không đổi, `evals/check.mjs` OK. PR #4, #5 đã merge; phát hành **v0.1.1** (`94f4d4b`). PR dời ghim `5c85518` → `94f4d4b`: clone-everything #20, excel-to-anything #24, html-to-anything #7, screenshot-to-anything #9, vibe-to-production #6 (`npm test` đạt cả năm); opensilk-growth #57 (`skillUrl`/`skillVersion`, `llms.txt`, test 84/84). Còn: merge sáu PR này; khối pitch README ở open-silk và bản ở open-hub vẫn ghi `v0.1.0` tới khi sinh lại. Chưa có lượt chạy agent nào đo tác dụng |
@@ -93,6 +93,10 @@ Danh mục `docs/standard/metrics/opensilk-agent-adoption.json` giữ mục tiê
 |---|---|---|---|
 | [`20261215T081820474Z-dc6cf65f234ab518`](../../../ledger/neuralese/20261215T081820474Z-dc6cf65f234ab518.json) | test: 50 lệnh của `npm test`, chạy từng lệnh | `0f6190a` | PASS 50 / 50; self-test Silk 125 ca |
 | [`20261215T081917092Z-592c70133f179fa1`](../../../ledger/neuralese/20261215T081917092Z-592c70133f179fa1.json) | benchmark tĩnh, open-ketoan `ccaeb69` | `0f6190a` | PASS 11 / 11 ([bảng](../../../ledger/neuralese/bench/open-ketoan-ccaeb6910edf.json)) |
+| [`20261215T092946045Z-8ec80fe9da3a8c55`](../../../ledger/neuralese/20261215T092946045Z-8ec80fe9da3a8c55.json) | test: kit accounting đầu-cuối (fetch, verify, find, project ngân sách 50 ⇒ mã 3 `BUDGET_TOO_SMALL`, project essence, verify) | `b7c2501` | PASS 6 / 6 |
+| [`20261215T093005531Z-39873d5e2c652987`](../../../ledger/neuralese/20261215T093005531Z-39873d5e2c652987.json) | test: kit agent đầu-cuối (fetch, verify, find, project ngân sách 50 ⇒ mã 3 `BUDGET_TOO_SMALL`, project essence, verify) | `b7c2501` | PASS 6 / 6 |
+| [`20261215T093015400Z-a7cee7eb62ac8377`](../../../ledger/neuralese/20261215T093015400Z-a7cee7eb62ac8377.json) | test: kit crm đầu-cuối (fetch, verify, find, project ngân sách 50 ⇒ mã 3 `BUDGET_TOO_SMALL`, project essence, verify) | `b7c2501` | PASS 6 / 6 |
+| [`20261215T093036187Z-834f65cf9f4123e0`](../../../ledger/neuralese/20261215T093036187Z-834f65cf9f4123e0.json) | test: kit erp đầu-cuối (fetch, verify, find, project ngân sách 50 ⇒ mã 3 `BUDGET_TOO_SMALL`, project essence, verify) | `b7c2501` | PASS 6 / 6 |
 
 **Ca vàng giá bán cố định** (`pricing.fixed-selling-price`): L1 giữ R01–R10, Q1–Q8 vẫn mở (`decided` rỗng), bốn mâu thuẫn (giá gồm thuế hay chưa với R02; hai công thức; R06 giữ giá cũ khác TU-DONG; một hay hai bảng tự động), trạng thái `proposed` · `spec-only` · `none` · `not-recorded` chép nguyên. Phép chiếu không chọn giải pháp cho câu nào.
 
@@ -117,3 +121,4 @@ Chủ trả lời 2026-12-15: "duyệt, merge và tiếp" ⇒ Q-ON-1 duyệt; Q-
 - **15/12/2026 chiều:** chủ duyệt ADR-0007, merge PR #229; ON-05 mã + test (platform self-test 128 ca, `npm test` 50/50; plugin 20 ĐẠT kể cả T22, T6/T13 hỏng do PHP local thiếu ext-sodium, có từ trước); manifest thế hệ 30 ký lại. <!-- [2026-12-15 03:35 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-05 -->
 - **15/12/2026 chiều:** ON-06 mở agentless-skill PR #4; lệnh `project` chạy thử trên open-ketoan main (giá bán cố định: ngân sách 50 ⇒ BUDGET_TOO_SMALL, essence ≈ 1288 token ước lượng, Q1–Q8 mở). <!-- [2026-12-15 03:45 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-06 -->
 - **15/12/2026 chiều:** AgentLess v0.1.1 phát hành; mở sáu PR dời ghim. <!-- [2026-12-15 04:17 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-06 -->
+- **15/12/2026 chiều:** ON-03 — PR #233 merge (`b7c2501`); bốn kit dời ghim, bốn phiếu bằng chứng chạy thật qua kit. <!-- [2026-12-15 04:32 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 -->

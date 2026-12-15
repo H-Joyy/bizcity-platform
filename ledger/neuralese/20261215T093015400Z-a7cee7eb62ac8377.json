@@ -1,0 +1,116 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "repo": "bizcity-platform",
+  "app_id": null,
+  "source": {
+    "commit": "b7c25019d91b68a5a81a003521802f044a3ea30e",
+    "dirty": false,
+    "source_digest": "sha256:cbf9f9f259d04863c9faa5857446080df943658f404b5f3b13d44d03a1e007f2",
+    "lock_digest": null,
+    "artifact_digest": null,
+    "core_version": null,
+    "app_version": null
+  },
+  "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node 24.15.0",
+    "db_engine": null,
+    "db_version": null,
+    "profile": null,
+    "machine_class": null,
+    "workload": null
+  },
+  "relations": {
+    "parent_run_id": null,
+    "retry_of": null,
+    "comparison_run_id": null,
+    "supersedes": null,
+    "failure_refs": [],
+    "capability_refs": []
+  },
+  "provenance": {
+    "type": "machine",
+    "tool": "bizcity-platform/tools/silk.mjs",
+    "tool_version": "open_neuralese@1 0.1.0",
+    "ci_run_ref": null
+  },
+  "run_id": "20261215T093015400Z-a7cee7eb62ac8377",
+  "scope": {
+    "mode": "full",
+    "name": "kit e2e opensilk-crm-kit@01e7461bd178 (pin moved to b7c25019d91b): fetch, verify, find, project pricing.fixed-selling-price",
+    "checks": [
+      "kit.fetch",
+      "kit.verify.platform_pin",
+      "silk.find",
+      "project.budget_50.BUDGET_TOO_SMALL_exit3",
+      "project.essence.OK",
+      "kit.verify.after_no_edits"
+    ],
+    "filter": null
+  },
+  "kind": "test",
+  "runner": "node",
+  "runner_version": "24.15.0",
+  "recipe": {
+    "command": [
+      "node",
+      "record-on03.mjs",
+      "<bizcity-platform>",
+      "<kit>",
+      "<sợi>"
+    ],
+    "config_digest": null,
+    "test_digest": null,
+    "fixture_digest": null,
+    "missing": [
+      "config_digest",
+      "test_digest",
+      "fixture_digest"
+    ]
+  },
+  "started_at": "2026-12-15T09:30:15.400Z",
+  "finished_at": "2026-12-15T09:30:35.369Z",
+  "duration_ms": 19969,
+  "status": "PASS",
+  "exit_code": 0,
+  "reason": null,
+  "counts": {
+    "level": "check",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  "metrics": [
+    {
+      "key": "neuralese.minimum_required_budget",
+      "value": 1288,
+      "unit": "tokens",
+      "direction": "bounded",
+      "profile": "pricing.fixed-selling-price",
+      "sample_count": 1,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.open_decisions",
+      "value": 8,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "pricing.fixed-selling-price",
+      "sample_count": 1,
+      "stats": {}
+    },
+    {
+      "key": "neuralese.unresolved_conflicts",
+      "value": 4,
+      "unit": "count",
+      "direction": "bounded",
+      "profile": "pricing.fixed-selling-price",
+      "sample_count": 1,
+      "stats": {}
+    }
+  ],
+  "artifacts": []
+}
