@@ -150,6 +150,47 @@ export function projectSilk(text, { path = null, level = 'essence', budget = nul
 }
 
 /**
+ * workflow: KHUNG NHÌN trỏ vào mục `## Luồng` / `## Flow` của một sợi — không có tệp riêng, không có bản sao (Q-ON-5, chủ duyệt 15/12/2026).
+ * Mục Luồng không nằm trong essence của business-silk, nên khung nhìn này bổ sung chứ không lặp. Giữ nguyên văn mục (không cắt bước),
+ * tách bước đánh số và chuyển trạng thái `a → b`, kèm đúng các quy tắc được dẫn. context = chính tệp sợi (nguồn).
+ */
+// [2026-12-15 05:55 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d — workflow = khung nhìn mục Luồng của sợi (Q-ON-5)
+export const FLOW_HEAD = /^(Luồng|Flow)\b/;
+export function projectWorkflow(text, { path = null, level = 'essence', budget = null, docCommit = null, stale = null } = {}) {
+  if (level === 'core') level = 'essence';
+  if (!LEVELS[level]) return { status: 'INVALID', errors: [`level phải là ${Object.keys(LEVELS).join(' | ')}`] };
+  const silk = projectSilk(text, { path, level: 'context', docCommit, stale });
+  if (silk.status === 'INVALID') return silk;
+  const s = parse(lf(text)); const m = s.meta;
+  const sec = sections(s.body).find((x) => FLOW_HEAD.test(x.head));
+  const id = m.id ? `${m.id}#luong` : null;
+  const identity = { ...silk.identity, asset_type: 'workflow', asset_id: id, ref: silk.identity.ref ? `${silk.identity.ref}#luong` : null };
+  if (!sec) return { status: 'INVALID', errors: ['sợi không có mục ## Luồng / ## Flow — không có workflow để chiếu'], schema_version: SCHEMA, projection_version: PROJECTION_VERSION, identity };
+  const body = bodyOf(sec).trim();
+  const steps = body.split('\n').filter((l) => /^\s*\d+\.\s/.test(l)).length;
+  const edges = [];
+  for (const span of body.matchAll(/`([^`]*→[^`]*)`/g)) {
+    const st = span[1].split('→').map((x) => x.trim()).filter(Boolean);
+    for (let i = 1; i < st.length; i++) edges.push([st[i - 1], st[i]]);
+  }
+  const states = [...new Set([...edges.flat(), ...[...body.matchAll(/`([a-z][a-z_]*)`/g)].map((x) => x[1])])];
+  const content = contentOf(m, s.body);
+  const cited = [...new Set([...body.matchAll(/\b[A-Z]{1,3}\d{1,3}\b/g)].map((x) => x[0]))];
+  const rules = content.rules.filter((r) => cited.includes(r.id));
+  const head = `# ${m.title ?? m.id} — luồng\n${m.id} · ${steps ? `${steps} bước` : 'không đánh số bước'}${states.length ? ` · trạng thái: ${states.join(', ')}` : ''}\n`;
+  const essence = head + `## Luồng\n${body}\n`
+    + (edges.length ? `## Chuyển trạng thái\n${edges.map(([a, b]) => `- ${a} → ${b}`).join('\n')}\n` : '')
+    + (rules.length ? `## Quy tắc được dẫn\n${rules.map((r) => `- ${r.id}${r.type ? ` [${r.type}]` : ''}: ${r.text}`).join('\n')}\n` : '');
+  const envelope = {
+    ...silk, status: undefined, errors: undefined, delivery: undefined, payload: undefined, identity,
+    semantics: { ...silk.semantics, intent: `Luồng của ${m.title ?? m.id}`, keywords: states, relations: { ...silk.semantics.relations, business_silk: [silk.identity.ref ?? m.id] } },
+    constraints: { rule_ids: rules.map((r) => r.id), invariants: rules.filter((r) => r.type === 'invariant').map((r) => r.id), exceptions: [], warnings: [] },
+  };
+  for (const k of ['status', 'errors', 'delivery', 'payload']) delete envelope[k];
+  return deliver(envelope, { card: head, essence, context: lf(text) }, { level, budget, contextNext: `mở sợi ${m.id} (business-silk) để có toàn bộ quy tắc và nguồn` });
+}
+
+/**
  * Giao theo mức + ngân sách, DÙNG CHUNG cho mọi loại tài sản (R-ON-1: thiếu ngân sách thì báo thiếu kèm số tối thiểu, không cắt).
  * // [2026-12-15 04:48 PM Johnny Chu - Chu Hoàng Anh] ON-08a — tách từ projectSilk để projectSymbol dùng lại (không có bộ giao thứ hai).
  */
@@ -296,6 +337,14 @@ export function neuraleseSelfTest(want) {
   want('ON-S4 mô tả bị giữ lại ⇒ ghi withheld, không suy, không đủ để dùng', wh.payload.includes('(mô tả: withheld)') && wh.delivery.completeness === 'partial' && !wh.delivery.sufficient_to_implement && wh.constraints.warnings.join() === 'mô tả: withheld');
   want('ON-S5 tất định + đổi mục thì đổi digest', JSON.stringify(projectSymbol(fn)) === JSON.stringify(projectSymbol(fn)) && projectSymbol(fn).provenance.source_digest !== projectSymbol({ ...fn, name: 'x' }).provenance.source_digest);
   want('ON-S6 trường riêng của sợi để trống, không tự khai', s1.trust.verification === null && s1.trust.open_decisions.length === 0 && s1.trust.freshness === 'unknown' && s1.trust.declared_by === 'source-repo');
+  // [2026-12-15 05:55 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d — ca kiểm workflow (khung nhìn mục Luồng)
+  { const wf = doc('', '\n## Luồng\n\n1. Lấy giá bán theo bảng (R01)\n2. Ghi sổ, không ghi đè bảng khác (R02)\n\n`nhap → duyet → ghi_so`\n');
+    const w = projectWorkflow(wf, { path: 'docs/silk/pricing.demo.silk.md' });
+    want('ON-W1 workflow: khung nhìn mục Luồng, mã <sợi>#luong, bước + chuyển trạng thái + đúng quy tắc được dẫn', w.status === 'OK' && checkEnvelope(w).length === 0 && w.identity.asset_type === 'workflow' && w.identity.asset_id === 'pricing.demo#luong' && w.payload.includes('2 bước') && w.payload.includes('- duyet → ghi_so') && w.constraints.rule_ids.join() === 'R01,R02' && w.constraints.invariants.join() === 'R02' && w.semantics.relations.business_silk[0] === 'o/r:pricing.demo');
+    want('ON-W2 workflow: sợi không có mục Luồng ⇒ INVALID có lý do', projectWorkflow(v1).status === 'INVALID' && /Luồng/.test(projectWorkflow(v1).errors[0]));
+    want('ON-W3 workflow: bổ sung chứ không lặp — essence của sợi không có Luồng, workflow có', !projectSilk(wf).payload.includes('Lấy giá bán theo bảng') && w.payload.includes('Lấy giá bán theo bảng'));
+    const tw = projectWorkflow(wf, { budget: w.delivery.minimum_required_budget - 1 });
+    want('ON-W4 workflow: ba mức khớp schema; thiếu ngân sách không lộ bước', ['card', 'essence', 'context'].every((level) => checkEnvelope(projectWorkflow(wf, { level })).length === 0) && tw.status === 'BUDGET_TOO_SMALL' && !String(tw.payload).includes('Lấy giá bán')); }
   want('ON-S7 mục hỏng ⇒ INVALID', projectSymbol({}).status === 'INVALID' && projectSymbol(fn, { level: 'x' }).status === 'INVALID');
 }
 

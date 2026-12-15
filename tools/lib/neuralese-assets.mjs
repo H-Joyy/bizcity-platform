@@ -124,11 +124,52 @@ export function projectJsonSchema(text, { repo = null, path = null, docCommit = 
   return deliver({ ...env, semantics: sem, trust: emptyTrust(), constraints }, { card: head, essence, context: lf(text) }, { level, budget, contextNext: 'kiểm tài liệu bằng chính schema này' });
 }
 
+// [2026-12-15 05:59 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d — framework = một bản phát hành được ghim của gói lõi (Q-ON-5): release-manifest.json (bizcity_release_manifest@1)
+//   Chuẩn đầy đủ + đối chiếu tệp .tgz thuộc open-silk tools/ban-phat-hanh.mjs (lane R); ở đây chỉ kiểm hình dạng những trường được đọc, trust.verification = null.
+const HEX = (n) => new RegExp(`^[0-9a-f]{${n}}$`);
+export function projectReleaseManifest(text, { level = 'essence', budget = null } = {}) {
+  level = lvl(level); const bl = badLevel(level); if (bl) return bl;
+  let m; try { m = JSON.parse(text); } catch { return { status: 'INVALID', errors: ['không phải JSON'] }; }
+  const errs = [];
+  if (m?.schema !== 'bizcity_release_manifest@1') errs.push('$.schema: phải là bizcity_release_manifest@1');
+  if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(m?.version ?? '')) errs.push('$.version: không phải semver');
+  if (!/^[\w.-]+\/[\w.-]+$/.test(m?.source?.repo ?? '')) errs.push('$.source.repo: thiếu owner/repo');
+  if (!HEX(40).test(m?.source?.commit ?? '')) errs.push('$.source.commit: không phải commit 40 ký tự');
+  if (!/^https:\/\//.test(m?.install?.base ?? '')) errs.push('$.install.base: phải là https');
+  const pk = Array.isArray(m?.packages) ? m.packages : [];
+  if (!pk.length) errs.push('$.packages: rỗng');
+  const names = new Set(pk.map((p) => p?.name));
+  pk.forEach((p, i) => {
+    if (!/^@[\w.-]+\/[\w.-]+$/.test(p?.name ?? '')) errs.push(`$.packages[${i}].name: sai dạng`);
+    if (!/\.tgz$/.test(p?.file ?? '')) errs.push(`$.packages[${i}].file: không phải .tgz`);
+    if (!HEX(64).test(p?.sha256 ?? '')) errs.push(`$.packages[${i}].sha256: sai dạng`);
+    if (!/^sha512-/.test(p?.integrity ?? '')) errs.push(`$.packages[${i}].integrity: sai dạng`);
+    for (const d of Array.isArray(p?.bizcityDeps) ? p.bizcityDeps : ['(không phải mảng)']) if (!names.has(d)) errs.push(`$.packages[${i}].bizcityDeps: ${d} không có trong bản phát hành`);
+  });
+  const repo = m?.source?.repo ?? null; const short = repo ? repo.split('/')[1] : null;
+  const id = short && m?.version ? `${short}@${m.version}` : null;
+  const env = base('framework', id, { repo, path: 'release-manifest.json', docCommit: null, text, version: m?.version ?? null });
+  if (errs.length) return { status: 'INVALID', errors: errs, ...env, semantics: null };
+  env.provenance = { ...env.provenance, sources_pinned_at: m.source.commit }; // canonical_url chỉ nhận blob ghim commit; tệp phát hành ở relations.release
+  const mig = Array.isArray(m.migrations) ? m.migrations : [];
+  const sem = { intent: `Bản phát hành ${id}: gói lõi để ghim, kèm digest và phụ thuộc`, title: `${short} ${m.version}`, language: null, concepts: [], aliases: [], keywords: pk.map((p) => p.name), concepts_source: 'none', relations: { packages: pk.map((p) => `${p.name}@${m.version}`), release: [`${m.install.base}release-manifest.json`] } };
+  const warnings = m.source.dirty ? ['đóng gói từ cây bẩn'] : [];
+  const head = `# ${short} ${m.version} (framework)\n${repo}@${m.source.commit.slice(0, 7)} · ${pk.length} gói · ${mig.length} migration\n`;
+  const essence = head
+    + `## Gói (ghim bằng URL tệp phát hành)\n${pk.map((p) => `- ${p.name} · ${p.file} · sha256 ${p.sha256.slice(0, 12)}…${p.bizcityDeps.length ? ` · phụ thuộc: ${p.bizcityDeps.join(', ')}` : ''}`).join('\n')}\n`
+    + `## Cách ghim\n"<tên gói>": "${m.install.base}<tệp>" — ví dụ "${pk[0].name}": "${m.install.base}${pk[0].file}"\n`
+    + (mig.length ? `## Migration\n${mig.map((x) => `- ${x.source}/${x.file}`).join('\n')}\n` : '')
+    + (m.apiSurface?.file ? `## API surface\n${m.apiSurface.file} · sha256 ${String(m.apiSurface.sha256).slice(0, 12)}…\n` : '')
+    + (warnings.length ? `## Cảnh báo\n${warnings.map((w) => `- ${w}`).join('\n')}\n` : '');
+  return deliver({ ...env, semantics: sem, trust: emptyTrust(), constraints: { rule_ids: [], invariants: [], exceptions: [], warnings } }, { card: head, essence, context: lf(text) }, { level, budget, contextNext: 'tải tệp .tgz đúng sha256 và đọc README của gói' });
+}
+
 /** Chọn adapter theo trường `schema` của tệp. Không nhận ra ⇒ null (người gọi báo UNSUPPORTED). */
 export function projectFile(text, opts) {
   let s = null, js = false; try { const j = JSON.parse(text); s = j?.schema ?? null; js = typeof j?.$schema === 'string' || (typeof j?.$id === 'string' && /\/schema\//.test(j.$id)); } catch { /* không phải JSON */ }
   if (s === 'bizcity_verification_run@1') return projectEvidence(text, opts);
   if (s === 'bizcity_failure_map@1') return projectFailureMap(text, opts);
+  if (s === 'bizcity_release_manifest@1') return projectReleaseManifest(text, opts); // ON-08d
   if (js) return projectJsonSchema(text, opts); // ON-08c
   return null;
 }
@@ -158,5 +199,14 @@ export function assetsSelfTest(want) {
     want('ON-C3 schema: thiếu $schema / title ⇒ INVALID có lý do', bad.status === 'INVALID' && bad.errors.some((e) => e.startsWith('$.$schema')) && bad.errors.some((e) => e.startsWith('$.title')));
     const viaFile = projectFile(sch('schema/spine/app-lock.schema.json'), opt); const tight = projectFile(sch('schema/spine/app-lock.schema.json'), { ...opt, budget: viaFile.delivery.minimum_required_budget - 1 });
     want('ON-C4 schema: projectFile nhận ra JSON Schema; thiếu ngân sách không lộ $defs', viaFile?.identity.asset_type === 'contract' && tight.status === 'BUDGET_TOO_SMALL' && !String(tight.payload).includes('### LockModule')); }
+  // [2026-12-15 05:59 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-08d — ca kiểm framework (bản phát hành được ghim)
+  { const relText = readFileSync(join(ROOT, 'tools/fixtures/neuralese/open-silk-0.9.0.release-manifest.json'), 'utf8');
+    const r = projectFile(relText, opt);
+    want('ON-R1 framework: một bản phát hành = một tài sản, mã repo@phiên bản, ghim commit nguồn, đủ 8 gói + cách ghim', r?.status === 'OK' && checkEnvelope(r).length === 0 && r.identity.asset_type === 'framework' && r.identity.asset_id === 'open-silk@0.9.0' && r.provenance.sources_pinned_at === '23bd2ae0c8d37bb1fbb6938172006fc01be89f8e' && r.semantics.keywords.length === 8 && r.payload.includes('releases/download/v0.9.0/bizcity-contracts-0.9.0.tgz') && r.payload.includes('@bizcity/server · bizcity-server-0.9.0.tgz'));
+    const j = JSON.parse(relText); j.packages[1].bizcityDeps = ['@bizcity/khong-co']; const bad = projectReleaseManifest(JSON.stringify(j));
+    const j2 = JSON.parse(relText); j2.packages[0].sha256 = 'abc'; const bad2 = projectReleaseManifest(JSON.stringify(j2));
+    want('ON-R2 framework: phụ thuộc ngoài bản phát hành / sha256 sai dạng ⇒ INVALID có lý do', bad.status === 'INVALID' && bad.errors.some((e) => e.includes('@bizcity/khong-co')) && bad2.status === 'INVALID' && bad2.errors.some((e) => e.includes('sha256')));
+    const tr = projectReleaseManifest(relText, { budget: r.delivery.minimum_required_budget - 1 });
+    want('ON-R3 framework: ba mức khớp schema; không tự chứng nhận; thiếu ngân sách không lộ gói', ['card', 'essence', 'context'].every((level) => checkEnvelope(projectReleaseManifest(relText, { level })).length === 0) && r.trust.verification === null && tr.status === 'BUDGET_TOO_SMALL' && !String(tr.payload).includes('bizcity-server-0.9.0.tgz')); }
   want('ON-A2 tất định + CRLF không đổi digest', JSON.stringify(projectFile(mapText, opt)) === JSON.stringify(projectFile(mapText, opt)) && projectFile(mapText, opt).provenance.source_digest === projectFile(lf(mapText).replace(/\n/g, '\r\n'), opt).provenance.source_digest);
 }
