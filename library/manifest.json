@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/bizcity-platform",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "c653366caa61fae00d60d77330dc80111f7601f1",
+  "source_sha": "89b01e3d31ededc03309ac0e6a84a2cb3bac9b30",
   "publisher": {
     "repo_slug": "hoanganh8389/bizcity-platform",
-    "sha": "c653366caa61fae00d60d77330dc80111f7601f1",
+    "sha": "89b01e3d31ededc03309ac0e6a84a2cb3bac9b30",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 33,
-  "scope_hash": "sha256:01bfbc803aee124642a0d06900f4693107e8fb74952a652d054739c94160934e",
+  "generation": 34,
+  "scope_hash": "sha256:e6534e961db98b9b85b689f0f1618dcf5dd2364e527ee71748c8b26b8c31cbd4",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -148,18 +148,18 @@
     },
     {
       "path": "library/_silk/_neuralese-open-ketoan.json",
-      "size": 44738,
-      "sha256": "28e69b395c6ac6350fcee0605524b0437f5a20c8dfbc961aeb00d888f0f51318"
+      "size": 49629,
+      "sha256": "326120b721a9890da51eae41cdd3a7a7ec257cf2409856848db3e9ced9ad3eb0"
     },
     {
       "path": "library/_silk/_people-open-ketoan.json",
-      "size": 926,
-      "sha256": "c32c04ed3a33984440db95dd4f570a8958756ff56290ad396af5ff3142eb668d"
+      "size": 965,
+      "sha256": "884b38fb6ef3afccbd398dd1601931a38726b1fb97de218b85a8c8157f0b0f5c"
     },
     {
       "path": "library/_silk/open-ketoan.json",
-      "size": 68570,
-      "sha256": "e53a9311d40b3d678d727e2f7a1367be076bd8c762c47bca4b63792816451447"
+      "size": 76747,
+      "sha256": "1036a7c42597bc980fa757e7fef9073d8dda2bcbbc4d23bbb24d4a72a68f8718"
     },
     {
       "path": "library/_silk_community/1492820528.json",
@@ -213,10 +213,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-15T14:19:11Z",
+  "generated_at": "2026-12-15T14:55:05Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "bizcity-library-2026",
-    "value": "0T/9bEb5TTbfIGan5cq7ePYexaeszGZOTbOreaE5bH/vPXED5w8zar4cwdMlrvtdJ+l1732fE+PecrSr2pUGDg=="
+    "value": "1xekvk0h9mIMBMuoVfPOOp+kp+cvngl8eqZyIZQnTbeIqSeFSQP7/R2NPKnuMl3bNc7NwUNAAU1kkYg+0WyTAw=="
   }
 }
